@@ -1,80 +1,11 @@
 {
- "updated": "2026-11-28T16:49:49.781Z",
+ "updated": "2026-11-28T22:45:25.496Z",
  "pats": {
-  "at": "2026-11-28T16:49:49.781Z",
+  "at": "2026-11-28T22:45:25.496Z",
   "team": "NE",
   "sport": "nfl",
   "season": 2026,
   "players": [
-   {
-    "espn": "4047646",
-    "name": "A.J. Brown",
-    "short": "A.J. Brown",
-    "jersey": "1",
-    "group": "offense",
-    "pos": "WR",
-    "posName": "Wide Receiver",
-    "unit": "OFF",
-    "age": 29,
-    "ht": "6' 1\"",
-    "wt": "226 lbs",
-    "exp": 8,
-    "college": "Ole Miss",
-    "from": "Starkville, MS",
-    "state": "MS",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4047646.png",
-    "status": "Active",
-    "injury": {
-     "status": "Out",
-     "detail": null
-    },
-    "stats": null,
-    "draft": {
-     "pick": 51,
-     "club": "TEN",
-     "year": 2019
-    },
-    "depthPos": "WR",
-    "season": {
-     "games": 4,
-     "receptions": 11,
-     "targets": 26,
-     "receiving_yards": 128,
-     "receiving_epa": -4.291,
-     "receiving_yards_after_catch": 37,
-     "target_share": 0.09,
-     "air_yards_share": 0.119,
-     "wopr": 0.218,
-     "fantasy_points_ppr": 23.8
-    },
-    "snaps": [
-     {
-      "wk": 1,
-      "off": 0.44,
-      "def": 0,
-      "st": 0
-     },
-     {
-      "wk": 6,
-      "off": 0.76,
-      "def": 0,
-      "st": 0.04
-     },
-     {
-      "wk": 7,
-      "off": 0.91,
-      "def": 0,
-      "st": 0
-     },
-     {
-      "wk": 10,
-      "off": 0.47,
-      "def": 0,
-      "st": 0
-     }
-    ]
-   },
    {
     "espn": "4362890",
     "name": "Ben Brown",
@@ -1489,6 +1420,35 @@
     "snaps": []
    },
    {
+    "espn": "4259646",
+    "name": "Alijah Vera-Tucker",
+    "short": "A. Vera-Tucker",
+    "jersey": "75",
+    "group": "offense",
+    "pos": "G",
+    "posName": "Guard",
+    "unit": null,
+    "age": 27,
+    "ht": "6' 4\"",
+    "wt": "308 lbs",
+    "exp": 6,
+    "college": "USC",
+    "from": "Oakland, CA",
+    "state": "CA",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4259646.png",
+    "status": "Active",
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
+    "stats": null,
+    "draft": null,
+    "depthPos": null,
+    "season": null,
+    "snaps": []
+   },
+   {
     "espn": "4613202",
     "name": "Kyle Williams",
     "short": "K. Williams",
@@ -2403,6 +2363,36 @@
       "st": 0
      }
     ]
+   },
+   {
+    "espn": "4567171",
+    "name": "Eric Gregory",
+    "short": "E. Gregory",
+    "jersey": "95",
+    "group": "defense",
+    "pos": "DT",
+    "posName": "Defensive Tackle",
+    "unit": "DEF",
+    "age": 26,
+    "ht": "6' 3\"",
+    "wt": "319 lbs",
+    "exp": 2,
+    "college": "Arkansas",
+    "from": "Memphis, TN",
+    "state": "TN",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4567171.png",
+    "status": "Active",
+    "injury": null,
+    "stats": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2025
+    },
+    "depthPos": "DT",
+    "season": null,
+    "snaps": []
    },
    {
     "espn": "4890074",
@@ -4091,6 +4081,75 @@
     ]
    },
    {
+    "espn": "4047646",
+    "name": "A.J. Brown",
+    "short": "A.J. Brown",
+    "jersey": "1",
+    "group": "injuredReserveOrOut",
+    "pos": "WR",
+    "posName": "Wide Receiver",
+    "unit": "OFF",
+    "age": 29,
+    "ht": "6' 1\"",
+    "wt": "226 lbs",
+    "exp": 8,
+    "college": "Ole Miss",
+    "from": "Starkville, MS",
+    "state": "MS",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4047646.png",
+    "status": "Day-To-Day",
+    "injury": {
+     "status": "Injured Reserve",
+     "detail": null
+    },
+    "stats": null,
+    "draft": {
+     "pick": 51,
+     "club": "TEN",
+     "year": 2019
+    },
+    "depthPos": "WR",
+    "season": {
+     "games": 4,
+     "receptions": 11,
+     "targets": 26,
+     "receiving_yards": 128,
+     "receiving_epa": -4.291,
+     "receiving_yards_after_catch": 37,
+     "target_share": 0.09,
+     "air_yards_share": 0.119,
+     "wopr": 0.218,
+     "fantasy_points_ppr": 23.8
+    },
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 0.44,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 6,
+      "off": 0.76,
+      "def": 0,
+      "st": 0.04
+     },
+     {
+      "wk": 7,
+      "off": 0.91,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 10,
+      "off": 0.47,
+      "def": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
     "espn": "4361432",
     "name": "Romeo Doubs",
     "short": "R. Doubs",
@@ -4517,35 +4576,6 @@
     ]
    },
    {
-    "espn": "4259646",
-    "name": "Alijah Vera-Tucker",
-    "short": "A. Vera-Tucker",
-    "jersey": "75",
-    "group": "injuredReserveOrOut",
-    "pos": "G",
-    "posName": "Guard",
-    "unit": null,
-    "age": 27,
-    "ht": "6' 4\"",
-    "wt": "308 lbs",
-    "exp": 6,
-    "college": "USC",
-    "from": "Oakland, CA",
-    "state": "CA",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4259646.png",
-    "status": "Day-To-Day",
-    "injury": {
-     "status": "Injured Reserve",
-     "detail": null
-    },
-    "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
-   },
-   {
     "espn": "4683308",
     "name": "Tanner Arkin",
     "short": "T. Arkin",
@@ -4744,36 +4774,6 @@
      "year": 2026
     },
     "depthPos": "WR",
-    "season": null,
-    "snaps": []
-   },
-   {
-    "espn": "4567171",
-    "name": "Eric Gregory",
-    "short": "E. Gregory",
-    "jersey": "95",
-    "group": "practiceSquad",
-    "pos": "DT",
-    "posName": "Defensive Tackle",
-    "unit": "DEF",
-    "age": 26,
-    "ht": "6' 3\"",
-    "wt": "319 lbs",
-    "exp": 2,
-    "college": "Arkansas",
-    "from": "Memphis, TN",
-    "state": "TN",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4567171.png",
-    "status": "Practice Squad",
-    "injury": null,
-    "stats": null,
-    "draft": {
-     "pick": null,
-     "club": null,
-     "year": 2025
-    },
-    "depthPos": "DT",
     "season": null,
     "snaps": []
    },
@@ -5143,7 +5143,8 @@
       "pos": "NT",
       "name": "Nose Tackle",
       "players": [
-       "4240042"
+       "4240042",
+       "4567171"
       ]
      },
      {
@@ -5312,8 +5313,8 @@
       "pos": "WR",
       "name": "Wide Receiver",
       "players": [
-       "4047646",
-       "4695193"
+       "2991662",
+       "4613202"
       ]
      },
      {
@@ -5321,8 +5322,8 @@
       "pos": "WR",
       "name": "Wide Receiver",
       "players": [
-       "2991662",
-       "4613202"
+       "4427095",
+       "4361432"
       ]
      },
      {
@@ -5330,8 +5331,8 @@
       "pos": "WR",
       "name": "Wide Receiver",
       "players": [
-       "4427095",
-       "4361432"
+       "4695193",
+       "4047646"
       ]
      },
      {
@@ -5349,9 +5350,9 @@
       "pos": "LG",
       "name": "Left Guard",
       "players": [
+       "4259646",
        "15718",
-       "4428394",
-       "4259646"
+       "4428394"
       ]
      },
      {
@@ -8501,7 +8502,7 @@
   "cfbd": true
  },
  "dodgers": {
-  "at": "2026-11-28T16:49:49.781Z",
+  "at": "2026-11-28T22:45:25.496Z",
   "team": "LAD",
   "sport": "mlb",
   "season": 2026,
@@ -9806,7 +9807,7 @@
   ]
  },
  "milan": {
-  "at": "2026-11-28T16:49:49.781Z",
+  "at": "2026-11-28T22:45:25.496Z",
   "team": "MIL",
   "sport": "soccer",
   "season": 2026,
