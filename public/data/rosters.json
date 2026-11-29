@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-29T13:17:15.951Z",
+ "updated": "2026-11-29T21:43:04.162Z",
  "pats": {
-  "at": "2026-11-29T13:17:15.951Z",
+  "at": "2026-11-29T21:43:04.162Z",
   "team": "NE",
   "sport": "nfl",
   "season": 2026,
@@ -51,7 +51,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4565293.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Out",
+     "detail": null
+    },
     "stats": null,
     "draft": null,
     "depthPos": null,
@@ -209,7 +212,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4431526.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Out",
+     "detail": null
+    },
     "stats": null,
     "draft": null,
     "depthPos": null,
@@ -402,10 +408,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4039505.png",
     "status": "Active",
-    "injury": {
-     "status": "Questionable",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": {
      "pick": null,
@@ -1251,7 +1254,7 @@
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4428394.png",
     "status": "Active",
     "injury": {
-     "status": "Questionable",
+     "status": "Out",
      "detail": null
     },
     "stats": null,
@@ -1438,10 +1441,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4259646.png",
     "status": "Active",
-    "injury": {
-     "status": "Questionable",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": null,
     "depthPos": null,
@@ -1596,10 +1596,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4372030.png",
     "status": "Active",
-    "injury": {
-     "status": "Questionable",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": {
      "pick": 38,
@@ -2206,7 +2203,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4611993.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Out",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 137,
@@ -2694,10 +2694,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/3915525.png",
     "status": "Active",
-    "injury": {
-     "status": "Questionable",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": {
      "pick": 71,
@@ -5369,8 +5366,8 @@
       "pos": "RG",
       "name": "Right Guard",
       "players": [
-       "3055886",
        "4362890",
+       "3055886",
        "4046545"
       ]
      },
@@ -8502,7 +8499,7 @@
   "cfbd": true
  },
  "dodgers": {
-  "at": "2026-11-29T13:17:15.951Z",
+  "at": "2026-11-29T21:43:04.162Z",
   "team": "LAD",
   "sport": "mlb",
   "season": 2026,
@@ -9807,7 +9804,7 @@
   ]
  },
  "milan": {
-  "at": "2026-11-29T13:17:15.951Z",
+  "at": "2026-11-29T21:43:04.162Z",
   "team": "MIL",
   "sport": "soccer",
   "season": 2026,
