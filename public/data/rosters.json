@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-29T21:43:04.162Z",
+ "updated": "2026-11-30T03:23:40.560Z",
  "pats": {
-  "at": "2026-11-29T21:43:04.162Z",
+  "at": "2026-11-30T03:23:40.560Z",
   "team": "NE",
   "sport": "nfl",
   "season": 2026,
@@ -130,9 +130,9 @@
      "receiving_tds": 2,
      "receiving_epa": 5.282,
      "receiving_yards_after_catch": 39,
-     "target_share": 0.09,
-     "air_yards_share": 0.072,
-     "wopr": 0.185,
+     "target_share": 0.084,
+     "air_yards_share": 0.069,
+     "wopr": 0.174,
      "def_tackles_solo": 1,
      "fantasy_points_ppr": 50.84
     },
@@ -250,19 +250,19 @@
     },
     "depthPos": "QB",
     "season": {
-     "games": 3,
-     "completions": 16,
-     "attempts": 32,
-     "passing_yards": 132,
-     "passing_tds": 1,
-     "passing_interceptions": 1,
-     "sacks_suffered": 4,
-     "passing_epa": -13.047,
-     "passing_cpoe": -14.978,
-     "carries": 5,
-     "rushing_yards": 21,
-     "rushing_epa": 0.162,
-     "fantasy_points_ppr": 9.38
+     "games": 4,
+     "completions": 33,
+     "attempts": 54,
+     "passing_yards": 320,
+     "passing_tds": 3,
+     "passing_interceptions": 2,
+     "sacks_suffered": 6,
+     "passing_epa": -8.088,
+     "passing_cpoe": -2.832,
+     "carries": 7,
+     "rushing_yards": 33,
+     "rushing_epa": -0.08,
+     "fantasy_points_ppr": 24.1
     },
     "snaps": [
      {
@@ -313,18 +313,21 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 10,
-     "receptions": 32,
-     "targets": 49,
-     "receiving_yards": 438,
+     "games": 11,
+     "carries": 1,
+     "rushing_yards": 2,
+     "rushing_epa": -0.392,
+     "receptions": 34,
+     "targets": 52,
+     "receiving_yards": 456,
      "receiving_tds": 4,
-     "receiving_epa": 18.284,
-     "receiving_yards_after_catch": 156,
-     "target_share": 0.169,
+     "receiving_epa": 17.797,
+     "receiving_yards_after_catch": 180,
+     "target_share": 0.168,
      "air_yards_share": 0.188,
-     "wopr": 0.385,
+     "wopr": 0.383,
      "def_tackles_solo": 1,
-     "fantasy_points_ppr": 97.8
+     "fantasy_points_ppr": 101.8
     },
     "snaps": [
      {
@@ -424,7 +427,7 @@
      "receiving_epa": 0.228,
      "receiving_yards_after_catch": 10,
      "target_share": 0.01,
-     "wopr": 0.015,
+     "wopr": 0.014,
      "def_tackles_solo": 2,
      "fantasy_points_ppr": 3
     },
@@ -489,18 +492,18 @@
     },
     "depthPos": "TE",
     "season": {
-     "games": 10,
-     "receptions": 34,
-     "targets": 40,
-     "receiving_yards": 383,
+     "games": 11,
+     "receptions": 39,
+     "targets": 45,
+     "receiving_yards": 421,
      "receiving_tds": 2,
-     "receiving_epa": 20.451,
-     "receiving_yards_after_catch": 206,
-     "target_share": 0.138,
-     "air_yards_share": 0.091,
-     "wopr": 0.271,
+     "receiving_epa": 22.047,
+     "receiving_yards_after_catch": 218,
+     "target_share": 0.145,
+     "air_yards_share": 0.096,
+     "wopr": 0.285,
      "def_tackles_solo": 3,
-     "fantasy_points_ppr": 84.3
+     "fantasy_points_ppr": 93.1
     },
     "snaps": [
      {
@@ -584,7 +587,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/2991662.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 118,
@@ -593,17 +599,17 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 6,
-     "receptions": 23,
-     "targets": 32,
-     "receiving_yards": 293,
-     "receiving_tds": 1,
-     "receiving_epa": 5.164,
-     "receiving_yards_after_catch": 58,
-     "target_share": 0.11,
-     "air_yards_share": 0.154,
-     "wopr": 0.274,
-     "fantasy_points_ppr": 58.3
+     "games": 7,
+     "receptions": 26,
+     "targets": 35,
+     "receiving_yards": 325,
+     "receiving_tds": 2,
+     "receiving_epa": 9.078,
+     "receiving_yards_after_catch": 60,
+     "target_share": 0.113,
+     "air_yards_share": 0.158,
+     "wopr": 0.28,
+     "fantasy_points_ppr": 70.5
     },
     "snaps": [
      {
@@ -672,22 +678,22 @@
     },
     "depthPos": "RB",
     "season": {
-     "games": 10,
-     "carries": 60,
-     "rushing_yards": 269,
+     "games": 11,
+     "carries": 67,
+     "rushing_yards": 297,
      "rushing_tds": 1,
-     "rushing_epa": -7.094,
+     "rushing_epa": -6.717,
      "receptions": 2,
      "targets": 2,
      "receiving_yards": 16,
      "receiving_epa": 1.231,
      "receiving_yards_after_catch": 24,
-     "target_share": 0.007,
+     "target_share": 0.006,
      "air_yards_share": -0.003,
      "wopr": 0.008,
      "def_tackles_solo": 1,
      "def_tackle_assists": 1,
-     "fantasy_points_ppr": 34.5
+     "fantasy_points_ppr": 37.3
     },
     "snaps": [
      {
@@ -780,22 +786,22 @@
     },
     "depthPos": "RB",
     "season": {
-     "games": 4,
-     "carries": 4,
-     "rushing_yards": 12,
-     "rushing_epa": 0.469,
+     "games": 5,
+     "carries": 6,
+     "rushing_yards": 16,
+     "rushing_epa": -0.746,
      "receptions": 4,
      "targets": 6,
      "receiving_yards": 24,
      "receiving_tds": 1,
      "receiving_epa": 0.814,
      "receiving_yards_after_catch": 24,
-     "target_share": 0.021,
+     "target_share": 0.019,
      "air_yards_share": 0.007,
-     "wopr": 0.036,
-     "def_tackles_solo": 3,
+     "wopr": 0.034,
+     "def_tackles_solo": 4,
      "def_tackle_assists": 4,
-     "fantasy_points_ppr": 13.6
+     "fantasy_points_ppr": 14
     },
     "snaps": [
      {
@@ -1082,7 +1088,13 @@
      "year": 2026
     },
     "depthPos": "QB",
-    "season": null,
+    "season": {
+     "games": 1,
+     "carries": 3,
+     "rushing_yards": -3,
+     "rushing_epa": -2.997,
+     "fantasy_points_ppr": -0.3
+    },
     "snaps": []
    },
    {
@@ -1165,17 +1177,17 @@
     },
     "depthPos": "TE",
     "season": {
-     "games": 9,
-     "receptions": 17,
-     "targets": 27,
-     "receiving_yards": 231,
+     "games": 10,
+     "receptions": 20,
+     "targets": 30,
+     "receiving_yards": 300,
      "receiving_tds": 2,
-     "receiving_epa": 1.253,
-     "receiving_yards_after_catch": 80,
-     "target_share": 0.093,
-     "air_yards_share": 0.072,
-     "wopr": 0.19,
-     "fantasy_points_ppr": 52.1
+     "receiving_epa": 4.384,
+     "receiving_yards_after_catch": 128,
+     "target_share": 0.097,
+     "air_yards_share": 0.076,
+     "wopr": 0.199,
+     "fantasy_points_ppr": 62
     },
     "snaps": [
      {
@@ -1317,21 +1329,21 @@
     },
     "depthPos": "RB",
     "season": {
-     "games": 10,
-     "carries": 108,
-     "rushing_yards": 403,
-     "rushing_tds": 2,
-     "rushing_epa": -3.859,
-     "receptions": 27,
-     "targets": 32,
-     "receiving_yards": 259,
-     "receiving_tds": 2,
-     "receiving_epa": 3.93,
-     "receiving_yards_after_catch": 220,
-     "target_share": 0.11,
-     "air_yards_share": 0.013,
-     "wopr": 0.175,
-     "fantasy_points_ppr": 115.2
+     "games": 11,
+     "carries": 126,
+     "rushing_yards": 512,
+     "rushing_tds": 5,
+     "rushing_epa": 3.102,
+     "receptions": 31,
+     "targets": 37,
+     "receiving_yards": 290,
+     "receiving_tds": 3,
+     "receiving_epa": 6.443,
+     "receiving_yards_after_catch": 257,
+     "target_share": 0.119,
+     "air_yards_share": 0.006,
+     "wopr": 0.183,
+     "fantasy_points_ppr": 157.2
     },
     "snaps": [
      {
@@ -1476,16 +1488,16 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 10,
+     "games": 11,
      "receptions": 7,
-     "targets": 16,
+     "targets": 17,
      "receiving_yards": 190,
      "receiving_tds": 2,
-     "receiving_epa": 0.366,
+     "receiving_epa": -2.866,
      "receiving_yards_after_catch": 32,
      "target_share": 0.055,
-     "air_yards_share": 0.12,
-     "wopr": 0.167,
+     "air_yards_share": 0.13,
+     "wopr": 0.173,
      "fantasy_points_ppr": 38
     },
     "snaps": [
@@ -1605,8 +1617,8 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 7,
+     "games": 9,
+     "def_tackles_solo": 8,
      "def_tackle_assists": 4,
      "def_tackles_for_loss": 4,
      "def_sacks": 4.5,
@@ -1781,12 +1793,12 @@
     },
     "depthPos": "FS",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 26,
-     "def_tackle_assists": 27,
+     "games": 11,
+     "def_tackles_solo": 30,
+     "def_tackle_assists": 32,
      "def_qb_hits": 1,
      "def_interceptions": 2,
-     "def_pass_defended": 5
+     "def_pass_defended": 6
     },
     "snaps": [
      {
@@ -1879,9 +1891,10 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 2,
+     "games": 3,
      "def_tackles_solo": 1,
-     "def_tackle_assists": 1
+     "def_tackle_assists": 1,
+     "def_pass_defended": 1
     },
     "snaps": [
      {
@@ -2014,12 +2027,13 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 9,
-     "def_tackles_solo": 11,
-     "def_tackle_assists": 13,
+     "games": 10,
+     "def_tackles_solo": 13,
+     "def_tackle_assists": 14,
      "def_tackles_for_loss": 3,
      "def_sacks": 1.5,
-     "def_qb_hits": 6
+     "def_qb_hits": 6,
+     "def_pass_defended": 1
     },
     "snaps": [
      {
@@ -2112,13 +2126,13 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 35,
-     "def_tackle_assists": 38,
+     "games": 11,
+     "def_tackles_solo": 40,
+     "def_tackle_assists": 40,
      "def_tackles_for_loss": 5,
      "def_sacks": 1.5,
      "def_qb_hits": 6,
-     "def_pass_defended": 1,
+     "def_pass_defended": 2,
      "def_fumbles_forced": 1
     },
     "snaps": [
@@ -2307,9 +2321,10 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 28,
-     "def_tackle_assists": 6,
+     "games": 9,
+     "def_tackles_solo": 33,
+     "def_tackle_assists": 8,
+     "def_tackles_for_loss": 1,
      "def_interceptions": 1,
      "def_pass_defended": 7
     },
@@ -2391,7 +2406,11 @@
      "year": 2025
     },
     "depthPos": "DT",
-    "season": null,
+    "season": {
+     "games": 1,
+     "def_tackles_solo": 1,
+     "def_tackles_for_loss": 1
+    },
     "snaps": []
    },
    {
@@ -2422,10 +2441,10 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 7,
+     "games": 9,
+     "def_tackles_solo": 8,
      "def_tackle_assists": 7,
-     "def_tackles_for_loss": 1
+     "def_tackles_for_loss": 2
     },
     "snaps": [
      {
@@ -2512,9 +2531,9 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 10,
+     "games": 11,
      "def_tackles_solo": 16,
-     "def_tackle_assists": 14,
+     "def_tackle_assists": 15,
      "def_tackles_for_loss": 4,
      "def_sacks": 3.5,
      "def_qb_hits": 10,
@@ -2612,8 +2631,8 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 5,
+     "games": 9,
+     "def_tackles_solo": 6,
      "def_tackle_assists": 4,
      "def_qb_hits": 1,
      "def_pass_defended": 1
@@ -2703,12 +2722,13 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 8,
-     "def_tackle_assists": 11,
+     "games": 9,
+     "def_tackles_solo": 12,
+     "def_tackle_assists": 14,
      "def_tackles_for_loss": 2,
-     "def_sacks": 1.5,
-     "def_qb_hits": 6
+     "def_sacks": 2.5,
+     "def_qb_hits": 7,
+     "def_fumbles_forced": 1
     },
     "snaps": [
      {
@@ -2795,14 +2815,14 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 29,
-     "def_tackle_assists": 20,
+     "games": 11,
+     "def_tackles_solo": 30,
+     "def_tackle_assists": 22,
      "def_tackles_for_loss": 3,
      "def_sacks": 1,
      "def_qb_hits": 1,
      "def_interceptions": 1,
-     "def_pass_defended": 6
+     "def_pass_defended": 8
     },
     "snaps": [
      {
@@ -2895,9 +2915,9 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 14,
-     "def_tackle_assists": 7,
+     "games": 9,
+     "def_tackles_solo": 16,
+     "def_tackle_assists": 8,
      "def_tackles_for_loss": 2
     },
     "snaps": [
@@ -2991,10 +3011,11 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 7,
+     "games": 8,
      "def_tackles_solo": 6,
      "def_tackle_assists": 6,
-     "def_tackles_for_loss": 1
+     "def_tackles_for_loss": 1,
+     "def_qb_hits": 1
     },
     "snaps": [
      {
@@ -3087,14 +3108,14 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 16,
-     "def_tackle_assists": 14,
-     "def_tackles_for_loss": 8,
-     "def_sacks": 7.5,
+     "games": 11,
+     "def_tackles_solo": 17,
+     "def_tackle_assists": 15,
+     "def_tackles_for_loss": 9,
+     "def_sacks": 8.5,
      "def_qb_hits": 13,
-     "def_pass_defended": 1,
-     "def_fumbles_forced": 1
+     "def_pass_defended": 2,
+     "def_fumbles_forced": 2
     },
     "snaps": [
      {
@@ -3187,9 +3208,10 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 2,
+     "games": 3,
      "def_tackles_solo": 3,
-     "def_tackle_assists": 1
+     "def_tackle_assists": 2,
+     "def_pass_defended": 1
     },
     "snaps": [
      {
@@ -3252,9 +3274,9 @@
     },
     "depthPos": "SS",
     "season": {
-     "games": 7,
-     "def_tackles_solo": 5,
-     "def_tackle_assists": 8,
+     "games": 8,
+     "def_tackles_solo": 6,
+     "def_tackle_assists": 11,
      "def_sacks": 0.5,
      "def_qb_hits": 1,
      "def_pass_defended": 1
@@ -3350,8 +3372,8 @@
     },
     "depthPos": "FS",
     "season": {
-     "games": 2,
-     "def_tackles_solo": 2,
+     "games": 3,
+     "def_tackles_solo": 3,
      "def_tackle_assists": 2
     },
     "snaps": [
@@ -3415,10 +3437,10 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 24,
-     "def_tackle_assists": 33,
-     "def_tackles_for_loss": 1,
+     "games": 11,
+     "def_tackles_solo": 28,
+     "def_tackle_assists": 35,
+     "def_tackles_for_loss": 2,
      "def_sacks": 0.5,
      "def_qb_hits": 3,
      "def_pass_defended": 2,
@@ -3515,9 +3537,9 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 6,
+     "games": 7,
      "def_tackles_solo": 4,
-     "def_tackle_assists": 4,
+     "def_tackle_assists": 5,
      "def_tackles_for_loss": 3,
      "def_sacks": 2,
      "def_qb_hits": 2
@@ -3601,8 +3623,8 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 12,
+     "games": 11,
+     "def_tackles_solo": 15,
      "def_tackle_assists": 10,
      "def_tackles_for_loss": 5,
      "def_sacks": 2,
@@ -3699,12 +3721,12 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 9,
+     "games": 10,
      "def_tackles_solo": 21,
-     "def_tackle_assists": 12,
+     "def_tackle_assists": 13,
      "def_tackles_for_loss": 1,
-     "def_interceptions": 1,
-     "def_pass_defended": 4
+     "def_interceptions": 2,
+     "def_pass_defended": 5
     },
     "snaps": [
      {
@@ -3791,10 +3813,11 @@
     },
     "depthPos": "SS",
     "season": {
-     "games": 9,
+     "games": 10,
      "def_tackles_solo": 26,
-     "def_tackle_assists": 19,
+     "def_tackle_assists": 21,
      "def_tackles_for_loss": 2,
+     "def_qb_hits": 1,
      "def_interceptions": 1,
      "def_pass_defended": 3,
      "def_fumbles_forced": 1
@@ -3910,13 +3933,13 @@
     },
     "depthPos": "K",
     "season": {
-     "games": 10,
+     "games": 11,
      "def_tackles_solo": 2,
      "fg_made": 11,
      "fg_att": 14,
      "fg_long": 50,
-     "pat_made": 24,
-     "pat_att": 25
+     "pat_made": 29,
+     "pat_att": 30
     },
     "snaps": [
      {
@@ -4009,10 +4032,10 @@
     },
     "depthPos": "P",
     "season": {
-     "games": 10,
-     "pt_att": 38,
-     "pt_net_yards": 1596,
-     "pt_inside_20": 18
+     "games": 11,
+     "pt_att": 43,
+     "pt_net_yards": 1823,
+     "pt_inside_20": 20
     },
     "snaps": [
      {
@@ -4114,9 +4137,9 @@
      "receiving_yards": 128,
      "receiving_epa": -4.291,
      "receiving_yards_after_catch": 37,
-     "target_share": 0.09,
-     "air_yards_share": 0.119,
-     "wopr": 0.218,
+     "target_share": 0.084,
+     "air_yards_share": 0.114,
+     "wopr": 0.206,
      "fantasy_points_ppr": 23.8
     },
     "snaps": [
@@ -4184,9 +4207,9 @@
      "receiving_tds": 3,
      "receiving_epa": 8.439,
      "receiving_yards_after_catch": 38,
-     "target_share": 0.083,
-     "air_yards_share": 0.151,
-     "wopr": 0.23,
+     "target_share": 0.077,
+     "air_yards_share": 0.145,
+     "wopr": 0.217,
      "fantasy_points_ppr": 58.1
     },
     "snaps": [
@@ -4269,9 +4292,9 @@
      "receiving_yards": 45,
      "receiving_epa": -0.403,
      "receiving_yards_after_catch": 47,
-     "target_share": 0.024,
+     "target_share": 0.023,
      "air_yards_share": -0.002,
-     "wopr": 0.035,
+     "wopr": 0.032,
      "fantasy_points_ppr": 33.8
     },
     "snaps": [
@@ -8499,7 +8522,7 @@
   "cfbd": true
  },
  "dodgers": {
-  "at": "2026-11-29T21:43:04.162Z",
+  "at": "2026-11-30T03:23:40.560Z",
   "team": "LAD",
   "sport": "mlb",
   "season": 2026,
@@ -9804,7 +9827,7 @@
   ]
  },
  "milan": {
-  "at": "2026-11-29T21:43:04.162Z",
+  "at": "2026-11-30T03:23:40.560Z",
   "team": "MIL",
   "sport": "soccer",
   "season": 2026,
