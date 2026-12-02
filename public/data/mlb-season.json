@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:47:57.463Z",
+ "updated": "2026-12-02T04:22:07.326Z",
  "season": 2026,
  "teams": [
   {
@@ -29113,7 +29113,7 @@
    "id": 650333,
    "name": "Luis Arraez",
    "team": 143,
-   "pos": "2B",
+   "pos": "1B",
    "pa": 655,
    "hr": 6,
    "sb": 10,
@@ -32381,7 +32381,7 @@
    "id": 643396,
    "name": "Isiah Kiner-Falefa",
    "team": 111,
-   "pos": "SS",
+   "pos": "2B",
    "pa": 183,
    "hr": 2,
    "sb": 8,
@@ -34091,7 +34091,7 @@
    "id": 545121,
    "name": "Ildemaro Vargas",
    "team": 109,
-   "pos": "2B",
+   "pos": "1B",
    "pa": 486,
    "hr": 9,
    "sb": 3,
@@ -34870,7 +34870,7 @@
    "id": 657656,
    "name": "Ramón Laureano",
    "team": 135,
-   "pos": "LF",
+   "pos": "OF",
    "pa": 206,
    "hr": 7,
    "sb": 7,
@@ -41525,13 +41525,220 @@
  ],
  "transactions": [
   {
-   "date": "2026-11-30",
-   "type": "Claimed Off Waivers",
+   "date": "2026-12-01",
+   "type": "Trade",
+   "team": 134,
+   "from": 118,
+   "to": 134,
+   "player": "Nolan Hoffman",
+   "text": "Pittsburgh Pirates traded SS Jack Brannigan to Kansas City Royals for RHP Nolan Hoffman."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Trade",
+   "team": 115,
+   "from": 145,
+   "to": 115,
+   "player": "Rikuu Nishida",
+   "text": "Colorado Rockies traded LHP Garrett Brewer to Chicago White Sox for RF Rikuu Nishida."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
    "team": 133,
-   "from": 121,
+   "from": null,
    "to": 133,
-   "player": "Robert Stock",
-   "text": "Athletics claimed RHP Robert Stock off waivers from New York Mets."
+   "player": "Isiah Kiner-Falefa",
+   "text": "Athletics signed free agent 2B Isiah Kiner-Falefa."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 111,
+   "from": null,
+   "to": 111,
+   "player": "Aaron Civale",
+   "text": "Boston Red Sox signed free agent RHP Aaron Civale."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 146,
+   "from": null,
+   "to": 146,
+   "player": "Randal Grichuk",
+   "text": "Miami Marlins signed free agent DH Randal Grichuk."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 143,
+   "from": null,
+   "to": 143,
+   "player": "Ramón Laureano",
+   "text": "Philadelphia Phillies signed free agent OF Ramón Laureano."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 135,
+   "from": null,
+   "to": 135,
+   "player": "Shane Bieber",
+   "text": "San Diego Padres signed free agent RHP Shane Bieber."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 139,
+   "from": null,
+   "to": 139,
+   "player": "Matthew Boyd",
+   "text": "Tampa Bay Rays signed free agent LHP Matthew Boyd."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 119,
+   "from": null,
+   "to": 119,
+   "player": "Clay Holmes",
+   "text": "Los Angeles Dodgers signed free agent RHP Clay Holmes."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 146,
+   "from": null,
+   "to": 146,
+   "player": "Ildemaro Vargas",
+   "text": "Miami Marlins signed free agent 1B Ildemaro Vargas."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 118,
+   "from": null,
+   "to": 118,
+   "player": "Craig Kimbrel",
+   "text": "Kansas City Royals signed free agent RHP Craig Kimbrel."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 135,
+   "from": null,
+   "to": 135,
+   "player": "Ty France",
+   "text": "San Diego Padres signed free agent 1B Ty France."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 134,
+   "from": null,
+   "to": 134,
+   "player": "JP Sears",
+   "text": "Pittsburgh Pirates signed free agent LHP JP Sears."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 118,
+   "from": null,
+   "to": 118,
+   "player": "Myles Straw",
+   "text": "Kansas City Royals signed free agent CF Myles Straw."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 116,
+   "from": null,
+   "to": 116,
+   "player": "Kevin Gausman",
+   "text": "Detroit Tigers signed free agent RHP Kevin Gausman."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 142,
+   "from": null,
+   "to": 142,
+   "player": "Steven Okert",
+   "text": "Minnesota Twins signed free agent LHP Steven Okert."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 135,
+   "from": null,
+   "to": 135,
+   "player": "Seiya Suzuki",
+   "text": "San Diego Padres signed free agent RF Seiya Suzuki."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 137,
+   "from": null,
+   "to": 137,
+   "player": "Kenley Jansen",
+   "text": "San Francisco Giants signed free agent RHP Kenley Jansen."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 143,
+   "from": null,
+   "to": 143,
+   "player": "Daulton Varsho",
+   "text": "Philadelphia Phillies signed free agent CF Daulton Varsho."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 139,
+   "from": null,
+   "to": 139,
+   "player": "Jeffrey Springs",
+   "text": "Tampa Bay Rays signed free agent LHP Jeffrey Springs."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 143,
+   "from": null,
+   "to": 143,
+   "player": "Gleyber Torres",
+   "text": "Philadelphia Phillies signed free agent 2B Gleyber Torres."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 121,
+   "from": null,
+   "to": 121,
+   "player": "Riley Thompson",
+   "text": "New York Mets signed free agent RHP Riley Thompson."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 135,
+   "from": null,
+   "to": 135,
+   "player": "Michael King",
+   "text": "San Diego Padres signed free agent RHP Michael King."
+  },
+  {
+   "date": "2026-12-01",
+   "type": "Signed as Free Agent",
+   "team": 147,
+   "from": null,
+   "to": 147,
+   "player": "Luis Arraez",
+   "text": "New York Yankees signed free agent 1B Luis Arraez."
   },
   {
    "date": "2026-11-30",
@@ -41571,30 +41778,39 @@
   },
   {
    "date": "2026-11-30",
-   "type": "Released",
-   "team": 109,
-   "from": null,
-   "to": 109,
-   "player": "Tyler Locklear",
-   "text": "Arizona Diamondbacks released 1B Tyler Locklear."
+   "type": "Trade",
+   "team": 136,
+   "from": 147,
+   "to": 136,
+   "player": "José Caballero",
+   "text": "New York Yankees traded SS José Caballero to Seattle Mariners for RHP Michael Rucker and RHP Nathan Taylor."
+  },
+  {
+   "date": "2026-11-30",
+   "type": "Claimed Off Waivers",
+   "team": 133,
+   "from": 121,
+   "to": 133,
+   "player": "Robert Stock",
+   "text": "Athletics claimed RHP Robert Stock off waivers from New York Mets."
   },
   {
    "date": "2026-11-30",
    "type": "Signed as Free Agent",
-   "team": 145,
+   "team": 138,
    "from": null,
-   "to": 145,
-   "player": "Tyrone Taylor",
-   "text": "Chicago White Sox signed free agent LF Tyrone Taylor."
+   "to": 138,
+   "player": "Griffin Canning",
+   "text": "St. Louis Cardinals signed free agent RHP Griffin Canning."
   },
   {
    "date": "2026-11-30",
    "type": "Signed as Free Agent",
-   "team": 147,
+   "team": 140,
    "from": null,
-   "to": 147,
-   "player": "Kosei Hiroike",
-   "text": "New York Yankees signed free agent RHP Kosei Hiroike to a minor league contract."
+   "to": 140,
+   "player": "Shota Imanaga",
+   "text": "Texas Rangers signed free agent LHP Shota Imanaga."
   },
   {
    "date": "2026-11-30",
@@ -41626,38 +41842,20 @@
   {
    "date": "2026-11-30",
    "type": "Signed as Free Agent",
-   "team": 145,
-   "from": null,
-   "to": 145,
-   "player": "Nick Martinez",
-   "text": "Chicago White Sox signed free agent RHP Nick Martinez."
-  },
-  {
-   "date": "2026-11-30",
-   "type": "Signed as Free Agent",
-   "team": 142,
-   "from": null,
-   "to": 142,
-   "player": "Edmundo Sosa",
-   "text": "Minnesota Twins signed free agent 2B Edmundo Sosa."
-  },
-  {
-   "date": "2026-11-30",
-   "type": "Signed as Free Agent",
-   "team": 138,
-   "from": null,
-   "to": 138,
-   "player": "Griffin Canning",
-   "text": "St. Louis Cardinals signed free agent RHP Griffin Canning."
-  },
-  {
-   "date": "2026-11-30",
-   "type": "Signed as Free Agent",
    "team": 140,
    "from": null,
    "to": 140,
    "player": "Cedric Mullins",
    "text": "Texas Rangers signed free agent CF Cedric Mullins."
+  },
+  {
+   "date": "2026-11-30",
+   "type": "Signed as Free Agent",
+   "team": 145,
+   "from": null,
+   "to": 145,
+   "player": "Nick Martinez",
+   "text": "Chicago White Sox signed free agent RHP Nick Martinez."
   },
   {
    "date": "2026-11-30",
@@ -41678,13 +41876,40 @@
    "text": "Texas Rangers signed free agent RF Luke Raley."
   },
   {
-   "date": "2026-11-29",
+   "date": "2026-11-30",
    "type": "Signed as Free Agent",
-   "team": 146,
+   "team": 145,
    "from": null,
-   "to": 146,
-   "player": "Gary Sánchez",
-   "text": "Miami Marlins signed free agent C Gary Sánchez."
+   "to": 145,
+   "player": "Tyrone Taylor",
+   "text": "Chicago White Sox signed free agent LF Tyrone Taylor."
+  },
+  {
+   "date": "2026-11-30",
+   "type": "Signed as Free Agent",
+   "team": 147,
+   "from": null,
+   "to": 147,
+   "player": "Kosei Hiroike",
+   "text": "New York Yankees signed free agent RHP Kosei Hiroike to a minor league contract."
+  },
+  {
+   "date": "2026-11-30",
+   "type": "Released",
+   "team": 109,
+   "from": null,
+   "to": 109,
+   "player": "Tyler Locklear",
+   "text": "Arizona Diamondbacks released 1B Tyler Locklear."
+  },
+  {
+   "date": "2026-11-30",
+   "type": "Signed as Free Agent",
+   "team": 142,
+   "from": null,
+   "to": 142,
+   "player": "Edmundo Sosa",
+   "text": "Minnesota Twins signed free agent 2B Edmundo Sosa."
   },
   {
    "date": "2026-11-29",
@@ -41701,8 +41926,8 @@
    "team": 141,
    "from": null,
    "to": 141,
-   "player": "Adrian Morejon",
-   "text": "Toronto Blue Jays signed free agent LHP Adrian Morejon."
+   "player": "Jazz Chisholm Jr.",
+   "text": "Toronto Blue Jays signed free agent 2B Jazz Chisholm Jr.."
   },
   {
    "date": "2026-11-29",
@@ -41710,8 +41935,17 @@
    "team": 141,
    "from": null,
    "to": 141,
-   "player": "Jazz Chisholm Jr.",
-   "text": "Toronto Blue Jays signed free agent 2B Jazz Chisholm Jr.."
+   "player": "Adrian Morejon",
+   "text": "Toronto Blue Jays signed free agent LHP Adrian Morejon."
+  },
+  {
+   "date": "2026-11-29",
+   "type": "Signed as Free Agent",
+   "team": 146,
+   "from": null,
+   "to": 146,
+   "player": "Gary Sánchez",
+   "text": "Miami Marlins signed free agent C Gary Sánchez."
   },
   {
    "date": "2026-11-28",
@@ -41788,15 +42022,6 @@
   {
    "date": "2026-11-27",
    "type": "Signed as Free Agent",
-   "team": 115,
-   "from": null,
-   "to": 115,
-   "player": "David Peterson",
-   "text": "Colorado Rockies signed free agent LHP David Peterson."
-  },
-  {
-   "date": "2026-11-27",
-   "type": "Signed as Free Agent",
    "team": 118,
    "from": null,
    "to": 118,
@@ -41815,15 +42040,6 @@
   {
    "date": "2026-11-27",
    "type": "Signed as Free Agent",
-   "team": 116,
-   "from": null,
-   "to": 116,
-   "player": "Ha-Seong Kim",
-   "text": "Detroit Tigers signed free agent SS Ha-Seong Kim."
-  },
-  {
-   "date": "2026-11-27",
-   "type": "Signed as Free Agent",
    "team": 141,
    "from": null,
    "to": 141,
@@ -41836,8 +42052,26 @@
    "team": 116,
    "from": null,
    "to": 116,
+   "player": "Ha-Seong Kim",
+   "text": "Detroit Tigers signed free agent SS Ha-Seong Kim."
+  },
+  {
+   "date": "2026-11-27",
+   "type": "Signed as Free Agent",
+   "team": 116,
+   "from": null,
+   "to": 116,
    "player": "Luis Gil",
    "text": "Detroit Tigers signed free agent RHP Luis Gil."
+  },
+  {
+   "date": "2026-11-27",
+   "type": "Signed as Free Agent",
+   "team": 115,
+   "from": null,
+   "to": 115,
+   "player": "David Peterson",
+   "text": "Colorado Rockies signed free agent LHP David Peterson."
   },
   {
    "date": "2026-11-26",
@@ -41854,8 +42088,8 @@
    "team": 141,
    "from": null,
    "to": 141,
-   "player": "Rhylan Thomas",
-   "text": "Toronto Blue Jays signed free agent LF Rhylan Thomas to a minor league contract."
+   "player": "Yeuris Jimenez",
+   "text": "Toronto Blue Jays signed free agent RHP Yeuris Jimenez to a minor league contract."
   },
   {
    "date": "2026-11-25",
@@ -41865,132 +42099,6 @@
    "to": 114,
    "player": "Andy Yerzy",
    "text": "Cleveland Guardians signed free agent C Andy Yerzy to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 137,
-   "from": null,
-   "to": 137,
-   "player": "Kenedy Corona",
-   "text": "San Francisco Giants signed free agent CF Kenedy Corona to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 112,
-   "from": null,
-   "to": 112,
-   "player": "Teruaki Sato",
-   "text": "Chicago Cubs signed free agent 3B Teruaki Sato."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 112,
-   "from": null,
-   "to": 112,
-   "player": "Trevor Rogers",
-   "text": "Chicago Cubs signed free agent LHP Trevor Rogers."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 141,
-   "from": null,
-   "to": 141,
-   "player": "Yeuris Jimenez",
-   "text": "Toronto Blue Jays signed free agent RHP Yeuris Jimenez to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 121,
-   "from": null,
-   "to": 121,
-   "player": "Hayden Senger",
-   "text": "New York Mets signed free agent C Hayden Senger to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 147,
-   "from": null,
-   "to": 147,
-   "player": "Jonathan Loáisiga",
-   "text": "New York Yankees signed free agent RHP Jonathan Loáisiga."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 119,
-   "from": null,
-   "to": 119,
-   "player": "Tink Hence",
-   "text": "Los Angeles Dodgers signed free agent RHP Tink Hence to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 113,
-   "from": null,
-   "to": 113,
-   "player": "Tyler Stephenson",
-   "text": "Cincinnati Reds signed free agent C Tyler Stephenson."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 120,
-   "from": null,
-   "to": 120,
-   "player": "Luis Curvelo",
-   "text": "Washington Nationals signed free agent RHP Luis Curvelo to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 114,
-   "from": null,
-   "to": 114,
-   "player": "Kris Bubic",
-   "text": "Cleveland Guardians signed free agent LHP Kris Bubic."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 137,
-   "from": null,
-   "to": 137,
-   "player": "Victor Bericoto",
-   "text": "San Francisco Giants signed free agent LF Victor Bericoto to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 116,
-   "from": null,
-   "to": 116,
-   "player": "Jake Miller",
-   "text": "Detroit Tigers signed free agent LHP Jake Miller to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 116,
-   "from": null,
-   "to": 116,
-   "player": "Trey Sweeney",
-   "text": "Detroit Tigers signed free agent SS Trey Sweeney to a minor league contract."
-  },
-  {
-   "date": "2026-11-25",
-   "type": "Signed as Free Agent",
-   "team": 136,
-   "from": null,
-   "to": 136,
-   "player": "Liover Peguero",
-   "text": "Seattle Mariners signed free agent SS Liover Peguero to a minor league contract."
   },
   {
    "date": "2026-11-25",
@@ -42040,6 +42148,15 @@
   {
    "date": "2026-11-25",
    "type": "Signed as Free Agent",
+   "team": 158,
+   "from": null,
+   "to": 158,
+   "player": "Antonio Senzatela",
+   "text": "Milwaukee Brewers signed free agent RHP Antonio Senzatela."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
    "team": 135,
    "from": null,
    "to": 135,
@@ -42067,6 +42184,33 @@
   {
    "date": "2026-11-25",
    "type": "Signed as Free Agent",
+   "team": 120,
+   "from": null,
+   "to": 120,
+   "player": "Luis Curvelo",
+   "text": "Washington Nationals signed free agent RHP Luis Curvelo to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 114,
+   "from": null,
+   "to": 114,
+   "player": "Kris Bubic",
+   "text": "Cleveland Guardians signed free agent LHP Kris Bubic."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 117,
+   "from": null,
+   "to": 117,
+   "player": "Matt Sauer",
+   "text": "Houston Astros signed free agent RHP Matt Sauer to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
    "team": 135,
    "from": null,
    "to": 135,
@@ -42085,11 +42229,29 @@
   {
    "date": "2026-11-25",
    "type": "Signed as Free Agent",
-   "team": 137,
+   "team": 144,
    "from": null,
-   "to": 137,
-   "player": "Erik Rivera",
-   "text": "San Francisco Giants signed free agent LHP Erik Rivera to a minor league contract."
+   "to": 144,
+   "player": "Michael Helman",
+   "text": "Atlanta Braves signed free agent CF Michael Helman to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 116,
+   "from": null,
+   "to": 116,
+   "player": "Trey Sweeney",
+   "text": "Detroit Tigers signed free agent SS Trey Sweeney to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 141,
+   "from": null,
+   "to": 141,
+   "player": "Rhylan Thomas",
+   "text": "Toronto Blue Jays signed free agent LF Rhylan Thomas to a minor league contract."
   },
   {
    "date": "2026-11-25",
@@ -42103,11 +42265,83 @@
   {
    "date": "2026-11-25",
    "type": "Signed as Free Agent",
-   "team": 158,
+   "team": 137,
    "from": null,
-   "to": 158,
-   "player": "Antonio Senzatela",
-   "text": "Milwaukee Brewers signed free agent RHP Antonio Senzatela."
+   "to": 137,
+   "player": "Kenedy Corona",
+   "text": "San Francisco Giants signed free agent CF Kenedy Corona to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 112,
+   "from": null,
+   "to": 112,
+   "player": "Teruaki Sato",
+   "text": "Chicago Cubs signed free agent 3B Teruaki Sato."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 112,
+   "from": null,
+   "to": 112,
+   "player": "Trevor Rogers",
+   "text": "Chicago Cubs signed free agent LHP Trevor Rogers."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 119,
+   "from": null,
+   "to": 119,
+   "player": "Tink Hence",
+   "text": "Los Angeles Dodgers signed free agent RHP Tink Hence to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 113,
+   "from": null,
+   "to": 113,
+   "player": "Tyler Stephenson",
+   "text": "Cincinnati Reds signed free agent C Tyler Stephenson."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 137,
+   "from": null,
+   "to": 137,
+   "player": "Victor Bericoto",
+   "text": "San Francisco Giants signed free agent LF Victor Bericoto to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 136,
+   "from": null,
+   "to": 136,
+   "player": "Liover Peguero",
+   "text": "Seattle Mariners signed free agent SS Liover Peguero to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 121,
+   "from": null,
+   "to": 121,
+   "player": "Hayden Senger",
+   "text": "New York Mets signed free agent C Hayden Senger to a minor league contract."
+  },
+  {
+   "date": "2026-11-25",
+   "type": "Signed as Free Agent",
+   "team": 147,
+   "from": null,
+   "to": 147,
+   "player": "Jonathan Loáisiga",
+   "text": "New York Yankees signed free agent RHP Jonathan Loáisiga."
   },
   {
    "date": "2026-11-25",
@@ -42121,11 +42355,11 @@
   {
    "date": "2026-11-25",
    "type": "Signed as Free Agent",
-   "team": 117,
+   "team": 116,
    "from": null,
-   "to": 117,
-   "player": "Matt Sauer",
-   "text": "Houston Astros signed free agent RHP Matt Sauer to a minor league contract."
+   "to": 116,
+   "player": "Jake Miller",
+   "text": "Detroit Tigers signed free agent LHP Jake Miller to a minor league contract."
   },
   {
    "date": "2026-11-25",
@@ -42148,11 +42382,11 @@
   {
    "date": "2026-11-25",
    "type": "Signed as Free Agent",
-   "team": 144,
+   "team": 137,
    "from": null,
-   "to": 144,
-   "player": "Michael Helman",
-   "text": "Atlanta Braves signed free agent CF Michael Helman to a minor league contract."
+   "to": 137,
+   "player": "Erik Rivera",
+   "text": "San Francisco Giants signed free agent LHP Erik Rivera to a minor league contract."
   },
   {
    "date": "2026-11-24",
@@ -42166,15 +42400,6 @@
   {
    "date": "2026-11-24",
    "type": "Signed as Free Agent",
-   "team": 140,
-   "from": null,
-   "to": 140,
-   "player": "Darrien Miller",
-   "text": "Texas Rangers signed free agent C Darrien Miller to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
    "team": 144,
    "from": null,
    "to": 144,
@@ -42184,11 +42409,110 @@
   {
    "date": "2026-11-24",
    "type": "Signed as Free Agent",
-   "team": 112,
+   "team": 133,
    "from": null,
-   "to": 112,
-   "player": "Bruno López",
-   "text": "Chicago Cubs signed free agent RHP Bruno López to a minor league contract."
+   "to": 133,
+   "player": "Houston Roth",
+   "text": "Athletics signed free agent RHP Houston Roth to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 121,
+   "from": null,
+   "to": 121,
+   "player": "Eddys Leonard",
+   "text": "New York Mets signed free agent SS Eddys Leonard to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 109,
+   "from": null,
+   "to": 109,
+   "player": "Sandy Gaston",
+   "text": "Arizona Diamondbacks signed free agent RHP Sandy Gaston to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 158,
+   "from": null,
+   "to": 158,
+   "player": "Braden Shewmake",
+   "text": "Milwaukee Brewers signed free agent SS Braden Shewmake to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 141,
+   "from": null,
+   "to": 141,
+   "player": "Eury Saldana",
+   "text": "Toronto Blue Jays signed free agent RHP Eury Saldana to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 135,
+   "from": null,
+   "to": 135,
+   "player": "Jose Devers",
+   "text": "San Diego Padres signed free agent SS Jose Devers to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 139,
+   "from": null,
+   "to": 139,
+   "player": "Alexander Cornielle",
+   "text": "Tampa Bay Rays signed free agent RHP Alexander Cornielle to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 134,
+   "from": null,
+   "to": 134,
+   "player": "Carlos Guzman",
+   "text": "Pittsburgh Pirates signed free agent RHP Carlos Guzman to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 133,
+   "from": null,
+   "to": 133,
+   "player": "Brayan Buelvas",
+   "text": "Athletics signed free agent CF Brayan Buelvas to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 147,
+   "from": null,
+   "to": 147,
+   "player": "Tim Hill",
+   "text": "New York Yankees signed free agent LHP Tim Hill."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 140,
+   "from": null,
+   "to": 140,
+   "player": "Darrien Miller",
+   "text": "Texas Rangers signed free agent C Darrien Miller to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 143,
+   "from": null,
+   "to": 143,
+   "player": "Ricardo Olivar",
+   "text": "Philadelphia Phillies signed free agent C Ricardo Olivar to a minor league contract."
   },
   {
    "date": "2026-11-24",
@@ -42229,29 +42553,11 @@
   {
    "date": "2026-11-24",
    "type": "Signed as Free Agent",
-   "team": 120,
+   "team": 140,
    "from": null,
-   "to": 120,
-   "player": "Hagen Danner",
-   "text": "Washington Nationals signed free agent RHP Hagen Danner to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 133,
-   "from": null,
-   "to": 133,
-   "player": "Brayan Buelvas",
-   "text": "Athletics signed free agent CF Brayan Buelvas to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 133,
-   "from": null,
-   "to": 133,
-   "player": "Adam Seminaris",
-   "text": "Athletics signed free agent LHP Adam Seminaris to a minor league contract."
+   "to": 140,
+   "player": "Bryce Johnson",
+   "text": "Texas Rangers signed free agent RF Bryce Johnson to a minor league contract."
   },
   {
    "date": "2026-11-24",
@@ -42265,11 +42571,20 @@
   {
    "date": "2026-11-24",
    "type": "Signed as Free Agent",
-   "team": 143,
+   "team": 112,
    "from": null,
-   "to": 143,
-   "player": "Ricardo Olivar",
-   "text": "Philadelphia Phillies signed free agent C Ricardo Olivar to a minor league contract."
+   "to": 112,
+   "player": "Bruno López",
+   "text": "Chicago Cubs signed free agent RHP Bruno López to a minor league contract."
+  },
+  {
+   "date": "2026-11-24",
+   "type": "Signed as Free Agent",
+   "team": 120,
+   "from": null,
+   "to": 120,
+   "player": "Hagen Danner",
+   "text": "Washington Nationals signed free agent RHP Hagen Danner to a minor league contract."
   },
   {
    "date": "2026-11-24",
@@ -42277,89 +42592,8 @@
    "team": 133,
    "from": null,
    "to": 133,
-   "player": "Houston Roth",
-   "text": "Athletics signed free agent RHP Houston Roth to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 121,
-   "from": null,
-   "to": 121,
-   "player": "Eddys Leonard",
-   "text": "New York Mets signed free agent SS Eddys Leonard to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 109,
-   "from": null,
-   "to": 109,
-   "player": "Sandy Gaston",
-   "text": "Arizona Diamondbacks signed free agent RHP Sandy Gaston to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 147,
-   "from": null,
-   "to": 147,
-   "player": "Tim Hill",
-   "text": "New York Yankees signed free agent LHP Tim Hill."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 158,
-   "from": null,
-   "to": 158,
-   "player": "Braden Shewmake",
-   "text": "Milwaukee Brewers signed free agent SS Braden Shewmake to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 141,
-   "from": null,
-   "to": 141,
-   "player": "Eury Saldana",
-   "text": "Toronto Blue Jays signed free agent RHP Eury Saldana to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 135,
-   "from": null,
-   "to": 135,
-   "player": "Jose Devers",
-   "text": "San Diego Padres signed free agent SS Jose Devers to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 140,
-   "from": null,
-   "to": 140,
-   "player": "Bryce Johnson",
-   "text": "Texas Rangers signed free agent RF Bryce Johnson to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 139,
-   "from": null,
-   "to": 139,
-   "player": "Alexander Cornielle",
-   "text": "Tampa Bay Rays signed free agent RHP Alexander Cornielle to a minor league contract."
-  },
-  {
-   "date": "2026-11-24",
-   "type": "Signed as Free Agent",
-   "team": 134,
-   "from": null,
-   "to": 134,
-   "player": "Carlos Guzman",
-   "text": "Pittsburgh Pirates signed free agent RHP Carlos Guzman to a minor league contract."
+   "player": "Adam Seminaris",
+   "text": "Athletics signed free agent LHP Adam Seminaris to a minor league contract."
   },
   {
    "date": "2026-11-23",
@@ -42639,240 +42873,6 @@
    "to": 142,
    "player": "Bailey Ober",
    "text": "RHP Bailey Ober elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 111,
-   "from": null,
-   "to": 111,
-   "player": "Connor Wong",
-   "text": "C Connor Wong elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 120,
-   "from": null,
-   "to": 120,
-   "player": "Jared Simpson",
-   "text": "LHP Jared Simpson elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 112,
-   "from": null,
-   "to": 112,
-   "player": "Gabriel Arias",
-   "text": "3B Gabriel Arias elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 116,
-   "from": null,
-   "to": 116,
-   "player": "Jake Miller",
-   "text": "LHP Jake Miller elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 109,
-   "from": null,
-   "to": 109,
-   "player": "Andrew Saalfrank",
-   "text": "LHP Andrew Saalfrank elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 136,
-   "from": null,
-   "to": 136,
-   "player": "Luke Raley",
-   "text": "RF Luke Raley elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 143,
-   "from": null,
-   "to": 143,
-   "player": "Bryan De La Cruz",
-   "text": "RF Bryan De La Cruz elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 134,
-   "from": null,
-   "to": 134,
-   "player": "Noah Murdock",
-   "text": "RHP Noah Murdock elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 118,
-   "from": null,
-   "to": 118,
-   "player": "Nick Mears",
-   "text": "RHP Nick Mears elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 135,
-   "from": null,
-   "to": 135,
-   "player": "JP Sears",
-   "text": "LHP JP Sears elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 112,
-   "from": null,
-   "to": 112,
-   "player": "Ethan Roberts",
-   "text": "RHP Ethan Roberts elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 121,
-   "from": null,
-   "to": 121,
-   "player": "Hayden Senger",
-   "text": "C Hayden Senger elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 143,
-   "from": null,
-   "to": 143,
-   "player": "Brett Harris",
-   "text": "3B Brett Harris elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 147,
-   "from": null,
-   "to": 147,
-   "player": "Luis Gil",
-   "text": "RHP Luis Gil elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 147,
-   "from": null,
-   "to": 147,
-   "player": "Fernando Cruz",
-   "text": "RHP Fernando Cruz elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 141,
-   "from": null,
-   "to": 141,
-   "player": "Davis Schneider",
-   "text": "LF Davis Schneider elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 140,
-   "from": null,
-   "to": 140,
-   "player": "José Buttó",
-   "text": "RHP José Buttó elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 114,
-   "from": null,
-   "to": 114,
-   "player": "David Fry",
-   "text": "RF David Fry elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 138,
-   "from": null,
-   "to": 138,
-   "player": "Max Rajcic",
-   "text": "RHP Max Rajcic elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 138,
-   "from": null,
-   "to": 138,
-   "player": "Nolan Gorman",
-   "text": "3B Nolan Gorman elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 117,
-   "from": null,
-   "to": 117,
-   "player": "Taylor Trammell",
-   "text": "LF Taylor Trammell elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 120,
-   "from": null,
-   "to": 120,
-   "player": "Josiah Gray",
-   "text": "RHP Josiah Gray elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 144,
-   "from": null,
-   "to": 144,
-   "player": "James Karinchak",
-   "text": "RHP James Karinchak elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 144,
-   "from": null,
-   "to": 144,
-   "player": "Michael Grove",
-   "text": "RHP Michael Grove elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 139,
-   "from": null,
-   "to": 139,
-   "player": "Cole Sulser",
-   "text": "RHP Cole Sulser elected free agency."
-  },
-  {
-   "date": "2026-11-20",
-   "type": "Declared Free Agency",
-   "team": 142,
-   "from": null,
-   "to": 142,
-   "player": "Matt Wallner",
-   "text": "RF Matt Wallner elected free agency."
   }
  ],
  "markets": {

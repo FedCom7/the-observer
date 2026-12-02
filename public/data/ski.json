@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:48:37.171Z",
+ "updated": "2026-12-02T04:22:35.178Z",
  "season": 2027,
  "races": [
   {
@@ -115,8 +115,7 @@
      "start": "2026-11-21T12:30:00.000Z"
     }
    ],
-   "cancelled": false,
-   "results": []
+   "cancelled": false
   },
   {
    "raceid": "131582",
@@ -615,10 +614,19 @@
    "country": "FRA",
    "discipline": "Slalom",
    "gender": "women",
-   "start": "2026-12-22T09:00:00.000Z",
-   "approxTime": true,
+   "start": "2026-12-22T16:45:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Paris",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2026-12-22T16:45:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2026-12-22T19:45:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
