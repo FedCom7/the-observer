@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04T05:55:11.707Z",
- "llAt": "2026-12-04T05:55:11.707Z",
+ "updated": "2026-12-04T14:45:07.013Z",
+ "llAt": "2026-12-04T14:45:07.013Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -2411,20 +2411,20 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-03T04:55:48.355Z",
+  "at": "2026-12-04T14:44:46.361Z",
   "stats": {
-   "total": 751,
+   "total": 752,
    "successes": 736,
    "failures": 15,
    "streak": 236,
-   "landings": 695,
-   "landingAttempts": 724,
-   "landingStreak": 5,
+   "landings": 696,
+   "landingAttempts": 725,
+   "landingStreak": 6,
    "dragonReturns": 65,
-   "pending": 133
+   "pending": 135
   },
   "year": 2026,
-  "yearCount": 132,
+  "yearCount": 133,
   "byMonth": [
    {
     "Starlink": 9,
@@ -2505,13 +2505,36 @@
    },
    {
     "Starlink": 0,
-    "Customer": 0,
+    "Customer": 1,
     "Dragon": 0,
     "Starship": 0,
     "failed": 0
    }
   ],
   "recent": [
+   {
+    "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
+    "name": "CHORUS",
+    "rocket": "Falcon 9",
+    "net": "2026-12-04T12:55:00Z",
+    "status": "In Flight",
+    "tbc": false,
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "LEO",
+    "type": "Earth Science",
+    "kind": "Customer",
+    "webcast": true,
+    "boosters": [
+     {
+      "serial": "B1090",
+      "flight": 15,
+      "turnaround": "P110DT11H42M46S",
+      "result": "landed",
+      "where": "LZ-40"
+     }
+    ]
+   },
    {
     "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
     "name": "USSF-380",
@@ -3206,29 +3229,6 @@
       "where": "OCISLY"
      }
     ]
-   },
-   {
-    "id": "ad501ebd-a357-4305-90c1-c46c6feb2ecf",
-    "name": "Starlink Group 10-49",
-    "rocket": "Falcon 9",
-    "net": "2026-08-25T09:33:38Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 40",
-    "location": "Cape Canaveral SFS, FL, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Starlink",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1067",
-      "flight": 37,
-      "turnaround": "P47DT7M55S",
-      "result": "landed",
-      "where": "ASOG"
-     }
-    ]
    }
   ],
   "upcoming": [
@@ -3237,20 +3237,20 @@
     "name": "CHORUS",
     "rocket": "Falcon 9",
     "net": "2026-12-04T12:55:00Z",
-    "status": "Go",
+    "status": "In Flight",
     "tbc": false,
     "pad": "Space Launch Complex 40",
     "location": "Cape Canaveral SFS, FL, USA",
     "orbit": "LEO",
     "type": "Earth Science",
     "kind": "Customer",
-    "webcast": false
+    "webcast": true
    },
    {
     "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
     "name": "NROL-132",
     "rocket": "Falcon 9",
-    "net": "2026-12-04T20:02:00Z",
+    "net": "2026-12-04T20:17:56Z",
     "status": "Go",
     "tbc": false,
     "pad": "Space Launch Complex 4E",
@@ -3264,9 +3264,9 @@
     "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
     "name": "OneWeb 21",
     "rocket": "Falcon 9",
-    "net": "2026-12-06T15:44:00Z",
-    "status": "TBC",
-    "tbc": true,
+    "net": "2026-12-06T15:54:00Z",
+    "status": "Go",
+    "tbc": false,
     "pad": "Space Launch Complex 4E",
     "location": "Vandenberg SFB, CA, USA",
     "orbit": "PO",
@@ -3278,9 +3278,9 @@
     "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
     "name": "NROL-53",
     "rocket": "Falcon 9",
-    "net": "2026-12-10T13:50:00Z",
-    "status": "TBC",
-    "tbc": true,
+    "net": "2026-12-10T14:01:00Z",
+    "status": "Go",
+    "tbc": false,
     "pad": "Space Launch Complex 4E",
     "location": "Vandenberg SFB, CA, USA",
     "orbit": "N/A",
@@ -3359,6 +3359,20 @@
     "webcast": false
    },
    {
+    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+    "name": "Starlink Group 31-3 (Starship Flight 16)",
+    "rocket": "Starship",
+    "net": "2026-12-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Orbital Launch Pad 2",
+    "location": "SpaceX Starbase, TX, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Starship",
+    "webcast": false
+   },
+   {
     "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
     "name": "SDA Tranche 1 Tracking Layer A",
     "rocket": "Falcon 9",
@@ -3424,20 +3438,6 @@
     "pad": "Space Launch Complex 4E",
     "location": "Vandenberg SFB, CA, USA",
     "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
-    "id": "4c78e865-8f03-4f47-a081-b507da270d19",
-    "name": "USSF-31",
-    "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
-    "status": "TBD",
-    "tbc": true,
-    "pad": "Unknown Pad",
-    "location": "Cape Canaveral SFS, FL, USA",
-    "orbit": "Direct-GEO",
     "type": "Government/Top Secret",
     "kind": "Customer",
     "webcast": false
@@ -3516,9 +3516,9 @@
    },
    {
     "serial": "B1090",
-    "flights": 14,
-    "last": "2026-08-16T01:12:14Z",
-    "lastMission": "Globalstar 2-R Mission 1 (x 8)",
+    "flights": 15,
+    "last": "2026-12-04T12:55:00Z",
+    "lastMission": "CHORUS",
     "status": "landed"
    },
    {
@@ -3548,12 +3548,6 @@
    "source": "NASA · News releases",
    "time": "2026-12-03T15:40:36.000Z",
    "url": "https://www.nasa.gov/image-article/astronaut-installs-irosa/"
-  },
-  {
-   "title": "APOD: 2026 December 3 – The Dragon’s Egg",
-   "source": "NASA · News releases",
-   "time": "2026-12-03T05:05:00.000Z",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-3-the-dragons-egg/"
   },
   {
    "title": "Tons of New Science and Supplies Unpacked and Activated Aboard Station",
@@ -3680,10 +3674,16 @@
    "source": "NASA · Commercial Crew blog",
    "time": "2026-10-07T10:21:00.000Z",
    "url": "https://www.nasa.gov/blogs/spacestation/2026/10/07/nasas-spacex-crew-12-closes-dragon-hatch-preps-for-departure/"
+  },
+  {
+   "title": "NASA’s SpaceX Crew-12 Saying Farewell, Closing Dragon Hatch Soon",
+   "source": "NASA · Commercial Crew blog",
+   "time": "2026-10-07T10:01:13.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/10/07/nasas-spacex-crew-12-saying-farewell-closing-dragon-hatch-soon/"
   }
  ],
  "corps": {
-  "at": "2026-12-04T05:54:59.478Z",
+  "at": "2026-12-04T14:44:55.059Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4089,7 +4089,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-04T05:55:04.436Z",
+  "at": "2026-12-04T14:45:00.051Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4602,7 +4602,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-04T05:55:11.706Z",
+  "at": "2026-12-04T14:45:07.012Z",
   "items": [
    {
     "id": "agenda:76up3s1h4hj5eh69dntvqf0laa@google.com",
