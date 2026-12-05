@@ -36,6 +36,15 @@ export function entry(line) {
 
 const isTv = s => /televised|stunt|television|\bTV\b|series|episode|limited|anthology|commercial|music video|variety|talk show|game show|reality|podcast|stand-up|video game|broadcast|streaming series|short form/i.test(s);
 
+/** Pages that cover cinema and television (CCA, Globes, Spirit…): the film part only. */
+export function filmSection(w) {
+  const m = w.match(/\n(={2,4})[ \t]*Film[ \t]*\1[ \t]*\n/);
+  if (!m) return w;
+  const rest = w.slice(m.index);
+  const tv = rest.search(/\n={2,4}[ \t]*Television[ \t]*={2,4}/);
+  return tv < 0 ? rest : rest.slice(0, tv);
+}
+
 /** Category blocks from every wikitable of a page section: [{ category, nominees: entry[] }] */
 export function nomineeTables(w) {
   const out = [];
@@ -61,11 +70,15 @@ export function nomineeTables(w) {
         const pre = lines.slice(0, first).join(' ').trim();
         // DGA style: the winner sits in bold above the bullets, under a header row
         const preIsWinner = Boolean(heads[i]) && /^'''/.test(pre) && /''[^']/.test(pre.replace(/^'''/, ''));
-        const inCell = preIsWinner ? '' : clean(pre.replace(/\{\{Award category\|[^|]*\|([^}]*)\}\}/i, '$1'));
+        // Older CCA style: "{{Award category|…|Best Picture}}", then the winner in bold above the bullets
+        const boldAbove = pre.match(/^\{\{Award category\|[^|]*\|((?:\[\[[^\]]*\]\]|[^}])*)\}\}\s*(?:<br\s*\/?>)?\s*('''[\s\S]+)$/i);
+        const inCell = preIsWinner ? '' : clean(boldAbove ? boldAbove[1] : pre.replace(/\{\{Award category\|[^|]*\|([^}]*)\}\}/i, '$1'));
         const category = inCell || heads[i] || null;
         if (!category || isTv(category)) return;
         const nominees = lines.slice(first).filter(l => /^\*/.test(l)).map(entry).filter(e => e.film || e.people);
         if (preIsWinner) nominees.unshift({ ...entry(`* ${pre}`), winner: true });
+        // Ties are two winners split by a line break
+        else if (boldAbove) nominees.unshift(...boldAbove[2].split(/<br\s*\/?>/).filter(x => x.includes("''")).map(x => ({ ...entry(`* ${x}`), winner: true })).filter(e => e.film || e.people));
         // Before the ceremony every nominee is a first-level bullet and nobody is in bold
         if (nominees.length) out.push({ category, nominees });
       });
@@ -103,6 +116,12 @@ export function oscarCat(name, award) {
   const n = name.toLowerCase();
   // Craft guilds name their categories after the kind of film ("Period Film"): the guild decides the Oscar category
   const skip = /television|series|episode|commercial|short|student|documentar|music video|game|live performance|special/;
+  // The documentary awards have their own Director, Editing, Score…: they say nothing about the fiction Oscars
+  if (award === 'ccda' && !/documentar/.test(n)) return null;
+  // Critics Choice: the genre prizes and the ensemble are not the main categories
+  if (award === 'cca' && (/comedy|action|horror|sci-?fi|thriller/.test(n) || (/ensemble/.test(n) && !/casting/.test(n)))) return null;
+  // Older Globes pages head the two Best Picture columns just "Drama" and "Musical or Comedy"
+  if (award === 'globes' && /^(drama|musical or comedy)$/.test(n)) return 'picture';
   if (award === 'adg') return skip.test(n) || /animat/.test(n) ? null : 'production';
   if (award === 'cdg') return skip.test(n) ? null : 'costume';
   if (award === 'asc') return skip.test(n) || /spotlight|documentar/.test(n) ? null : 'cinematography';

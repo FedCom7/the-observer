@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:17:19.648Z",
+ "updated": "2026-12-05T12:49:03.120Z",
  "status": {},
  "years": [
   2005,
@@ -54,7 +54,7 @@
   {
    "id": "wga",
    "short": "WGA",
-   "seasons": 17
+   "seasons": 16
   },
   {
    "id": "scripter",
@@ -117,916 +117,1051 @@
    "seasons": 22
   }
  ],
- "damp": 0.42,
+ "weights": {
+  "shared": [
+   "sag",
+   "pga",
+   "dga",
+   "wga",
+   "bafta"
+  ],
+  "sharedDamp": 0.5,
+  "otherDamp": 0.28,
+  "bestPicture": 0.8
+ },
  "lr": {
   "nyfcc": {
    "picture": {
-    "win": 1.705,
-    "nom": 7.286,
-    "none": 0.904,
+    "win": 1.75,
+    "nom": 7,
+    "none": 0.883,
+    "named": 1.96,
     "hit": 0.167,
     "n": 30
    },
    "director": {
-    "win": 11.571,
-    "nom": 3.857,
-    "none": 0.579,
+    "win": 10.436,
+    "nom": 3.727,
+    "none": 0.573,
+    "named": 9.318,
     "hit": 0.433,
     "n": 30
    },
    "actor": {
-    "win": 2.623,
-    "nom": 3.857,
-    "none": 0.8,
+    "win": 2.58,
+    "nom": 3.727,
+    "none": 0.786,
+    "named": 2.662,
     "hit": 0.267,
     "n": 30
    },
    "actress": {
-    "win": 0.818,
-    "nom": 3.857,
-    "none": 1.015,
+    "win": 0.877,
+    "nom": 3.727,
+    "none": 0.994,
+    "named": 1.035,
     "hit": 0.1,
     "n": 30
    },
    "supActor": {
-    "win": 2.793,
-    "nom": 3.857,
-    "none": 0.742,
+    "win": 2.733,
+    "nom": 3.727,
+    "none": 0.732,
+    "named": 2.795,
     "hit": 0.333,
     "n": 30
    },
    "supActress": {
-    "win": 5.218,
-    "nom": 3.857,
-    "none": 0.669,
+    "win": 4.97,
+    "nom": 3.727,
+    "none": 0.66,
+    "named": 4.845,
     "hit": 0.367,
     "n": 30
    },
    "origScreenplay": {
-    "win": 1.433,
-    "nom": 3.857,
-    "none": 0.913,
+    "win": 1.449,
+    "nom": 3.727,
+    "none": 0.896,
+    "named": 1.569,
     "hit": 0.2,
     "n": 30
    },
    "animated": {
-    "win": 6.21,
-    "nom": 3.525,
-    "none": 0.42,
+    "win": 5.884,
+    "nom": 3.406,
+    "none": 0.421,
+    "named": 5.677,
     "hit": 0.621,
     "n": 29
    },
    "international": {
-    "win": 1.653,
-    "nom": 3.857,
-    "none": 0.925,
+    "win": 1.694,
+    "nom": 3.727,
+    "none": 0.907,
+    "named": 1.864,
     "hit": 0.133,
     "n": 30
    },
    "cinematography": {
-    "win": 2.516,
-    "nom": 3.857,
-    "none": 0.828,
+    "win": 2.485,
+    "nom": 3.727,
+    "none": 0.813,
+    "named": 2.58,
     "hit": 0.233,
     "n": 30
    }
   },
   "lafca": {
    "picture": {
-    "win": 5.011,
-    "nom": 2.569,
-    "none": 0.506,
+    "win": 4.88,
+    "nom": 2.614,
+    "none": 0.503,
+    "named": 3.873,
     "hit": 0.406,
     "n": 32
    },
    "director": {
-    "win": 3.599,
-    "nom": 3.866,
-    "none": 0.658,
+    "win": 3.493,
+    "nom": 3.743,
+    "none": 0.651,
+    "named": 3.509,
     "hit": 0.406,
     "n": 32
    },
    "actor": {
-    "win": 2.616,
-    "nom": 3.824,
-    "none": 0.808,
+    "win": 2.567,
+    "nom": 3.667,
+    "none": 0.792,
+    "named": 2.667,
     "hit": 0.25,
     "n": 24
    },
    "actress": {
-    "win": 1.682,
-    "nom": 3.824,
-    "none": 0.882,
+    "win": 1.692,
+    "nom": 3.667,
+    "none": 0.863,
+    "named": 1.833,
     "hit": 0.208,
     "n": 24
    },
    "supActor": {
-    "win": 3.824,
-    "nom": 3.824,
-    "none": 0.782,
+    "win": 3.667,
+    "nom": 3.667,
+    "none": 0.766,
+    "named": 3.667,
     "hit": 0.25,
     "n": 24
    },
    "supActress": {
-    "win": 3.824,
-    "nom": 3.824,
-    "none": 0.713,
+    "win": 3.667,
+    "nom": 3.667,
+    "none": 0.7,
+    "named": 3.667,
     "hit": 0.333,
     "n": 24
    },
    "origScreenplay": {
-    "win": 2.226,
-    "nom": 2.393,
-    "none": 0.66,
+    "win": 2.202,
+    "nom": 2.382,
+    "none": 0.654,
+    "named": 2.272,
     "hit": 0.281,
     "n": 32
    },
    "international": {
-    "win": 1.701,
-    "nom": 0.297,
-    "none": 0.962,
+    "win": 1.727,
+    "nom": 0.535,
+    "none": 0.944,
+    "named": 1.31,
     "hit": 0.156,
     "n": 32
    },
    "documentary": {
-    "win": 3.866,
-    "nom": 0.773,
-    "none": 0.654,
+    "win": 3.743,
+    "nom": 0.864,
+    "none": 0.648,
+    "named": 2.357,
     "hit": 0.406,
     "n": 32
    },
    "score": {
-    "win": 2.645,
-    "nom": 3.866,
-    "none": 0.698,
+    "win": 2.62,
+    "nom": 3.743,
+    "none": 0.689,
+    "named": 3.082,
     "hit": 0.188,
     "n": 32
    },
    "production": {
-    "win": 3.616,
-    "nom": 5.055,
-    "none": 0.378,
+    "win": 3.509,
+    "nom": 4.812,
+    "none": 0.381,
+    "named": 3.906,
     "hit": 0.438,
     "n": 32
    },
    "cinematography": {
-    "win": 0.809,
-    "nom": 8.786,
-    "none": 0.622,
+    "win": 0.851,
+    "nom": 8.11,
+    "none": 0.618,
+    "named": 2.406,
     "hit": 0.125,
     "n": 32
    },
    "editing": {
-    "win": 1.275,
-    "nom": 2.294,
-    "none": 0.842,
+    "win": 1.333,
+    "nom": 2.292,
+    "none": 0.825,
+    "named": 1.737,
     "hit": 0.125,
     "n": 24
    }
   },
   "cca": {
    "picture": {
-    "win": 4.616,
-    "nom": 0.623,
-    "none": 1.267,
-    "hit": 0.333,
-    "n": 30
+    "win": 11.262,
+    "nom": 0.423,
+    "none": 0.423,
+    "named": 1.09,
+    "hit": 0.625,
+    "n": 32
    },
    "director": {
-    "win": 22.421,
-    "nom": 0.384,
-    "none": 0.978,
-    "hit": 0.438,
+    "win": 11.696,
+    "nom": 0.392,
+    "none": 0.101,
+    "named": 1.354,
+    "hit": 0.75,
     "n": 32
    },
    "actor": {
-    "win": 3.866,
-    "nom": 0.392,
-    "none": 3.203,
-    "hit": 0.25,
+    "win": 7.826,
+    "nom": 0.404,
+    "none": 0.208,
+    "named": 1.126,
+    "hit": 0.688,
     "n": 32
    },
    "actress": {
-    "win": 3.866,
-    "nom": 0.481,
-    "none": 1.678,
-    "hit": 0.313,
+    "win": 3.743,
+    "nom": 0.563,
+    "none": 0.394,
+    "named": 1.103,
+    "hit": 0.563,
     "n": 32
    },
    "supActor": {
-    "win": 22.421,
-    "nom": 0.304,
-    "none": 1.411,
-    "hit": 0.438,
+    "win": 10.397,
+    "nom": 0.312,
+    "none": 0.288,
+    "named": 1.176,
+    "hit": 0.75,
     "n": 32
    },
    "supActress": {
-    "win": 10.738,
-    "nom": 0.272,
-    "none": 1.725,
-    "hit": 0.375,
+    "win": 10.397,
+    "nom": 0.282,
+    "none": 0.387,
+    "named": 1.174,
+    "hit": 0.75,
     "n": 32
    },
    "animated": {
-    "win": 4.546,
-    "nom": 0.437,
-    "none": 1.706,
-    "hit": 0.267,
+    "win": 8.222,
+    "nom": 0.443,
+    "none": 0.129,
+    "named": 1.266,
+    "hit": 0.7,
     "n": 30
    },
    "international": {
-    "win": 5.584,
-    "nom": 1.099,
-    "none": 0.673,
-    "hit": 0.188,
+    "win": 7.486,
+    "nom": 1.092,
+    "none": 0.437,
+    "named": 1.802,
+    "hit": 0.344,
     "n": 32
    },
    "documentary": {
-    "win": 3.667,
-    "nom": 1.027,
-    "none": 0.954,
-    "hit": 0,
+    "win": 13.6,
+    "nom": 1.046,
+    "none": 0.283,
+    "named": 2.72,
+    "hit": 0.583,
     "n": 12
    },
    "song": {
-    "win": 20.921,
-    "nom": 0.652,
-    "none": 0.449,
-    "hit": 0.438,
+    "win": 12.231,
+    "nom": 0.421,
+    "none": 0.11,
+    "named": 1.674,
+    "hit": 0.75,
     "n": 32
    },
    "sound": {
-    "win": 15.909,
-    "nom": 0.868,
-    "none": 0.851,
-    "hit": 0.25,
+    "win": 5.25,
+    "nom": 0.882,
+    "none": 0.545,
+    "named": 1.714,
+    "hit": 0.625,
     "n": 8
    },
    "origScreenplay": {
-    "win": 5.009,
-    "nom": 0.402,
-    "none": 1.711,
-    "hit": 0.32,
-    "n": 25
+    "win": 6.66,
+    "nom": 0.379,
+    "none": 0.643,
+    "named": 1.093,
+    "hit": 0.63,
+    "n": 27
    },
    "adaptScreenplay": {
-    "win": 4.99,
-    "nom": 0.615,
-    "none": 0.7,
-    "hit": 0.32,
-    "n": 25
+    "win": 4.273,
+    "nom": 0.57,
+    "none": 0.458,
+    "named": 1.187,
+    "hit": 0.481,
+    "n": 27
    },
    "score": {
-    "win": 80.434,
-    "nom": 0.343,
-    "none": 1.018,
-    "hit": 0.4,
-    "n": 25
+    "win": 37,
+    "nom": 0.336,
+    "none": 0.344,
+    "named": 1.415,
+    "hit": 0.704,
+    "n": 27
    },
    "production": {
-    "win": 10.673,
-    "nom": 0.229,
-    "none": 1.498,
-    "hit": 0.444,
+    "win": 11.629,
+    "nom": 0.243,
+    "none": 0.396,
+    "named": 1.204,
+    "hit": 0.778,
     "n": 27
    },
    "cinematography": {
-    "win": 2.938,
-    "nom": 0.557,
-    "none": 1.353,
-    "hit": 0.222,
+    "win": 5.382,
+    "nom": 0.561,
+    "none": 0.435,
+    "named": 1.249,
+    "hit": 0.556,
     "n": 27
    },
    "makeup": {
-    "win": 14.649,
-    "nom": 0.483,
-    "none": 0.702,
-    "hit": 0.444,
-    "n": 27
-   },
-   "editing": {
-    "win": 5.55,
-    "nom": 1.061,
-    "none": 0.549,
-    "hit": 0.222,
-    "n": 27
-   },
-   "vfx": {
-    "win": 15.842,
-    "nom": 0.769,
-    "none": 0.529,
-    "hit": 0.37,
+    "win": 9.633,
+    "nom": 0.493,
+    "none": 0.417,
+    "named": 1.389,
+    "hit": 0.593,
     "n": 27
    },
    "costume": {
-    "win": 19.182,
-    "nom": 0.364,
-    "none": 0.945,
-    "hit": 0.462,
-    "n": 26
+    "win": 16.28,
+    "nom": 0.365,
+    "none": 0.106,
+    "named": 1.412,
+    "hit": 0.778,
+    "n": 27
+   },
+   "editing": {
+    "win": 4.036,
+    "nom": 1.047,
+    "none": 0.236,
+    "named": 1.561,
+    "hit": 0.407,
+    "n": 27
+   },
+   "vfx": {
+    "win": 6.459,
+    "nom": 0.769,
+    "none": 0.227,
+    "named": 1.608,
+    "hit": 0.556,
+    "n": 27
+   }
+  },
+  "globes": {
+   "picture": {
+    "win": 2.169,
+    "nom": 0.808,
+    "none": 0.571,
+    "named": 1.143,
+    "hit": 0.406,
+    "n": 32
+   },
+   "director": {
+    "win": 6.55,
+    "nom": 0.749,
+    "none": 0.069,
+    "named": 1.653,
+    "hit": 0.625,
+    "n": 32
+   },
+   "actor": {
+    "win": 3.244,
+    "nom": 0.348,
+    "none": 0.25,
+    "named": 1.097,
+    "hit": 0.781,
+    "n": 32
+   },
+   "actress": {
+    "win": 3.26,
+    "nom": 0.308,
+    "none": 0.25,
+    "named": 1.097,
+    "hit": 0.813,
+    "n": 32
+   },
+   "supActor": {
+    "win": 9.131,
+    "nom": 0.505,
+    "none": 0.17,
+    "named": 1.44,
+    "hit": 0.677,
+    "n": 31
+   },
+   "supActress": {
+    "win": 8.716,
+    "nom": 0.485,
+    "none": 0.273,
+    "named": 1.346,
+    "hit": 0.645,
+    "n": 31
+   },
+   "origScreenplay": {
+    "win": 2.807,
+    "nom": 1.56,
+    "none": 0.316,
+    "named": 1.809,
+    "hit": 0.25,
+    "n": 32
+   },
+   "international": {
+    "win": 5.395,
+    "nom": 1.443,
+    "none": 0.202,
+    "named": 2.114,
+    "hit": 0.387,
+    "n": 31
+   },
+   "score": {
+    "win": 17.217,
+    "nom": 0.447,
+    "none": 0.254,
+    "named": 1.612,
+    "hit": 0.688,
+    "n": 32
+   },
+   "song": {
+    "win": 15.467,
+    "nom": 0.276,
+    "none": 0.407,
+    "named": 1.657,
+    "hit": 0.656,
+    "n": 32
+   },
+   "animated": {
+    "win": 16.568,
+    "nom": 0.284,
+    "none": 0.119,
+    "named": 1.328,
+    "hit": 0.821,
+    "n": 28
    }
   },
   "sag": {
    "picture": {
-    "win": 6.727,
-    "nom": 0.917,
-    "none": 0.395,
+    "win": 6.477,
+    "nom": 0.921,
+    "none": 0.403,
+    "named": 1.898,
     "hit": 0.467,
     "n": 30
    },
    "actor": {
-    "win": 15.76,
-    "nom": 0.255,
-    "none": 0.079,
+    "win": 14.437,
+    "nom": 0.265,
+    "none": 0.15,
+    "named": 1.201,
     "hit": 0.813,
     "n": 32
    },
    "actress": {
-    "win": 7.227,
-    "nom": 0.552,
-    "none": 0.052,
+    "win": 6.862,
+    "nom": 0.554,
+    "none": 0.098,
+    "named": 1.368,
     "hit": 0.656,
     "n": 32
    },
    "supActor": {
-    "win": 30.373,
-    "nom": 0.211,
-    "none": 0.133,
+    "win": 26.2,
+    "nom": 0.225,
+    "none": 0.17,
+    "named": 1.42,
     "hit": 0.844,
     "n": 32
    },
    "supActress": {
-    "win": 68.294,
-    "nom": 0.108,
-    "none": 0.452,
+    "win": 50.529,
+    "nom": 0.125,
+    "none": 0.48,
+    "named": 1.22,
     "hit": 0.813,
     "n": 32
    }
   },
   "pga": {
    "picture": {
-    "win": 17.907,
-    "nom": 0.352,
-    "none": 0.097,
+    "win": 16.731,
+    "nom": 0.356,
+    "none": 0.183,
+    "named": 1.151,
     "hit": 0.719,
     "n": 32
    },
    "animated": {
-    "win": 12.849,
-    "nom": 0.491,
-    "none": 0.037,
+    "win": 11.798,
+    "nom": 0.5,
+    "none": 0.072,
+    "named": 1.646,
     "hit": 0.742,
     "n": 31
    },
    "documentary": {
-    "win": 34.672,
-    "nom": 1.061,
-    "none": 0.355,
+    "win": 26.031,
+    "nom": 1.063,
+    "none": 0.363,
+    "named": 2.412,
     "hit": 0.448,
     "n": 29
    }
   },
   "ves": {
    "picture": {
-    "win": 0.418,
-    "nom": 1.812,
-    "none": 1.047,
+    "win": 0.703,
+    "nom": 2.462,
+    "none": 0.985,
+    "named": 1.094,
     "hit": 0,
     "n": 10
    },
    "animated": {
-    "win": 8.401,
-    "nom": 0.161,
-    "none": 0.368,
+    "win": 7.877,
+    "nom": 0.205,
+    "none": 0.38,
+    "named": 1.91,
     "hit": 0.75,
     "n": 28
    },
    "cinematography": {
-    "win": 2.298,
-    "nom": 3.83,
-    "none": 0.953,
+    "win": 2.452,
+    "nom": 3.679,
+    "none": 0.929,
+    "named": 2.759,
     "hit": 0.04,
     "n": 25
    },
    "vfx": {
-    "win": 2.233,
-    "nom": 0.582,
-    "none": 0.996,
+    "win": 2.184,
+    "nom": 0.593,
+    "none": 0.993,
+    "named": 1.004,
     "hit": 0.364,
     "n": 22
    }
   },
   "spirit": {
    "picture": {
-    "win": 6.66,
-    "nom": 0.119,
-    "none": 0.78,
+    "win": 6.435,
+    "nom": 0.225,
+    "none": 0.767,
+    "named": 2.06,
     "hit": 0.344,
     "n": 32
    },
    "director": {
-    "win": 2.629,
-    "nom": 0.464,
-    "none": 0.869,
+    "win": 2.591,
+    "nom": 0.576,
+    "none": 0.856,
+    "named": 1.584,
     "hit": 0.25,
     "n": 32
    },
    "supActor": {
-    "win": 3.374,
-    "nom": 0.225,
-    "none": 0.831,
+    "win": 3.259,
+    "nom": 0.407,
+    "none": 0.815,
+    "named": 1.833,
     "hit": 0.292,
     "n": 24
    },
    "supActress": {
-    "win": 6.373,
-    "nom": 0.546,
-    "none": 0.765,
+    "win": 5.867,
+    "nom": 0.667,
+    "none": 0.751,
+    "named": 2.292,
     "hit": 0.292,
     "n": 24
    },
    "origScreenplay": {
-    "win": 2.72,
-    "nom": 0.773,
-    "none": 0.806,
+    "win": 2.673,
+    "nom": 0.814,
+    "none": 0.796,
+    "named": 1.517,
     "hit": 0.281,
     "n": 32
    },
    "international": {
-    "win": 4.97,
-    "nom": 0.666,
-    "none": 0.647,
+    "win": 4.764,
+    "nom": 0.749,
+    "none": 0.642,
+    "named": 2.447,
     "hit": 0.406,
     "n": 32
    },
    "documentary": {
-    "win": 2.619,
-    "nom": 0.045,
-    "none": 1.216,
+    "win": 2.573,
+    "nom": 0.087,
+    "none": 1.196,
+    "named": 0.761,
     "hit": 0.313,
     "n": 32
    },
    "cinematography": {
-    "win": 0.351,
-    "nom": 3.866,
-    "none": 1.082,
+    "win": 0.44,
+    "nom": 3.743,
+    "none": 1.06,
+    "named": 0.624,
     "hit": 0.031,
     "n": 32
    },
    "editing": {
-    "win": 1.571,
-    "nom": 0.347,
-    "none": 0.984,
+    "win": 1.624,
+    "nom": 0.609,
+    "none": 0.959,
+    "named": 1.218,
     "hit": 0.13,
     "n": 23
    }
   },
   "bafta": {
    "picture": {
-    "win": 3.872,
-    "nom": 1.341,
-    "none": 0.258,
+    "win": 3.803,
+    "nom": 1.321,
+    "none": 0.274,
+    "named": 1.788,
     "hit": 0.344,
     "n": 32
    },
    "director": {
-    "win": 8.868,
-    "nom": 0.569,
-    "none": 0.308,
+    "win": 8.317,
+    "nom": 0.576,
+    "none": 0.328,
+    "named": 1.517,
     "hit": 0.594,
     "n": 32
    },
    "actor": {
-    "win": 22.765,
-    "nom": 0.281,
-    "none": 0.054,
+    "win": 20.211,
+    "nom": 0.291,
+    "none": 0.104,
+    "named": 1.34,
     "hit": 0.813,
     "n": 32
    },
    "actress": {
-    "win": 17.923,
-    "nom": 0.195,
-    "none": 0.319,
+    "win": 16.219,
+    "nom": 0.214,
+    "none": 0.34,
+    "named": 1.477,
     "hit": 0.781,
     "n": 32
    },
    "supActor": {
-    "win": 13.143,
-    "nom": 0.342,
-    "none": 0.12,
+    "win": 12.164,
+    "nom": 0.354,
+    "none": 0.153,
+    "named": 1.506,
     "hit": 0.781,
     "n": 32
    },
    "supActress": {
-    "win": 8.342,
-    "nom": 0.258,
-    "none": 0.626,
+    "win": 7.86,
+    "nom": 0.275,
+    "none": 0.636,
+    "named": 1.248,
     "hit": 0.625,
     "n": 32
    },
    "origScreenplay": {
-    "win": 5.584,
+    "win": 5.347,
     "nom": 0.695,
-    "none": 0.125,
+    "none": 0.159,
+    "named": 1.47,
     "hit": 0.594,
     "n": 32
    },
    "adaptScreenplay": {
-    "win": 9.782,
-    "nom": 0.231,
-    "none": 0.501,
+    "win": 9.208,
+    "nom": 0.244,
+    "none": 0.525,
+    "named": 1.197,
     "hit": 0.688,
     "n": 32
    },
    "international": {
-    "win": 14.174,
-    "nom": 0.4,
+    "win": 12.726,
+    "nom": 0.425,
     "none": 0.593,
+    "named": 1.68,
     "hit": 0.5,
     "n": 32
    },
    "animShort": {
-    "win": 1.757,
-    "nom": 0.351,
-    "none": 0.995,
+    "win": 1.871,
+    "nom": 0.624,
+    "none": 0.975,
+    "named": 1.248,
     "hit": 0.063,
     "n": 32
    },
    "score": {
-    "win": 28.164,
-    "nom": 0.216,
-    "none": 0.297,
+    "win": 24.329,
+    "nom": 0.231,
+    "none": 0.325,
+    "named": 1.365,
     "hit": 0.781,
     "n": 32
    },
    "sound": {
-    "win": 14.942,
-    "nom": 0.655,
-    "none": 0.18,
+    "win": 13.986,
+    "nom": 0.656,
+    "none": 0.193,
+    "named": 1.662,
     "hit": 0.813,
     "n": 32
    },
    "production": {
-    "win": 6.03,
-    "nom": 0.545,
-    "none": 0.318,
+    "win": 5.758,
+    "nom": 0.549,
+    "none": 0.348,
+    "named": 1.319,
     "hit": 0.594,
     "n": 32
    },
    "cinematography": {
-    "win": 8.749,
-    "nom": 0.531,
-    "none": 0.133,
+    "win": 8.234,
+    "nom": 0.535,
+    "none": 0.17,
+    "named": 1.42,
     "hit": 0.656,
     "n": 32
    },
    "makeup": {
-    "win": 18.74,
-    "nom": 0.264,
-    "none": 0.361,
+    "win": 16.286,
+    "nom": 0.283,
+    "none": 0.379,
+    "named": 1.514,
     "hit": 0.719,
     "n": 32
    },
    "costume": {
-    "win": 12.112,
-    "nom": 0.249,
-    "none": 0.477,
+    "win": 11.229,
+    "nom": 0.261,
+    "none": 0.506,
+    "named": 1.195,
     "hit": 0.719,
     "n": 32
    },
    "editing": {
-    "win": 9.323,
-    "nom": 0.668,
-    "none": 0.106,
+    "win": 8.733,
+    "nom": 0.67,
+    "none": 0.136,
+    "named": 1.625,
     "hit": 0.625,
     "n": 32
    },
    "vfx": {
-    "win": 24.552,
-    "nom": 0.306,
-    "none": 0.222,
+    "win": 21.25,
+    "nom": 0.317,
+    "none": 0.255,
+    "named": 1.377,
     "hit": 0.75,
     "n": 32
    },
    "animated": {
-    "win": 9.114,
-    "nom": 0.594,
-    "none": 0.151,
+    "win": 8.519,
+    "nom": 0.606,
+    "none": 0.174,
+    "named": 1.901,
     "hit": 0.7,
     "n": 30
    },
    "documentary": {
-    "win": 14.044,
-    "nom": 1.214,
-    "none": 0.175,
+    "win": 12.507,
+    "nom": 1.226,
+    "none": 0.191,
+    "named": 3.396,
     "hit": 0.64,
     "n": 25
    }
   },
-  "globes": {
-   "director": {
-    "win": 6.891,
-    "nom": 0.749,
-    "none": 0.036,
-    "hit": 0.625,
-    "n": 32
-   },
-   "actor": {
-    "win": 3.342,
-    "nom": 0.339,
-    "none": 0.133,
-    "hit": 0.781,
-    "n": 32
-   },
-   "actress": {
-    "win": 3.359,
-    "nom": 0.297,
-    "none": 0.133,
-    "hit": 0.813,
-    "n": 32
-   },
-   "supActor": {
-    "win": 9.767,
-    "nom": 0.499,
-    "none": 0.133,
-    "hit": 0.677,
-    "n": 31
-   },
-   "supActress": {
-    "win": 9.313,
-    "nom": 0.48,
-    "none": 0.238,
-    "hit": 0.645,
-    "n": 31
-   },
-   "origScreenplay": {
-    "win": 2.857,
-    "nom": 1.587,
-    "none": 0.302,
-    "hit": 0.25,
-    "n": 32
-   },
-   "international": {
-    "win": 5.679,
-    "nom": 1.465,
-    "none": 0.184,
-    "hit": 0.387,
-    "n": 31
-   },
-   "score": {
-    "win": 19.328,
-    "nom": 0.436,
-    "none": 0.231,
-    "hit": 0.688,
-    "n": 32
-   },
-   "song": {
-    "win": 17.277,
-    "nom": 0.257,
-    "none": 0.397,
-    "hit": 0.656,
-    "n": 32
-   },
-   "animated": {
-    "win": 18.676,
-    "nom": 0.271,
-    "none": 0.063,
-    "hit": 0.821,
-    "n": 28
-   },
-   "picture": {
-    "win": 4.529,
-    "nom": 0.402,
-    "none": 0.467,
-    "hit": 0.714,
-    "n": 7
-   }
-  },
   "dga": {
    "director": {
-    "win": 44.069,
-    "nom": 0.151,
-    "none": 0.155,
+    "win": 36.181,
+    "nom": 0.166,
+    "none": 0.197,
+    "named": 1.328,
     "hit": 0.875,
     "n": 32
    }
   },
   "scripter": {
    "adaptScreenplay": {
-    "win": 8.182,
-    "nom": 0.201,
-    "none": 0.701,
+    "win": 7.751,
+    "nom": 0.216,
+    "none": 0.714,
+    "named": 1.137,
     "hit": 0.625,
     "n": 32
    }
   },
   "annie": {
    "animated": {
-    "win": 2.379,
-    "nom": 0.527,
-    "none": 0.169,
+    "win": 2.32,
+    "nom": 0.531,
+    "none": 0.311,
+    "named": 1.074,
     "hit": 0.667,
     "n": 30
    },
    "animShort": {
-    "win": 2.375,
-    "nom": 0.71,
-    "none": 0.871,
+    "win": 2.348,
+    "nom": 0.791,
+    "none": 0.855,
+    "named": 1.476,
     "hit": 0.231,
     "n": 26
    }
   },
   "adg": {
    "production": {
-    "win": 2.589,
-    "nom": 0.351,
-    "none": 0.143,
+    "win": 2.518,
+    "nom": 0.362,
+    "none": 0.266,
+    "named": 1.094,
     "hit": 0.8,
     "n": 30
    }
   },
   "asc": {
    "cinematography": {
-    "win": 5.006,
-    "nom": 0.469,
-    "none": 0.681,
-    "hit": 0.548,
+    "win": 4.885,
+    "nom": 0.472,
+    "none": 0.83,
+    "named": 1.046,
+    "hit": 0.516,
     "n": 31
    }
   },
   "cdg": {
    "costume": {
-    "win": 2.232,
-    "nom": 0.62,
-    "none": 0.339,
+    "win": 2.312,
+    "nom": 0.605,
+    "none": 0.387,
+    "named": 1.174,
     "hit": 0.625,
     "n": 32
    }
   },
   "nbr": {
    "picture": {
-    "win": 1.511,
-    "nom": 7.557,
-    "none": 0.899,
+    "win": 1.538,
+    "nom": 7.25,
+    "none": 0.879,
+    "named": 1.706,
     "hit": 0.207,
     "n": 29
    },
    "director": {
-    "win": 0.621,
-    "nom": 3.852,
-    "none": 1.044,
+    "win": 0.697,
+    "nom": 3.719,
+    "none": 1.021,
+    "named": 0.875,
     "hit": 0.069,
     "n": 29
    },
    "actor": {
-    "win": 0.889,
-    "nom": 3.852,
-    "none": 1.008,
+    "win": 0.93,
+    "nom": 3.719,
+    "none": 0.987,
+    "named": 1.063,
     "hit": 0.138,
     "n": 29
    },
    "actress": {
-    "win": 1.993,
-    "nom": 3.852,
-    "none": 0.846,
+    "win": 1.983,
+    "nom": 3.719,
+    "none": 0.83,
+    "named": 2.092,
     "hit": 0.241,
     "n": 29
    },
    "supActor": {
-    "win": 1.113,
-    "nom": 3.852,
-    "none": 0.958,
+    "win": 1.132,
+    "nom": 3.719,
+    "none": 0.939,
+    "named": 1.24,
     "hit": 0.207,
     "n": 29
    },
    "supActress": {
-    "win": 1.57,
-    "nom": 3.852,
-    "none": 0.912,
+    "win": 1.594,
+    "nom": 3.719,
+    "none": 0.894,
+    "named": 1.735,
     "hit": 0.172,
     "n": 29
    },
    "origScreenplay": {
-    "win": 2.018,
-    "nom": 3.852,
-    "none": 0.886,
+    "win": 2.028,
+    "nom": 3.719,
+    "none": 0.869,
+    "named": 2.169,
     "hit": 0.172,
     "n": 29
    },
    "adaptScreenplay": {
-    "win": 0.693,
-    "nom": 3.464,
-    "none": 1.059,
+    "win": 0.731,
+    "nom": 3.361,
+    "none": 1.04,
+    "named": 0.84,
     "hit": 0.138,
     "n": 29
    },
    "animated": {
-    "win": 3.908,
-    "nom": 3.656,
-    "none": 0.549,
+    "win": 3.767,
+    "nom": 3.531,
+    "none": 0.546,
+    "named": 3.752,
     "hit": 0.517,
     "n": 29
    },
    "international": {
-    "win": 3.119,
-    "nom": 3.852,
-    "none": 0.778,
+    "win": 3.043,
+    "nom": 3.719,
+    "none": 0.765,
+    "named": 3.099,
     "hit": 0.276,
     "n": 29
    },
    "documentary": {
-    "win": 4.88,
-    "nom": 3.852,
-    "none": 0.721,
+    "win": 4.648,
+    "nom": 3.719,
+    "none": 0.71,
+    "named": 4.545,
     "hit": 0.31,
     "n": 29
    },
    "cinematography": {
-    "win": 2.568,
-    "nom": 3.71,
-    "none": 0.771,
+    "win": 2.479,
+    "nom": 3.471,
+    "none": 0.749,
+    "named": 2.603,
     "hit": 0.286,
     "n": 14
    }
   },
   "ace": {
    "documentary": {
-    "win": 5.886,
-    "nom": 3.301,
-    "none": 0.423,
+    "win": 5.46,
+    "nom": 3.185,
+    "none": 0.425,
+    "named": 4.16,
     "hit": 0.364,
     "n": 22
    },
    "editing": {
-    "win": 1.94,
-    "nom": 0.605,
-    "none": 0.601,
+    "win": 1.887,
+    "nom": 0.607,
+    "none": 0.728,
+    "named": 1.034,
     "hit": 0.591,
     "n": 22
    },
    "animated": {
-    "win": 13.899,
-    "nom": 0.26,
-    "none": 0.234,
+    "win": 12.27,
+    "nom": 0.293,
+    "none": 0.264,
+    "named": 1.718,
     "hit": 0.8,
     "n": 20
    }
   },
   "cas": {
    "sound": {
-    "win": 3.851,
-    "nom": 0.615,
-    "none": 0.637,
+    "win": 3.759,
+    "nom": 0.617,
+    "none": 0.647,
+    "named": 1.175,
     "hit": 0.593,
     "n": 27
    }
   },
   "wga": {
    "origScreenplay": {
-    "win": 11.526,
-    "nom": 0.342,
-    "none": 0.539,
-    "hit": 0.593,
-    "n": 27
+    "win": 10.454,
+    "nom": 0.362,
+    "none": 0.517,
+    "named": 1.424,
+    "hit": 0.615,
+    "n": 26
    },
    "adaptScreenplay": {
-    "win": 5.894,
-    "nom": 0.226,
+    "win": 5.578,
+    "nom": 0.248,
     "none": 0.859,
+    "named": 1.094,
     "hit": 0.64,
     "n": 25
    },
    "documentary": {
-    "win": 11.491,
-    "nom": 0.766,
-    "none": 0.953,
+    "win": 7.357,
+    "nom": 1.226,
+    "none": 0.929,
+    "named": 2.759,
     "hit": 0.04,
     "n": 25
    }
   },
   "tiff": {
    "picture": {
-    "win": 1.322,
-    "nom": 7.667,
-    "none": 0.941,
+    "win": 1.438,
+    "nom": 7.19,
+    "none": 0.905,
+    "named": 1.798,
     "hit": 0.111,
     "n": 18
    }
   },
   "muahs": {
    "makeup": {
-    "win": 1.995,
-    "nom": 0.855,
-    "none": 0.359,
+    "win": 1.92,
+    "nom": 0.873,
+    "none": 0.398,
+    "named": 1.396,
     "hit": 0.625,
     "n": 16
    }
   },
   "mpse": {
    "sound": {
-    "win": 2.804,
-    "nom": 0.673,
-    "none": 0.556,
+    "win": 2.644,
+    "nom": 0.68,
+    "none": 0.6,
+    "named": 1.2,
     "hit": 0.5,
     "n": 12
    }
@@ -1035,9 +1170,9 @@
  "accuracy": {
   "picture": {
    "n": 21,
-   "hits": 12,
+   "hits": 13,
    "recent": 11,
-   "recentHits": 6
+   "recentHits": 7
   },
   "director": {
    "n": 21,
@@ -1047,39 +1182,39 @@
   },
   "actor": {
    "n": 21,
-   "hits": 17,
+   "hits": 19,
    "recent": 11,
-   "recentHits": 8
+   "recentHits": 9
   },
   "actress": {
    "n": 21,
    "hits": 17,
    "recent": 11,
-   "recentHits": 8
+   "recentHits": 9
   },
   "supActor": {
    "n": 21,
    "hits": 17,
    "recent": 11,
-   "recentHits": 10
+   "recentHits": 11
   },
   "supActress": {
    "n": 21,
-   "hits": 17,
+   "hits": 19,
    "recent": 11,
-   "recentHits": 9
+   "recentHits": 10
   },
   "origScreenplay": {
    "n": 21,
-   "hits": 13,
+   "hits": 16,
    "recent": 11,
-   "recentHits": 5
+   "recentHits": 8
   },
   "adaptScreenplay": {
    "n": 20,
-   "hits": 10,
+   "hits": 13,
    "recent": 10,
-   "recentHits": 7
+   "recentHits": 9
   },
   "animated": {
    "n": 21,
@@ -1088,52 +1223,52 @@
    "recentHits": 9
   },
   "international": {
-   "n": 20,
+   "n": 19,
    "hits": 12,
-   "recent": 11,
+   "recent": 10,
    "recentHits": 7
   },
   "documentary": {
    "n": 21,
-   "hits": 13,
+   "hits": 14,
    "recent": 11,
-   "recentHits": 8
+   "recentHits": 9
   },
   "cinematography": {
    "n": 21,
    "hits": 13,
    "recent": 11,
-   "recentHits": 8
+   "recentHits": 9
   },
   "editing": {
-   "n": 20,
-   "hits": 14,
+   "n": 21,
+   "hits": 15,
    "recent": 11,
    "recentHits": 8
   },
   "production": {
    "n": 21,
-   "hits": 13,
+   "hits": 15,
    "recent": 11,
-   "recentHits": 8
+   "recentHits": 9
   },
   "costume": {
    "n": 21,
-   "hits": 13,
+   "hits": 15,
    "recent": 11,
-   "recentHits": 6
+   "recentHits": 8
   },
   "makeup": {
-   "n": 18,
+   "n": 19,
    "hits": 16,
-   "recent": 10,
+   "recent": 11,
    "recentHits": 9
   },
   "score": {
-   "n": 20,
-   "hits": 16,
+   "n": 21,
+   "hits": 18,
    "recent": 11,
-   "recentHits": 9
+   "recentHits": 10
   },
   "song": {
    "n": 15,
@@ -1142,177 +1277,177 @@
    "recentHits": 6
   },
   "sound": {
-   "n": 10,
-   "hits": 7,
+   "n": 11,
+   "hits": 9,
    "recent": 6,
-   "recentHits": 4
+   "recentHits": 5
   },
   "vfx": {
    "n": 20,
-   "hits": 15,
+   "hits": 16,
    "recent": 11,
-   "recentHits": 7
+   "recentHits": 8
   },
   "casting": null,
   "docShort": null,
   "liveShort": null,
   "animShort": {
-   "n": 12,
-   "hits": 4,
+   "n": 13,
+   "hits": 3,
    "recent": 7,
    "recentHits": 2
   }
  },
  "upsets": [
   {
-   "year": 2023,
-   "cat": "makeup",
+   "year": 2008,
+   "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.002,
-   "favorite": "Elvis",
-   "favoriteP": 0.973,
-   "winner": "The Whale"
+   "winnerP": 0.005,
+   "favorite": "Sicko",
+   "favoriteP": 0.97,
+   "winner": "Taxi to the Dark Side"
   },
   {
    "year": 2020,
    "cat": "director",
    "signal": true,
    "hit": false,
-   "winnerP": 0.006,
+   "winnerP": 0.005,
    "favorite": "Sam Mendes (1917)",
-   "favoriteP": 0.993,
+   "favoriteP": 0.992,
    "winner": "Bong Joon Ho (Parasite)"
   },
   {
-   "year": 2024,
-   "cat": "animated",
+   "year": 2023,
+   "cat": "makeup",
    "signal": true,
    "hit": false,
-   "winnerP": 0.008,
-   "favorite": "Spider-Man: Across the Spider-Verse",
-   "favoriteP": 0.992,
-   "winner": "The Boy and the Heron"
+   "winnerP": 0.005,
+   "favorite": "Elvis",
+   "favoriteP": 0.957,
+   "winner": "The Whale"
   },
   {
    "year": 2015,
    "cat": "origScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.01,
+   "winnerP": 0.008,
    "favorite": "The Grand Budapest Hotel",
-   "favoriteP": 0.914,
+   "favoriteP": 0.94,
    "winner": "Birdman or (The Unexpected Virtue of Ignorance)"
-  },
-  {
-   "year": 2008,
-   "cat": "documentary",
-   "signal": true,
-   "hit": false,
-   "winnerP": 0.011,
-   "favorite": "Sicko",
-   "favoriteP": 0.942,
-   "winner": "Taxi to the Dark Side"
-  },
-  {
-   "year": 2006,
-   "cat": "score",
-   "signal": true,
-   "hit": false,
-   "winnerP": 0.016,
-   "favorite": "Memoirs of a Geisha",
-   "favoriteP": 0.935,
-   "winner": "Brokeback Mountain"
-  },
-  {
-   "year": 2011,
-   "cat": "production",
-   "signal": true,
-   "hit": false,
-   "winnerP": 0.016,
-   "favorite": "Inception",
-   "favoriteP": 0.823,
-   "winner": "Alice in Wonderland"
-  },
-  {
-   "year": 2006,
-   "cat": "picture",
-   "signal": true,
-   "hit": false,
-   "winnerP": 0.017,
-   "favorite": "Brokeback Mountain",
-   "favoriteP": 0.973,
-   "winner": "Crash"
-  },
-  {
-   "year": 2015,
-   "cat": "director",
-   "signal": true,
-   "hit": false,
-   "winnerP": 0.017,
-   "favorite": "Richard Linklater (Boyhood)",
-   "favoriteP": 0.974,
-   "winner": "Alejandro G. Iñárritu (Birdman or (The Unexpected Virtue of Ignorance))"
   },
   {
    "year": 2010,
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.019,
+   "winnerP": 0.009,
    "favorite": "Up in the Air",
-   "favoriteP": 0.912,
+   "favoriteP": 0.959,
    "winner": "Precious: Based on the Novel 'Push' by Sapphire"
   },
   {
-   "year": 2007,
+   "year": 2006,
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.023,
-   "favorite": "Little Miss Sunshine",
-   "favoriteP": 0.836,
-   "winner": "The Departed"
+   "winnerP": 0.01,
+   "favorite": "Brokeback Mountain",
+   "favoriteP": 0.983,
+   "winner": "Crash"
+  },
+  {
+   "year": 2011,
+   "cat": "production",
+   "signal": true,
+   "hit": false,
+   "winnerP": 0.01,
+   "favorite": "Inception",
+   "favoriteP": 0.881,
+   "winner": "Alice in Wonderland"
+  },
+  {
+   "year": 2005,
+   "cat": "picture",
+   "signal": true,
+   "hit": false,
+   "winnerP": 0.017,
+   "favorite": "Sideways",
+   "favoriteP": 0.488,
+   "winner": "Million Dollar Baby"
+  },
+  {
+   "year": 2017,
+   "cat": "costume",
+   "signal": true,
+   "hit": false,
+   "winnerP": 0.026,
+   "favorite": "Jackie",
+   "favoriteP": 0.834,
+   "winner": "Fantastic Beasts and Where to Find Them"
+  },
+  {
+   "year": 2024,
+   "cat": "animated",
+   "signal": true,
+   "hit": false,
+   "winnerP": 0.033,
+   "favorite": "Spider-Man: Across the Spider-Verse",
+   "favoriteP": 0.965,
+   "winner": "The Boy and the Heron"
   },
   {
    "year": 2025,
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.023,
+   "winnerP": 0.033,
    "favorite": "Emilia Pérez",
-   "favoriteP": 0.874,
+   "favoriteP": 0.902,
    "winner": "I'm Still Here"
+  },
+  {
+   "year": 2017,
+   "cat": "picture",
+   "signal": true,
+   "hit": false,
+   "winnerP": 0.037,
+   "favorite": "La La Land",
+   "favoriteP": 0.915,
+   "winner": "Moonlight"
   },
   {
    "year": 2010,
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.029,
+   "winnerP": 0.043,
    "favorite": "A Prophet",
-   "favoriteP": 0.694,
+   "favoriteP": 0.701,
    "winner": "The Secret in Their Eyes"
   },
   {
-   "year": 2007,
-   "cat": "cinematography",
+   "year": 2016,
+   "cat": "vfx",
    "signal": true,
    "hit": false,
-   "winnerP": 0.03,
-   "favorite": "Children of Men",
-   "favoriteP": 0.834,
-   "winner": "Pan's Labyrinth"
+   "winnerP": 0.043,
+   "favorite": "Star Wars: The Force Awakens",
+   "favoriteP": 0.584,
+   "winner": "Ex Machina"
   },
   {
-   "year": 2025,
-   "cat": "animated",
+   "year": 2006,
+   "cat": "score",
    "signal": true,
    "hit": false,
-   "winnerP": 0.031,
-   "favorite": "The Wild Robot",
-   "favoriteP": 0.966,
-   "winner": "Flow"
+   "winnerP": 0.047,
+   "favorite": "Memoirs of a Geisha",
+   "favoriteP": 0.852,
+   "winner": "Brokeback Mountain"
   }
  ],
  "backtest": [
@@ -1321,9 +1456,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.035,
+   "winnerP": 0.017,
    "favorite": "Sideways",
-   "favoriteP": 0.618,
+   "favoriteP": 0.488,
    "winner": "Million Dollar Baby"
   },
   {
@@ -1331,9 +1466,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.914,
+   "winnerP": 0.876,
    "favorite": "Clint Eastwood (Million Dollar Baby)",
-   "favoriteP": 0.914,
+   "favoriteP": 0.876,
    "winner": "Clint Eastwood (Million Dollar Baby)"
   },
   {
@@ -1341,9 +1476,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.978,
+   "winnerP": 0.986,
    "favorite": "Jamie Foxx (Ray)",
-   "favoriteP": 0.978,
+   "favoriteP": 0.986,
    "winner": "Jamie Foxx (Ray)"
   },
   {
@@ -1351,9 +1486,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.493,
+   "winnerP": 0.63,
    "favorite": "Hilary Swank (Million Dollar Baby)",
-   "favoriteP": 0.493,
+   "favoriteP": 0.63,
    "winner": "Hilary Swank (Million Dollar Baby)"
   },
   {
@@ -1361,19 +1496,19 @@
    "cat": "supActor",
    "signal": true,
    "hit": false,
-   "winnerP": 0.087,
+   "winnerP": 0.271,
    "favorite": "Clive Owen (Closer)",
-   "favoriteP": 0.765,
+   "favoriteP": 0.481,
    "winner": "Morgan Freeman (Million Dollar Baby)"
   },
   {
    "year": 2005,
    "cat": "supActress",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.346,
-   "favorite": "Virginia Madsen (Sideways)",
-   "favoriteP": 0.537,
+   "hit": true,
+   "winnerP": 0.729,
+   "favorite": "Cate Blanchett (The Aviator)",
+   "favoriteP": 0.729,
    "winner": "Cate Blanchett (The Aviator)"
   },
   {
@@ -1381,19 +1516,19 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.666,
+   "winnerP": 0.526,
    "favorite": "Eternal Sunshine of the Spotless Mind",
-   "favoriteP": 0.666,
+   "favoriteP": 0.526,
    "winner": "Eternal Sunshine of the Spotless Mind"
   },
   {
    "year": 2005,
    "cat": "adaptScreenplay",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.247,
-   "favorite": "Million Dollar Baby",
-   "favoriteP": 0.405,
+   "hit": true,
+   "winnerP": 0.438,
+   "favorite": "Sideways",
+   "favoriteP": 0.438,
    "winner": "Sideways"
   },
   {
@@ -1401,9 +1536,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.819,
+   "winnerP": 0.806,
    "favorite": "The Incredibles",
-   "favoriteP": 0.819,
+   "favoriteP": 0.806,
    "winner": "The Incredibles"
   },
   {
@@ -1411,9 +1546,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.639,
+   "winnerP": 0.658,
    "favorite": "The Sea Inside",
-   "favoriteP": 0.639,
+   "favoriteP": 0.658,
    "winner": "The Sea Inside"
   },
   {
@@ -1421,9 +1556,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.197,
+   "winnerP": 0.178,
    "favorite": "Super Size Me",
-   "favoriteP": 0.212,
+   "favoriteP": 0.287,
    "winner": "Born into Brothels: Calcutta's Red Light Kids"
   },
   {
@@ -1451,19 +1586,19 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.128,
-   "favorite": "Lorenzo",
-   "favoriteP": 0.275,
+   "winnerP": 0.151,
+   "favorite": "Birthday Boy",
+   "favoriteP": 0.266,
    "winner": "Ryan"
   },
   {
    "year": 2005,
    "cat": "score",
-   "signal": false,
-   "hit": false,
-   "winnerP": 0.184,
-   "favorite": null,
-   "favoriteP": 0.204,
+   "signal": true,
+   "hit": true,
+   "winnerP": 0.307,
+   "favorite": "Finding Neverland",
+   "favoriteP": 0.307,
    "winner": "Finding Neverland"
   },
   {
@@ -1471,9 +1606,9 @@
    "cat": "song",
    "signal": false,
    "hit": false,
-   "winnerP": 0.196,
+   "winnerP": 0.16,
    "favorite": null,
-   "favoriteP": 0.216,
+   "favoriteP": 0.265,
    "winner": "The Motorcycle Diaries"
   },
   {
@@ -1481,9 +1616,9 @@
    "cat": "sound",
    "signal": true,
    "hit": true,
-   "winnerP": 0.425,
+   "winnerP": 0.763,
    "favorite": "Ray",
-   "favoriteP": 0.425,
+   "favoriteP": 0.763,
    "winner": "The Incredibles / Ray"
   },
   {
@@ -1491,9 +1626,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.596,
+   "winnerP": 0.703,
    "favorite": "The Aviator",
-   "favoriteP": 0.596,
+   "favoriteP": 0.703,
    "winner": "The Aviator"
   },
   {
@@ -1501,9 +1636,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.376,
+   "winnerP": 0.431,
    "favorite": "The Aviator",
-   "favoriteP": 0.376,
+   "favoriteP": 0.431,
    "winner": "The Aviator"
   },
   {
@@ -1521,19 +1656,19 @@
    "cat": "costume",
    "signal": true,
    "hit": false,
-   "winnerP": 0.139,
-   "favorite": "Lemony Snicket's A Series of Unfortunate Events",
-   "favoriteP": 0.369,
+   "winnerP": 0.192,
+   "favorite": "Ray",
+   "favoriteP": 0.303,
    "winner": "The Aviator"
   },
   {
    "year": 2005,
    "cat": "editing",
-   "signal": false,
-   "hit": false,
-   "winnerP": 0.289,
-   "favorite": null,
-   "favoriteP": 0.289,
+   "signal": true,
+   "hit": true,
+   "winnerP": 0.346,
+   "favorite": "The Aviator",
+   "favoriteP": 0.346,
    "winner": "The Aviator"
   },
   {
@@ -1541,9 +1676,9 @@
    "cat": "vfx",
    "signal": false,
    "hit": false,
-   "winnerP": 0.34,
+   "winnerP": 0.336,
    "favorite": null,
-   "favoriteP": 0.34,
+   "favoriteP": 0.336,
    "winner": "Spider-Man 2"
   },
   {
@@ -1551,9 +1686,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.017,
+   "winnerP": 0.01,
    "favorite": "Brokeback Mountain",
-   "favoriteP": 0.973,
+   "favoriteP": 0.983,
    "winner": "Crash"
   },
   {
@@ -1571,9 +1706,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.982,
+   "winnerP": 0.989,
    "favorite": "Philip Seymour Hoffman (Capote)",
-   "favoriteP": 0.982,
+   "favoriteP": 0.989,
    "winner": "Philip Seymour Hoffman (Capote)"
   },
   {
@@ -1581,9 +1716,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.915,
+   "winnerP": 0.941,
    "favorite": "Reese Witherspoon (Walk the Line)",
-   "favoriteP": 0.915,
+   "favoriteP": 0.941,
    "winner": "Reese Witherspoon (Walk the Line)"
   },
   {
@@ -1591,9 +1726,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": false,
-   "winnerP": 0.13,
+   "winnerP": 0.048,
    "favorite": "Paul Giamatti (Cinderella Man)",
-   "favoriteP": 0.567,
+   "favoriteP": 0.611,
    "winner": "George Clooney (Syriana)"
   },
   {
@@ -1601,9 +1736,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.852,
+   "winnerP": 0.769,
    "favorite": "Rachel Weisz (The Constant Gardener)",
-   "favoriteP": 0.852,
+   "favoriteP": 0.769,
    "winner": "Rachel Weisz (The Constant Gardener)"
   },
   {
@@ -1611,19 +1746,19 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.504,
+   "winnerP": 0.625,
    "favorite": "Crash",
-   "favoriteP": 0.504,
+   "favoriteP": 0.625,
    "winner": "Crash"
   },
   {
    "year": 2006,
    "cat": "adaptScreenplay",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.318,
-   "favorite": "Capote",
-   "favoriteP": 0.37,
+   "hit": true,
+   "winnerP": 0.496,
+   "favorite": "Brokeback Mountain",
+   "favoriteP": 0.496,
    "winner": "Brokeback Mountain"
   },
   {
@@ -1641,9 +1776,9 @@
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.114,
+   "winnerP": 0.127,
    "favorite": "Paradise Now",
-   "favoriteP": 0.471,
+   "favoriteP": 0.408,
    "winner": "Tsotsi"
   },
   {
@@ -1651,9 +1786,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.13,
+   "winnerP": 0.297,
    "favorite": "Enron: The Smartest Guys in the Room",
-   "favoriteP": 0.462,
+   "favoriteP": 0.334,
    "winner": "March of the Penguins"
   },
   {
@@ -1681,9 +1816,9 @@
    "cat": "animShort",
    "signal": false,
    "hit": false,
-   "winnerP": 0.164,
+   "winnerP": 0.182,
    "favorite": null,
-   "favoriteP": 0.226,
+   "favoriteP": 0.211,
    "winner": "The Moon and the Son: An Imagined Conversation"
   },
   {
@@ -1691,19 +1826,19 @@
    "cat": "score",
    "signal": true,
    "hit": false,
-   "winnerP": 0.016,
+   "winnerP": 0.047,
    "favorite": "Memoirs of a Geisha",
-   "favoriteP": 0.935,
+   "favoriteP": 0.852,
    "winner": "Brokeback Mountain"
   },
   {
    "year": 2006,
    "cat": "song",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.324,
-   "favorite": "Transamerica",
-   "favoriteP": 0.351,
+   "hit": true,
+   "winnerP": 0.508,
+   "favorite": "Hustle & Flow",
+   "favoriteP": 0.508,
    "winner": "Hustle & Flow"
   },
   {
@@ -1711,9 +1846,9 @@
    "cat": "sound",
    "signal": true,
    "hit": false,
-   "winnerP": 0.107,
+   "winnerP": 0.06,
    "favorite": "Walk the Line",
-   "favoriteP": 0.439,
+   "favoriteP": 0.686,
    "winner": "King Kong / King Kong"
   },
   {
@@ -1721,9 +1856,9 @@
    "cat": "production",
    "signal": true,
    "hit": false,
-   "winnerP": 0.123,
-   "favorite": "Harry Potter and the Goblet of Fire",
-   "favoriteP": 0.364,
+   "winnerP": 0.1,
+   "favorite": "Good Night, and Good Luck",
+   "favoriteP": 0.365,
    "winner": "Memoirs of a Geisha"
   },
   {
@@ -1731,9 +1866,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.736,
+   "winnerP": 0.583,
    "favorite": "Memoirs of a Geisha",
-   "favoriteP": 0.736,
+   "favoriteP": 0.583,
    "winner": "Memoirs of a Geisha"
   },
   {
@@ -1741,9 +1876,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.717,
+   "winnerP": 0.758,
    "favorite": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
-   "favoriteP": 0.717,
+   "favoriteP": 0.758,
    "winner": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
   },
   {
@@ -1751,9 +1886,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.678,
+   "winnerP": 0.683,
    "favorite": "Memoirs of a Geisha",
-   "favoriteP": 0.678,
+   "favoriteP": 0.683,
    "winner": "Memoirs of a Geisha"
   },
   {
@@ -1761,9 +1896,9 @@
    "cat": "editing",
    "signal": true,
    "hit": false,
-   "winnerP": 0.173,
+   "winnerP": 0.269,
    "favorite": "The Constant Gardener",
-   "favoriteP": 0.573,
+   "favoriteP": 0.483,
    "winner": "Crash"
   },
   {
@@ -1771,9 +1906,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.766,
+   "winnerP": 0.807,
    "favorite": "King Kong",
-   "favoriteP": 0.766,
+   "favoriteP": 0.807,
    "winner": "King Kong"
   },
   {
@@ -1781,9 +1916,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.023,
+   "winnerP": 0.051,
    "favorite": "Little Miss Sunshine",
-   "favoriteP": 0.836,
+   "favoriteP": 0.849,
    "winner": "The Departed"
   },
   {
@@ -1791,9 +1926,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.958,
+   "winnerP": 0.971,
    "favorite": "Martin Scorsese (The Departed)",
-   "favoriteP": 0.958,
+   "favoriteP": 0.971,
    "winner": "Martin Scorsese (The Departed)"
   },
   {
@@ -1801,9 +1936,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.994,
+   "winnerP": 0.992,
    "favorite": "Forest Whitaker (The Last King of Scotland)",
-   "favoriteP": 0.994,
+   "favoriteP": 0.992,
    "winner": "Forest Whitaker (The Last King of Scotland)"
   },
   {
@@ -1811,9 +1946,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.927,
+   "winnerP": 0.975,
    "favorite": "Helen Mirren (The Queen)",
-   "favoriteP": 0.927,
+   "favoriteP": 0.975,
    "winner": "Helen Mirren (The Queen)"
   },
   {
@@ -1821,9 +1956,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": false,
-   "winnerP": 0.048,
+   "winnerP": 0.145,
    "favorite": "Eddie Murphy (Dreamgirls)",
-   "favoriteP": 0.909,
+   "favoriteP": 0.821,
    "winner": "Alan Arkin (Little Miss Sunshine)"
   },
   {
@@ -1831,9 +1966,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.994,
+   "winnerP": 0.99,
    "favorite": "Jennifer Hudson (Dreamgirls)",
-   "favoriteP": 0.994,
+   "favoriteP": 0.99,
    "winner": "Jennifer Hudson (Dreamgirls)"
   },
   {
@@ -1841,9 +1976,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.381,
+   "winnerP": 0.461,
    "favorite": "Little Miss Sunshine",
-   "favoriteP": 0.381,
+   "favoriteP": 0.461,
    "winner": "Little Miss Sunshine"
   },
   {
@@ -1851,9 +1986,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.106,
+   "winnerP": 0.23,
    "favorite": "Children of Men",
-   "favoriteP": 0.498,
+   "favoriteP": 0.351,
    "winner": "The Departed"
   },
   {
@@ -1861,9 +1996,9 @@
    "cat": "animated",
    "signal": true,
    "hit": false,
-   "winnerP": 0.073,
+   "winnerP": 0.093,
    "favorite": "Cars",
-   "favoriteP": 0.923,
+   "favoriteP": 0.901,
    "winner": "Happy Feet"
   },
   {
@@ -1871,9 +2006,9 @@
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.272,
+   "winnerP": 0.173,
    "favorite": "Pan's Labyrinth",
-   "favoriteP": 0.579,
+   "favoriteP": 0.648,
    "winner": "The Lives of Others"
   },
   {
@@ -1881,9 +2016,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.382,
+   "winnerP": 0.556,
    "favorite": "An Inconvenient Truth",
-   "favoriteP": 0.382,
+   "favoriteP": 0.556,
    "winner": "An Inconvenient Truth"
   },
   {
@@ -1911,9 +2046,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.179,
+   "winnerP": 0.186,
    "favorite": "No Time for Nuts",
-   "favoriteP": 0.286,
+   "favoriteP": 0.255,
    "winner": "The Danish Poet"
   },
   {
@@ -1921,29 +2056,29 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.621,
+   "winnerP": 0.791,
    "favorite": "Babel",
-   "favoriteP": 0.621,
+   "favoriteP": 0.791,
    "winner": "Babel"
   },
   {
    "year": 2007,
    "cat": "song",
-   "signal": true,
-   "hit": true,
-   "winnerP": 0.229,
-   "favorite": "An Inconvenient Truth",
-   "favoriteP": 0.229,
+   "signal": false,
+   "hit": false,
+   "winnerP": 0.096,
+   "favorite": null,
+   "favoriteP": 0.279,
    "winner": "An Inconvenient Truth"
   },
   {
    "year": 2007,
    "cat": "sound",
-   "signal": false,
-   "hit": false,
-   "winnerP": 0.083,
-   "favorite": null,
-   "favoriteP": 0.168,
+   "signal": true,
+   "hit": true,
+   "winnerP": 0.155,
+   "favorite": "Letters from Iwo Jima",
+   "favoriteP": 0.155,
    "winner": "Letters from Iwo Jima / Dreamgirls"
   },
   {
@@ -1951,9 +2086,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.409,
+   "winnerP": 0.335,
    "favorite": "Pan's Labyrinth",
-   "favoriteP": 0.409,
+   "favoriteP": 0.335,
    "winner": "Pan's Labyrinth"
   },
   {
@@ -1961,9 +2096,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": false,
-   "winnerP": 0.03,
+   "winnerP": 0.059,
    "favorite": "Children of Men",
-   "favoriteP": 0.834,
+   "favoriteP": 0.783,
    "winner": "Pan's Labyrinth"
   },
   {
@@ -1971,9 +2106,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.717,
+   "winnerP": 0.758,
    "favorite": "Pan's Labyrinth",
-   "favoriteP": 0.717,
+   "favoriteP": 0.758,
    "winner": "Pan's Labyrinth"
   },
   {
@@ -1981,9 +2116,9 @@
    "cat": "costume",
    "signal": true,
    "hit": false,
-   "winnerP": 0.127,
-   "favorite": "Curse of the Golden Flower",
-   "favoriteP": 0.333,
+   "winnerP": 0.108,
+   "favorite": "The Queen",
+   "favoriteP": 0.363,
    "winner": "Marie Antoinette"
   },
   {
@@ -1991,9 +2126,9 @@
    "cat": "editing",
    "signal": true,
    "hit": false,
-   "winnerP": 0.16,
+   "winnerP": 0.238,
    "favorite": "United 93",
-   "favoriteP": 0.526,
+   "favoriteP": 0.423,
    "winner": "The Departed"
   },
   {
@@ -2001,9 +2136,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.766,
+   "winnerP": 0.807,
    "favorite": "Pirates of the Caribbean: Dead Man's Chest",
-   "favoriteP": 0.766,
+   "favoriteP": 0.807,
    "winner": "Pirates of the Caribbean: Dead Man's Chest"
   },
   {
@@ -2011,9 +2146,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.785,
+   "winnerP": 0.938,
    "favorite": "No Country for Old Men",
-   "favoriteP": 0.785,
+   "favoriteP": 0.938,
    "winner": "No Country for Old Men"
   },
   {
@@ -2021,9 +2156,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.657,
+   "winnerP": 0.885,
    "favorite": "Joel Coen (No Country for Old Men)",
-   "favoriteP": 0.657,
+   "favoriteP": 0.885,
    "winner": "Joel Coen (No Country for Old Men)"
   },
   {
@@ -2031,19 +2166,19 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.993,
+   "winnerP": 0.995,
    "favorite": "Daniel Day-Lewis (There Will Be Blood)",
-   "favoriteP": 0.993,
+   "favoriteP": 0.995,
    "winner": "Daniel Day-Lewis (There Will Be Blood)"
   },
   {
    "year": 2008,
    "cat": "actress",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.462,
-   "favorite": "Julie Christie (Away from Her)",
-   "favoriteP": 0.48,
+   "hit": true,
+   "winnerP": 0.475,
+   "favorite": "Marion Cotillard (La Vie en Rose)",
+   "favoriteP": 0.475,
    "winner": "Marion Cotillard (La Vie en Rose)"
   },
   {
@@ -2051,9 +2186,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.992,
+   "winnerP": 0.996,
    "favorite": "Javier Bardem (No Country for Old Men)",
-   "favoriteP": 0.992,
+   "favoriteP": 0.996,
    "winner": "Javier Bardem (No Country for Old Men)"
   },
   {
@@ -2061,9 +2196,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": false,
-   "winnerP": 0.033,
+   "winnerP": 0.124,
    "favorite": "Ruby Dee (American Gangster)",
-   "favoriteP": 0.641,
+   "favoriteP": 0.581,
    "winner": "Tilda Swinton (Michael Clayton)"
   },
   {
@@ -2071,9 +2206,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.751,
+   "winnerP": 0.794,
    "favorite": "Juno",
-   "favoriteP": 0.751,
+   "favoriteP": 0.794,
    "winner": "Juno"
   },
   {
@@ -2081,9 +2216,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.198,
+   "winnerP": 0.232,
    "favorite": "The Diving Bell and the Butterfly",
-   "favoriteP": 0.538,
+   "favoriteP": 0.457,
    "winner": "No Country for Old Men"
   },
   {
@@ -2091,9 +2226,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.999,
+   "winnerP": 0.998,
    "favorite": "Ratatouille",
-   "favoriteP": 0.999,
+   "favoriteP": 0.998,
    "winner": "Ratatouille"
   },
   {
@@ -2111,9 +2246,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.011,
+   "winnerP": 0.005,
    "favorite": "Sicko",
-   "favoriteP": 0.942,
+   "favoriteP": 0.97,
    "winner": "Taxi to the Dark Side"
   },
   {
@@ -2151,19 +2286,19 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.543,
+   "winnerP": 0.505,
    "favorite": "Atonement",
-   "favoriteP": 0.543,
+   "favoriteP": 0.505,
    "winner": "Atonement"
   },
   {
    "year": 2008,
    "cat": "song",
-   "signal": false,
-   "hit": false,
-   "winnerP": 0.187,
-   "favorite": null,
-   "favoriteP": 0.209,
+   "signal": true,
+   "hit": true,
+   "winnerP": 0.418,
+   "favorite": "Once",
+   "favoriteP": 0.418,
    "winner": "Once"
   },
   {
@@ -2171,9 +2306,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.223,
+   "winnerP": 0.202,
    "favorite": null,
-   "favoriteP": 0.223,
+   "favoriteP": 0.202,
    "winner": "The Bourne Ultimatum / The Bourne Ultimatum"
   },
   {
@@ -2181,19 +2316,19 @@
    "cat": "production",
    "signal": true,
    "hit": false,
-   "winnerP": 0.133,
-   "favorite": "There Will Be Blood",
-   "favoriteP": 0.475,
+   "winnerP": 0.071,
+   "favorite": "Atonement",
+   "favoriteP": 0.411,
    "winner": "Sweeney Todd: The Demon Barber of Fleet Street"
   },
   {
    "year": 2008,
    "cat": "cinematography",
    "signal": true,
-   "hit": true,
-   "winnerP": 0.411,
-   "favorite": "There Will Be Blood",
-   "favoriteP": 0.411,
+   "hit": false,
+   "winnerP": 0.301,
+   "favorite": "No Country for Old Men",
+   "favoriteP": 0.516,
    "winner": "There Will Be Blood"
   },
   {
@@ -2201,9 +2336,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.717,
+   "winnerP": 0.758,
    "favorite": "La Vie en Rose",
-   "favoriteP": 0.717,
+   "favoriteP": 0.758,
    "winner": "La Vie en Rose"
   },
   {
@@ -2211,9 +2346,9 @@
    "cat": "costume",
    "signal": true,
    "hit": false,
-   "winnerP": 0.093,
+   "winnerP": 0.073,
    "favorite": "La Vie en Rose",
-   "favoriteP": 0.542,
+   "favoriteP": 0.554,
    "winner": "Elizabeth: The Golden Age"
   },
   {
@@ -2221,9 +2356,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.652,
+   "winnerP": 0.524,
    "favorite": "The Bourne Ultimatum",
-   "favoriteP": 0.652,
+   "favoriteP": 0.524,
    "winner": "The Bourne Ultimatum"
   },
   {
@@ -2231,9 +2366,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.766,
+   "winnerP": 0.807,
    "favorite": "The Golden Compass",
-   "favoriteP": 0.766,
+   "favoriteP": 0.807,
    "winner": "The Golden Compass"
   },
   {
@@ -2241,9 +2376,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.947,
+   "winnerP": 0.966,
    "favorite": "Slumdog Millionaire",
-   "favoriteP": 0.947,
+   "favoriteP": 0.966,
    "winner": "Slumdog Millionaire"
   },
   {
@@ -2251,19 +2386,19 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.984,
+   "winnerP": 0.992,
    "favorite": "Danny Boyle (Slumdog Millionaire)",
-   "favoriteP": 0.984,
+   "favoriteP": 0.992,
    "winner": "Danny Boyle (Slumdog Millionaire)"
   },
   {
    "year": 2009,
    "cat": "actor",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.448,
-   "favorite": "Mickey Rourke (The Wrestler)",
-   "favoriteP": 0.495,
+   "hit": true,
+   "winnerP": 0.656,
+   "favorite": "Sean Penn (Milk)",
+   "favoriteP": 0.656,
    "winner": "Sean Penn (Milk)"
   },
   {
@@ -2271,9 +2406,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.741,
+   "winnerP": 0.693,
    "favorite": "Kate Winslet (The Reader)",
-   "favoriteP": 0.741,
+   "favoriteP": 0.693,
    "winner": "Kate Winslet (The Reader)"
   },
   {
@@ -2281,9 +2416,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.992,
+   "winnerP": 0.993,
    "favorite": "Heath Ledger (The Dark Knight)",
-   "favoriteP": 0.992,
+   "favoriteP": 0.993,
    "winner": "Heath Ledger (The Dark Knight)"
   },
   {
@@ -2291,9 +2426,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.736,
+   "winnerP": 0.645,
    "favorite": "Penélope Cruz (Vicky Cristina Barcelona)",
-   "favoriteP": 0.736,
+   "favoriteP": 0.645,
    "winner": "Penélope Cruz (Vicky Cristina Barcelona)"
   },
   {
@@ -2301,9 +2436,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.544,
+   "winnerP": 0.725,
    "favorite": "Milk",
-   "favoriteP": 0.544,
+   "favoriteP": 0.725,
    "winner": "Milk"
   },
   {
@@ -2311,9 +2446,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.903,
+   "winnerP": 0.924,
    "favorite": "Slumdog Millionaire",
-   "favoriteP": 0.903,
+   "favoriteP": 0.924,
    "winner": "Slumdog Millionaire"
   },
   {
@@ -2321,9 +2456,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.999,
+   "winnerP": 0.997,
    "favorite": "WALL-E",
-   "favoriteP": 0.999,
+   "favoriteP": 0.997,
    "winner": "WALL-E"
   },
   {
@@ -2331,9 +2466,9 @@
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.142,
+   "winnerP": 0.139,
    "favorite": "The Class",
-   "favoriteP": 0.465,
+   "favoriteP": 0.305,
    "winner": "Departures"
   },
   {
@@ -2341,9 +2476,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.963,
+   "winnerP": 0.969,
    "favorite": "Man on Wire",
-   "favoriteP": 0.963,
+   "favoriteP": 0.969,
    "winner": "Man on Wire"
   },
   {
@@ -2369,11 +2504,11 @@
   {
    "year": 2009,
    "cat": "animShort",
-   "signal": false,
+   "signal": true,
    "hit": false,
-   "winnerP": 0.202,
-   "favorite": null,
-   "favoriteP": 0.202,
+   "winnerP": 0.2,
+   "favorite": "Presto",
+   "favoriteP": 0.201,
    "winner": "La Maison en Petits Cubes"
   },
   {
@@ -2381,9 +2516,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.931,
+   "winnerP": 0.92,
    "favorite": "Slumdog Millionaire",
-   "favoriteP": 0.931,
+   "favoriteP": 0.92,
    "winner": "Slumdog Millionaire"
   },
   {
@@ -2391,9 +2526,9 @@
    "cat": "song",
    "signal": false,
    "hit": false,
-   "winnerP": 0.34,
+   "winnerP": 0.411,
    "favorite": null,
-   "favoriteP": 0.34,
+   "favoriteP": 0.411,
    "winner": "Slumdog Millionaire"
   },
   {
@@ -2401,19 +2536,19 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.355,
+   "winnerP": 0.414,
    "favorite": null,
-   "favoriteP": 0.355,
+   "favoriteP": 0.414,
    "winner": "The Dark Knight / Slumdog Millionaire"
   },
   {
    "year": 2009,
    "cat": "production",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.413,
-   "favorite": "The Dark Knight",
-   "favoriteP": 0.429,
+   "hit": true,
+   "winnerP": 0.662,
+   "favorite": "The Curious Case of Benjamin Button",
+   "favoriteP": 0.662,
    "winner": "The Curious Case of Benjamin Button"
   },
   {
@@ -2421,9 +2556,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.657,
+   "winnerP": 0.705,
    "favorite": "Slumdog Millionaire",
-   "favoriteP": 0.657,
+   "favoriteP": 0.705,
    "winner": "Slumdog Millionaire"
   },
   {
@@ -2431,9 +2566,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.731,
+   "winnerP": 0.883,
    "favorite": "The Curious Case of Benjamin Button",
-   "favoriteP": 0.731,
+   "favoriteP": 0.883,
    "winner": "The Curious Case of Benjamin Button"
   },
   {
@@ -2441,9 +2576,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.652,
+   "winnerP": 0.541,
    "favorite": "The Duchess",
-   "favoriteP": 0.652,
+   "favoriteP": 0.541,
    "winner": "The Duchess"
   },
   {
@@ -2451,9 +2586,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.562,
+   "winnerP": 0.61,
    "favorite": "Slumdog Millionaire",
-   "favoriteP": 0.562,
+   "favoriteP": 0.61,
    "winner": "Slumdog Millionaire"
   },
   {
@@ -2461,9 +2596,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.754,
+   "winnerP": 0.898,
    "favorite": "The Curious Case of Benjamin Button",
-   "favoriteP": 0.754,
+   "favoriteP": 0.898,
    "winner": "The Curious Case of Benjamin Button"
   },
   {
@@ -2471,9 +2606,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.79,
+   "winnerP": 0.889,
    "favorite": "The Hurt Locker",
-   "favoriteP": 0.79,
+   "favoriteP": 0.889,
    "winner": "The Hurt Locker"
   },
   {
@@ -2481,9 +2616,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.947,
+   "winnerP": 0.98,
    "favorite": "Kathryn Bigelow (The Hurt Locker)",
-   "favoriteP": 0.947,
+   "favoriteP": 0.98,
    "winner": "Kathryn Bigelow (The Hurt Locker)"
   },
   {
@@ -2491,19 +2626,19 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.831,
+   "winnerP": 0.72,
    "favorite": "Jeff Bridges (Crazy Heart)",
-   "favoriteP": 0.831,
+   "favoriteP": 0.72,
    "winner": "Jeff Bridges (Crazy Heart)"
   },
   {
    "year": 2010,
    "cat": "actress",
    "signal": true,
-   "hit": true,
-   "winnerP": 0.439,
-   "favorite": "Sandra Bullock (The Blind Side)",
-   "favoriteP": 0.439,
+   "hit": false,
+   "winnerP": 0.444,
+   "favorite": "Carey Mulligan (An Education)",
+   "favoriteP": 0.449,
    "winner": "Sandra Bullock (The Blind Side)"
   },
   {
@@ -2511,9 +2646,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.968,
+   "winnerP": 0.993,
    "favorite": "Christoph Waltz (Inglourious Basterds)",
-   "favoriteP": 0.968,
+   "favoriteP": 0.993,
    "winner": "Christoph Waltz (Inglourious Basterds)"
   },
   {
@@ -2521,9 +2656,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.98,
+   "winnerP": 0.994,
    "favorite": "Mo'Nique (Precious: Based on the Novel 'Push' by Sapphire)",
-   "favoriteP": 0.98,
+   "favoriteP": 0.994,
    "winner": "Mo'Nique (Precious: Based on the Novel 'Push' by Sapphire)"
   },
   {
@@ -2531,9 +2666,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.686,
+   "winnerP": 0.742,
    "favorite": "The Hurt Locker",
-   "favoriteP": 0.686,
+   "favoriteP": 0.742,
    "winner": "The Hurt Locker"
   },
   {
@@ -2541,9 +2676,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.019,
+   "winnerP": 0.009,
    "favorite": "Up in the Air",
-   "favoriteP": 0.912,
+   "favoriteP": 0.959,
    "winner": "Precious: Based on the Novel 'Push' by Sapphire"
   },
   {
@@ -2551,9 +2686,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 1,
+   "winnerP": 0.999,
    "favorite": "Up",
-   "favoriteP": 1,
+   "favoriteP": 0.999,
    "winner": "Up"
   },
   {
@@ -2561,9 +2696,9 @@
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.029,
+   "winnerP": 0.043,
    "favorite": "A Prophet",
-   "favoriteP": 0.694,
+   "favoriteP": 0.701,
    "winner": "The Secret in Their Eyes"
   },
   {
@@ -2571,9 +2706,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.975,
+   "winnerP": 0.98,
    "favorite": "The Cove",
-   "favoriteP": 0.975,
+   "favoriteP": 0.98,
    "winner": "The Cove"
   },
   {
@@ -2611,9 +2746,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.902,
+   "winnerP": 0.969,
    "favorite": "Up",
-   "favoriteP": 0.902,
+   "favoriteP": 0.969,
    "winner": "Up"
   },
   {
@@ -2621,9 +2756,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.509,
+   "winnerP": 0.655,
    "favorite": "Crazy Heart",
-   "favoriteP": 0.509,
+   "favoriteP": 0.655,
    "winner": "Crazy Heart"
   },
   {
@@ -2631,9 +2766,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.319,
+   "winnerP": 0.322,
    "favorite": null,
-   "favoriteP": 0.319,
+   "favoriteP": 0.322,
    "winner": "The Hurt Locker / The Hurt Locker"
   },
   {
@@ -2641,9 +2776,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.81,
+   "winnerP": 0.932,
    "favorite": "Avatar",
-   "favoriteP": 0.81,
+   "favoriteP": 0.932,
    "winner": "Avatar"
   },
   {
@@ -2651,9 +2786,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": false,
-   "winnerP": 0.159,
+   "winnerP": 0.218,
    "favorite": "The Hurt Locker",
-   "favoriteP": 0.47,
+   "favoriteP": 0.584,
    "winner": "Avatar"
   },
   {
@@ -2661,9 +2796,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": false,
-   "winnerP": 0.095,
+   "winnerP": 0.097,
    "favorite": "The Young Victoria",
-   "favoriteP": 0.785,
+   "favoriteP": 0.804,
    "winner": "Star Trek"
   },
   {
@@ -2671,9 +2806,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.609,
+   "winnerP": 0.853,
    "favorite": "The Young Victoria",
-   "favoriteP": 0.609,
+   "favoriteP": 0.853,
    "winner": "The Young Victoria"
   },
   {
@@ -2681,9 +2816,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.596,
+   "winnerP": 0.558,
    "favorite": "The Hurt Locker",
-   "favoriteP": 0.596,
+   "favoriteP": 0.558,
    "winner": "The Hurt Locker"
   },
   {
@@ -2691,9 +2826,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.708,
+   "winnerP": 0.906,
    "favorite": "Avatar",
-   "favoriteP": 0.708,
+   "favoriteP": 0.906,
    "winner": "Avatar"
   },
   {
@@ -2701,9 +2836,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.627,
+   "winnerP": 0.643,
    "favorite": "The King's Speech",
-   "favoriteP": 0.627,
+   "favoriteP": 0.643,
    "winner": "The King's Speech"
   },
   {
@@ -2711,9 +2846,9 @@
    "cat": "director",
    "signal": true,
    "hit": false,
-   "winnerP": 0.09,
+   "winnerP": 0.146,
    "favorite": "David Fincher (The Social Network)",
-   "favoriteP": 0.883,
+   "favoriteP": 0.829,
    "winner": "Tom Hooper (The King's Speech)"
   },
   {
@@ -2731,9 +2866,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.936,
+   "winnerP": 0.958,
    "favorite": "Natalie Portman (Black Swan)",
-   "favoriteP": 0.936,
+   "favoriteP": 0.958,
    "winner": "Natalie Portman (Black Swan)"
   },
   {
@@ -2741,9 +2876,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.854,
+   "winnerP": 0.871,
    "favorite": "Christian Bale (The Fighter)",
-   "favoriteP": 0.854,
+   "favoriteP": 0.871,
    "winner": "Christian Bale (The Fighter)"
   },
   {
@@ -2751,9 +2886,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.959,
+   "winnerP": 0.964,
    "favorite": "Melissa Leo (The Fighter)",
-   "favoriteP": 0.959,
+   "favoriteP": 0.964,
    "winner": "Melissa Leo (The Fighter)"
   },
   {
@@ -2761,9 +2896,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.613,
+   "winnerP": 0.69,
    "favorite": "The King's Speech",
-   "favoriteP": 0.613,
+   "favoriteP": 0.69,
    "winner": "The King's Speech"
   },
   {
@@ -2771,9 +2906,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.75,
+   "winnerP": 0.823,
    "favorite": "The Social Network",
-   "favoriteP": 0.75,
+   "favoriteP": 0.823,
    "winner": "The Social Network"
   },
   {
@@ -2781,9 +2916,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.965,
+   "winnerP": 0.991,
    "favorite": "Toy Story 3",
-   "favoriteP": 0.965,
+   "favoriteP": 0.991,
    "winner": "Toy Story 3"
   },
   {
@@ -2791,9 +2926,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.417,
+   "winnerP": 0.326,
    "favorite": "In a Better World",
-   "favoriteP": 0.417,
+   "favoriteP": 0.326,
    "winner": "In a Better World"
   },
   {
@@ -2801,9 +2936,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.211,
+   "winnerP": 0.28,
    "favorite": "Exit Through the Gift Shop",
-   "favoriteP": 0.449,
+   "favoriteP": 0.377,
    "winner": "Inside Job"
   },
   {
@@ -2841,19 +2976,19 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.477,
+   "winnerP": 0.495,
    "favorite": "The Social Network",
-   "favoriteP": 0.477,
+   "favoriteP": 0.495,
    "winner": "The Social Network"
   },
   {
    "year": 2011,
    "cat": "song",
    "signal": true,
-   "hit": true,
-   "winnerP": 0.28,
-   "favorite": "Toy Story 3",
-   "favoriteP": 0.28,
+   "hit": false,
+   "winnerP": 0.223,
+   "favorite": "127 Hours",
+   "favoriteP": 0.616,
    "winner": "Toy Story 3"
   },
   {
@@ -2861,9 +2996,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.22,
+   "winnerP": 0.342,
    "favorite": null,
-   "favoriteP": 0.22,
+   "favoriteP": 0.342,
    "winner": "Inception / Inception"
   },
   {
@@ -2871,9 +3006,9 @@
    "cat": "production",
    "signal": true,
    "hit": false,
-   "winnerP": 0.016,
+   "winnerP": 0.01,
    "favorite": "Inception",
-   "favoriteP": 0.823,
+   "favoriteP": 0.881,
    "winner": "Alice in Wonderland"
   },
   {
@@ -2881,9 +3016,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": false,
-   "winnerP": 0.332,
+   "winnerP": 0.307,
    "favorite": "True Grit",
-   "favoriteP": 0.384,
+   "favoriteP": 0.439,
    "winner": "Inception"
   },
   {
@@ -2901,9 +3036,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.663,
+   "winnerP": 0.779,
    "favorite": "Alice in Wonderland",
-   "favoriteP": 0.663,
+   "favoriteP": 0.779,
    "winner": "Alice in Wonderland"
   },
   {
@@ -2911,9 +3046,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.481,
+   "winnerP": 0.537,
    "favorite": "The Social Network",
-   "favoriteP": 0.481,
+   "favoriteP": 0.537,
    "winner": "The Social Network"
   },
   {
@@ -2921,9 +3056,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.59,
+   "winnerP": 0.904,
    "favorite": "Inception",
-   "favoriteP": 0.59,
+   "favoriteP": 0.904,
    "winner": "Inception"
   },
   {
@@ -2931,9 +3066,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.769,
+   "winnerP": 0.917,
    "favorite": "The Artist",
-   "favoriteP": 0.769,
+   "favoriteP": 0.917,
    "winner": "The Artist"
   },
   {
@@ -2941,9 +3076,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.98,
+   "winnerP": 0.991,
    "favorite": "Michel Hazanavicius (The Artist)",
-   "favoriteP": 0.98,
+   "favoriteP": 0.991,
    "winner": "Michel Hazanavicius (The Artist)"
   },
   {
@@ -2951,19 +3086,19 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.891,
+   "winnerP": 0.943,
    "favorite": "Jean Dujardin (The Artist)",
-   "favoriteP": 0.891,
+   "favoriteP": 0.943,
    "winner": "Jean Dujardin (The Artist)"
   },
   {
    "year": 2012,
    "cat": "actress",
    "signal": true,
-   "hit": true,
-   "winnerP": 0.542,
-   "favorite": "Meryl Streep (The Iron Lady)",
-   "favoriteP": 0.542,
+   "hit": false,
+   "winnerP": 0.434,
+   "favorite": "Viola Davis (The Help)",
+   "favoriteP": 0.454,
    "winner": "Meryl Streep (The Iron Lady)"
   },
   {
@@ -2971,9 +3106,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.994,
+   "winnerP": 0.993,
    "favorite": "Christopher Plummer (Beginners)",
-   "favoriteP": 0.994,
+   "favoriteP": 0.993,
    "winner": "Christopher Plummer (Beginners)"
   },
   {
@@ -2981,9 +3116,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.976,
+   "winnerP": 0.99,
    "favorite": "Octavia Spencer (The Help)",
-   "favoriteP": 0.976,
+   "favoriteP": 0.99,
    "winner": "Octavia Spencer (The Help)"
   },
   {
@@ -2991,9 +3126,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.314,
+   "winnerP": 0.39,
    "favorite": "The Artist",
-   "favoriteP": 0.371,
+   "favoriteP": 0.487,
    "winner": "Midnight in Paris"
   },
   {
@@ -3003,7 +3138,7 @@
    "hit": false,
    "winnerP": 0.224,
    "favorite": "Tinker Tailor Soldier Spy",
-   "favoriteP": 0.406,
+   "favoriteP": 0.307,
    "winner": "The Descendants"
   },
   {
@@ -3011,9 +3146,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.994,
+   "winnerP": 0.986,
    "favorite": "Rango",
-   "favoriteP": 0.994,
+   "favoriteP": 0.986,
    "winner": "Rango"
   },
   {
@@ -3021,9 +3156,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.751,
+   "winnerP": 0.704,
    "favorite": "A Separation",
-   "favoriteP": 0.751,
+   "favoriteP": 0.704,
    "winner": "A Separation"
   },
   {
@@ -3031,9 +3166,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.137,
+   "winnerP": 0.213,
    "favorite": "Paradise Lost 3: Purgatory",
-   "favoriteP": 0.383,
+   "favoriteP": 0.292,
    "winner": "Undefeated"
   },
   {
@@ -3061,9 +3196,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.186,
+   "winnerP": 0.181,
    "favorite": "A Morning Stroll",
-   "favoriteP": 0.257,
+   "favoriteP": 0.276,
    "winner": "The Fantastic Flying Books of Mr. Morris Lessmore"
   },
   {
@@ -3071,9 +3206,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.924,
+   "winnerP": 0.972,
    "favorite": "The Artist",
-   "favoriteP": 0.924,
+   "favoriteP": 0.972,
    "winner": "The Artist"
   },
   {
@@ -3081,9 +3216,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.529,
+   "winnerP": 0.787,
    "favorite": "The Muppets",
-   "favoriteP": 0.529,
+   "favoriteP": 0.787,
    "winner": "The Muppets"
   },
   {
@@ -3091,9 +3226,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.261,
+   "winnerP": 0.349,
    "favorite": null,
-   "favoriteP": 0.261,
+   "favoriteP": 0.349,
    "winner": "Hugo / Hugo"
   },
   {
@@ -3101,9 +3236,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.857,
+   "winnerP": 0.885,
    "favorite": "Hugo",
-   "favoriteP": 0.857,
+   "favoriteP": 0.885,
    "winner": "Hugo"
   },
   {
@@ -3111,9 +3246,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": false,
-   "winnerP": 0.115,
+   "winnerP": 0.123,
    "favorite": "The Artist",
-   "favoriteP": 0.288,
+   "favoriteP": 0.394,
    "winner": "Hugo"
   },
   {
@@ -3121,9 +3256,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.71,
+   "winnerP": 0.666,
    "favorite": "The Iron Lady",
-   "favoriteP": 0.71,
+   "favoriteP": 0.666,
    "winner": "The Iron Lady"
   },
   {
@@ -3131,9 +3266,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.506,
+   "winnerP": 0.876,
    "favorite": "The Artist",
-   "favoriteP": 0.506,
+   "favoriteP": 0.876,
    "winner": "The Artist"
   },
   {
@@ -3141,9 +3276,9 @@
    "cat": "editing",
    "signal": true,
    "hit": false,
-   "winnerP": 0.048,
+   "winnerP": 0.062,
    "favorite": "The Artist",
-   "favoriteP": 0.558,
+   "favoriteP": 0.468,
    "winner": "The Girl with the Dragon Tattoo"
   },
   {
@@ -3151,9 +3286,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": false,
-   "winnerP": 0.088,
+   "winnerP": 0.141,
    "favorite": "Harry Potter and the Deathly Hallows – Part 2",
-   "favoriteP": 0.681,
+   "favoriteP": 0.645,
    "winner": "Hugo"
   },
   {
@@ -3161,9 +3296,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.54,
+   "winnerP": 0.844,
    "favorite": "Argo",
-   "favoriteP": 0.54,
+   "favoriteP": 0.844,
    "winner": "Argo"
   },
   {
@@ -3171,9 +3306,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.31,
+   "winnerP": 0.289,
    "favorite": "Ang Lee (Life of Pi)",
-   "favoriteP": 0.31,
+   "favoriteP": 0.289,
    "winner": "Ang Lee (Life of Pi)"
   },
   {
@@ -3181,9 +3316,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.984,
+   "winnerP": 0.989,
    "favorite": "Daniel Day-Lewis (Lincoln)",
-   "favoriteP": 0.984,
+   "favoriteP": 0.989,
    "winner": "Daniel Day-Lewis (Lincoln)"
   },
   {
@@ -3191,19 +3326,19 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.448,
+   "winnerP": 0.409,
    "favorite": "Jennifer Lawrence (Silver Linings Playbook)",
-   "favoriteP": 0.448,
+   "favoriteP": 0.409,
    "winner": "Jennifer Lawrence (Silver Linings Playbook)"
   },
   {
    "year": 2013,
    "cat": "supActor",
    "signal": true,
-   "hit": true,
-   "winnerP": 0.533,
-   "favorite": "Christoph Waltz (Django Unchained)",
-   "favoriteP": 0.533,
+   "hit": false,
+   "winnerP": 0.285,
+   "favorite": "Tommy Lee Jones (Lincoln)",
+   "favoriteP": 0.585,
    "winner": "Christoph Waltz (Django Unchained)"
   },
   {
@@ -3211,9 +3346,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.97,
+   "winnerP": 0.988,
    "favorite": "Anne Hathaway (Les Misérables)",
-   "favoriteP": 0.97,
+   "favoriteP": 0.988,
    "winner": "Anne Hathaway (Les Misérables)"
   },
   {
@@ -3221,9 +3356,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.639,
+   "winnerP": 0.745,
    "favorite": "Django Unchained",
-   "favoriteP": 0.639,
+   "favoriteP": 0.745,
    "winner": "Django Unchained"
   },
   {
@@ -3231,9 +3366,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.367,
+   "winnerP": 0.207,
    "favorite": "Silver Linings Playbook",
-   "favoriteP": 0.373,
+   "favoriteP": 0.498,
    "winner": "Argo"
   },
   {
@@ -3241,9 +3376,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.91,
+   "winnerP": 0.734,
    "favorite": "Brave",
-   "favoriteP": 0.91,
+   "favoriteP": 0.734,
    "winner": "Brave"
   },
   {
@@ -3251,9 +3386,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.893,
+   "winnerP": 0.957,
    "favorite": "Amour",
-   "favoriteP": 0.893,
+   "favoriteP": 0.957,
    "winner": "Amour"
   },
   {
@@ -3261,9 +3396,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.966,
+   "winnerP": 0.988,
    "favorite": "Searching for Sugar Man",
-   "favoriteP": 0.966,
+   "favoriteP": 0.988,
    "winner": "Searching for Sugar Man"
   },
   {
@@ -3291,9 +3426,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": true,
-   "winnerP": 0.258,
+   "winnerP": 0.239,
    "favorite": "Paperman",
-   "favoriteP": 0.258,
+   "favoriteP": 0.239,
    "winner": "Paperman"
   },
   {
@@ -3301,9 +3436,9 @@
    "cat": "score",
    "signal": true,
    "hit": false,
-   "winnerP": 0.212,
+   "winnerP": 0.191,
    "favorite": "Skyfall",
-   "favoriteP": 0.585,
+   "favoriteP": 0.371,
    "winner": "Life of Pi"
   },
   {
@@ -3311,9 +3446,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.54,
+   "winnerP": 0.582,
    "favorite": "Skyfall",
-   "favoriteP": 0.54,
+   "favoriteP": 0.582,
    "winner": "Skyfall"
   },
   {
@@ -3321,9 +3456,9 @@
    "cat": "sound",
    "signal": true,
    "hit": true,
-   "winnerP": 0.343,
+   "winnerP": 0.44,
    "favorite": "Les Misérables",
-   "favoriteP": 0.343,
+   "favoriteP": 0.44,
    "winner": "Skyfall / Zero Dark Thirty / Les Misérables"
   },
   {
@@ -3331,9 +3466,9 @@
    "cat": "production",
    "signal": true,
    "hit": false,
-   "winnerP": 0.075,
-   "favorite": "Anna Karenina",
-   "favoriteP": 0.457,
+   "winnerP": 0.107,
+   "favorite": "Les Misérables",
+   "favoriteP": 0.374,
    "winner": "Lincoln"
   },
   {
@@ -3341,9 +3476,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.398,
+   "winnerP": 0.692,
    "favorite": "Life of Pi",
-   "favoriteP": 0.398,
+   "favoriteP": 0.692,
    "winner": "Life of Pi"
   },
   {
@@ -3351,9 +3486,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.72,
+   "winnerP": 0.89,
    "favorite": "Les Misérables",
-   "favoriteP": 0.72,
+   "favoriteP": 0.89,
    "winner": "Les Misérables"
   },
   {
@@ -3361,9 +3496,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.643,
+   "winnerP": 0.795,
    "favorite": "Anna Karenina",
-   "favoriteP": 0.643,
+   "favoriteP": 0.795,
    "winner": "Anna Karenina"
   },
   {
@@ -3371,9 +3506,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.539,
+   "winnerP": 0.524,
    "favorite": "Argo",
-   "favoriteP": 0.539,
+   "favoriteP": 0.524,
    "winner": "Argo"
   },
   {
@@ -3381,9 +3516,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.606,
+   "winnerP": 0.912,
    "favorite": "Life of Pi",
-   "favoriteP": 0.606,
+   "favoriteP": 0.912,
    "winner": "Life of Pi"
   },
   {
@@ -3391,9 +3526,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.198,
+   "winnerP": 0.073,
    "favorite": "Boyhood",
-   "favoriteP": 0.298,
+   "favoriteP": 0.636,
    "winner": "Birdman or (The Unexpected Virtue of Ignorance)"
   },
   {
@@ -3401,9 +3536,9 @@
    "cat": "director",
    "signal": true,
    "hit": false,
-   "winnerP": 0.017,
+   "winnerP": 0.057,
    "favorite": "Richard Linklater (Boyhood)",
-   "favoriteP": 0.974,
+   "favoriteP": 0.932,
    "winner": "Alejandro G. Iñárritu (Birdman or (The Unexpected Virtue of Ignorance))"
   },
   {
@@ -3411,9 +3546,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.899,
+   "winnerP": 0.946,
    "favorite": "Eddie Redmayne (The Theory of Everything)",
-   "favoriteP": 0.899,
+   "favoriteP": 0.946,
    "winner": "Eddie Redmayne (The Theory of Everything)"
   },
   {
@@ -3421,9 +3556,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.969,
+   "winnerP": 0.958,
    "favorite": "Julianne Moore (Still Alice)",
-   "favoriteP": 0.969,
+   "favoriteP": 0.958,
    "winner": "Julianne Moore (Still Alice)"
   },
   {
@@ -3441,9 +3576,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.997,
+   "winnerP": 0.998,
    "favorite": "Patricia Arquette (Boyhood)",
-   "favoriteP": 0.997,
+   "favoriteP": 0.998,
    "winner": "Patricia Arquette (Boyhood)"
   },
   {
@@ -3451,19 +3586,19 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.01,
+   "winnerP": 0.008,
    "favorite": "The Grand Budapest Hotel",
-   "favoriteP": 0.914,
+   "favoriteP": 0.94,
    "winner": "Birdman or (The Unexpected Virtue of Ignorance)"
   },
   {
    "year": 2015,
    "cat": "adaptScreenplay",
    "signal": true,
-   "hit": true,
-   "winnerP": 0.477,
-   "favorite": "The Imitation Game",
-   "favoriteP": 0.477,
+   "hit": false,
+   "winnerP": 0.374,
+   "favorite": "The Theory of Everything",
+   "favoriteP": 0.413,
    "winner": "The Imitation Game"
   },
   {
@@ -3471,9 +3606,9 @@
    "cat": "animated",
    "signal": true,
    "hit": false,
-   "winnerP": 0.187,
+   "winnerP": 0.281,
    "favorite": "How to Train Your Dragon 2",
-   "favoriteP": 0.75,
+   "favoriteP": 0.579,
    "winner": "Big Hero 6"
   },
   {
@@ -3481,9 +3616,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.761,
+   "winnerP": 0.751,
    "favorite": "Ida",
-   "favoriteP": 0.761,
+   "favoriteP": 0.751,
    "winner": "Ida"
   },
   {
@@ -3491,9 +3626,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.668,
+   "winnerP": 0.645,
    "favorite": "Citizenfour",
-   "favoriteP": 0.668,
+   "favoriteP": 0.645,
    "winner": "Citizenfour"
   },
   {
@@ -3520,10 +3655,10 @@
    "year": 2015,
    "cat": "animShort",
    "signal": true,
-   "hit": true,
-   "winnerP": 0.245,
-   "favorite": "Feast",
-   "favoriteP": 0.245,
+   "hit": false,
+   "winnerP": 0.217,
+   "favorite": "The Bigger Picture",
+   "favoriteP": 0.262,
    "winner": "Feast"
   },
   {
@@ -3531,9 +3666,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.462,
+   "winnerP": 0.591,
    "favorite": "The Grand Budapest Hotel",
-   "favoriteP": 0.462,
+   "favoriteP": 0.591,
    "winner": "The Grand Budapest Hotel"
   },
   {
@@ -3541,9 +3676,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.511,
+   "winnerP": 0.817,
    "favorite": "Selma",
-   "favoriteP": 0.511,
+   "favoriteP": 0.817,
    "winner": "Selma"
   },
   {
@@ -3551,9 +3686,9 @@
    "cat": "sound",
    "signal": true,
    "hit": true,
-   "winnerP": 0.325,
+   "winnerP": 0.473,
    "favorite": "Whiplash",
-   "favoriteP": 0.325,
+   "favoriteP": 0.473,
    "winner": "American Sniper / Whiplash"
   },
   {
@@ -3561,9 +3696,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.852,
+   "winnerP": 0.917,
    "favorite": "The Grand Budapest Hotel",
-   "favoriteP": 0.852,
+   "favoriteP": 0.917,
    "winner": "The Grand Budapest Hotel"
   },
   {
@@ -3571,9 +3706,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": false,
-   "winnerP": 0.077,
-   "favorite": "Mr. Turner",
-   "favoriteP": 0.502,
+   "winnerP": 0.127,
+   "favorite": "The Grand Budapest Hotel",
+   "favoriteP": 0.337,
    "winner": "Birdman or (The Unexpected Virtue of Ignorance)"
   },
   {
@@ -3581,9 +3716,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.742,
+   "winnerP": 0.802,
    "favorite": "The Grand Budapest Hotel",
-   "favoriteP": 0.742,
+   "favoriteP": 0.802,
    "winner": "The Grand Budapest Hotel"
   },
   {
@@ -3591,9 +3726,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.692,
+   "winnerP": 0.917,
    "favorite": "The Grand Budapest Hotel",
-   "favoriteP": 0.692,
+   "favoriteP": 0.917,
    "winner": "The Grand Budapest Hotel"
   },
   {
@@ -3601,9 +3736,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.515,
+   "winnerP": 0.602,
    "favorite": "Whiplash",
-   "favoriteP": 0.515,
+   "favoriteP": 0.602,
    "winner": "Whiplash"
   },
   {
@@ -3611,9 +3746,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.629,
+   "winnerP": 0.646,
    "favorite": "Interstellar",
-   "favoriteP": 0.629,
+   "favoriteP": 0.646,
    "winner": "Interstellar"
   },
   {
@@ -3621,9 +3756,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.477,
+   "winnerP": 0.549,
    "favorite": "Spotlight",
-   "favoriteP": 0.477,
+   "favoriteP": 0.549,
    "winner": "Spotlight"
   },
   {
@@ -3631,9 +3766,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.778,
+   "winnerP": 0.762,
    "favorite": "Alejandro G. Iñárritu (The Revenant)",
-   "favoriteP": 0.778,
+   "favoriteP": 0.762,
    "winner": "Alejandro G. Iñárritu (The Revenant)"
   },
   {
@@ -3641,9 +3776,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.97,
+   "winnerP": 0.986,
    "favorite": "Leonardo DiCaprio (The Revenant)",
-   "favoriteP": 0.97,
+   "favoriteP": 0.986,
    "winner": "Leonardo DiCaprio (The Revenant)"
   },
   {
@@ -3651,19 +3786,19 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.958,
+   "winnerP": 0.977,
    "favorite": "Brie Larson (Room)",
-   "favoriteP": 0.958,
+   "favoriteP": 0.977,
    "winner": "Brie Larson (Room)"
   },
   {
    "year": 2016,
    "cat": "supActor",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.388,
-   "favorite": "Sylvester Stallone (Creed)",
-   "favoriteP": 0.453,
+   "hit": true,
+   "winnerP": 0.568,
+   "favorite": "Mark Rylance (Bridge of Spies)",
+   "favoriteP": 0.568,
    "winner": "Mark Rylance (Bridge of Spies)"
   },
   {
@@ -3671,9 +3806,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.617,
+   "winnerP": 0.728,
    "favorite": "Alicia Vikander (The Danish Girl)",
-   "favoriteP": 0.617,
+   "favoriteP": 0.728,
    "winner": "Alicia Vikander (The Danish Girl)"
   },
   {
@@ -3681,9 +3816,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.898,
+   "winnerP": 0.964,
    "favorite": "Spotlight",
-   "favoriteP": 0.898,
+   "favoriteP": 0.964,
    "winner": "Spotlight"
   },
   {
@@ -3691,9 +3826,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.918,
+   "winnerP": 0.949,
    "favorite": "The Big Short",
-   "favoriteP": 0.918,
+   "favoriteP": 0.949,
    "winner": "The Big Short"
   },
   {
@@ -3701,9 +3836,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 1,
+   "winnerP": 0.999,
    "favorite": "Inside Out",
-   "favoriteP": 1,
+   "favoriteP": 0.999,
    "winner": "Inside Out"
   },
   {
@@ -3711,9 +3846,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.665,
+   "winnerP": 0.669,
    "favorite": "Son of Saul",
-   "favoriteP": 0.665,
+   "favoriteP": 0.669,
    "winner": "Son of Saul"
   },
   {
@@ -3721,9 +3856,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.943,
+   "winnerP": 0.973,
    "favorite": "Amy",
-   "favoriteP": 0.943,
+   "favoriteP": 0.973,
    "winner": "Amy"
   },
   {
@@ -3751,9 +3886,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.182,
+   "winnerP": 0.183,
    "favorite": "World of Tomorrow",
-   "favoriteP": 0.311,
+   "favoriteP": 0.262,
    "winner": "Bear Story"
   },
   {
@@ -3761,9 +3896,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.943,
+   "winnerP": 0.964,
    "favorite": "The Hateful Eight",
-   "favoriteP": 0.943,
+   "favoriteP": 0.964,
    "winner": "The Hateful Eight"
   },
   {
@@ -3771,9 +3906,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.563,
+   "winnerP": 0.43,
    "favorite": "Spectre",
-   "favoriteP": 0.563,
+   "favoriteP": 0.43,
    "winner": "Spectre"
   },
   {
@@ -3781,9 +3916,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.028,
+   "winnerP": 0.032,
    "favorite": null,
-   "favoriteP": 0.387,
+   "favoriteP": 0.399,
    "winner": "Mad Max: Fury Road / Mad Max: Fury Road"
   },
   {
@@ -3791,9 +3926,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.78,
+   "winnerP": 0.843,
    "favorite": "Mad Max: Fury Road",
-   "favoriteP": 0.78,
+   "favoriteP": 0.843,
    "winner": "Mad Max: Fury Road"
   },
   {
@@ -3801,9 +3936,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.569,
+   "winnerP": 0.785,
    "favorite": "The Revenant",
-   "favoriteP": 0.569,
+   "favoriteP": 0.785,
    "winner": "The Revenant"
   },
   {
@@ -3811,9 +3946,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.73,
+   "winnerP": 0.912,
    "favorite": "Mad Max: Fury Road",
-   "favoriteP": 0.73,
+   "favoriteP": 0.912,
    "winner": "Mad Max: Fury Road"
   },
   {
@@ -3821,9 +3956,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.674,
+   "winnerP": 0.908,
    "favorite": "Mad Max: Fury Road",
-   "favoriteP": 0.674,
+   "favoriteP": 0.908,
    "winner": "Mad Max: Fury Road"
   },
   {
@@ -3831,9 +3966,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.395,
+   "winnerP": 0.636,
    "favorite": "Mad Max: Fury Road",
-   "favoriteP": 0.395,
+   "favoriteP": 0.636,
    "winner": "Mad Max: Fury Road"
   },
   {
@@ -3841,9 +3976,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": false,
-   "winnerP": 0.052,
+   "winnerP": 0.043,
    "favorite": "Star Wars: The Force Awakens",
-   "favoriteP": 0.805,
+   "favoriteP": 0.584,
    "winner": "Ex Machina"
   },
   {
@@ -3851,9 +3986,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.105,
+   "winnerP": 0.037,
    "favorite": "La La Land",
-   "favoriteP": 0.793,
+   "favoriteP": 0.915,
    "winner": "Moonlight"
   },
   {
@@ -3861,9 +3996,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.868,
+   "winnerP": 0.967,
    "favorite": "Damien Chazelle (La La Land)",
-   "favoriteP": 0.868,
+   "favoriteP": 0.967,
    "winner": "Damien Chazelle (La La Land)"
   },
   {
@@ -3871,9 +4006,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.802,
+   "winnerP": 0.782,
    "favorite": "Casey Affleck (Manchester by the Sea)",
-   "favoriteP": 0.802,
+   "favoriteP": 0.782,
    "winner": "Casey Affleck (Manchester by the Sea)"
   },
   {
@@ -3881,9 +4016,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.885,
+   "winnerP": 0.96,
    "favorite": "Emma Stone (La La Land)",
-   "favoriteP": 0.885,
+   "favoriteP": 0.96,
    "winner": "Emma Stone (La La Land)"
   },
   {
@@ -3891,9 +4026,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.8,
+   "winnerP": 0.827,
    "favorite": "Mahershala Ali (Moonlight)",
-   "favoriteP": 0.8,
+   "favoriteP": 0.827,
    "winner": "Mahershala Ali (Moonlight)"
   },
   {
@@ -3901,9 +4036,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.978,
+   "winnerP": 0.989,
    "favorite": "Viola Davis (Fences)",
-   "favoriteP": 0.978,
+   "favoriteP": 0.989,
    "winner": "Viola Davis (Fences)"
   },
   {
@@ -3911,9 +4046,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.534,
+   "winnerP": 0.638,
    "favorite": "Manchester by the Sea",
-   "favoriteP": 0.534,
+   "favoriteP": 0.638,
    "winner": "Manchester by the Sea"
   },
   {
@@ -3921,9 +4056,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.334,
+   "winnerP": 0.148,
    "favorite": "Lion",
-   "favoriteP": 0.389,
+   "favoriteP": 0.423,
    "winner": "Moonlight"
   },
   {
@@ -3931,9 +4066,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.927,
+   "winnerP": 0.881,
    "favorite": "Zootopia",
-   "favoriteP": 0.927,
+   "favoriteP": 0.881,
    "winner": "Zootopia"
   },
   {
@@ -3941,9 +4076,9 @@
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.301,
+   "winnerP": 0.276,
    "favorite": "Toni Erdmann",
-   "favoriteP": 0.468,
+   "favoriteP": 0.42,
    "winner": "The Salesman"
   },
   {
@@ -3951,9 +4086,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.571,
+   "winnerP": 0.505,
    "favorite": "O.J.: Made in America",
-   "favoriteP": 0.571,
+   "favoriteP": 0.505,
    "winner": "O.J.: Made in America"
   },
   {
@@ -3981,9 +4116,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": true,
-   "winnerP": 0.238,
+   "winnerP": 0.224,
    "favorite": "Piper",
-   "favoriteP": 0.238,
+   "favoriteP": 0.224,
    "winner": "Piper"
   },
   {
@@ -3991,9 +4126,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.93,
+   "winnerP": 0.972,
    "favorite": "La La Land",
-   "favoriteP": 0.93,
+   "favoriteP": 0.972,
    "winner": "La La Land"
   },
   {
@@ -4001,9 +4136,9 @@
    "cat": "song",
    "signal": false,
    "hit": false,
-   "winnerP": 0.385,
+   "winnerP": 0.459,
    "favorite": null,
-   "favoriteP": 0.385,
+   "favoriteP": 0.459,
    "winner": "La La Land"
   },
   {
@@ -4011,9 +4146,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.208,
+   "winnerP": 0.283,
    "favorite": null,
-   "favoriteP": 0.208,
+   "favoriteP": 0.283,
    "winner": "Arrival / Hacksaw Ridge"
   },
   {
@@ -4021,9 +4156,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.535,
+   "winnerP": 0.688,
    "favorite": "La La Land",
-   "favoriteP": 0.535,
+   "favoriteP": 0.688,
    "winner": "La La Land"
   },
   {
@@ -4031,19 +4166,19 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.631,
+   "winnerP": 0.759,
    "favorite": "La La Land",
-   "favoriteP": 0.631,
+   "favoriteP": 0.759,
    "winner": "La La Land"
   },
   {
    "year": 2017,
    "cat": "makeup",
-   "signal": false,
+   "signal": true,
    "hit": false,
-   "winnerP": 0.339,
-   "favorite": null,
-   "favoriteP": 0.339,
+   "winnerP": 0.312,
+   "favorite": "Star Trek Beyond",
+   "favoriteP": 0.376,
    "winner": "Suicide Squad"
   },
   {
@@ -4051,9 +4186,9 @@
    "cat": "costume",
    "signal": true,
    "hit": false,
-   "winnerP": 0.061,
+   "winnerP": 0.026,
    "favorite": "Jackie",
-   "favoriteP": 0.713,
+   "favoriteP": 0.834,
    "winner": "Fantastic Beasts and Where to Find Them"
   },
   {
@@ -4061,9 +4196,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.455,
+   "winnerP": 0.444,
    "favorite": "Hacksaw Ridge",
-   "favoriteP": 0.455,
+   "favoriteP": 0.444,
    "winner": "Hacksaw Ridge"
   },
   {
@@ -4071,19 +4206,19 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.663,
+   "winnerP": 0.84,
    "favorite": "The Jungle Book",
-   "favoriteP": 0.663,
+   "favoriteP": 0.84,
    "winner": "The Jungle Book"
   },
   {
    "year": 2018,
    "cat": "picture",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.258,
-   "favorite": "Three Billboards Outside Ebbing, Missouri",
-   "favoriteP": 0.378,
+   "hit": true,
+   "winnerP": 0.415,
+   "favorite": "The Shape of Water",
+   "favoriteP": 0.415,
    "winner": "The Shape of Water"
   },
   {
@@ -4091,9 +4226,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.99,
+   "winnerP": 0.993,
    "favorite": "Guillermo del Toro (The Shape of Water)",
-   "favoriteP": 0.99,
+   "favoriteP": 0.993,
    "winner": "Guillermo del Toro (The Shape of Water)"
   },
   {
@@ -4101,9 +4236,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.967,
+   "winnerP": 0.98,
    "favorite": "Gary Oldman (Darkest Hour)",
-   "favoriteP": 0.967,
+   "favoriteP": 0.98,
    "winner": "Gary Oldman (Darkest Hour)"
   },
   {
@@ -4111,9 +4246,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.923,
+   "winnerP": 0.948,
    "favorite": "Frances McDormand (Three Billboards Outside Ebbing, Missouri)",
-   "favoriteP": 0.923,
+   "favoriteP": 0.948,
    "winner": "Frances McDormand (Three Billboards Outside Ebbing, Missouri)"
   },
   {
@@ -4121,9 +4256,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.973,
+   "winnerP": 0.992,
    "favorite": "Sam Rockwell (Three Billboards Outside Ebbing, Missouri)",
-   "favoriteP": 0.973,
+   "favoriteP": 0.992,
    "winner": "Sam Rockwell (Three Billboards Outside Ebbing, Missouri)"
   },
   {
@@ -4131,19 +4266,19 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.988,
+   "winnerP": 0.982,
    "favorite": "Allison Janney (I, Tonya)",
-   "favoriteP": 0.988,
+   "favoriteP": 0.982,
    "winner": "Allison Janney (I, Tonya)"
   },
   {
    "year": 2018,
    "cat": "origScreenplay",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.238,
-   "favorite": "Three Billboards Outside Ebbing, Missouri",
-   "favoriteP": 0.493,
+   "hit": true,
+   "winnerP": 0.429,
+   "favorite": "Get Out",
+   "favoriteP": 0.429,
    "winner": "Get Out"
   },
   {
@@ -4151,9 +4286,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.925,
+   "winnerP": 0.976,
    "favorite": "Call Me by Your Name",
-   "favoriteP": 0.925,
+   "favoriteP": 0.976,
    "winner": "Call Me by Your Name"
   },
   {
@@ -4161,19 +4296,19 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 1,
+   "winnerP": 0.999,
    "favorite": "Coco",
-   "favoriteP": 1,
+   "favoriteP": 0.999,
    "winner": "Coco"
   },
   {
    "year": 2018,
    "cat": "international",
-   "signal": true,
+   "signal": false,
    "hit": false,
-   "winnerP": 0.259,
-   "favorite": "Loveless",
-   "favoriteP": 0.284,
+   "winnerP": 0.257,
+   "favorite": null,
+   "favoriteP": 0.257,
    "winner": "A Fantastic Woman"
   },
   {
@@ -4181,9 +4316,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.245,
+   "winnerP": 0.299,
    "favorite": "Faces Places",
-   "favoriteP": 0.456,
+   "favoriteP": 0.333,
    "winner": "Icarus"
   },
   {
@@ -4211,9 +4346,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": true,
-   "winnerP": 0.242,
+   "winnerP": 0.228,
    "favorite": "Dear Basketball",
-   "favoriteP": 0.242,
+   "favoriteP": 0.228,
    "winner": "Dear Basketball"
   },
   {
@@ -4221,9 +4356,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.935,
+   "winnerP": 0.969,
    "favorite": "The Shape of Water",
-   "favoriteP": 0.935,
+   "favoriteP": 0.969,
    "winner": "The Shape of Water"
   },
   {
@@ -4231,9 +4366,9 @@
    "cat": "song",
    "signal": true,
    "hit": false,
-   "winnerP": 0.053,
+   "winnerP": 0.215,
    "favorite": "The Greatest Showman",
-   "favoriteP": 0.672,
+   "favoriteP": 0.357,
    "winner": "Coco"
   },
   {
@@ -4241,9 +4376,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.305,
+   "winnerP": 0.361,
    "favorite": null,
-   "favoriteP": 0.305,
+   "favoriteP": 0.361,
    "winner": "Dunkirk / Dunkirk"
   },
   {
@@ -4251,9 +4386,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.744,
+   "winnerP": 0.863,
    "favorite": "The Shape of Water",
-   "favoriteP": 0.744,
+   "favoriteP": 0.863,
    "winner": "The Shape of Water"
   },
   {
@@ -4261,9 +4396,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.86,
+   "winnerP": 0.746,
    "favorite": "Blade Runner 2049",
-   "favoriteP": 0.86,
+   "favoriteP": 0.746,
    "winner": "Blade Runner 2049"
   },
   {
@@ -4271,9 +4406,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.74,
+   "winnerP": 0.945,
    "favorite": "Darkest Hour",
-   "favoriteP": 0.74,
+   "favoriteP": 0.945,
    "winner": "Darkest Hour"
   },
   {
@@ -4281,9 +4416,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.534,
+   "winnerP": 0.843,
    "favorite": "Phantom Thread",
-   "favoriteP": 0.534,
+   "favoriteP": 0.843,
    "winner": "Phantom Thread"
   },
   {
@@ -4291,9 +4426,9 @@
    "cat": "editing",
    "signal": true,
    "hit": false,
-   "winnerP": 0.135,
+   "winnerP": 0.264,
    "favorite": "Baby Driver",
-   "favoriteP": 0.399,
+   "favoriteP": 0.431,
    "winner": "Dunkirk"
   },
   {
@@ -4301,9 +4436,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.552,
+   "winnerP": 0.583,
    "favorite": "Blade Runner 2049",
-   "favoriteP": 0.552,
+   "favoriteP": 0.583,
    "winner": "Blade Runner 2049"
   },
   {
@@ -4311,9 +4446,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.155,
+   "winnerP": 0.297,
    "favorite": "Roma",
-   "favoriteP": 0.542,
+   "favoriteP": 0.399,
    "winner": "Green Book"
   },
   {
@@ -4321,9 +4456,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.998,
+   "winnerP": 0.994,
    "favorite": "Alfonso Cuarón (Roma)",
-   "favoriteP": 0.998,
+   "favoriteP": 0.994,
    "winner": "Alfonso Cuarón (Roma)"
   },
   {
@@ -4331,9 +4466,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.887,
+   "winnerP": 0.934,
    "favorite": "Rami Malek (Bohemian Rhapsody)",
-   "favoriteP": 0.887,
+   "favoriteP": 0.934,
    "winner": "Rami Malek (Bohemian Rhapsody)"
   },
   {
@@ -4341,9 +4476,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.609,
+   "winnerP": 0.613,
    "favorite": "Olivia Colman (The Favourite)",
-   "favoriteP": 0.609,
+   "favoriteP": 0.613,
    "winner": "Olivia Colman (The Favourite)"
   },
   {
@@ -4361,9 +4496,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.952,
+   "winnerP": 0.669,
    "favorite": "Regina King (If Beale Street Could Talk)",
-   "favoriteP": 0.952,
+   "favoriteP": 0.669,
    "winner": "Regina King (If Beale Street Could Talk)"
   },
   {
@@ -4371,9 +4506,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.077,
+   "winnerP": 0.092,
    "favorite": "The Favourite",
-   "favoriteP": 0.57,
+   "favoriteP": 0.653,
    "winner": "Green Book"
   },
   {
@@ -4381,9 +4516,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.304,
+   "winnerP": 0.498,
    "favorite": "BlacKkKlansman",
-   "favoriteP": 0.304,
+   "favoriteP": 0.498,
    "winner": "BlacKkKlansman"
   },
   {
@@ -4391,9 +4526,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 1,
+   "winnerP": 0.998,
    "favorite": "Spider-Man: Into the Spider-Verse",
-   "favoriteP": 1,
+   "favoriteP": 0.998,
    "winner": "Spider-Man: Into the Spider-Verse"
   },
   {
@@ -4401,19 +4536,19 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.827,
+   "winnerP": 0.895,
    "favorite": "Roma",
-   "favoriteP": 0.827,
+   "favoriteP": 0.895,
    "winner": "Roma"
   },
   {
    "year": 2019,
    "cat": "documentary",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.485,
-   "favorite": "RBG",
-   "favoriteP": 0.495,
+   "hit": true,
+   "winnerP": 0.578,
+   "favorite": "Free Solo",
+   "favoriteP": 0.578,
    "winner": "Free Solo"
   },
   {
@@ -4441,9 +4576,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.176,
+   "winnerP": 0.185,
    "favorite": "Weekends",
-   "favoriteP": 0.297,
+   "favoriteP": 0.262,
    "winner": "Bao"
   },
   {
@@ -4451,9 +4586,9 @@
    "cat": "score",
    "signal": true,
    "hit": false,
-   "winnerP": 0.125,
-   "favorite": "If Beale Street Could Talk",
-   "favoriteP": 0.282,
+   "winnerP": 0.236,
+   "favorite": "BlacKkKlansman",
+   "favoriteP": 0.305,
    "winner": "Black Panther"
   },
   {
@@ -4461,9 +4596,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.829,
+   "winnerP": 0.756,
    "favorite": "A Star Is Born",
-   "favoriteP": 0.829,
+   "favoriteP": 0.756,
    "winner": "A Star Is Born"
   },
   {
@@ -4471,9 +4606,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.336,
+   "winnerP": 0.369,
    "favorite": null,
-   "favoriteP": 0.336,
+   "favoriteP": 0.369,
    "winner": "Bohemian Rhapsody / Bohemian Rhapsody"
   },
   {
@@ -4481,9 +4616,9 @@
    "cat": "production",
    "signal": true,
    "hit": false,
-   "winnerP": 0.341,
+   "winnerP": 0.236,
    "favorite": "The Favourite",
-   "favoriteP": 0.578,
+   "favoriteP": 0.662,
    "winner": "Black Panther"
   },
   {
@@ -4491,9 +4626,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.446,
+   "winnerP": 0.728,
    "favorite": "Roma",
-   "favoriteP": 0.446,
+   "favoriteP": 0.728,
    "winner": "Roma"
   },
   {
@@ -4501,9 +4636,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.668,
+   "winnerP": 0.712,
    "favorite": "Vice",
-   "favoriteP": 0.668,
+   "favoriteP": 0.712,
    "winner": "Vice"
   },
   {
@@ -4511,9 +4646,9 @@
    "cat": "costume",
    "signal": true,
    "hit": false,
-   "winnerP": 0.383,
+   "winnerP": 0.26,
    "favorite": "The Favourite",
-   "favoriteP": 0.46,
+   "favoriteP": 0.664,
    "winner": "Black Panther"
   },
   {
@@ -4521,9 +4656,9 @@
    "cat": "editing",
    "signal": true,
    "hit": false,
-   "winnerP": 0.147,
+   "winnerP": 0.093,
    "favorite": "Vice",
-   "favoriteP": 0.533,
+   "favoriteP": 0.646,
    "winner": "Bohemian Rhapsody"
   },
   {
@@ -4531,9 +4666,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": false,
-   "winnerP": 0.183,
+   "winnerP": 0.202,
    "favorite": "Avengers: Infinity War",
-   "favoriteP": 0.305,
+   "favoriteP": 0.281,
    "winner": "First Man"
   },
   {
@@ -4541,9 +4676,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.187,
-   "favorite": "The Irishman",
-   "favoriteP": 0.359,
+   "winnerP": 0.135,
+   "favorite": "1917",
+   "favoriteP": 0.54,
    "winner": "Parasite"
   },
   {
@@ -4551,9 +4686,9 @@
    "cat": "director",
    "signal": true,
    "hit": false,
-   "winnerP": 0.006,
+   "winnerP": 0.005,
    "favorite": "Sam Mendes (1917)",
-   "favoriteP": 0.993,
+   "favoriteP": 0.992,
    "winner": "Bong Joon Ho (Parasite)"
   },
   {
@@ -4561,9 +4696,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.974,
+   "winnerP": 0.987,
    "favorite": "Joaquin Phoenix (Joker)",
-   "favoriteP": 0.974,
+   "favoriteP": 0.987,
    "winner": "Joaquin Phoenix (Joker)"
   },
   {
@@ -4571,9 +4706,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.969,
+   "winnerP": 0.942,
    "favorite": "Renée Zellweger (Judy)",
-   "favoriteP": 0.969,
+   "favoriteP": 0.942,
    "winner": "Renée Zellweger (Judy)"
   },
   {
@@ -4581,9 +4716,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.991,
+   "winnerP": 0.988,
    "favorite": "Brad Pitt (Once Upon a Time in Hollywood)",
-   "favoriteP": 0.991,
+   "favoriteP": 0.988,
    "winner": "Brad Pitt (Once Upon a Time in Hollywood)"
   },
   {
@@ -4591,9 +4726,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.993,
+   "winnerP": 0.994,
    "favorite": "Laura Dern (Marriage Story)",
-   "favoriteP": 0.993,
+   "favoriteP": 0.994,
    "winner": "Laura Dern (Marriage Story)"
   },
   {
@@ -4601,19 +4736,19 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.506,
+   "winnerP": 0.681,
    "favorite": "Parasite",
-   "favoriteP": 0.506,
+   "favoriteP": 0.681,
    "winner": "Parasite"
   },
   {
    "year": 2020,
    "cat": "adaptScreenplay",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.409,
-   "favorite": "Little Women",
-   "favoriteP": 0.469,
+   "hit": true,
+   "winnerP": 0.713,
+   "favorite": "Jojo Rabbit",
+   "favoriteP": 0.713,
    "winner": "Jojo Rabbit"
   },
   {
@@ -4621,9 +4756,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.933,
+   "winnerP": 0.906,
    "favorite": "Toy Story 4",
-   "favoriteP": 0.933,
+   "favoriteP": 0.906,
    "winner": "Toy Story 4"
   },
   {
@@ -4631,9 +4766,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.91,
+   "winnerP": 0.937,
    "favorite": "Parasite",
-   "favoriteP": 0.91,
+   "favoriteP": 0.937,
    "winner": "Parasite"
   },
   {
@@ -4641,9 +4776,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.686,
+   "winnerP": 0.447,
    "favorite": "American Factory",
-   "favoriteP": 0.686,
+   "favoriteP": 0.447,
    "winner": "American Factory"
   },
   {
@@ -4681,9 +4816,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.98,
+   "winnerP": 0.953,
    "favorite": "Joker",
-   "favoriteP": 0.98,
+   "favoriteP": 0.953,
    "winner": "Joker"
   },
   {
@@ -4691,9 +4826,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.836,
+   "winnerP": 0.652,
    "favorite": "Rocketman",
-   "favoriteP": 0.836,
+   "favoriteP": 0.652,
    "winner": "Rocketman"
   },
   {
@@ -4701,9 +4836,9 @@
    "cat": "sound",
    "signal": false,
    "hit": false,
-   "winnerP": 0.214,
+   "winnerP": 0.274,
    "favorite": null,
-   "favoriteP": 0.214,
+   "favoriteP": 0.274,
    "winner": "Ford v Ferrari / 1917"
   },
   {
@@ -4711,9 +4846,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.647,
+   "winnerP": 0.474,
    "favorite": "Once Upon a Time in Hollywood",
-   "favoriteP": 0.647,
+   "favoriteP": 0.474,
    "winner": "Once Upon a Time in Hollywood"
   },
   {
@@ -4721,9 +4856,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.924,
+   "winnerP": 0.895,
    "favorite": "1917",
-   "favoriteP": 0.924,
+   "favoriteP": 0.895,
    "winner": "1917"
   },
   {
@@ -4731,19 +4866,19 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.865,
+   "winnerP": 0.735,
    "favorite": "Bombshell",
-   "favoriteP": 0.865,
+   "favoriteP": 0.735,
    "winner": "Bombshell"
   },
   {
    "year": 2020,
    "cat": "costume",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.266,
-   "favorite": "Jojo Rabbit",
-   "favoriteP": 0.415,
+   "hit": true,
+   "winnerP": 0.532,
+   "favorite": "Little Women",
+   "favoriteP": 0.532,
    "winner": "Little Women"
   },
   {
@@ -4751,19 +4886,19 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.399,
+   "winnerP": 0.492,
    "favorite": "Ford v Ferrari",
-   "favoriteP": 0.399,
+   "favoriteP": 0.492,
    "winner": "Ford v Ferrari"
   },
   {
    "year": 2020,
    "cat": "vfx",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.363,
-   "favorite": "Avengers: Endgame",
-   "favoriteP": 0.42,
+   "hit": true,
+   "winnerP": 0.728,
+   "favorite": "1917",
+   "favoriteP": 0.728,
    "winner": "1917"
   },
   {
@@ -4771,9 +4906,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.71,
+   "winnerP": 0.867,
    "favorite": "Nomadland",
-   "favoriteP": 0.71,
+   "favoriteP": 0.867,
    "winner": "Nomadland"
   },
   {
@@ -4781,9 +4916,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.999,
+   "winnerP": 0.997,
    "favorite": "Chloé Zhao (Nomadland)",
-   "favoriteP": 0.999,
+   "favoriteP": 0.997,
    "winner": "Chloé Zhao (Nomadland)"
   },
   {
@@ -4791,19 +4926,19 @@
    "cat": "actor",
    "signal": true,
    "hit": false,
-   "winnerP": 0.044,
+   "winnerP": 0.175,
    "favorite": "Chadwick Boseman (Ma Rainey's Black Bottom)",
-   "favoriteP": 0.942,
+   "favoriteP": 0.774,
    "winner": "Anthony Hopkins (The Father)"
   },
   {
    "year": 2021,
    "cat": "actress",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.301,
-   "favorite": "Carey Mulligan (Promising Young Woman)",
-   "favoriteP": 0.369,
+   "hit": true,
+   "winnerP": 0.523,
+   "favorite": "Frances McDormand (Nomadland)",
+   "favoriteP": 0.523,
    "winner": "Frances McDormand (Nomadland)"
   },
   {
@@ -4811,9 +4946,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.994,
+   "winnerP": 0.991,
    "favorite": "Daniel Kaluuya (Judas and the Black Messiah)",
-   "favoriteP": 0.994,
+   "favoriteP": 0.991,
    "winner": "Daniel Kaluuya (Judas and the Black Messiah)"
   },
   {
@@ -4821,9 +4956,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": false,
-   "winnerP": 0.119,
-   "favorite": "Maria Bakalova (Borat Subsequent Moviefilm)",
-   "favoriteP": 0.496,
+   "winnerP": 0.154,
+   "favorite": "Amanda Seyfried (Mank)",
+   "favoriteP": 0.314,
    "winner": "Yuh-jung Youn (Minari)"
   },
   {
@@ -4831,19 +4966,19 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.945,
+   "winnerP": 0.944,
    "favorite": "Promising Young Woman",
-   "favoriteP": 0.945,
+   "favoriteP": 0.944,
    "winner": "Promising Young Woman"
   },
   {
    "year": 2021,
    "cat": "adaptScreenplay",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.23,
-   "favorite": "Nomadland",
-   "favoriteP": 0.477,
+   "hit": true,
+   "winnerP": 0.458,
+   "favorite": "The Father",
+   "favoriteP": 0.458,
    "winner": "The Father"
   },
   {
@@ -4851,9 +4986,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.998,
+   "winnerP": 0.992,
    "favorite": "Soul",
-   "favoriteP": 0.998,
+   "favoriteP": 0.992,
    "winner": "Soul"
   },
   {
@@ -4861,9 +4996,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.614,
+   "winnerP": 0.634,
    "favorite": "Another Round",
-   "favoriteP": 0.614,
+   "favoriteP": 0.634,
    "winner": "Another Round"
   },
   {
@@ -4871,9 +5006,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.947,
+   "winnerP": 0.943,
    "favorite": "My Octopus Teacher",
-   "favoriteP": 0.947,
+   "favoriteP": 0.943,
    "winner": "My Octopus Teacher"
   },
   {
@@ -4911,9 +5046,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.99,
+   "winnerP": 0.95,
    "favorite": "Soul",
-   "favoriteP": 0.99,
+   "favoriteP": 0.95,
    "winner": "Soul"
   },
   {
@@ -4921,9 +5056,9 @@
    "cat": "song",
    "signal": true,
    "hit": false,
-   "winnerP": 0.047,
+   "winnerP": 0.184,
    "favorite": "The Life Ahead",
-   "favoriteP": 0.432,
+   "favoriteP": 0.332,
    "winner": "Judas and the Black Messiah"
   },
   {
@@ -4931,9 +5066,9 @@
    "cat": "sound",
    "signal": true,
    "hit": true,
-   "winnerP": 0.582,
+   "winnerP": 0.755,
    "favorite": "Sound of Metal",
-   "favoriteP": 0.582,
+   "favoriteP": 0.755,
    "winner": "Sound of Metal"
   },
   {
@@ -4941,9 +5076,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.921,
+   "winnerP": 0.908,
    "favorite": "Mank",
-   "favoriteP": 0.921,
+   "favoriteP": 0.908,
    "winner": "Mank"
   },
   {
@@ -4951,7 +5086,7 @@
    "cat": "cinematography",
    "signal": true,
    "hit": false,
-   "winnerP": 0.047,
+   "winnerP": 0.054,
    "favorite": "Nomadland",
    "favoriteP": 0.879,
    "winner": "Mank"
@@ -4961,9 +5096,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.871,
+   "winnerP": 0.768,
    "favorite": "Ma Rainey's Black Bottom",
-   "favoriteP": 0.871,
+   "favoriteP": 0.768,
    "winner": "Ma Rainey's Black Bottom"
   },
   {
@@ -4971,9 +5106,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.856,
+   "winnerP": 0.791,
    "favorite": "Ma Rainey's Black Bottom",
-   "favoriteP": 0.856,
+   "favoriteP": 0.791,
    "winner": "Ma Rainey's Black Bottom"
   },
   {
@@ -4981,9 +5116,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.435,
+   "winnerP": 0.459,
    "favorite": "Sound of Metal",
-   "favoriteP": 0.435,
+   "favoriteP": 0.459,
    "winner": "Sound of Metal"
   },
   {
@@ -4991,9 +5126,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.746,
+   "winnerP": 0.729,
    "favorite": "Tenet",
-   "favoriteP": 0.746,
+   "favoriteP": 0.729,
    "winner": "Tenet"
   },
   {
@@ -5001,9 +5136,9 @@
    "cat": "picture",
    "signal": true,
    "hit": false,
-   "winnerP": 0.227,
+   "winnerP": 0.308,
    "favorite": "The Power of the Dog",
-   "favoriteP": 0.37,
+   "favoriteP": 0.417,
    "winner": "CODA"
   },
   {
@@ -5011,9 +5146,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.999,
+   "winnerP": 0.996,
    "favorite": "Jane Campion (The Power of the Dog)",
-   "favoriteP": 0.999,
+   "favoriteP": 0.996,
    "winner": "Jane Campion (The Power of the Dog)"
   },
   {
@@ -5021,9 +5156,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.963,
+   "winnerP": 0.986,
    "favorite": "Will Smith (King Richard)",
-   "favoriteP": 0.963,
+   "favoriteP": 0.986,
    "winner": "Will Smith (King Richard)"
   },
   {
@@ -5031,9 +5166,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.521,
+   "winnerP": 0.562,
    "favorite": "Jessica Chastain (The Eyes of Tammy Faye)",
-   "favoriteP": 0.521,
+   "favoriteP": 0.562,
    "winner": "Jessica Chastain (The Eyes of Tammy Faye)"
   },
   {
@@ -5041,9 +5176,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.93,
+   "winnerP": 0.956,
    "favorite": "Troy Kotsur (CODA)",
-   "favoriteP": 0.93,
+   "favoriteP": 0.956,
    "winner": "Troy Kotsur (CODA)"
   },
   {
@@ -5051,9 +5186,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.991,
+   "winnerP": 0.989,
    "favorite": "Ariana DeBose (West Side Story)",
-   "favoriteP": 0.991,
+   "favoriteP": 0.989,
    "winner": "Ariana DeBose (West Side Story)"
   },
   {
@@ -5061,9 +5196,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.183,
-   "favorite": "Licorice Pizza",
-   "favoriteP": 0.427,
+   "winnerP": 0.148,
+   "favorite": "Don't Look Up",
+   "favoriteP": 0.417,
    "winner": "Belfast"
   },
   {
@@ -5071,9 +5206,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.569,
+   "winnerP": 0.765,
    "favorite": "CODA",
-   "favoriteP": 0.569,
+   "favoriteP": 0.765,
    "winner": "CODA"
   },
   {
@@ -5081,9 +5216,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.992,
+   "winnerP": 0.978,
    "favorite": "Encanto",
-   "favoriteP": 0.992,
+   "favoriteP": 0.978,
    "winner": "Encanto"
   },
   {
@@ -5091,9 +5226,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.9,
+   "winnerP": 0.929,
    "favorite": "Drive My Car",
-   "favoriteP": 0.9,
+   "favoriteP": 0.929,
    "winner": "Drive My Car"
   },
   {
@@ -5101,9 +5236,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.987,
+   "winnerP": 0.973,
    "favorite": "Summer of Soul (...Or, When the Revolution Could Not Be Televised)",
-   "favoriteP": 0.987,
+   "favoriteP": 0.973,
    "winner": "Summer of Soul (...Or, When the Revolution Could Not Be Televised)"
   },
   {
@@ -5131,9 +5266,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.183,
+   "winnerP": 0.185,
    "favorite": "Bestia",
-   "favoriteP": 0.309,
+   "favoriteP": 0.262,
    "winner": "The Windshield Wiper"
   },
   {
@@ -5141,9 +5276,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.971,
+   "winnerP": 0.957,
    "favorite": "Dune",
-   "favoriteP": 0.971,
+   "favoriteP": 0.957,
    "winner": "Dune"
   },
   {
@@ -5151,9 +5286,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.847,
+   "winnerP": 0.567,
    "favorite": "No Time to Die",
-   "favoriteP": 0.847,
+   "favoriteP": 0.567,
    "winner": "No Time to Die"
   },
   {
@@ -5161,9 +5296,9 @@
    "cat": "sound",
    "signal": true,
    "hit": true,
-   "winnerP": 0.768,
+   "winnerP": 0.778,
    "favorite": "Dune",
-   "favoriteP": 0.768,
+   "favoriteP": 0.778,
    "winner": "Dune"
   },
   {
@@ -5171,9 +5306,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.677,
+   "winnerP": 0.695,
    "favorite": "Dune",
-   "favoriteP": 0.677,
+   "favoriteP": 0.695,
    "winner": "Dune"
   },
   {
@@ -5181,9 +5316,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.751,
+   "winnerP": 0.719,
    "favorite": "Dune",
-   "favoriteP": 0.751,
+   "favoriteP": 0.719,
    "winner": "Dune"
   },
   {
@@ -5191,9 +5326,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.766,
+   "winnerP": 0.702,
    "favorite": "The Eyes of Tammy Faye",
-   "favoriteP": 0.766,
+   "favoriteP": 0.702,
    "winner": "The Eyes of Tammy Faye"
   },
   {
@@ -5201,9 +5336,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.871,
+   "winnerP": 0.719,
    "favorite": "Cruella",
-   "favoriteP": 0.871,
+   "favoriteP": 0.719,
    "winner": "Cruella"
   },
   {
@@ -5211,9 +5346,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.272,
+   "winnerP": 0.365,
    "favorite": "Dune",
-   "favoriteP": 0.272,
+   "favoriteP": 0.365,
    "winner": "Dune"
   },
   {
@@ -5221,9 +5356,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.882,
+   "winnerP": 0.917,
    "favorite": "Dune",
-   "favoriteP": 0.882,
+   "favoriteP": 0.917,
    "winner": "Dune"
   },
   {
@@ -5231,9 +5366,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.952,
+   "winnerP": 0.948,
    "favorite": "Everything Everywhere All at Once",
-   "favoriteP": 0.952,
+   "favoriteP": 0.948,
    "winner": "Everything Everywhere All at Once"
   },
   {
@@ -5241,9 +5376,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.946,
+   "winnerP": 0.918,
    "favorite": "Daniel Kwan (Everything Everywhere All at Once)",
-   "favoriteP": 0.946,
+   "favoriteP": 0.918,
    "winner": "Daniel Kwan (Everything Everywhere All at Once)"
   },
   {
@@ -5251,9 +5386,9 @@
    "cat": "actor",
    "signal": true,
    "hit": false,
-   "winnerP": 0.251,
+   "winnerP": 0.185,
    "favorite": "Austin Butler (Elvis)",
-   "favoriteP": 0.6,
+   "favoriteP": 0.706,
    "winner": "Brendan Fraser (The Whale)"
   },
   {
@@ -5261,9 +5396,9 @@
    "cat": "actress",
    "signal": true,
    "hit": false,
-   "winnerP": 0.094,
+   "winnerP": 0.119,
    "favorite": "Cate Blanchett (Tár)",
-   "favoriteP": 0.869,
+   "favoriteP": 0.855,
    "winner": "Michelle Yeoh (Everything Everywhere All at Once)"
   },
   {
@@ -5271,29 +5406,29 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.964,
+   "winnerP": 0.884,
    "favorite": "Ke Huy Quan (Everything Everywhere All at Once)",
-   "favoriteP": 0.964,
+   "favoriteP": 0.884,
    "winner": "Ke Huy Quan (Everything Everywhere All at Once)"
   },
   {
    "year": 2023,
    "cat": "supActress",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.265,
-   "favorite": "Angela Bassett (Black Panther: Wakanda Forever)",
-   "favoriteP": 0.552,
+   "hit": true,
+   "winnerP": 0.579,
+   "favorite": "Jamie Lee Curtis (Everything Everywhere All at Once)",
+   "favoriteP": 0.579,
    "winner": "Jamie Lee Curtis (Everything Everywhere All at Once)"
   },
   {
    "year": 2023,
    "cat": "origScreenplay",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.405,
-   "favorite": "The Banshees of Inisherin",
-   "favoriteP": 0.485,
+   "hit": true,
+   "winnerP": 0.469,
+   "favorite": "Everything Everywhere All at Once",
+   "favoriteP": 0.469,
    "winner": "Everything Everywhere All at Once"
   },
   {
@@ -5301,9 +5436,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.672,
+   "winnerP": 0.552,
    "favorite": "Women Talking",
-   "favoriteP": 0.672,
+   "favoriteP": 0.552,
    "winner": "Women Talking"
   },
   {
@@ -5311,9 +5446,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.974,
+   "winnerP": 0.97,
    "favorite": "Guillermo del Toro's Pinocchio",
-   "favoriteP": 0.974,
+   "favoriteP": 0.97,
    "winner": "Guillermo del Toro's Pinocchio"
   },
   {
@@ -5321,9 +5456,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.422,
+   "winnerP": 0.696,
    "favorite": "All Quiet on the Western Front",
-   "favoriteP": 0.422,
+   "favoriteP": 0.696,
    "winner": "All Quiet on the Western Front"
   },
   {
@@ -5331,9 +5466,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.678,
+   "winnerP": 0.775,
    "favorite": "Navalny",
-   "favoriteP": 0.678,
+   "favoriteP": 0.775,
    "winner": "Navalny"
   },
   {
@@ -5361,19 +5496,19 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.117,
+   "winnerP": 0.147,
    "favorite": "Ice Merchants",
-   "favoriteP": 0.32,
+   "favoriteP": 0.273,
    "winner": "The Boy, the Mole, the Fox and the Horse"
   },
   {
    "year": 2023,
    "cat": "score",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.372,
-   "favorite": "Babylon",
-   "favoriteP": 0.405,
+   "hit": true,
+   "winnerP": 0.581,
+   "favorite": "All Quiet on the Western Front",
+   "favoriteP": 0.581,
    "winner": "All Quiet on the Western Front"
   },
   {
@@ -5381,9 +5516,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.843,
+   "winnerP": 0.562,
    "favorite": "RRR",
-   "favoriteP": 0.843,
+   "favoriteP": 0.562,
    "winner": "RRR"
   },
   {
@@ -5391,9 +5526,9 @@
    "cat": "sound",
    "signal": true,
    "hit": false,
-   "winnerP": 0.304,
+   "winnerP": 0.21,
    "favorite": "All Quiet on the Western Front",
-   "favoriteP": 0.411,
+   "favoriteP": 0.547,
    "winner": "Top Gun: Maverick"
   },
   {
@@ -5401,19 +5536,19 @@
    "cat": "production",
    "signal": true,
    "hit": false,
-   "winnerP": 0.033,
+   "winnerP": 0.056,
    "favorite": "Babylon",
-   "favoriteP": 0.891,
+   "favoriteP": 0.692,
    "winner": "All Quiet on the Western Front"
   },
   {
    "year": 2023,
    "cat": "cinematography",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.392,
-   "favorite": "Elvis",
-   "favoriteP": 0.394,
+   "hit": true,
+   "winnerP": 0.526,
+   "favorite": "All Quiet on the Western Front",
+   "favoriteP": 0.526,
    "winner": "All Quiet on the Western Front"
   },
   {
@@ -5421,9 +5556,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": false,
-   "winnerP": 0.002,
+   "winnerP": 0.005,
    "favorite": "Elvis",
-   "favoriteP": 0.973,
+   "favoriteP": 0.957,
    "winner": "The Whale"
   },
   {
@@ -5431,9 +5566,9 @@
    "cat": "costume",
    "signal": true,
    "hit": false,
-   "winnerP": 0.24,
+   "winnerP": 0.087,
    "favorite": "Elvis",
-   "favoriteP": 0.54,
+   "favoriteP": 0.753,
    "winner": "Black Panther: Wakanda Forever"
   },
   {
@@ -5441,9 +5576,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.595,
+   "winnerP": 0.6,
    "favorite": "Everything Everywhere All at Once",
-   "favoriteP": 0.595,
+   "favoriteP": 0.6,
    "winner": "Everything Everywhere All at Once"
   },
   {
@@ -5451,9 +5586,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.869,
+   "winnerP": 0.859,
    "favorite": "Avatar: The Way of Water",
-   "favoriteP": 0.869,
+   "favoriteP": 0.859,
    "winner": "Avatar: The Way of Water"
   },
   {
@@ -5461,9 +5596,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.921,
+   "winnerP": 0.938,
    "favorite": "Oppenheimer",
-   "favoriteP": 0.921,
+   "favoriteP": 0.938,
    "winner": "Oppenheimer"
   },
   {
@@ -5471,9 +5606,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.998,
+   "winnerP": 0.994,
    "favorite": "Christopher Nolan (Oppenheimer)",
-   "favoriteP": 0.998,
+   "favoriteP": 0.994,
    "winner": "Christopher Nolan (Oppenheimer)"
   },
   {
@@ -5481,9 +5616,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.884,
+   "winnerP": 0.935,
    "favorite": "Cillian Murphy (Oppenheimer)",
-   "favoriteP": 0.884,
+   "favoriteP": 0.935,
    "winner": "Cillian Murphy (Oppenheimer)"
   },
   {
@@ -5491,9 +5626,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.638,
+   "winnerP": 0.619,
    "favorite": "Emma Stone (Poor Things)",
-   "favoriteP": 0.638,
+   "favoriteP": 0.619,
    "winner": "Emma Stone (Poor Things)"
   },
   {
@@ -5501,9 +5636,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.995,
+   "winnerP": 0.99,
    "favorite": "Robert Downey Jr. (Oppenheimer)",
-   "favoriteP": 0.995,
+   "favoriteP": 0.99,
    "winner": "Robert Downey Jr. (Oppenheimer)"
   },
   {
@@ -5511,9 +5646,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.997,
+   "winnerP": 0.995,
    "favorite": "Da'Vine Joy Randolph (The Holdovers)",
-   "favoriteP": 0.997,
+   "favoriteP": 0.995,
    "winner": "Da'Vine Joy Randolph (The Holdovers)"
   },
   {
@@ -5521,9 +5656,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": false,
-   "winnerP": 0.364,
+   "winnerP": 0.236,
    "favorite": "The Holdovers",
-   "favoriteP": 0.395,
+   "favoriteP": 0.566,
    "winner": "Anatomy of a Fall"
   },
   {
@@ -5531,9 +5666,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.937,
+   "winnerP": 0.921,
    "favorite": "American Fiction",
-   "favoriteP": 0.937,
+   "favoriteP": 0.921,
    "winner": "American Fiction"
   },
   {
@@ -5541,9 +5676,9 @@
    "cat": "animated",
    "signal": true,
    "hit": false,
-   "winnerP": 0.008,
+   "winnerP": 0.033,
    "favorite": "Spider-Man: Across the Spider-Verse",
-   "favoriteP": 0.992,
+   "favoriteP": 0.965,
    "winner": "The Boy and the Heron"
   },
   {
@@ -5551,9 +5686,9 @@
    "cat": "international",
    "signal": true,
    "hit": true,
-   "winnerP": 0.409,
+   "winnerP": 0.722,
    "favorite": "The Zone of Interest",
-   "favoriteP": 0.409,
+   "favoriteP": 0.722,
    "winner": "The Zone of Interest"
   },
   {
@@ -5561,9 +5696,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.766,
+   "winnerP": 0.785,
    "favorite": "20 Days in Mariupol",
-   "favoriteP": 0.766,
+   "favoriteP": 0.785,
    "winner": "20 Days in Mariupol"
   },
   {
@@ -5601,9 +5736,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.984,
+   "winnerP": 0.963,
    "favorite": "Oppenheimer",
-   "favoriteP": 0.984,
+   "favoriteP": 0.963,
    "winner": "Oppenheimer"
   },
   {
@@ -5611,29 +5746,29 @@
    "cat": "song",
    "signal": false,
    "hit": false,
-   "winnerP": 0.463,
+   "winnerP": 0.452,
    "favorite": null,
-   "favoriteP": 0.463,
+   "favoriteP": 0.452,
    "winner": "Barbie"
   },
   {
    "year": 2024,
    "cat": "sound",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.218,
-   "favorite": "Oppenheimer",
-   "favoriteP": 0.558,
+   "hit": true,
+   "winnerP": 0.437,
+   "favorite": "The Zone of Interest",
+   "favoriteP": 0.437,
    "winner": "The Zone of Interest"
   },
   {
    "year": 2024,
    "cat": "production",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.35,
-   "favorite": "Barbie",
-   "favoriteP": 0.519,
+   "hit": true,
+   "winnerP": 0.475,
+   "favorite": "Poor Things",
+   "favoriteP": 0.475,
    "winner": "Poor Things"
   },
   {
@@ -5641,9 +5776,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.807,
+   "winnerP": 0.808,
    "favorite": "Oppenheimer",
-   "favoriteP": 0.807,
+   "favoriteP": 0.808,
    "winner": "Oppenheimer"
   },
   {
@@ -5651,19 +5786,19 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.496,
+   "winnerP": 0.667,
    "favorite": "Poor Things",
-   "favoriteP": 0.496,
+   "favoriteP": 0.667,
    "winner": "Poor Things"
   },
   {
    "year": 2024,
    "cat": "costume",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.251,
-   "favorite": "Barbie",
-   "favoriteP": 0.627,
+   "hit": true,
+   "winnerP": 0.535,
+   "favorite": "Poor Things",
+   "favoriteP": 0.535,
    "winner": "Poor Things"
   },
   {
@@ -5671,9 +5806,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.663,
+   "winnerP": 0.645,
    "favorite": "Oppenheimer",
-   "favoriteP": 0.663,
+   "favoriteP": 0.645,
    "winner": "Oppenheimer"
   },
   {
@@ -5681,9 +5816,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": false,
-   "winnerP": 0.069,
+   "winnerP": 0.062,
    "favorite": "The Creator",
-   "favoriteP": 0.354,
+   "favoriteP": 0.335,
    "winner": "Godzilla Minus One"
   },
   {
@@ -5691,9 +5826,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.612,
+   "winnerP": 0.779,
    "favorite": "Anora",
-   "favoriteP": 0.612,
+   "favoriteP": 0.779,
    "winner": "Anora"
   },
   {
@@ -5701,9 +5836,9 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.557,
+   "winnerP": 0.611,
    "favorite": "Sean Baker (Anora)",
-   "favoriteP": 0.557,
+   "favoriteP": 0.611,
    "winner": "Sean Baker (Anora)"
   },
   {
@@ -5711,9 +5846,9 @@
    "cat": "actor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.774,
+   "winnerP": 0.762,
    "favorite": "Adrien Brody (The Brutalist)",
-   "favoriteP": 0.774,
+   "favoriteP": 0.762,
    "winner": "Adrien Brody (The Brutalist)"
   },
   {
@@ -5721,9 +5856,9 @@
    "cat": "actress",
    "signal": true,
    "hit": false,
-   "winnerP": 0.145,
+   "winnerP": 0.292,
    "favorite": "Demi Moore (The Substance)",
-   "favoriteP": 0.739,
+   "favoriteP": 0.592,
    "winner": "Mikey Madison (Anora)"
   },
   {
@@ -5731,9 +5866,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.994,
+   "winnerP": 0.98,
    "favorite": "Kieran Culkin (A Real Pain)",
-   "favoriteP": 0.994,
+   "favoriteP": 0.98,
    "winner": "Kieran Culkin (A Real Pain)"
   },
   {
@@ -5741,19 +5876,19 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.988,
+   "winnerP": 0.987,
    "favorite": "Zoe Saldaña (Emilia Pérez)",
-   "favoriteP": 0.988,
+   "favoriteP": 0.987,
    "winner": "Zoe Saldaña (Emilia Pérez)"
   },
   {
    "year": 2025,
    "cat": "origScreenplay",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.287,
-   "favorite": "A Real Pain",
-   "favoriteP": 0.41,
+   "hit": true,
+   "winnerP": 0.461,
+   "favorite": "Anora",
+   "favoriteP": 0.461,
    "winner": "Anora"
   },
   {
@@ -5761,9 +5896,9 @@
    "cat": "adaptScreenplay",
    "signal": false,
    "hit": false,
-   "winnerP": 0.306,
+   "winnerP": 0.297,
    "favorite": null,
-   "favoriteP": 0.306,
+   "favoriteP": 0.297,
    "winner": "Conclave"
   },
   {
@@ -5771,9 +5906,9 @@
    "cat": "animated",
    "signal": true,
    "hit": false,
-   "winnerP": 0.031,
+   "winnerP": 0.047,
    "favorite": "The Wild Robot",
-   "favoriteP": 0.966,
+   "favoriteP": 0.933,
    "winner": "Flow"
   },
   {
@@ -5781,9 +5916,9 @@
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.023,
+   "winnerP": 0.033,
    "favorite": "Emilia Pérez",
-   "favoriteP": 0.874,
+   "favoriteP": 0.902,
    "winner": "I'm Still Here"
   },
   {
@@ -5791,9 +5926,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": true,
-   "winnerP": 0.407,
+   "winnerP": 0.37,
    "favorite": "No Other Land",
-   "favoriteP": 0.407,
+   "favoriteP": 0.37,
    "winner": "No Other Land"
   },
   {
@@ -5821,9 +5956,9 @@
    "cat": "animShort",
    "signal": true,
    "hit": false,
-   "winnerP": 0.18,
+   "winnerP": 0.175,
    "favorite": "Wander to Wonder",
-   "favoriteP": 0.279,
+   "favoriteP": 0.299,
    "winner": "In the Shadow of the Cypress"
   },
   {
@@ -5831,9 +5966,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.601,
+   "winnerP": 0.723,
    "favorite": "The Brutalist",
-   "favoriteP": 0.601,
+   "favoriteP": 0.723,
    "winner": "The Brutalist"
   },
   {
@@ -5841,9 +5976,9 @@
    "cat": "song",
    "signal": false,
    "hit": false,
-   "winnerP": 0.463,
+   "winnerP": 0.465,
    "favorite": null,
-   "favoriteP": 0.463,
+   "favoriteP": 0.465,
    "winner": "Emilia Pérez"
   },
   {
@@ -5851,9 +5986,9 @@
    "cat": "sound",
    "signal": true,
    "hit": true,
-   "winnerP": 0.589,
+   "winnerP": 0.666,
    "favorite": "Dune: Part Two",
-   "favoriteP": 0.589,
+   "favoriteP": 0.666,
    "winner": "Dune: Part Two"
   },
   {
@@ -5861,9 +5996,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.75,
+   "winnerP": 0.716,
    "favorite": "Wicked",
-   "favoriteP": 0.75,
+   "favoriteP": 0.716,
    "winner": "Wicked"
   },
   {
@@ -5871,9 +6006,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": true,
-   "winnerP": 0.391,
+   "winnerP": 0.576,
    "favorite": "The Brutalist",
-   "favoriteP": 0.391,
+   "favoriteP": 0.576,
    "winner": "The Brutalist"
   },
   {
@@ -5881,9 +6016,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.869,
+   "winnerP": 0.856,
    "favorite": "The Substance",
-   "favoriteP": 0.869,
+   "favoriteP": 0.856,
    "winner": "The Substance"
   },
   {
@@ -5891,9 +6026,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.867,
+   "winnerP": 0.878,
    "favorite": "Wicked",
-   "favoriteP": 0.867,
+   "favoriteP": 0.878,
    "winner": "Wicked"
   },
   {
@@ -5903,7 +6038,7 @@
    "hit": false,
    "winnerP": 0.132,
    "favorite": "Conclave",
-   "favoriteP": 0.477,
+   "favoriteP": 0.581,
    "winner": "Anora"
   },
   {
@@ -5911,9 +6046,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.76,
+   "winnerP": 0.818,
    "favorite": "Dune: Part Two",
-   "favoriteP": 0.76,
+   "favoriteP": 0.818,
    "winner": "Dune: Part Two"
   },
   {
@@ -5921,9 +6056,9 @@
    "cat": "picture",
    "signal": true,
    "hit": true,
-   "winnerP": 0.88,
+   "winnerP": 0.866,
    "favorite": "One Battle After Another",
-   "favoriteP": 0.88,
+   "favoriteP": 0.866,
    "winner": "One Battle After Another"
   },
   {
@@ -5931,19 +6066,19 @@
    "cat": "director",
    "signal": true,
    "hit": true,
-   "winnerP": 0.987,
+   "winnerP": 0.982,
    "favorite": "Paul Thomas Anderson (One Battle After Another)",
-   "favoriteP": 0.987,
+   "favoriteP": 0.982,
    "winner": "Paul Thomas Anderson (One Battle After Another)"
   },
   {
    "year": 2026,
    "cat": "actor",
    "signal": true,
-   "hit": false,
-   "winnerP": 0.28,
-   "favorite": "Timothée Chalamet (Marty Supreme)",
-   "favoriteP": 0.509,
+   "hit": true,
+   "winnerP": 0.452,
+   "favorite": "Michael B. Jordan (Sinners)",
+   "favoriteP": 0.452,
    "winner": "Michael B. Jordan (Sinners)"
   },
   {
@@ -5951,9 +6086,9 @@
    "cat": "actress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.931,
+   "winnerP": 0.963,
    "favorite": "Jessie Buckley (Hamnet)",
-   "favoriteP": 0.931,
+   "favoriteP": 0.963,
    "winner": "Jessie Buckley (Hamnet)"
   },
   {
@@ -5961,9 +6096,9 @@
    "cat": "supActor",
    "signal": true,
    "hit": true,
-   "winnerP": 0.626,
+   "winnerP": 0.88,
    "favorite": "Sean Penn (One Battle After Another)",
-   "favoriteP": 0.626,
+   "favoriteP": 0.88,
    "winner": "Sean Penn (One Battle After Another)"
   },
   {
@@ -5971,9 +6106,9 @@
    "cat": "supActress",
    "signal": true,
    "hit": true,
-   "winnerP": 0.926,
+   "winnerP": 0.789,
    "favorite": "Amy Madigan (Weapons)",
-   "favoriteP": 0.926,
+   "favoriteP": 0.789,
    "winner": "Amy Madigan (Weapons)"
   },
   {
@@ -5981,9 +6116,9 @@
    "cat": "origScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.831,
+   "winnerP": 0.905,
    "favorite": "Sinners",
-   "favoriteP": 0.831,
+   "favoriteP": 0.905,
    "winner": "Sinners"
   },
   {
@@ -5991,9 +6126,9 @@
    "cat": "adaptScreenplay",
    "signal": true,
    "hit": true,
-   "winnerP": 0.965,
+   "winnerP": 0.95,
    "favorite": "One Battle After Another",
-   "favoriteP": 0.965,
+   "favoriteP": 0.95,
    "winner": "One Battle After Another"
   },
   {
@@ -6001,9 +6136,9 @@
    "cat": "animated",
    "signal": true,
    "hit": true,
-   "winnerP": 0.991,
+   "winnerP": 0.937,
    "favorite": "KPop Demon Hunters",
-   "favoriteP": 0.991,
+   "favoriteP": 0.937,
    "winner": "KPop Demon Hunters"
   },
   {
@@ -6011,9 +6146,9 @@
    "cat": "international",
    "signal": true,
    "hit": false,
-   "winnerP": 0.093,
+   "winnerP": 0.244,
    "favorite": "The Secret Agent",
-   "favoriteP": 0.801,
+   "favoriteP": 0.646,
    "winner": "Sentimental Value"
   },
   {
@@ -6021,9 +6156,9 @@
    "cat": "documentary",
    "signal": true,
    "hit": false,
-   "winnerP": 0.246,
+   "winnerP": 0.396,
    "favorite": "The Perfect Neighbor",
-   "favoriteP": 0.675,
+   "favoriteP": 0.499,
    "winner": "Mr Nobody Against Putin"
   },
   {
@@ -6061,9 +6196,9 @@
    "cat": "score",
    "signal": true,
    "hit": true,
-   "winnerP": 0.991,
+   "winnerP": 0.97,
    "favorite": "Sinners",
-   "favoriteP": 0.991,
+   "favoriteP": 0.97,
    "winner": "Sinners"
   },
   {
@@ -6071,9 +6206,9 @@
    "cat": "song",
    "signal": true,
    "hit": true,
-   "winnerP": 0.843,
+   "winnerP": 0.55,
    "favorite": "KPop Demon Hunters",
-   "favoriteP": 0.843,
+   "favoriteP": 0.55,
    "winner": "KPop Demon Hunters"
   },
   {
@@ -6081,9 +6216,9 @@
    "cat": "sound",
    "signal": true,
    "hit": true,
-   "winnerP": 0.553,
+   "winnerP": 0.628,
    "favorite": "F1",
-   "favoriteP": 0.553,
+   "favoriteP": 0.628,
    "winner": "F1"
   },
   {
@@ -6101,9 +6236,9 @@
    "cat": "production",
    "signal": true,
    "hit": true,
-   "winnerP": 0.872,
+   "winnerP": 0.814,
    "favorite": "Frankenstein",
-   "favoriteP": 0.872,
+   "favoriteP": 0.814,
    "winner": "Frankenstein"
   },
   {
@@ -6111,9 +6246,9 @@
    "cat": "cinematography",
    "signal": true,
    "hit": false,
-   "winnerP": 0.219,
+   "winnerP": 0.168,
    "favorite": "One Battle After Another",
-   "favoriteP": 0.566,
+   "favoriteP": 0.596,
    "winner": "Sinners"
   },
   {
@@ -6121,9 +6256,9 @@
    "cat": "makeup",
    "signal": true,
    "hit": true,
-   "winnerP": 0.86,
+   "winnerP": 0.875,
    "favorite": "Frankenstein",
-   "favoriteP": 0.86,
+   "favoriteP": 0.875,
    "winner": "Frankenstein"
   },
   {
@@ -6131,9 +6266,9 @@
    "cat": "costume",
    "signal": true,
    "hit": true,
-   "winnerP": 0.865,
+   "winnerP": 0.883,
    "favorite": "Frankenstein",
-   "favoriteP": 0.865,
+   "favoriteP": 0.883,
    "winner": "Frankenstein"
   },
   {
@@ -6141,9 +6276,9 @@
    "cat": "editing",
    "signal": true,
    "hit": true,
-   "winnerP": 0.455,
+   "winnerP": 0.525,
    "favorite": "One Battle After Another",
-   "favoriteP": 0.455,
+   "favoriteP": 0.525,
    "winner": "One Battle After Another"
   },
   {
@@ -6151,9 +6286,9 @@
    "cat": "vfx",
    "signal": true,
    "hit": true,
-   "winnerP": 0.875,
+   "winnerP": 0.729,
    "favorite": "Avatar: Fire and Ash",
-   "favoriteP": 0.875,
+   "favoriteP": 0.729,
    "winner": "Avatar: Fire and Ash"
   }
  ],
@@ -6190,17 +6325,18 @@
     "cca": {
      "picture": 0,
      "director": 0,
-     "actor": 0,
-     "actress": 0,
+     "actor": 1,
+     "actress": 1,
      "supActor": 0,
      "supActress": 0,
-     "animated": 0,
+     "animated": 1,
      "documentary": 0,
-     "international": 0,
+     "international": 1,
      "song": 0,
-     "sound": 0
+     "sound": 1
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 0,
@@ -6234,7 +6370,7 @@
      "costume": 0
     },
     "asc": {
-     "cinematography": 1
+     "cinematography": 0
     },
     "ves": {
      "picture": 0,
@@ -6307,18 +6443,19 @@
     },
     "cca": {
      "picture": 0,
-     "director": 0,
-     "actor": 0,
-     "actress": 0,
+     "director": 1,
+     "actor": 1,
+     "actress": 1,
      "supActor": 0,
      "supActress": 0,
-     "animated": 0,
-     "documentary": 0,
+     "animated": 1,
+     "documentary": 1,
      "international": 0,
-     "song": 0,
+     "song": 1,
      "sound": 0
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -6420,19 +6557,20 @@
      "documentary": 1
     },
     "cca": {
-     "picture": 0,
-     "director": 0,
-     "actor": 0,
-     "actress": 0,
+     "picture": 1,
+     "director": 1,
+     "actor": 1,
+     "actress": 1,
      "supActor": 0,
-     "supActress": 0,
+     "supActress": 1,
      "animated": 0,
-     "documentary": 0,
+     "documentary": 1,
      "international": 0,
      "song": 0,
-     "sound": 0
+     "sound": 1
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 0,
@@ -6550,18 +6688,19 @@
      "international": 0
     },
     "cca": {
-     "picture": 0,
-     "director": 0,
-     "actor": 0,
+     "picture": 1,
+     "director": 1,
+     "actor": 1,
      "actress": 0,
-     "supActor": 0,
+     "supActor": 1,
      "supActress": 0,
-     "animated": 0,
+     "animated": 1,
      "documentary": 0,
      "international": 0,
-     "song": 0
+     "song": 1
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -6682,15 +6821,15 @@
      "documentary": 1
     },
     "cca": {
-     "picture": 0,
-     "director": 0,
-     "actor": 0,
+     "picture": 1,
+     "director": 1,
+     "actor": 1,
      "actress": 0,
-     "supActor": 0,
+     "supActor": 1,
      "supActress": 0,
      "international": 0,
-     "animated": 0,
-     "documentary": 0,
+     "animated": 1,
+     "documentary": 1,
      "song": 0
     },
     "globes": {
@@ -6817,27 +6956,29 @@
      "documentary": 1
     },
     "cca": {
-     "picture": 0,
-     "director": 0,
-     "actor": 0,
-     "actress": 0,
-     "supActor": 0,
-     "supActress": 0,
+     "picture": 1,
+     "director": 1,
+     "actor": 1,
+     "actress": 1,
+     "supActor": 1,
+     "supActress": 1,
      "origScreenplay": 0,
      "adaptScreenplay": 0,
-     "animated": 0,
-     "documentary": 0,
+     "animated": 1,
+     "documentary": 1,
      "international": 0,
-     "production": 0,
-     "cinematography": 0,
+     "production": 1,
+     "cinematography": 1,
+     "costume": 1,
      "editing": 0,
      "makeup": 0,
-     "score": 0,
-     "song": 0,
+     "score": 1,
+     "song": 1,
      "sound": 0,
-     "vfx": 0
+     "vfx": 1
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "director": 0,
@@ -6977,26 +7118,27 @@
     "cca": {
      "picture": 0,
      "director": 0,
-     "actor": 0,
-     "actress": 0,
-     "supActor": 0,
-     "supActress": 0,
-     "origScreenplay": 0,
-     "adaptScreenplay": 0,
-     "animated": 0,
+     "actor": 1,
+     "actress": 1,
+     "supActor": 1,
+     "supActress": 1,
+     "origScreenplay": 1,
+     "adaptScreenplay": 1,
+     "animated": 1,
      "documentary": 0,
      "international": 0,
      "production": 0,
-     "cinematography": 0,
-     "costume": 0,
+     "cinematography": 1,
+     "costume": 1,
      "editing": 0,
      "makeup": 0,
-     "score": 0,
+     "score": 1,
      "song": 0,
-     "sound": 0,
-     "vfx": 0
+     "sound": 1,
+     "vfx": 1
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -7022,9 +7164,6 @@
     },
     "dga": {
      "director": 1
-    },
-    "wga": {
-     "origScreenplay": 0
     },
     "scripter": {
      "adaptScreenplay": 1
@@ -7121,28 +7260,29 @@
      "documentary": 0
     },
     "cca": {
-     "picture": 0,
-     "director": 0,
+     "picture": 1,
+     "director": 1,
      "actor": 0,
      "actress": 0,
-     "supActor": 0,
-     "supActress": 0,
-     "origScreenplay": 0,
+     "supActor": 1,
+     "supActress": 1,
+     "origScreenplay": 1,
      "adaptScreenplay": 0,
-     "animated": 0,
+     "animated": 1,
      "documentary": 0,
-     "international": 0,
-     "production": 0,
+     "international": 1,
+     "production": 1,
      "cinematography": 0,
-     "costume": 0,
-     "editing": 0,
+     "costume": 1,
+     "editing": 1,
      "makeup": 0,
-     "score": 0,
-     "song": 0,
+     "score": 1,
+     "song": 1,
      "sound": 0,
      "vfx": 0
     },
     "globes": {
+     "picture": 1,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -7265,27 +7405,28 @@
      "documentary": 1
     },
     "cca": {
-     "picture": 0,
+     "picture": 1,
      "director": 0,
-     "actor": 0,
+     "actor": 1,
      "actress": 0,
      "supActor": 0,
-     "supActress": 0,
-     "origScreenplay": 0,
+     "supActress": 1,
+     "origScreenplay": 1,
      "adaptScreenplay": 0,
      "animated": 0,
-     "documentary": 0,
-     "international": 0,
+     "documentary": 1,
+     "international": 1,
      "production": 0,
-     "cinematography": 0,
-     "costume": 0,
+     "cinematography": 1,
+     "costume": 1,
      "editing": 0,
      "score": 0,
-     "song": 0,
+     "song": 1,
      "makeup": 0,
-     "vfx": 0
+     "vfx": 1
     },
     "globes": {
+     "picture": 1,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -7439,24 +7580,25 @@
      "picture": 0,
      "director": 0,
      "actor": 0,
-     "actress": 0,
-     "supActor": 0,
-     "supActress": 0,
+     "actress": 1,
+     "supActor": 1,
+     "supActress": 1,
      "origScreenplay": 0,
      "adaptScreenplay": 0,
      "animated": 0,
      "documentary": 0,
      "international": 0,
-     "production": 0,
+     "production": 1,
      "cinematography": 0,
-     "costume": 0,
+     "costume": 1,
      "editing": 0,
      "score": 0,
-     "song": 0,
+     "song": 1,
      "makeup": 0,
      "vfx": 0
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -7594,23 +7736,28 @@
      "documentary": 1
     },
     "cca": {
+     "picture": 1,
      "director": 0,
-     "actor": 0,
-     "actress": 0,
+     "actor": 1,
+     "actress": 1,
      "supActor": 0,
-     "supActress": 0,
-     "animated": 0,
-     "documentary": 0,
-     "international": 0,
-     "production": 0,
-     "cinematography": 0,
-     "costume": 0,
-     "editing": 0,
+     "supActress": 1,
+     "origScreenplay": 1,
+     "adaptScreenplay": 1,
+     "animated": 1,
+     "documentary": 1,
+     "international": 1,
+     "production": 1,
+     "cinematography": 1,
+     "costume": 1,
+     "editing": 1,
+     "score": 1,
      "song": 0,
-     "makeup": 0,
+     "makeup": 1,
      "vfx": 0
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 0,
@@ -7749,25 +7896,26 @@
     },
     "cca": {
      "picture": 0,
-     "director": 0,
-     "actor": 0,
+     "director": 1,
+     "actor": 1,
      "actress": 0,
-     "supActor": 0,
-     "supActress": 0,
-     "origScreenplay": 0,
+     "supActor": 1,
+     "supActress": 1,
+     "origScreenplay": 1,
      "adaptScreenplay": 0,
-     "animated": 0,
+     "animated": 1,
      "international": 0,
-     "production": 0,
-     "cinematography": 0,
+     "production": 1,
+     "cinematography": 1,
      "costume": 0,
      "editing": 0,
-     "score": 0,
-     "song": 0,
+     "score": 1,
+     "song": 1,
      "makeup": 0,
-     "vfx": 0
+     "vfx": 1
     },
     "globes": {
+     "picture": 1,
      "actor": 1,
      "actress": 1,
      "supActor": 0,
@@ -7905,26 +8053,27 @@
      "documentary": 0
     },
     "cca": {
-     "picture": 0,
-     "director": 0,
-     "actor": 0,
-     "actress": 0,
-     "supActor": 0,
-     "supActress": 0,
-     "origScreenplay": 0,
-     "adaptScreenplay": 0,
-     "animated": 0,
+     "picture": 1,
+     "director": 1,
+     "actor": 1,
+     "actress": 1,
+     "supActor": 1,
+     "supActress": 1,
+     "origScreenplay": 1,
+     "adaptScreenplay": 1,
+     "animated": 1,
      "international": 0,
-     "cinematography": 0,
-     "editing": 0,
-     "costume": 0,
-     "production": 0,
-     "score": 0,
-     "song": 0,
-     "makeup": 0,
+     "cinematography": 1,
+     "editing": 1,
+     "costume": 1,
+     "production": 1,
+     "score": 1,
+     "song": 1,
+     "makeup": 1,
      "vfx": 0
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -8067,7 +8216,7 @@
      "picture": 0,
      "director": 1,
      "actor": 0,
-     "actress": 1,
+     "actress": 0,
      "supActor": 1,
      "supActress": 1,
      "origScreenplay": 0,
@@ -8084,6 +8233,7 @@
      "international": 1
     },
     "globes": {
+     "picture": 1,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -8250,6 +8400,7 @@
      "international": 1
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 1,
      "supActor": 1,
@@ -8415,6 +8566,7 @@
      "international": 0
     },
     "globes": {
+     "picture": 1,
      "actor": 0,
      "actress": 0,
      "supActor": 1,
@@ -8581,6 +8733,7 @@
      "international": 1
     },
     "globes": {
+     "picture": 0,
      "actor": 1,
      "actress": 0,
      "supActor": 0,
@@ -8746,6 +8899,7 @@
      "international": 0
     },
     "globes": {
+     "picture": 0,
      "international": 0,
      "actor": 0,
      "actress": 1,

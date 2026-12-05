@@ -65,7 +65,7 @@ export function TrackerScreen({ d, h, now }: { d: AwardsData; h: History | null;
         {(['category', 'award'] as const).map(m => <button key={m} className="btn" aria-pressed={mode === m} onClick={() => setMode(m)} style={{ color: 'var(--o-ink)', background: mode === m ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>By {m}</button>)}
       </div>
       {mode === 'category' ? <>
-        <p className="dek">Every contender against every precursor that gives a prize in the category. Rows ordered by the Observer forecast.</p>
+        <p className="dek">Every contender against every precursor that gives a prize in the category. Those a precursor has named come first, each group ordered by the Observer forecast.</p>
         <CatChips d={d} cat={cat} set={setCat} />
         <Scorecard d={d} h={h} cat={cat} now={now} />
       </> : <>
@@ -86,7 +86,7 @@ const PHASES: { id: Award['group']; label: string }[] = [
 /** The NYT-style key glyphs: a filled dot for a win, a ring for a nomination, a speck for left out. */
 function Mark({ s }: { s: Status | null }) {
   if (s === 'win') return <span className="aw-mark win" aria-label="won" />;
-  if (s === 'nom') return <span className="aw-mark nom" aria-label="nominated" />;
+  if (s === 'nom' || s === 'named') return <span className="aw-mark nom" aria-label="nominated" />;
   if (s === 'none') return <span className="aw-mark out" aria-label="left out" />;
   return null;
 }
@@ -98,8 +98,9 @@ function Scorecard({ d, h, cat, now }: { d: AwardsData; h: History | null; cat: 
   const rows = useMemo(() => (h ? forecastCategory(d, h, cat, now) : null), [d, h, cat, now]);
   const list = (rows ?? []).map(r => {
     const rec = cols.map(a => recordAt(d, a, cat, r.key, now));
-    return { r, rec, wins: rec.filter(x => x === 'win').length, noms: rec.filter(x => x === 'win' || x === 'nom').length };
-  }).filter(x => x.noms > 0 || x.r.p > 0.02).slice(0, 16);
+    return { r, rec, wins: rec.filter(x => x === 'win').length, noms: rec.filter(x => x != null && x !== 'none').length };
+  // Whoever has been named by a precursor comes first; within each part, the forecast's order
+  }).filter(x => x.noms > 0 || x.r.p > 0.02).sort((a, b) => Number(b.noms > 0) - Number(a.noms > 0) || b.r.p - a.r.p).slice(0, 20);
   if (!rows) return <p className="dek">Loading the study…</p>;
   if (!list.length) return <p className="dek">No precursor has spoken in this category yet.</p>;
   const spoken = cols.filter(a => { const t = awardTimes(a); return (t.nom ?? t.win ?? Infinity) <= now; }).length;
@@ -112,7 +113,7 @@ function Scorecard({ d, h, cat, now }: { d: AwardsData; h: History | null; cat: 
       <p className="aw-lede">
         {spoken ? <>{spoken} of {cols.length} precursors have spoken. </> : null}
         {byWins.wins ? <><b>{byWins.r.name}</b> leads with {byWins.wins} win{byWins.wins > 1 ? 's' : ''}{byNoms.r.key !== byWins.r.key && byNoms.noms > byWins.noms ? <>; <b>{byNoms.r.name}</b> has been named most often ({byNoms.noms} times)</> : null}. </> : 'No winner yet. '}
-        {h && list[0] ? <>The Observer model makes <b>{list[0].r.name}</b> the favourite at {pct(list[0].r.p)}.</> : null}
+        {h && rows[0] ? <>The Observer model makes <b>{rows[0].name}</b> the favourite at {pct(rows[0].p)}.</> : null}
       </p>
       <div className="aw-key"><span><Mark s="win" /> Won</span><span><Mark s="nom" /> Nominated</span><span><Mark s="none" /> Left out</span><span><i className="aw-hatch" /> Not announced yet</span></div>
       <div className="aw-track">
@@ -200,7 +201,7 @@ export function ForecastScreen({ d, h, now }: { d: AwardsData; h: History | null
     <>
       <section className="ocard" style={{ gridColumn: '1 / -1' }}>
         <h2>Who wins? Every category at a glance</h2>
-        <p className="dek">The Observer forecast weighs each contender's record at the precursors by how well those precursors have called the Oscar since 2005. Next to it, the favourites of Gold Derby's experts{d.odds?.stage === 'winners' ? '' : ' (their top pick: until the nominations they rank chances of a nomination, not of a win)'} and of the two prediction markets, with their chance to win.</p>
+        <p className="dek">The Observer forecast weighs each contender's record at the precursors by how well those precursors have called the Oscar since 2005, giving more weight to the guilds and BAFTA, whose voters are also Academy voters. Next to it, the favourites of Gold Derby's experts{d.odds?.stage === 'winners' ? '' : ' (their top pick: until the nominations they rank chances of a nomination, not of a win)'} and of the two prediction markets, with their chance to win.</p>
         <Glance d={d} h={h} now={now} onPick={c => { setCat(c); setPick(null); }} />
       </section>
       <section className="ocard" style={{ gridColumn: '1 / -1' }}>
@@ -213,7 +214,7 @@ export function ForecastScreen({ d, h, now }: { d: AwardsData; h: History | null
       {sel && sel.factors.length > 0 && (
         <section className="ocard" style={{ gridColumn: '1 / -1' }}>
           <h2>Why {sel.name} is at {pct(sel.p)}</h2>
-          <p className="dek">Each bar is one precursor's evidence: to the right, records more common among past Oscar winners than among the other nominees; to the left, the opposite. The number is how many times more common.</p>
+          <p className="dek">Each bar is one precursor's evidence: to the right, records more common among past Oscar winners than among the other nominees; to the left, the opposite. The number is how many times more common; in the total, the actors', producers', directors' and writers' guilds and BAFTA count more than the others.{sel.inPicture ? ' Its film is also nominated for Best Picture, which adds to its chances.' : ''}</p>
           <WhyBars row={sel} />
         </section>
       )}
@@ -319,7 +320,7 @@ function DotCompare({ d, cat, rows, onPick, sel }: { d: AwardsData; cat: string;
   );
 }
 
-const ST_LABEL = { win: 'won', nom: 'nominated, lost', none: 'left out' };
+const ST_LABEL = { win: 'won', nom: 'nominated, lost', named: 'nominated', none: 'left out' };
 
 function WhyBars({ row }: { row: ForecastRow }) {
   const [ref, W] = useWidth<HTMLDivElement>();
@@ -512,6 +513,7 @@ export function StudyScreen({ d, h }: { d: AwardsData; h: History | null }) {
         </div>
         <ul style={{ margin: '14px 0 0', paddingLeft: 18, lineHeight: 1.55, fontSize: 13.5, maxWidth: '90ch' }}>
           <li><b>Who votes matters.</b> The guilds' members are Academy members too: the actors' branch is the Academy's largest, so the Actor Awards (SAG) weigh on the acting races; directors, writers, editors and craftspeople vote in their own branches' nominations.</li>
+          <li><b>What the back-test says.</b> Giving the guilds and BAFTA more weight than critics and televised awards calls more past winners, and so does counting whether the contender's film is a Best Picture nominee. Counting recent seasons even more, or fitting a separate weight to every award, did not help reliably, so the model does neither.</li>
           <li><b>How they vote matters.</b> The Producers Guild counts Best Picture with the same preferential ballot as the Academy, which favours the film most voters rank high rather than the one a passionate minority loves: that is why PGA is the strongest Best Picture signal.</li>
           <li><b>BAFTA moved closer.</b> Since it moved its ceremony to February and with hundreds of voters who are also Academy members, BAFTA tracks the Oscars well, except where its juries pick the acting nominees.</li>
           <li><b>Critics launch, guilds decide.</b> Festivals and critics' groups put films in the conversation but rarely call the winner; the guilds and BAFTA, voting in January and February, are the late, decisive signals.</li>
@@ -544,6 +546,8 @@ export function StudyScreen({ d, h }: { d: AwardsData; h: History | null }) {
       <section className="ocard" style={{ gridColumn: '1 / -1' }}>
         <div className="lab">Read more</div>
         <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6 }}>
+          <li><a href="https://awards.substack.com/p/numlock-awards-predicting-the-oscars" target="_blank" rel="noreferrer">Numlock Awards: how its Oscar model weighs the precursors</a></li>
+          <li><a href="https://nextbestpicture.com/bafta-or-the-actor-awards-which-one-actually-helps-predict-the-acting-oscar-winners" target="_blank" rel="noreferrer">Next Best Picture: BAFTA or the Actor Awards for the acting races?</a></li>
           <li><a href="https://www.theringer.com/2026/01/16/oscars/oscars-academy-award-show-predictors-golden-globes-bafta-sag" target="_blank" rel="noreferrer">The Ringer: Which awards are the best predictors of the Oscars?</a></li>
           <li><a href="https://www.goldderby.com/film/2026/oscar-precursors-best-worst-predictors/" target="_blank" rel="noreferrer">Gold Derby: the best and worst precursors of the 2026 nominations</a></li>
           <li><a href="https://awards.substack.com/p/what-awards-are-getting-better-at" target="_blank" rel="noreferrer">Numlock Awards: what awards are getting better at predicting the Oscars</a></li>

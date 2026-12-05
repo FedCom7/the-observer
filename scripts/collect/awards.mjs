@@ -6,7 +6,7 @@
 //   category, with a daily history kept in the file.
 import { readFile } from 'node:fs/promises';
 import { decode, get, infobox, iso, ordinal, parseDate, wikitext, zoned } from './lib.mjs';
-import { OSCAR_CATS, colonList, festivalCat, labelBlocks, nomineeTables, oscarCat, rowTables, scripterRows } from './awardsParse.mjs';
+import { OSCAR_CATS, colonList, festivalCat, filmSection, labelBlocks, nomineeTables, oscarCat, rowTables, scripterRows } from './awardsParse.mjs';
 import { officialDates, radar } from './awardsWatch.mjs';
 import { films as tmdbFilms, people as tmdbPeople, tmdbKey } from './tmdb.mjs';
 import { analysts } from './awardsAnalysts.mjs';
@@ -129,7 +129,7 @@ function categoriesOf(a, w, year) {
   const subs = section.split(/\n(?====[^=])/);
   const main = subs.slice(1).find(x => !/^===\s*[^=\n]*(?:tribute|honorary|lifetime|juries|jury(?! prize))/i.test(x));
   const official = main ? `${subs[0]}\n${main}` : subs[0];
-  let cats = a.mode === 'none' ? [] : a.mode === 'scripter' ? scripterRows(w, year) : a.mode === 'colon' ? [...colonList(official, a.group === 'festival'), ...rowTables(official)] : nomineeTables(w);
+  let cats = a.mode === 'none' ? [] : a.mode === 'scripter' ? scripterRows(w, year) : a.mode === 'colon' ? [...colonList(official, a.group === 'festival'), ...rowTables(official)] : nomineeTables(filmSection(w));
   // Critics' winners lists: "Best Film: …" lines, or bold labels followed by bullets
   if (a.mode === 'auto' && !cats.length) cats = colonList(w);
   if (a.mode === 'auto' && !cats.length) cats = labelBlocks(w);

@@ -9,10 +9,12 @@
 // the weights learned from the other seasons, to measure how good the model really is.
 import { readFile, writeFile } from 'node:fs/promises';
 import { ordinal, wikitext } from './lib.mjs';
-import { OSCAR_CATS, colonList, labelBlocks, nomineeTables, oscarCat, rowTables, scripterRows } from './awardsParse.mjs';
+import { OSCAR_CATS, colonList, filmSection, labelBlocks, nomineeTables, oscarCat, rowTables, scripterRows } from './awardsParse.mjs';
 import { tkey } from './tmdb.mjs';
 
 const FIRST = 2005, LAST = 2026;
+// Bump when the reading of the pages changes: every season is then read again
+const PARSER = 2;
 const PERSON = new Set(['actor', 'actress', 'supActor', 'supActress', 'director']);
 
 /** Precursors, with the page of the edition held before the Oscars of year C. */
@@ -56,10 +58,11 @@ async function precursorYear(p, C) {
     } else {
       // The standard nominee tables; older pages fall back to labelled lists, winners' tables, "Award: film" lines
       const mapped = list => list.filter(c => oscarCat(c.category, p.id));
-      cats = mapped(nomineeTables(w));
-      if (!cats.length) cats = mapped(labelBlocks(w));
-      if (!cats.length) cats = mapped(rowTables(w));
-      if (!cats.length) cats = mapped(colonList(w));
+      const film = filmSection(w);
+      cats = mapped(nomineeTables(film));
+      if (!cats.length) cats = mapped(labelBlocks(film));
+      if (!cats.length) cats = mapped(rowTables(film));
+      if (!cats.length) cats = mapped(colonList(film));
     }
     const out = {};
     for (const c of cats) {
@@ -104,8 +107,9 @@ const weightOf = C => (C >= 2016 ? 2 : 1);
 
 /**
  * Likelihood ratios per precursor and category, from a set of seasons:
- * lr[p][cat] = { win, nom, none, n }: how much more likely an Oscar winner was to have won /
- * been nominated / been left out at that precursor than a losing nominee (Laplace-smoothed).
+ * lr[p][cat] = { win, nom, named, none, n }: how much more likely an Oscar winner was to have won /
+ * been nominated and lost / been nominated at all (won or lost: what is known before the winners) /
+ * been left out at that precursor than a losing nominee (smoothed).
  */
 export function learn(seasons, skipYear = null) {
   const acc = {};
@@ -131,24 +135,32 @@ export function learn(seasons, skipYear = null) {
   const lr = {};
   for (const [pid, cats] of Object.entries(acc)) for (const [cat, a] of Object.entries(cats)) {
     if (a.W.t < 3) continue;
-    const r = st => ((a.W[st] + 0.5) / (a.W.t + 1.5)) / ((a.L[st] + 0.5) / (a.L.t + 1.5));
-    (lr[pid] ??= {})[cat] = { win: +r('win').toFixed(3), nom: +r('nom').toFixed(3), none: +r('none').toFixed(3), hit: +(a.hits / a.years).toFixed(3), n: a.years };
+    // One imaginary season per standing (k = 1): few seasons of data cannot give extreme ratios
+    const ratio = (w, l, k = 1) => ((w + k) / (a.W.t + 3)) / ((l + k) / (a.L.t + 3));
+    const r = st => ratio(a.W[st], a.L[st]);
+    (lr[pid] ??= {})[cat] = { win: +r('win').toFixed(3), nom: +r('nom').toFixed(3), none: +r('none').toFixed(3), named: +ratio(a.W.win + a.W.nom, a.L.win + a.L.nom, 2).toFixed(3), hit: +(a.hits / a.years).toFixed(3), n: a.years };
   }
   return lr;
 }
 
-/** Naive-Bayes forecast for one category: probabilities for the given contenders. */
-// Calibrated on the 2005–2026 back-test (best log-likelihood of the actual winners)
-export const DAMP = 0.42;
+/**
+ * How much each piece of evidence counts (see scripts/collect/awardsHistory.mjs back-test).
+ * Precursors share voters and taste, so their ratios are damped; those whose voters are also
+ * Academy voters (the actors', producers', directors' and writers' guilds, BAFTA) count more.
+ * bestPicture: bonus outside Best Picture when the contender's film is a Best Picture nominee.
+ * Chosen on the 2005–2026 back-test, also forecasting each season from the earlier ones only.
+ */
+export const WEIGHTS = { shared: ['sag', 'pga', 'dga', 'wga', 'bafta'], sharedDamp: 0.5, otherDamp: 0.28, bestPicture: 0.8 };
 
-export function forecast(lr, cat, contenders, statusFn, damp = DAMP) {
+/** Naive-Bayes forecast for one category: probabilities for the given contenders. */
+export function forecast(lr, cat, contenders, statusFn, inPicture = () => false) {
   const scores = contenders.map(k => {
-    let s = 0;
+    let s = cat !== 'picture' && inPicture(k) ? WEIGHTS.bestPicture : 0;
     for (const [pid, cats] of Object.entries(lr)) {
       const L = cats[cat];
       if (!L) continue;
       const st = statusFn(pid, k);
-      if (st) s += damp * Math.log(L[st]);
+      if (st) s += (WEIGHTS.shared.includes(pid) ? WEIGHTS.sharedDamp : WEIGHTS.otherDamp) * Math.log(L[st]);
     }
     return s;
   });
@@ -171,7 +183,7 @@ export async function collectAwardsHistory() {
   for (let C = FIRST; C <= LAST; C++) {
     // Past seasons do not change: re-read one only if it was incomplete and a month has passed
     const old = seasons.find(s => s.year === C);
-    if (old && (Object.keys(old.precursors).length >= 18 || Date.now() - Date.parse(old.at ?? 0) < 30 * 86400e3)) continue;
+    if (old && old.v === PARSER && (Object.keys(old.precursors).length >= 18 || Date.now() - Date.parse(old.at ?? 0) < 30 * 86400e3)) continue;
     const oscars = await oscarYear(C);
     if (!oscars) { status[C] = 'no Oscars page'; continue; }
     const precursors = {};
@@ -179,7 +191,7 @@ export async function collectAwardsHistory() {
       try { const r = await precursorYear(p, C); if (r) precursors[p.id] = r; } catch { /* missing page */ }
     }
     const i = seasons.findIndex(s => s.year === C);
-    const rec = { year: C, at: new Date().toISOString(), oscars, precursors };
+    const rec = { year: C, v: PARSER, at: new Date().toISOString(), oscars, precursors };
     if (i >= 0) seasons[i] = rec; else seasons.push(rec);
     status[C] = `${Object.keys(precursors).length} precursors`;
   }
@@ -197,7 +209,10 @@ export async function collectAwardsHistory() {
       if (!o.wins.length || o.noms.length < 2) continue;
       // Wikipedia lists the winner first: sort the nominees so that ties cannot favour it
       const noms = [...o.noms].sort();
-      const probs = forecast(lrX, cat, noms, (pid, k) => statusOf(s.precursors[pid]?.[cat], k));
+      // The film of each nominee ("Person (Film)" in the person categories) among the Best Picture nominees
+      const best5 = new Set(s.oscars.picture?.noms ?? []);
+      const inPicture = k => best5.has(tkey(PERSON.has(cat) ? o.names[k]?.match(/\(([^()]*(?:\([^()]*\))?[^()]*)\)$/)?.[1] : o.names[k]));
+      const probs = forecast(lrX, cat, noms, (pid, k) => statusOf(s.precursors[pid]?.[cat], k), inPicture);
       const top = Math.max(...probs);
       const signal = probs.filter(x => Math.abs(x - top) < 1e-9).length === 1;
       const best = signal ? noms[probs.indexOf(top)] : null;
@@ -215,7 +230,7 @@ export async function collectAwardsHistory() {
   return {
     updated: new Date().toISOString(), status, years: [FIRST, LAST],
     precursors: PRECURSORS.map(p => ({ id: p.id, short: p.short, seasons: seasons.filter(s => s.precursors[p.id]).length })),
-    damp: DAMP, lr, accuracy: byCat, upsets, backtest,
+    weights: WEIGHTS, lr, accuracy: byCat, upsets, backtest,
     // How often each precursor's winner went on to win the Oscar, season by season (for the study's charts)
     hits: seasons.map(s => ({ year: s.year, by: Object.fromEntries(Object.entries(s.precursors).map(([pid, cats]) => [pid, Object.fromEntries(Object.entries(cats).filter(([c]) => s.oscars[c]?.wins.length).map(([c, r]) => [c, r.wins.some(k => s.oscars[c].wins.includes(k)) ? 1 : 0]))])) })),
   };
