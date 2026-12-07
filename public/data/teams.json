@@ -1,12 +1,14 @@
 {
- "updated": "2026-12-06T20:25:00.385Z",
+ "updated": "2026-12-07T02:29:57.185Z",
  "milan": {
   "key": "milan",
   "name": "AC Milan",
   "sport": "soccer",
   "league": "ita.1",
   "id": "103",
-  "status": {},
+  "status": {
+   "history": "127 seasons"
+  },
   "card": {
    "id": "103",
    "name": "AC Milan",
@@ -15,15 +17,15 @@
    "color": "#e4002b",
    "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
    "standing": "4th in Italian Serie A",
-   "record": "9-3-1",
+   "record": "10-3-1",
    "rank": null,
-   "gp": 13,
-   "w": 9,
+   "gp": 14,
+   "w": 10,
    "d": 3,
    "l": 1,
-   "pf": 29,
+   "pf": 30,
    "pa": 14,
-   "pts": 30,
+   "pts": 33,
    "pos": 4,
    "seed": null
   },
@@ -32,10 +34,10 @@
    {
     "name": "Italian Serie A",
     "phase": "2026-27 Italian Serie A",
-    "w": 9,
+    "w": 10,
     "d": 3,
     "l": 1,
-    "gf": 29,
+    "gf": 30,
     "ga": 14,
     "games": [
      {
@@ -133,8 +135,8 @@
       "date": "2026-12-06T19:45Z",
       "opp": "Parma",
       "home": true,
-      "us": null,
-      "them": null
+      "us": 1,
+      "them": 0
      },
      {
       "date": "2026-12-13T19:45Z",
@@ -392,7 +394,7 @@
     ]
    }
   ],
-  "historyAt": "2026-12-06T03:12:59.816Z",
+  "historyAt": "2026-12-07T02:30:35.448Z",
   "history": [
    {
     "season": "1899–1900",
@@ -12761,6 +12763,16 @@
    ],
    "2026": [
     {
+     "date": "2026-12-06",
+     "opp": "115",
+     "oppName": "Parma",
+     "home": true,
+     "us": 1,
+     "them": 0,
+     "result": "W",
+     "type": "2026-27 Italian Serie A"
+    },
+    {
      "date": "2026-11-30",
      "opp": "2925",
      "oppName": "Cagliari",
@@ -13095,10 +13107,10 @@
    },
    {
     "season": 2026,
-    "w": 9,
+    "w": 10,
     "d": 3,
     "l": 1,
-    "pf": 29,
+    "pf": 30,
     "pa": 14
    }
   ],
@@ -14082,7 +14094,9 @@
   "sport": "football",
   "league": "nfl",
   "id": "17",
-  "status": {},
+  "status": {
+   "history": "66 seasons"
+  },
   "card": {
    "id": "17",
    "name": "New England Patriots",
@@ -14091,14 +14105,14 @@
    "color": "#002a5c",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
    "standing": "2nd in AFC East",
-   "record": "6-5",
+   "record": "7-5",
    "rank": null,
-   "gp": 11,
-   "w": 6,
+   "gp": 12,
+   "w": 7,
    "d": 0,
    "l": 5,
-   "pf": 256,
-   "pa": 252,
+   "pf": 282,
+   "pa": 276,
    "pts": null,
    "pos": null,
    "seed": 7
@@ -14113,7 +14127,7 @@
    "sacks": 29
   },
   "competitions": null,
-  "historyAt": "2026-12-06T03:13:06.372Z",
+  "historyAt": "2026-12-07T02:30:42.767Z",
   "history": [
    {
     "season": "1960",
@@ -19681,6 +19695,16 @@
      "them": 10,
      "result": "W",
      "type": "Regular Season"
+    },
+    {
+     "date": "2026-12-06",
+     "opp": "2",
+     "oppName": "Buffalo Bills",
+     "home": true,
+     "us": 26,
+     "them": 24,
+     "result": "W",
+     "type": "Regular Season"
     }
    ]
   },
@@ -19887,11 +19911,11 @@
    },
    {
     "season": 2026,
-    "w": 6,
+    "w": 7,
     "d": 0,
     "l": 5,
-    "pf": 256,
-    "pa": 252
+    "pf": 282,
+    "pa": 276
    }
   ],
   "rivals": [
@@ -19908,14 +19932,14 @@
      "color": "#00338d",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
      "standing": "1st in AFC East",
-     "record": "10-1",
+     "record": "10-2",
      "rank": null,
-     "gp": 11,
+     "gp": 12,
      "w": 10,
      "d": 0,
-     "l": 1,
-     "pf": 326,
-     "pa": 218,
+     "l": 2,
+     "pf": 350,
+     "pa": 244,
      "pts": null,
      "pos": null,
      "seed": 1
@@ -19930,21 +19954,32 @@
      "sacks": 24
     },
     "allTime": {
-     "wins": 81,
+     "wins": 82,
      "losses": 52,
      "draws": 1,
-     "total": 134,
-     "text": "Patriots: 81–52–1"
+     "total": 135,
+     "text": "Patriots: 82–52–1"
     },
     "page": "Bills–Patriots rivalry",
     "since2001": {
-     "w": 39,
+     "w": 40,
      "d": 0,
      "l": 12,
-     "gf": 1330,
-     "ga": 919
+     "gf": 1356,
+     "ga": 943
     },
     "recent": [
+     {
+      "date": "2026-12-06",
+      "opp": "2",
+      "oppName": "Buffalo Bills",
+      "home": true,
+      "us": 26,
+      "them": 24,
+      "result": "W",
+      "type": "Regular Season",
+      "season": 2026
+     },
      {
       "date": "2026-10-04",
       "opp": "2",
@@ -20043,17 +20078,6 @@
       "result": "L",
       "type": "Regular Season",
       "season": 2022
-     },
-     {
-      "date": "2021-12-26",
-      "opp": "2",
-      "oppName": "Buffalo Bills",
-      "home": true,
-      "us": 21,
-      "them": 33,
-      "result": "L",
-      "type": "Regular Season",
-      "season": 2021
      }
     ]
    },
@@ -20070,17 +20094,17 @@
      "color": "#008e97",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
      "standing": "4th in AFC East",
-     "record": "1-10",
+     "record": "1-11",
      "rank": null,
-     "gp": 11,
+     "gp": 12,
      "w": 1,
      "d": 0,
-     "l": 10,
-     "pf": 169,
-     "pa": 273,
+     "l": 11,
+     "pf": 179,
+     "pa": 314,
      "pts": null,
      "pos": null,
-     "seed": 14
+     "seed": 16
     },
     "stats": {
      "ppg": 15.364,
@@ -20556,14 +20580,14 @@
      "color": "#aa0000",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
      "standing": "1st in NFC West",
-     "record": "10-1",
+     "record": "11-1",
      "rank": null,
-     "gp": 11,
-     "w": 10,
+     "gp": 12,
+     "w": 11,
      "d": 0,
      "l": 1,
-     "pf": 336,
-     "pa": 223,
+     "pf": 369,
+     "pa": 246,
      "pts": null,
      "pos": null,
      "seed": 1
@@ -20668,14 +20692,14 @@
      "color": "#0b1c3a",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
      "standing": "2nd in National Football Conference",
-     "record": "9-2",
+     "record": "10-2",
      "rank": null,
-     "gp": 11,
-     "w": 9,
+     "gp": 12,
+     "w": 10,
      "d": 0,
      "l": 2,
-     "pf": 301,
-     "pa": 232,
+     "pf": 328,
+     "pa": 241,
      "pts": null,
      "pos": null,
      "seed": 2
@@ -20812,7 +20836,7 @@
      "pa": 186,
      "pts": null,
      "pos": null,
-     "seed": 2
+     "seed": 5
     },
     "stats": {
      "ppg": 24.833,
@@ -20953,7 +20977,9 @@
   "sport": "football",
   "league": "college-football",
   "id": "251",
-  "status": {},
+  "status": {
+   "history": "133 seasons"
+  },
   "card": {
    "id": "251",
    "name": "Texas Longhorns",
@@ -20984,7 +21010,7 @@
    "sacks": 36
   },
   "competitions": null,
-  "historyAt": "2026-12-06T03:13:10.413Z",
+  "historyAt": "2026-12-07T02:30:48.235Z",
   "history": [
    {
     "season": "1893",
@@ -27630,7 +27656,9 @@
   "sport": "baseball",
   "league": "mlb",
   "id": "19",
-  "status": {},
+  "status": {
+   "history": "143 seasons"
+  },
   "card": {
    "id": "19",
    "name": "Los Angeles Dodgers",
@@ -27653,7 +27681,7 @@
   },
   "stats": null,
   "competitions": null,
-  "historyAt": "2026-12-06T03:13:13.203Z",
+  "historyAt": "2026-12-07T02:30:52.113Z",
   "history": [
    {
     "season": "1883",
