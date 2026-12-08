@@ -1,11 +1,12 @@
 {
  "season": 2026,
  "ceremonyYear": 2027,
- "updated": "2026-12-08T14:17:45.330Z",
+ "updated": "2026-12-08T14:50:19.227Z",
  "status": {
-  "calendar": "62 dates",
-  "radar": "42 headlines",
+  "calendar": "failed: fetch failed",
+  "radar": "35 headlines",
   "lafca-official": "fetch failed",
+  "globes-official": "fetch failed",
   "pga-official": "404 https://producersguild.org/pga-awards/",
   "adg-official": "fetch failed",
   "spirit-official": "403 https://www.filmindependent.org/spirit-awards/",
@@ -13261,7 +13262,18 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "cannes",
+      "kind": "festival",
+      "title": "Cannes Film Festival",
+      "date": "2026-05-12T10:00:00.000Z",
+      "end": "2026-05-23T18:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
+    ]
    },
    "template": null,
    "official": null,
@@ -13401,7 +13413,18 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "venice",
+      "kind": "festival",
+      "title": "Venice Film Festival",
+      "date": "2026-09-02T10:00:00.000Z",
+      "end": "2026-09-12T18:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
+    ]
    },
    "template": null,
    "official": null,
@@ -13476,6 +13499,17 @@
      "Beau Geste",
      "Begotten",
      "Sawyer Avenue, Sunday Afternoon"
+    ],
+    "dates": [
+     {
+      "award": "telluride",
+      "kind": "festival",
+      "title": "Telluride Film Festival",
+      "date": "2026-09-04T18:00:00.000Z",
+      "end": "2026-09-08T02:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
     ]
    },
    "template": null,
@@ -13850,7 +13884,18 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "tiff",
+      "kind": "festival",
+      "title": "Toronto International Film Festival",
+      "date": "2026-09-10T16:00:00.000Z",
+      "end": "2026-09-21T00:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
+    ]
    },
    "template": null,
    "official": null,
@@ -13919,6 +13964,17 @@
      "Rose",
      "Tender Loving Care",
      "The Unknown"
+    ],
+    "dates": [
+     {
+      "award": "nyff",
+      "kind": "festival",
+      "title": "New York Film Festival",
+      "date": "2026-09-25T16:00:00.000Z",
+      "end": "2026-10-13T00:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
     ]
    },
    "template": null,
@@ -14585,7 +14641,25 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "gotham",
+      "kind": "nominations",
+      "title": "Gotham Film Awards Nominations Announced",
+      "date": "2026-10-27T13:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "gotham",
+      "kind": "ceremony",
+      "title": "Gotham Film Awards Ceremony",
+      "date": "2026-11-30T23:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "Gotham Independent Film Awards 2025",
@@ -14873,7 +14947,17 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "nbr",
+      "kind": "ceremony",
+      "title": "National Board of Review (NBR) Awards Announced",
+      "date": "2026-12-02T23:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "National Board of Review Awards 2025",
@@ -14986,7 +15070,7 @@
    "edition": {
     "page": null,
     "url": null,
-    "fetched": "2026-12-08T14:17:01.063Z",
+    "fetched": "2026-12-08T14:50:16.750Z",
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
@@ -15055,7 +15139,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-08T14:17:01.343Z",
+    "fetched": "2026-12-08T14:50:17.185Z",
     "url": "https://www.nyfcc.com/"
    },
    "news": [
@@ -15090,7 +15174,7 @@
    "edition": {
     "page": "2026 Los Angeles Film Critics Association Awards",
     "url": "https://en.wikipedia.org/wiki/2026_Los_Angeles_Film_Critics_Association_Awards",
-    "fetched": "2026-12-08T14:17:02.186Z",
+    "fetched": "2026-12-08T14:50:17.543Z",
     "span": null,
     "wikiDate": "2026-12-07T02:00:00.000Z",
     "wikiAnnounced": null,
@@ -16394,7 +16478,17 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "ccda",
+      "kind": "ceremony",
+      "title": "Critics' Choice Documentary Awards",
+      "date": "2026-11-09T02:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
+    ]
    },
    "template": null,
    "official": {
@@ -17521,7 +17615,25 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "cca",
+      "kind": "nominations",
+      "title": "Critics Choice Association (CCA) Nominations Announced",
+      "date": "2026-12-04T16:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "cca",
+      "kind": "ceremony",
+      "title": "Critics Choice Association (CCA) Awards Ceremony",
+      "date": "2027-01-04T00:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "31st Critics' Choice Awards",
@@ -17667,7 +17779,7 @@
    "edition": {
     "page": "84th Golden Globe Awards",
     "url": "https://en.wikipedia.org/wiki/84th_Golden_Globe_Awards",
-    "fetched": "2026-12-08T14:17:05.118Z",
+    "fetched": "2026-12-08T14:50:18.097Z",
     "span": null,
     "wikiDate": "2027-01-11T01:00:00.000Z",
     "wikiAnnounced": null,
@@ -18491,33 +18603,6 @@
     {
      "award": "globes",
      "kind": "news",
-     "title": "Oscar Predictions via Feinberg Forecast: Scott’s First Picks Post-Golden Globe Noms, Critics’ Awards and More",
-     "url": "https://www.hollywoodreporter.com/lists/oscar-predictions-2027-post-golden-globe-noms-feinberg-forecast/",
-     "source": "The Hollywood Reporter",
-     "time": "2026-12-08T02:22:18.000Z",
-     "date": null
-    },
-    {
-     "award": "globes",
-     "kind": "nominations",
-     "title": "Zendaya, Hannah Einbinder, Sandra Hüller and More Earn Multiple Golden Globe Nominations",
-     "url": "https://www.hollywoodreporter.com/movies/movie-news/2027-golden-globe-nominees-actors-multiple-nominations-1236771188/",
-     "source": "The Hollywood Reporter",
-     "time": "2026-12-07T21:53:32.000Z",
-     "date": null
-    },
-    {
-     "award": "globes",
-     "kind": "nominations",
-     "title": "Olivia Wilde Shot the Final Scene of Her Next Movie. Then She Found Out She Was Nominated for Two Golden Globes",
-     "url": "https://www.hollywoodreporter.com/movies/movie-features/olivia-wilde-golden-globe-nominations-invite-interview-1236771265/",
-     "source": "The Hollywood Reporter",
-     "time": "2026-12-07T21:49:20.000Z",
-     "date": null
-    },
-    {
-     "award": "globes",
-     "kind": "news",
      "title": "Oscar Predictions: State of the Race After the Golden Globes as Shortlist Voting Begins",
      "url": "https://variety.com/lists/2027-oscars-predictions/",
      "source": "Variety",
@@ -18531,6 +18616,33 @@
      "url": "https://www.goldderby.com/film/2026/golden-globes-record-international-drama-actress-oscars/",
      "source": "Gold Derby",
      "time": "2026-12-07T21:00:00.000Z",
+     "date": null
+    },
+    {
+     "award": "globes",
+     "kind": "nominations",
+     "title": "‘The Diplomat’ dominates Golden Globes with 4 nominations — but has 1 key miss",
+     "url": "https://www.goldderby.com/tv/2026/the-diplomat-golden-globes-nominations-snubs-season-4/",
+     "source": "Gold Derby",
+     "time": "2026-12-07T20:45:00.000Z",
+     "date": null
+    },
+    {
+     "award": "globes",
+     "kind": "news",
+     "title": "What Even Is a Box Office Achievement? The Golden Globes’ Eligibility Rules Seem Flimsier Than Ever",
+     "url": "https://www.indiewire.com/awards/industry/golden-globes-box-office-category-wont-explain-rules-1235233761/",
+     "source": "IndieWire",
+     "time": "2026-12-07T20:03:54.000Z",
+     "date": null
+    },
+    {
+     "award": "globes",
+     "kind": "nominations",
+     "title": "‘East of Eden’ lands 4 Golden Globe nominations — but 1 surprising miss",
+     "url": "https://www.goldderby.com/tv/2026/east-of-eden-golden-globe-nominations-analysis/",
+     "source": "Gold Derby",
+     "time": "2026-12-07T18:45:00.000Z",
      "date": null
     }
    ]
@@ -18559,7 +18671,17 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "nsfc",
+      "kind": "ceremony",
+      "title": "National Society of Film Critics (NSFC) Awards Announced",
+      "date": "2027-01-02T23:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "2025 National Society of Film Critics Awards",
@@ -18680,7 +18802,18 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "sundance",
+      "kind": "festival",
+      "title": "Sundance Film Festival",
+      "date": "2026-01-22T19:00:00.000Z",
+      "end": "2026-02-02T03:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
+    ]
    },
    "template": null,
    "official": null,
@@ -18719,7 +18852,26 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "dga",
+      "kind": "nominations",
+      "title": "Directors Guild of America Awards nominations",
+      "date": "2027-01-07T17:00:00.000Z",
+      "approx": true,
+      "source": "official site",
+      "url": "https://www.dga.org/Awards/Annual.aspx"
+     },
+     {
+      "award": "dga",
+      "kind": "ceremony",
+      "title": "Directors Guild of America (DGA) Awards Ceremony",
+      "date": "2027-01-31T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "78th Directors Guild of America Awards",
@@ -18789,7 +18941,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "ace",
+      "kind": "nominations",
+      "title": "American Cinema Editors (ACE) Nominations Announced",
+      "date": "2027-01-14T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "ace",
+      "kind": "ceremony",
+      "title": "American Cinema Editors (ACE) Awards Ceremony",
+      "date": "2027-02-07T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "American Cinema Editors Awards 2026",
@@ -18863,7 +19033,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "wga",
+      "kind": "nominations",
+      "title": "Writers Guild of America (WGA) Nominations Announced",
+      "date": "2027-01-08T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "wga",
+      "kind": "ceremony",
+      "title": "Writers Guild of America (WGA) Awards Ceremony",
+      "date": "2027-02-14T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "78th Writers Guild of America Awards",
@@ -18965,7 +19153,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "ves",
+      "kind": "nominations",
+      "title": "Visual Effects Society (VES) Nominations Announced",
+      "date": "2027-01-19T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "ves",
+      "kind": "ceremony",
+      "title": "Visual Effects Society (VES) Awards Ceremony",
+      "date": "2027-02-18T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "24th Visual Effects Society Awards",
@@ -19077,7 +19283,26 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "csa",
+      "kind": "nominations",
+      "title": "Artios Awards (casting) nominations",
+      "date": "2026-10-07T16:00:00.000Z",
+      "approx": true,
+      "source": "official site",
+      "url": "https://www.castingsociety.com/"
+     },
+     {
+      "award": "csa",
+      "kind": "ceremony",
+      "title": "Casting Society of America (CSA) Artios Awards Ceremony",
+      "date": "2027-02-19T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "41st Artios Awards",
@@ -19195,7 +19420,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "muahs",
+      "kind": "nominations",
+      "title": "Make-Up Artists & Hair Stylists Guild (MUAHS) Nominations Announced",
+      "date": "2026-12-21T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "muahs",
+      "kind": "ceremony",
+      "title": "Make-Up Artists & Hair Stylists Guild (MUAHS) Awards Ceremony",
+      "date": "2027-02-21T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "Make-Up Artists & Hair Stylists Guild Awards 2025",
@@ -19281,7 +19524,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "annie",
+      "kind": "nominations",
+      "title": "Annie Awards Nominations Announced",
+      "date": "2027-01-20T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "annie",
+      "kind": "ceremony",
+      "title": "Annie Awards Ceremony",
+      "date": "2027-02-21T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "53rd Annie Awards",
@@ -19403,7 +19664,33 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "bafta",
+      "kind": "longlist",
+      "title": "British Academy Film Awards (BAFTA) Longlists Announced",
+      "date": "2027-01-07T07:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "bafta",
+      "kind": "ceremony",
+      "title": "BAFTA Rising Star nominees announced",
+      "date": "2027-01-13T19:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "bafta",
+      "kind": "nominations",
+      "title": "British Academy Film Awards (BAFTA) Nominations Announced",
+      "date": "2027-01-19T07:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "79th British Academy Film Awards",
@@ -19550,7 +19837,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "cdg",
+      "kind": "nominations",
+      "title": "Costume Designers Guild (CDG) Nominations Announced",
+      "date": "2026-12-18T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "cdg",
+      "kind": "ceremony",
+      "title": "Costume Designers Guild (CDG) Awards Ceremony",
+      "date": "2027-02-26T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "28th Costume Designers Guild Awards",
@@ -19612,7 +19917,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "pga",
+      "kind": "nominations",
+      "title": "Producers Guild of America (PGA) Nominations Announced for Movies and TV",
+      "date": "2027-01-08T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "pga",
+      "kind": "ceremony",
+      "title": "Producers Guild of America (PGA) Awards Ceremony",
+      "date": "2027-02-28T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "37th Producers Guild of America Awards",
@@ -19686,7 +20009,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "adg",
+      "kind": "nominations",
+      "title": "Art Directors Guild (ADG) Awards Nominations Announced",
+      "date": "2027-01-07T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "adg",
+      "kind": "ceremony",
+      "title": "Art Directors Guild (ADG) Awards Ceremony",
+      "date": "2027-02-28T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "Art Directors Guild Awards 2025",
@@ -19746,7 +20087,26 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "sag",
+      "kind": "nominations",
+      "title": "Actor Awards (presented by SAG-AFTRA) Nominations Announced",
+      "date": "2027-01-06T14:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "sag",
+      "kind": "ceremony",
+      "title": "Actor Awards (SAG-AFTRA) ceremony",
+      "date": "2027-03-01T01:00:00.000Z",
+      "approx": true,
+      "source": "official site",
+      "url": "https://www.actorawards.org/"
+     }
+    ]
    },
    "template": {
     "page": "32nd Actor Awards",
@@ -19816,7 +20176,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "cas",
+      "kind": "nominations",
+      "title": "Cinema Audio Society (CAS) Nominations Announced",
+      "date": "2027-01-12T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "cas",
+      "kind": "ceremony",
+      "title": "Cinema Audio Society (CAS) Awards Ceremony",
+      "date": "2027-03-07T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "Cinema Audio Society Awards 2025",
@@ -20479,7 +20857,25 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "spirit",
+      "kind": "nominations",
+      "title": "Film Independent Spirit Awards Nominations Announced",
+      "date": "2026-12-02T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "spirit",
+      "kind": "ceremony",
+      "title": "Film Independent Spirit Awards Ceremony",
+      "date": "2027-03-07T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "41st Independent Spirit Awards",
@@ -20574,7 +20970,26 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "mpse",
+      "kind": "nominations",
+      "title": "Golden Reel Motion Picture Sound Editors (MPSE) Nominations Announced",
+      "date": "2027-01-11T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "mpse",
+      "kind": "ceremony",
+      "title": "Golden Reel Awards (sound editing) ceremony",
+      "date": "2027-03-08T02:00:00.000Z",
+      "approx": true,
+      "source": "official site",
+      "url": "https://www.mpse.org/"
+     }
+    ]
    },
    "template": {
     "page": "Golden Reel Awards 2025",
@@ -20680,7 +21095,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "asc",
+      "kind": "nominations",
+      "title": "American Society of Cinematographers (ASC) Nominations Announced",
+      "date": "2027-01-12T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "asc",
+      "kind": "ceremony",
+      "title": "American Society of Cinematographers (ASC) Awards Ceremony",
+      "date": "2027-03-08T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "2025 American Society of Cinematographers Awards",
@@ -20740,7 +21173,26 @@
     "wikiDate": null,
     "wikiAnnounced": null,
     "categories": [],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "scripter",
+      "kind": "nominations",
+      "title": "USC Scripter Awards Nominations Announced",
+      "date": "2027-01-26T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "scripter",
+      "kind": "ceremony",
+      "title": "USC Scripter Awards (adaptation) ceremony",
+      "date": "2027-02-21T02:00:00.000Z",
+      "approx": true,
+      "source": "official site",
+      "url": "https://scripter.usc.edu/"
+     }
+    ]
    },
    "template": {
     "page": "USC Scripter Awards",
@@ -20794,7 +21246,25 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "scl",
+      "kind": "nominations",
+      "title": "Society of Composers and Lyricists (SCL) Nominations Announced",
+      "date": "2026-12-16T17:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "scl",
+      "kind": "ceremony",
+      "title": "Society of Composers and Lyricists (SCL) Awards Ceremony",
+      "date": "2027-02-05T02:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "7th Society of Composers & Lyricists Awards",
@@ -20857,7 +21327,17 @@
     "wikiDate": "2027-03-14T23:00:00.000Z",
     "wikiAnnounced": null,
     "categories": [],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "oscars",
+      "kind": "ceremony",
+      "title": "Academy Awards",
+      "date": "2027-03-14T23:00:00.000Z",
+      "approx": true,
+      "source": "Wikipedia"
+     }
+    ]
    },
    "template": {
     "page": "98th Academy Awards",
@@ -78095,39 +78575,12 @@
  },
  "radar": [
   {
-   "award": "globes",
-   "kind": "news",
-   "title": "Oscar Predictions via Feinberg Forecast: Scott’s First Picks Post-Golden Globe Noms, Critics’ Awards and More",
-   "url": "https://www.hollywoodreporter.com/lists/oscar-predictions-2027-post-golden-globe-noms-feinberg-forecast/",
-   "source": "The Hollywood Reporter",
-   "time": "2026-12-08T02:22:18.000Z",
-   "date": null
-  },
-  {
    "award": "oscars",
    "kind": "news",
    "title": "How Serbia’s Oscar entry ‘Wanderlust’ mirrors the fight back home: ‘Today’s world feels uncannily like the 1950s’",
    "url": "https://www.goldderby.com/film/2026/wanderlust-serbia-oscar-entry-interview/",
    "source": "Gold Derby",
    "time": "2026-12-07T22:00:00.000Z",
-   "date": null
-  },
-  {
-   "award": "globes",
-   "kind": "nominations",
-   "title": "Zendaya, Hannah Einbinder, Sandra Hüller and More Earn Multiple Golden Globe Nominations",
-   "url": "https://www.hollywoodreporter.com/movies/movie-news/2027-golden-globe-nominees-actors-multiple-nominations-1236771188/",
-   "source": "The Hollywood Reporter",
-   "time": "2026-12-07T21:53:32.000Z",
-   "date": null
-  },
-  {
-   "award": "globes",
-   "kind": "nominations",
-   "title": "Olivia Wilde Shot the Final Scene of Her Next Movie. Then She Found Out She Was Nominated for Two Golden Globes",
-   "url": "https://www.hollywoodreporter.com/movies/movie-features/olivia-wilde-golden-globe-nominations-invite-interview-1236771265/",
-   "source": "The Hollywood Reporter",
-   "time": "2026-12-07T21:49:20.000Z",
    "date": null
   },
   {
@@ -78168,24 +78621,6 @@
   },
   {
    "award": "globes",
-   "kind": "nominations",
-   "title": "Léa Seydoux Was Once Un-Invited to the Golden Globes for Speaking Out Against Harassment. Now She’s Nominated for the First Time Ever.",
-   "url": "https://www.hollywoodreporter.com/movies/movie-features/lea-seydoux-interview-golden-globes-gentle-monster-1236770931/",
-   "source": "The Hollywood Reporter",
-   "time": "2026-12-07T20:28:17.000Z",
-   "date": null
-  },
-  {
-   "award": "globes",
-   "kind": "nominations",
-   "title": "Mike Colter and Cara Delevingne Celebrate Recognition for ‘Club Kid,’ Taylor Swift and ‘Digger’ at Golden Globes Nominations Announcement",
-   "url": "https://www.hollywoodreporter.com/movies/movie-news/mike-colter-cara-delevingne-golden-globes-nominations-1236770988/",
-   "source": "The Hollywood Reporter",
-   "time": "2026-12-07T20:05:41.000Z",
-   "date": null
-  },
-  {
-   "award": "globes",
    "kind": "news",
    "title": "What Even Is a Box Office Achievement? The Golden Globes’ Eligibility Rules Seem Flimsier Than Ever",
    "url": "https://www.indiewire.com/awards/industry/golden-globes-box-office-category-wont-explain-rules-1235233761/",
@@ -78205,15 +78640,6 @@
   {
    "award": "globes",
    "kind": "nominations",
-   "title": "‘Furious’ Star Emmy Rossum on Her Second Golden Globes Nod, 22 Years Later: “This Nomination Belongs to All of Us”",
-   "url": "https://www.hollywoodreporter.com/tv/tv-news/furious-emmy-rossum-golden-globes-nomination-1236770994/",
-   "source": "The Hollywood Reporter",
-   "time": "2026-12-07T19:12:41.000Z",
-   "date": null
-  },
-  {
-   "award": "globes",
-   "kind": "nominations",
    "title": "‘East of Eden’ lands 4 Golden Globe nominations — but 1 surprising miss",
    "url": "https://www.goldderby.com/tv/2026/east-of-eden-golden-globe-nominations-analysis/",
    "source": "Gold Derby",
@@ -78227,15 +78653,6 @@
    "url": "https://variety.com/2026/film/awards/for-the-love-of-the-craft-michael-project-hail-mary-1236963385/",
    "source": "Variety",
    "time": "2026-12-07T18:40:06.000Z",
-   "date": null
-  },
-  {
-   "award": "globes",
-   "kind": "nominations",
-   "title": "Anthony Ippolito Receives First Golden Globe Nomination for ‘I Play Rocky’ 50 Years After Sylvester Stallone Was Nominated for ‘Rocky’",
-   "url": "https://www.hollywoodreporter.com/movies/movie-news/anthony-ippolito-golden-globes-nomination-i-play-rocky-1236770894/",
-   "source": "The Hollywood Reporter",
-   "time": "2026-12-07T18:34:18.000Z",
    "date": null
   },
   {
@@ -78452,6 +78869,24 @@
    "url": "https://www.awardsdaily.com/2026/12/05/golden-globes-preview-prediction-and-contest/",
    "source": "Awards Daily",
    "time": "2026-12-05T03:28:20.000Z",
+   "date": null
+  },
+  {
+   "award": "oscars",
+   "kind": "news",
+   "title": "‘Dune: Part Three’ Crashes the Oscar Race as ‘I Play Rocky,’ Sophie Okonedo, and Antonio Banderas Surge in This Week’s Awards",
+   "url": "https://www.indiewire.com/awards/consider-this/dune-part-three-oscar-chances-critics-choice-1235233160/",
+   "source": "IndieWire",
+   "time": "2026-12-04T21:42:12.000Z",
+   "date": null
+  },
+  {
+   "award": "cca",
+   "kind": "nominations",
+   "title": "‘The Odyssey’ Leads 2027 Critics Choice Awards Nominations with Record-Breaking 19 Nods",
+   "url": "https://www.indiewire.com/awards/results/2027-critics-choice-awards-nominations-1235233131/",
+   "source": "IndieWire",
+   "time": "2026-12-04T17:45:15.000Z",
    "date": null
   }
  ]
