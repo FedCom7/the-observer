@@ -1,48 +1,8 @@
 {
- "updated": "2026-12-08T14:16:20.071Z",
+ "updated": "2026-12-09T00:43:46.275Z",
  "since": "2026-10-04T18:00:00.000Z",
- "total": 449,
+ "total": 453,
  "recent": [
-  {
-   "id": "royal:cc:2026-10-11:anne:n9ae99",
-   "people": [
-    "anne"
-   ],
-   "start": "2026-10-11T13:00:00.000Z",
-   "title": "Attended the Laying Up of Colours in Canongate Kirk",
-   "kind": "Event",
-   "place": "Edinburgh"
-  },
-  {
-   "id": "royal:cc:2026-10-12:william:1b19nkc",
-   "people": [
-    "william"
-   ],
-   "start": "2026-10-12T09:00:00.000Z",
-   "title": "Received Mr. William Bax (Secretary of the Duchy of Cornwall) and Mr. Hugo van Vredenburch (Lord Warden of the Stannaries) at Windsor Castle",
-   "kind": "Audience",
-   "place": null
-  },
-  {
-   "id": "royal:cc:2026-10-12:william:1mjhhs3",
-   "people": [
-    "william"
-   ],
-   "start": "2026-10-12T13:00:00.000Z",
-   "title": "Received Mr. Jesper Brodin (Chairman) at Windsor Castle",
-   "kind": "Audience",
-   "place": null
-  },
-  {
-   "id": "royal:cc:2026-10-12:anne:bp1y0k",
-   "people": [
-    "anne"
-   ],
-   "start": "2026-10-12T13:00:00.000Z",
-   "title": "Held an Organising Committee Meeting",
-   "kind": "Meeting",
-   "place": null
-  },
   {
    "id": "royal:cc:2026-10-13:william:tx47wc",
    "people": [
@@ -4039,6 +3999,46 @@
    "title": "Held a Reception at St. James’s Palace for the Fifth Parliamentary Summit of the International Crimea Platform",
    "kind": "State business",
    "place": null
+  },
+  {
+   "id": "royal:cc:2026-12-07:william:wjmadv",
+   "people": [
+    "william"
+   ],
+   "start": "2026-12-07T10:00:00.000Z",
+   "title": "Chaired a Meeting of The Prince’s Council at the Oval Cricket Ground",
+   "kind": "Meeting",
+   "place": "London SE11"
+  },
+  {
+   "id": "royal:cc:2026-12-07:kent:1pkhjpm",
+   "people": [
+    "kent"
+   ],
+   "start": "2026-12-07T12:00:00.000Z",
+   "title": "Received Brigadier Ben Edwards (Colonel)",
+   "kind": "Armed forces",
+   "place": null
+  },
+  {
+   "id": "royal:cc:2026-12-07:sophie:11zkvw",
+   "people": [
+    "sophie"
+   ],
+   "start": "2026-12-07T14:00:00.000Z",
+   "title": "Visited Without Borders",
+   "kind": "Visit",
+   "place": "Riverside Place, Taunton"
+  },
+  {
+   "id": "royal:cc:2026-12-07:sophie:oohejl",
+   "people": [
+    "sophie"
+   ],
+   "start": "2026-12-07T14:00:00.000Z",
+   "title": "Attended a Concert at the Bishop’s Palace",
+   "kind": "Event",
+   "place": "Wells, Somerset"
   }
  ],
  "weeks": {
@@ -4079,7 +4079,8 @@
    "2026-11-09": 11,
    "2026-11-16": 2,
    "2026-11-23": 3,
-   "2026-11-30": 5
+   "2026-11-30": 5,
+   "2026-12-07": 2
   },
   "anne": {
    "2026-10-05": 12,
@@ -4100,7 +4101,8 @@
    "2026-11-09": 7,
    "2026-11-16": 19,
    "2026-11-23": 5,
-   "2026-11-30": 8
+   "2026-11-30": 8,
+   "2026-12-07": 1
   },
   "king": {
    "2026-10-05": 4,
@@ -4136,7 +4138,8 @@
    "2026-10-12": 2,
    "2026-10-26": 2,
    "2026-11-02": 2,
-   "2026-11-16": 3
+   "2026-11-16": 3,
+   "2026-12-07": 1
   }
  },
  "kinds": {
@@ -4176,8 +4179,8 @@
    "Reception": 9,
    "Travel": 7,
    "Other": 10,
-   "Visit": 10,
-   "Event": 2,
+   "Visit": 11,
+   "Event": 3,
    "State business": 1,
    "Armed forces": 1
   },
@@ -4196,7 +4199,7 @@
   },
   "william": {
    "Visit": 8,
-   "Meeting": 14,
+   "Meeting": 15,
    "Investiture": 2,
    "State business": 6,
    "Audience": 6,
@@ -4246,7 +4249,8 @@
    "Other": 1,
    "Service or commemoration": 1,
    "Reception": 3,
-   "Visit": 1
+   "Visit": 1,
+   "Armed forces": 1
   }
  },
  "days": {
@@ -4278,7 +4282,7 @@
    1
   ],
   "sophie": [
-   12,
+   14,
    10,
    13,
    5,
@@ -4296,7 +4300,7 @@
    6
   ],
   "william": [
-   12,
+   13,
    20,
    12,
    10,
@@ -4332,7 +4336,7 @@
    1
   ],
   "kent": [
-   3,
+   4,
    2,
    3,
    1,
@@ -4676,6 +4680,14 @@
    [
     -0.71,
     52.02
+   ],
+   [
+    -3.11,
+    51.01
+   ],
+   [
+    -2.65,
+    51.21
    ]
   ],
   "william": [
@@ -4826,6 +4838,10 @@
    [
     -2.64,
     51.01
+   ],
+   [
+    -0.13,
+    51.5
    ]
   ],
   "king": [
@@ -5469,6 +5485,11 @@
     "title": "Patron",
     "org": "The British Wheelchair Sports Foundation Limited",
     "n": 1
+   },
+   {
+    "title": "Patron",
+    "org": "Wells Cathedral Chorister Trust",
+    "n": 1
    }
   ],
   "william": [
@@ -5895,6 +5916,11 @@
    {
     "title": "President",
     "org": "Royal National Lifeboat Institution",
+    "n": 1
+   },
+   {
+    "title": "Deputy Colonel-in-Chief",
+    "org": "The Royal Scots Dragoon Guards (Carabiniers and Greys)",
     "n": 1
    }
   ],
