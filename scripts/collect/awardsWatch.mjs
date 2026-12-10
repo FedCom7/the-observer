@@ -59,7 +59,8 @@ export function officialDates(html, S, C) {
     if (!STRICT.test(x.before.slice(-60))) continue;
     const sentence = x.before.split(/[.!?]\s/).pop();
     if (/deadline|submission|eligib|entr(?:y|ies)|ballot|voting|tickets?|screening|stunt|tribute|gala in|festival/i.test(sentence)) continue;
-    const kind = /nominat|nominee/i.test(sentence) ? 'nominations' : 'ceremony';
+    // "Nominations announced for the 84th Globes… will air live on" dates the show, not the nominations
+    const kind = /nominat|nominee/i.test(sentence) && !/\bair(?:s|ing)?\b[^,]{0,30},?\s*(?:\w+day,?\s*)?$/i.test(sentence) ? 'nominations' : 'ceremony';
     if (!found[kind]) found[kind] = { ...x, sentence: sentence.slice(-140) };
   }
   return found;

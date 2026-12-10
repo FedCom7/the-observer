@@ -10,6 +10,7 @@ import { OSCAR_CATS, colonList, festivalCat, filmSection, labelBlocks, nomineeTa
 import { officialDates, radar } from './awardsWatch.mjs';
 import { films as tmdbFilms, people as tmdbPeople, tmdbKey } from './tmdb.mjs';
 import { analysts } from './awardsAnalysts.mjs';
+import { MANUAL } from './awardsManual.mjs';
 import { markets } from './awardsMarkets.mjs';
 
 const DAY = 86400e3;
@@ -104,7 +105,7 @@ async function seasonCalendar() {
     if (/^\d/.test(m[2]) && /[-–]\s*\d/.test(l.split('—')[0])) continue; // multi-day festivals (Palm Springs, Sundance…)
     const id = CAL_MAP.find(([re]) => re.test(text))?.[1];
     if (!id) continue;
-    if (/for TV|Sports|Children|Short Form|Innovation|Documentary Motion|Tea Party|Lunch(?!eon)/i.test(text) && !/Luncheon/.test(text)) continue;
+    if (/for TV|Sports|Children|Short Form|Rising Star|Innovation|Documentary Motion|Tea Party|Lunch(?!eon)/i.test(text) && !/Luncheon/.test(text)) continue;
     const kind = /voting begins/i.test(text) ? 'voting-start' : /voting ends/i.test(text) ? 'voting-end' : /Longlist/i.test(text) ? 'longlist' : /Shortlist/i.test(text) ? 'shortlist'
       : /Nominations? Announced/i.test(text) ? 'nominations' : /Luncheon/i.test(text) ? 'luncheon' : /Governors Awards/i.test(text) ? 'governors' : /Scientific/i.test(text) ? 'scitech' : 'ceremony';
     const mo = MON[m[1].toLowerCase()];
@@ -297,6 +298,11 @@ export async function collectAwards() {
 
     let template = old?.template ?? null;
     if (!ed?.categories?.length) try { template = await readTemplate(a, template); } catch (err) { status[`${a.id}-template`] = err.message.slice(0, 50); }
+
+    const manual = MANUAL[a.id];
+    if (manual?.season === S && !ed?.categories?.length) {
+      ed = { ...ed, url: manual.url, categories: manual.categories.map(c => ({ ...c, oscar: oscarCat(c.name, a.id) })) };
+    }
 
     const cats = ed?.categories ?? [];
     const state = cats.some(c => c.nominees.some(n => n.winner)) ? 'winners' : cats.length ? 'nominations' : 'pending';

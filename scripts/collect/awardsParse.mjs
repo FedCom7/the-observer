@@ -15,7 +15,8 @@ export const clean = s => unlink(
 
 /** "[[Person]] – ''[[Film]]'' as Role" or "''[[Film]]'' – Producers" -> { film, people, role } */
 export function entry(line) {
-  const raw = line.replace(/^\*+\s*/, '').trim();
+  // "Runner-up: …" (LAFCA) is a label, not part of the name
+  const raw = line.replace(/^\*+\s*/, '').replace(/^'*Runner[- ]?up'*\s*:'*\s*/i, '').trim();
   const winner = /^'''/.test(raw) || raw.includes('‡');
   // Drop the bold markers first, so bold-italic titles keep their italics
   const plain = raw.replace(/'''/g, '');
@@ -24,7 +25,9 @@ export function entry(line) {
   const txt = clean(plain);
   let people = null, role = null, song = null;
   if (film) {
-    const at = txt.indexOf(film);
+    // "People – Film" may carry the title inside the name ("The Behemoth! Collective – Behemoth!")
+    const dashed = ['– ', '— ', '- '].map(d => txt.lastIndexOf(d + film)).find(i => i >= 0);
+    const at = txt.startsWith(film) || dashed === undefined ? txt.indexOf(film) : dashed + 2;
     const b = txt.slice(0, Math.max(0, at)).replace(/[–—-]\s*$/, '').trim();
     const a = txt.slice(at + film.length).replace(/^\s*[–—-]\s*/, '').trim();
     if (/\bfrom$/.test(b)) { song = b.replace(/\s*from$/, '').replace(/^"|"$/g, ''); people = a.replace(/^music (?:and lyrics )?by\s*/i, '') || null; }
@@ -90,7 +93,20 @@ export function nomineeTables(w) {
 /** "* Golden Lion: ''Film'' by Director" lines (festivals, critics groups). */
 export function colonList(w, loose = false) {
   const out = [];
-  for (const line of w.split('\n')) {
+  const lines = w.split('\n');
+  for (const [i, line] of lines.entries()) {
+    // Shared festival prizes: "* Best Director:" followed by one "**" line per winner
+    const head = loose && line.replace(/'''/g, '').match(/^\*(?!\*)\s*((?:\[\[[^\]]*\]\]|[^:\n]){3,90}?)\s*:\s*(?:<ref.*)?$/);
+    if (head && !isTv(clean(head[1]))) {
+      const shared = [];
+      for (let j = i + 1; /^\*\*(?!\*)/.test(lines[j] ?? ''); j++) {
+        if (/special mention/i.test(lines[j])) continue;
+        const e = entry(lines[j]);
+        if (e.film || e.people) shared.push({ ...e, people: e.people?.replace(/^by\s+|\s+for$/g, '') ?? null, winner: true });
+      }
+      if (shared.length) out.push({ category: clean(head[1]), nominees: shared });
+      continue;
+    }
     const m = line.replace(/'''/g, '').match(/^\*+\s*((?:\[\[[^\]]*\]\]|[^:\n]){3,90}?)\s*:\s*(.+)$/);
     if (!m) continue;
     const category = clean(m[1]);
@@ -117,7 +133,8 @@ export function oscarCat(name, award) {
   // Craft guilds name their categories after the kind of film ("Period Film"): the guild decides the Oscar category
   const skip = /television|series|episode|commercial|short|student|documentar|music video|game|live performance|special/;
   // The documentary awards have their own Director, Editing, Score…: they say nothing about the fiction Oscars
-  if (award === 'ccda' && !/documentar/.test(n)) return null;
+  // …and of its documentary prizes only the main one and the short (not "Best Music Documentary")
+  if (award === 'ccda' && !/^best documentary(?: feature)?$|short documentary|documentary short/.test(n)) return null;
   // Critics Choice: the genre prizes and the ensemble are not the main categories
   if (award === 'cca' && (/comedy|action|horror|sci-?fi|thriller/.test(n) || (/ensemble/.test(n) && !/casting/.test(n)))) return null;
   // Older Globes pages head the two Best Picture columns just "Drama" and "Musical or Comedy"
@@ -131,9 +148,9 @@ export function oscarCat(name, award) {
   // The DGA's categories are named after the kind of film ("Feature Film"): all of them are about directing
   if (award === 'dga') return /first[- ]time|documentar|television|series|commercial|children/.test(n) ? null : /feature|motion picture|theatrical/.test(n) ? 'director' : null;
   if (/short/.test(n)) return /documentar/.test(n) ? 'docShort' : /animat/.test(n) ? 'animShort' : /live/.test(n) ? 'liveShort' : null;
-  if (/student|first[- ]time|debut|breakthrough|lifetime|honorary|tribute|career|achievement award|humanitarian|vanguard|visionary|icon|spotlight|rising|newcomer|young|youth/.test(n) && !/outstanding achievement in|achievement in (?:sound|cinemato|direct)/.test(n)) return null;
-  if (/animated|animation/.test(n)) return /feature|film|picture/.test(n) && !/(?:effects|character|storyboard|voice|music|editorial|writing|production design|direction)/.test(n) ? 'animated' : null;
-  if (/documentar/.test(n)) return /series|episod/.test(n) ? null : 'documentary';
+  if (/student|first[- ]time|first (?:documentary )?(?:feature|screenplay)|debut|breakthrough|lifetime|honorary|tribute|career|achievement award|humanitarian|vanguard|visionary|icon|spotlight|rising|newcomer|young|youth/.test(n) && !/outstanding achievement in|achievement in (?:sound|cinemato|direct)/.test(n)) return null;
+  if (/animated|animation/.test(n)) return /feature|film|picture|^best animation$/.test(n) && !/(?:effects|character|storyboard|voice|music|editorial|writing|production design|direction)/.test(n) ? 'animated' : null;
+  if (/documentar|non-?fiction/.test(n)) return /series|episod/.test(n) ? null : 'documentary';
   if (/foreign|international|non-english|not in the english|language other/.test(n)) return 'international';
   if (/supporting/.test(n)) return /actress|female/.test(n) ? 'supActress' : /actor|male/.test(n) ? 'supActor' : null;
   if (/actress|female actor|by a female/.test(n)) return 'actress';
@@ -183,7 +200,8 @@ export function festivalCat(name) {
   const n = name.toLowerCase();
   if (/runner|international people|midnight|documentary|platform|short|queer|fipresci|critics|orizzonti|future|classics|immersive|lifetime|tribute/.test(n)) return null;
   if (/palme d'or|golden lion|^people's choice award$/.test(n)) return 'picture';
-  if (/best director|silver lion.*direct|mise en sc/.test(n)) return 'director';
+  // Venice calls its directing prize just "Silver Lion"
+  if (/best director|^silver lion$|silver lion.*direct|mise en sc/.test(n)) return 'director';
   if (/best actress|volpi cup for best actress|interpretation.*fem/.test(n)) return 'actress';
   if (/best actor|volpi cup for best actor|interpretation.*mas/.test(n)) return 'actor';
   if (/screenplay/.test(n)) return 'origScreenplay';
