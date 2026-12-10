@@ -27,11 +27,26 @@ export function ScreenTabs<K extends string>({ tabs, tab, set, label }: { tabs: 
   );
 }
 
+/** A long row of toggles would fill a phone screen: there, this dropdown takes its place (the row gets `has-select`). */
+export const LONG_LIST = 8;
+export function PhoneSelect<T extends string | number>({ items, value, set, label }: { items: { k: T; label: string }[]; value: T; set: (v: T) => void; label: string }) {
+  return (
+    <select className="phone-select" aria-label={label} value={String(value)} onChange={e => { const it = items.find(x => String(x.k) === e.target.value); if (it) set(it.k); }}>
+      {!items.some(x => x.k === value) && <option value={String(value)}>{label}…</option>}
+      {items.map(it => <option key={String(it.k)} value={String(it.k)}>{it.label}</option>)}
+    </select>
+  );
+}
+
 /** A row of small toggle buttons (weeks, teams, metrics). */
 export function Chips<T extends string | number>({ items, value, set, label }: { items: { k: T; label: string }[]; value: T; set: (v: T) => void; label: string }) {
+  const long = items.length > LONG_LIST;
   return (
-    <div role="group" aria-label={label} style={{ display: 'flex', gap: 4, flexWrap: 'wrap', margin: '4px 0 12px' }}>
+    <>
+    {long && <PhoneSelect items={items} value={value} set={set} label={label} />}
+    <div role="group" aria-label={label} className={long ? 'has-select' : undefined} style={{ display: 'flex', gap: 4, flexWrap: 'wrap', margin: '4px 0 12px' }}>
       {items.map(it => <button key={String(it.k)} className="btn" aria-pressed={value === it.k} onClick={() => set(it.k)} style={{ color: 'var(--o-ink)', background: value === it.k ? 'var(--o-accent-soft)' : 'transparent', borderColor: value === it.k ? 'var(--o-accent)' : 'var(--o-line)', fontSize: 11.5, padding: '3px 8px', textTransform: 'none', letterSpacing: 0 }}>{it.label}</button>)}
     </div>
+    </>
   );
 }

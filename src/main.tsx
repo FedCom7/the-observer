@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SpoilerProvider } from './components/common';
+import { FilmSheet } from './components/FilmSheet';
 import { DataProvider } from './core/store';
 import './styles/app.css';
 import { ControlRoom } from './views/ControlRoom';
@@ -17,6 +18,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="live" element={null} />
             </Route>
           </Routes>
+          <FilmSheet />
         </BrowserRouter>
       </SpoilerProvider>
     </DataProvider>

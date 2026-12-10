@@ -9,6 +9,7 @@ import type { F1Race } from '../sources/f1';
 import { productName } from '../sources/apple';
 import { royalEvents } from '../sources/royal';
 import { filmOf, tmdbImg } from '../sources/awards';
+import { filmAttrs } from '../components/filmAttrs';
 import { KIND_NAME, weekEnd, weekName, weekStart } from '../sources/fashion';
 import { discShort, type SkiStanding } from '../sources/ski';
 import { roundOf } from '../sources/wec';
@@ -374,7 +375,7 @@ function AwardsBlock({ evs, now, open }: { evs: ObsEvent[]; now: number; open: (
                       <h5>{c.name}</h5>
                       <ul>{c.nominees.slice(0, 6).map((n, i) => {
                         const poster = awards && n.film ? tmdbImg(filmOf(awards, n.film)?.poster, 'w92') : null;
-                        return <li key={i} className={n.winner ? 'won' : win ? 'lost' : ''}>{poster && <img src={poster} alt="" loading="lazy" />}<span>{n.people ?? n.film}{n.people && n.film ? <small> · {n.film}</small> : null}</span>{n.winner && <Score className="lw-star">★</Score>}</li>;
+                        return <li key={i} {...filmAttrs(n.film)} className={n.winner ? 'won' : win ? 'lost' : ''}>{poster && <img src={poster} alt="" loading="lazy" />}<span>{n.people ?? n.film}{n.people && n.film ? <small> · {n.film}</small> : null}</span>{n.winner && <Score className="lw-star">★</Score>}</li>;
                       })}</ul>
                     </div>
                   );

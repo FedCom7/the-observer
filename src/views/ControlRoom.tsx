@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useMatch, useNavigate } from 'react-router-dom';
 import { PassionTerminal } from './PassionTerminal';
 import { LiveWall } from './LiveWall';
 import { Score, Tag, Tbc, useSpoiler } from '../components/common';
 import { Theatre } from '../components/Theatre';
+import { MobileNav } from '../components/MobileNav';
 import { CATS, PASSION, PASSIONS, catColor, passionColor } from '../core/passions';
 import { useData } from '../core/store';
 import { DAY, HOUR, countdown, dayShort, hhmm, hhmmss } from '../core/time';
@@ -78,6 +79,7 @@ export function ControlRoom() {
         <TopBar liveCount={live.length} next72={next72} wall />
         <Rail live={live} open={open} wall />
         <LiveWall open={open} />
+        <MobileNav live={live} open={open} wall />
       </div>
     );
   }
@@ -88,6 +90,7 @@ export function ControlRoom() {
         <TopBar liveCount={live.length} next72={next72} />
         <Rail live={live} open={open} active={current} />
         <PassionTerminal id={current} open={open} />
+        <MobileNav live={live} open={open} active={current} />
       </div>
     );
   }
@@ -106,6 +109,7 @@ export function ControlRoom() {
         <Elections open={open} />
         <StandingsStrip open={open} />
         <Ticker />
+        <MobileNav live={live} open={open} />
       </div>
     </>
   );
@@ -117,8 +121,16 @@ function TopBar({ liveCount, next72, wall }: { liveCount: number; next72: ObsEve
   const spoiler = useSpoiler();
   const tempo = Object.keys(CATS).map(c => [c, next72.filter(e => PASSION[e.passion].cat === c).length] as [CatId, number]);
   const failing = Object.entries(status).filter(([, s]) => !s.ok);
+  const top = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = top.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <header className="top">
+    <header className="top" ref={top}>
       <div className="brand"><b>OBSERVER</b><span>CONTROL ROOM</span></div>
       <div className="clocks">
         {CLOCKS.map(([l, tz, home]) => (
@@ -166,8 +178,9 @@ function Rail({ live, open, active, wall }: { live: ObsEvent[]; open: (p: Passio
 function Wire({ open }: { open: (p: PassionId) => void }) {
   const { news, now } = useData();
   const items = news.slice(0, 40);
+  const [all, setAll] = useState(false);
   return (
-    <section className="panel feed">
+    <section className={`panel feed${all ? ' all' : ''}`}>
       <div className="ph"><span className="live-dot" />Wire<span className="meta">{items.length} stories</span></div>
       <div className="feed-list">
         {items.length === 0 && <div className="empty">Loading the wire…</div>}
@@ -180,6 +193,7 @@ function Wire({ open }: { open: (p: PassionId) => void }) {
           </div>
         ))}
       </div>
+      {items.length > 5 && <button className="more" onClick={() => setAll(a => !a)}>{all ? 'Show less' : `All ${items.length} stories`}</button>}
     </section>
   );
 }
@@ -188,8 +202,9 @@ function TMinus({ open }: { open: (p: PassionId) => void }) {
   const { events, now } = useData();
   // Headline and notable events first; minor ones only if they are close.
   const list = events.filter(e => e.state === 'pre' && e.start > now && ((e.weight ?? 1) >= 2 || e.start - now < 12 * HOUR)).slice(0, 12);
+  const [all, setAll] = useState(false);
   return (
-    <section className="panel tminus">
+    <section className={`panel tminus${all ? ' all' : ''}`}>
       <div className="ph">T-minus<span className="meta">Rome time</span></div>
       <div>
         {list.length === 0 && <div className="empty">Loading schedules…</div>}
@@ -202,6 +217,7 @@ function TMinus({ open }: { open: (p: PassionId) => void }) {
           </div>
         ))}
       </div>
+      {list.length > 5 && <button className="more" onClick={() => setAll(a => !a)}>{all ? 'Show less' : `${list.length - 5} more`}</button>}
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
 import { DAY, countdown, dayShort, fmt, hhmm } from '../core/time';
 import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, personOf, tmdbImg, type Award, type AwardCategory, type AwardDate, type AwardsData, type Nominee } from '../sources/awards';
+import { filmAttrs } from '../components/filmAttrs';
 
 // What each row of the chart shows: the festival itself, or the announcements and the ceremony
 const SHOWN = new Set(['festival', 'longlist', 'shortlist', 'nominations', 'ceremony']);
@@ -145,7 +146,7 @@ function NomineeRow({ d, n, person, dim }: { d: AwardsData; n: Nominee; person: 
   const sub = byName ? [n.film, n.role ? `as ${n.role}` : null].filter(Boolean).join(' · ') : n.song ? n.film : n.film ? n.people : null;
   const src = (byName ? tmdbImg(personOf(d, n.people)?.photo, 'w92') : null) ?? tmdbImg(filmOf(d, n.film)?.poster, 'w92');
   return (
-    <div className={`aw-nom${n.winner ? ' won' : ''}`} style={{ opacity: dim ? 0.55 : 1 }}>
+    <div {...filmAttrs(n.film)} className={`aw-nom${n.winner ? ' won' : ''}`} style={{ opacity: dim ? 0.55 : 1 }}>
       <Thumb src={src} round={Boolean(byName && personOf(d, n.people)?.photo)} />
       <span style={{ minWidth: 0 }}>
         <b>{n.winner ? '★ ' : ''}{main}</b>
@@ -165,7 +166,7 @@ function Thumb({ src, round }: { src: string | null; round: boolean }) {
 function Lineup({ d, titles }: { d: AwardsData; titles: string[] }) {
   return (
     <div className="aw-cards">
-      {titles.map(t => <div key={t} className="aw-nom" title={filmOf(d, t)?.director ? `${t} · ${filmOf(d, t)!.director}` : t}><Thumb src={tmdbImg(filmOf(d, t)?.poster, 'w92')} round={false} /><span><b>{t}</b>{filmOf(d, t)?.director && <small>{filmOf(d, t)!.director}</small>}</span></div>)}
+      {titles.map(t => <div key={t} {...filmAttrs(t)} className="aw-nom" title={filmOf(d, t)?.director ? `${t} · ${filmOf(d, t)!.director}` : t}><Thumb src={tmdbImg(filmOf(d, t)?.poster, 'w92')} round={false} /><span><b>{t}</b>{filmOf(d, t)?.director && <small>{filmOf(d, t)!.director}</small>}</span></div>)}
     </div>
   );
 }

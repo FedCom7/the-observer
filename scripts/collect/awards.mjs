@@ -8,7 +8,8 @@ import { readFile } from 'node:fs/promises';
 import { decode, get, infobox, iso, ordinal, parseDate, wikitext, zoned } from './lib.mjs';
 import { OSCAR_CATS, colonList, festivalCat, filmSection, labelBlocks, nomineeTables, oscarCat, rowTables, scripterRows } from './awardsParse.mjs';
 import { officialDates, radar } from './awardsWatch.mjs';
-import { films as tmdbFilms, people as tmdbPeople, tmdbKey } from './tmdb.mjs';
+import { fileURLToPath } from 'node:url';
+import { filmPages, films as tmdbFilms, people as tmdbPeople, tmdbKey } from './tmdb.mjs';
 import { analysts } from './awardsAnalysts.mjs';
 import { MANUAL } from './awardsManual.mjs';
 import { markets } from './awardsMarkets.mjs';
@@ -345,6 +346,7 @@ export async function collectAwards() {
         people: await tmdbPeople(key, [...names], tmdb.people),
       };
       status.tmdb = `${Object.values(tmdb.films).filter(f => !f.missing).length} films, ${Object.values(tmdb.people).filter(p => !p.missing).length} people`;
+      await filmPages(key, Object.values(tmdb.films).filter(f => f.id).map(f => f.id), fileURLToPath(new URL('../../public/data/films', import.meta.url)));
     } catch (err) { status.tmdb = `failed: ${err.message.slice(0, 60)}`; }
   } else status.tmdb = 'no key';
 

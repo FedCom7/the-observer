@@ -1,3 +1,4 @@
+import { PhoneSelect } from '../components/tabs';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
@@ -5,6 +6,7 @@ import { getJSON } from '../core/fetcher';
 import { awardTimes, contenderKey, evidence, forecastCategory, raceSeries, recordAt, type ForecastRow, type History, type Status } from '../core/oscarModel';
 import { DAY, dayShort, fmt } from '../core/time';
 import { PERSON_CATS, filmOf, personOf, tmdbImg, type Award, type AwardsData } from '../sources/awards';
+import { filmAttrs } from '../components/filmAttrs';
 
 export type AwardsTab = 'overview' | 'events' | 'tracker' | 'forecast' | 'race' | 'study';
 const TABS: [AwardsTab, string][] = [['overview', 'Overview'], ['events', 'Events'], ['tracker', 'Tracker'], ['forecast', 'Forecast'], ['race', 'The race'], ['study', 'The study']];
@@ -28,10 +30,14 @@ export function useHistory(on: boolean) {
 }
 
 function CatChips({ d, cat, set, only }: { d: AwardsData; cat: string; set: (c: string) => void; only?: string[] }) {
+  const list = d.categories.filter(c => !only || only.includes(c.id));
   return (
-    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '4px 0 14px' }}>
-      {d.categories.filter(c => !only || only.includes(c.id)).map(c => <button key={c.id} className="btn" aria-pressed={cat === c.id} onClick={() => set(c.id)} style={{ color: 'var(--o-ink)', background: cat === c.id ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)', textTransform: 'none', letterSpacing: 0 }}>{c.name}</button>)}
+    <>
+    <PhoneSelect items={list.map(c => ({ k: c.id, label: c.name }))} value={cat} set={set} label="Category" />
+    <div className="has-select" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '4px 0 14px' }}>
+      {list.map(c => <button key={c.id} className="btn" aria-pressed={cat === c.id} onClick={() => set(c.id)} style={{ color: 'var(--o-ink)', background: cat === c.id ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)', textTransform: 'none', letterSpacing: 0 }}>{c.name}</button>)}
     </div>
+    </>
   );
 }
 
@@ -70,7 +76,8 @@ export function TrackerScreen({ d, h, now }: { d: AwardsData; h: History | null;
         <Scorecard d={d} h={h} cat={cat} now={now} />
       </> : <>
         <p className="dek">One award at a time: every category it gives, nominees and winners (★).</p>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '4px 0 14px' }}>
+        <PhoneSelect items={d.awards.filter(a => (a.edition?.categories ?? []).length).map(a => ({ k: a.id, label: a.short }))} value={aw} set={setAw} label="Award" />
+        <div className="has-select" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '4px 0 14px' }}>
           {d.awards.filter(a => (a.edition?.categories ?? []).length).map(a => <button key={a.id} className="btn" aria-pressed={aw === a.id} onClick={() => setAw(a.id)} style={{ color: 'var(--o-ink)', background: aw === a.id ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)', textTransform: 'none', letterSpacing: 0 }}>{a.short}</button>)}
         </div>
         <AwardBoard d={d} a={d.awards.find(a => a.id === aw)!} />
@@ -137,7 +144,7 @@ function Scorecard({ d, h, cat, now }: { d: AwardsData; h: History | null; cat: 
           <tbody>{list.map(({ r, rec, wins, noms }, i) => (
             <tr key={r.key}>
               <td className="aw-sticky">
-                <span className="aw-who"><span className="aw-rank">{i + 1}</span><Thumb d={d} cat={cat} name={r.name} h={30} /><span><b>{r.name}</b>{r.film && PERSON_CATS.has(cat) ? <small>{r.film}</small> : null}</span></span>
+                <span className="aw-who" {...filmAttrs(PERSON_CATS.has(cat) ? r.film : r.name)}><span className="aw-rank">{i + 1}</span><Thumb d={d} cat={cat} name={r.name} h={30} /><span><b>{r.name}</b>{r.film && PERSON_CATS.has(cat) ? <small>{r.film}</small> : null}</span></span>
               </td>
               {rec.map((s, k) => <td key={cols[k].id} className={`aw-cell ${future(cols[k]) ? 'aw-future' : ''} ${firstOf.has(cols[k].id) ? 'aw-first' : ''}`}><Mark s={s} /></td>)}
               <td className="aw-num">{noms ? <Score>{wins ? <b>{wins} win{wins > 1 ? 's' : ''}</b> : null}{wins && noms > wins ? ', ' : ''}{noms > wins ? `${noms - wins} nom${noms - wins > 1 ? 's' : ''}` : ''}</Score> : <span className="aw-dim">–</span>}</td>
@@ -164,7 +171,7 @@ function AwardBoard({ d, a }: { d: AwardsData; a: Award }) {
           <b style={{ fontSize: 13 }}>{c.name}</b>
           {c.nominees.slice(0, 10).map((n, i) => {
             const label = (c.oscar && PERSON_CATS.has(c.oscar) ? n.people : n.song ?? n.film ?? n.people) ?? '';
-            return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: n.winner ? 700 : 400, color: n.winner ? 'var(--o-ink)' : 'var(--o-ink2)' }}>{c.oscar ? <Thumb d={d} cat={c.oscar} name={label} h={20} /> : null}<Score>{n.winner ? '★ ' : ''}{label}{c.oscar && PERSON_CATS.has(c.oscar) && n.film ? <small style={{ color: 'var(--o-ink3)', fontWeight: 400 }}> · {n.film}</small> : null}</Score></div>;
+            return <div key={i} {...filmAttrs(n.film)} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: n.winner ? 700 : 400, color: n.winner ? 'var(--o-ink)' : 'var(--o-ink2)' }}>{c.oscar ? <Thumb d={d} cat={c.oscar} name={label} h={20} /> : null}<Score>{n.winner ? '★ ' : ''}{label}{c.oscar && PERSON_CATS.has(c.oscar) && n.film ? <small style={{ color: 'var(--o-ink3)', fontWeight: 400 }}> · {n.film}</small> : null}</Score></div>;
           })}
         </div>
       ))}
@@ -266,7 +273,7 @@ function Glance({ d, h, now, onPick }: { d: AwardsData; h: History; now: number;
           const zz = zw?.cats[c.id]?.[0];
           const keys = [m?.name, gd?.name, po?.name, ka?.name, zz?.name].filter(Boolean).map(n => contenderKey(d, c.id, n));
           const agree = keys.length > 1 ? Math.max(...keys.map(k => keys.filter(x => x === k).length)) : 0;
-          const cell = (name?: string, p?: number | null, color?: string) => name ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Thumb d={d} cat={c.id} name={name} h={20} /><span>{name} <Score><b style={{ color }}>{p != null ? pct(p) : ''}</b></Score></span></span> : <span style={{ color: 'var(--o-ink3)' }}>–</span>;
+          const cell = (name?: string, p?: number | null, color?: string) => name ? <span {...filmAttrs(PERSON_CATS.has(c.id) ? null : name)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Thumb d={d} cat={c.id} name={name} h={20} /><span>{name} <Score><b style={{ color }}>{p != null ? pct(p) : ''}</b></Score></span></span> : <span style={{ color: 'var(--o-ink3)' }}>–</span>;
           return (
             <tr key={c.id} onClick={() => onPick(c.id)} style={{ cursor: 'pointer' }}>
               <td><b>{c.name}</b>{ev ? <small style={{ color: 'var(--o-ink3)' }}> · {ev} precursor{ev > 1 ? 's' : ''}</small> : null}</td>

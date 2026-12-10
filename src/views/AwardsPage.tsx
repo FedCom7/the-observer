@@ -6,7 +6,8 @@ import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { EventsScreen } from './AwardsEvents';
 import { AwardsTabs, ForecastScreen, RaceScreen, StudyScreen, TrackerScreen, useHistory, type AwardsTab } from './AwardsScreens';
-import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, personOf, sameContender, tmdbImg, type Award, type AwardDate, type AwardsData, type OddsRow, type RadarItem, type TmdbFilm } from '../sources/awards';
+import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, personOf, sameContender, tmdbImg, type Award, type AwardDate, type AwardsData, type OddsRow, type RadarItem } from '../sources/awards';
+import { filmAttrs } from '../components/filmAttrs';
 
 /** Shows that start after midnight in Rome: "the night between Sunday 14 and Monday 15 March, 00:00". */
 const nightOf = (t: number) => {
@@ -64,7 +65,7 @@ export function AwardsPage() {
           <div className="lab">Best Picture · Gold Derby experts</div>
           {(d.odds?.categories.picture?.experts ?? []).slice(0, 5).map((r, i) => (
             <div key={r.name} style={{ display: 'grid', gridTemplateColumns: '18px 1fr 52px', gap: 6, fontSize: 13, padding: '3px 0' }}>
-              <span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span><span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={22} /><b>{r.name}</b></span><Score><span style={{ textAlign: 'right', display: 'block' }}>{r.pct.toFixed(0)}%</span></Score>
+              <span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span><span {...filmAttrs(r.name)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={22} /><b>{r.name}</b></span><Score><span style={{ textAlign: 'right', display: 'block' }}>{r.pct.toFixed(0)}%</span></Score>
             </div>
           ))}
           <div className="osrc">{d.odds?.stage === 'winners' ? 'Chance to win' : 'Chance of a nomination'} · <a href={d.odds?.url} target="_blank" rel="noreferrer">Gold Derby</a></div>
@@ -106,7 +107,7 @@ export function AwardsPage() {
             return (
               <div key={a.id} style={{ marginBottom: 14 }}>
                 <div className="lab">{a.name}{span ? ` · ${dayShort(Date.parse(span.date))}${span.end ? ` – ${dayShort(Date.parse(span.end))}` : ''}` : ''}</div>
-                {prizes.length ? prizes.map(p => <div key={p.name} style={{ display: 'grid', gridTemplateColumns: '170px 1fr', gap: 8, fontSize: 13, padding: '2px 0', alignItems: 'center' }}><span style={{ color: 'var(--o-ink3)' }}>{p.name}</span><Score><span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, p.nominees[0].film)?.poster, 'w92')} h={24} /><span><b>{p.nominees[0].film ?? p.nominees[0].people}</b>{p.nominees[0].film && p.nominees[0].people ? <small style={{ color: 'var(--o-ink3)' }}> · {p.nominees[0].people}</small> : null}</span></span></Score></div>)
+                {prizes.length ? prizes.map(p => <div key={p.name} style={{ display: 'grid', gridTemplateColumns: '170px 1fr', gap: 8, fontSize: 13, padding: '2px 0', alignItems: 'center' }}><span style={{ color: 'var(--o-ink3)' }}>{p.name}</span><Score><span {...filmAttrs(p.nominees[0].film)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, p.nominees[0].film)?.poster, 'w92')} h={24} /><span><b>{p.nominees[0].film ?? p.nominees[0].people}</b>{p.nominees[0].film && p.nominees[0].people ? <small style={{ color: 'var(--o-ink3)' }}> · {p.nominees[0].people}</small> : null}</span></span></Score></div>)
                   : a.edition?.lineup?.length ? <Lineup d={d} titles={a.edition.lineup} />
                   : <small style={{ color: 'var(--o-ink3)' }}>No prizes yet.</small>}
               </div>
@@ -282,7 +283,7 @@ function CategoryView({ d, cat, now }: { d: AwardsData; cat: string; now: number
             <thead><tr><th>Contender</th>{columns.map(c => <th key={c.a.id} className="n" title={c.cats.map(x => x.name).join(' · ')}>{c.a.short}</th>)}{oscarCat && <th className="n">Oscar</th>}</tr></thead>
             <tbody>{(contenders.length ? contenders : columns.flatMap(c => c.cats.flatMap(x => x.nominees.map(n => ({ name: (PERSON_CATS.has(cat) ? n.people : n.film) ?? '', film: n.film })))).filter((v, i, all) => v.name && all.findIndex(z => z.name === v.name) === i).slice(0, 15)).map(r => (
               <tr key={r.name}>
-                <td><span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={PERSON_CATS.has(cat) ? tmdbImg(personOf(d, r.name)?.photo, 'w92') : tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={24} round={PERSON_CATS.has(cat)} /><span><b>{r.name}</b>{r.film && r.film !== r.name ? <small style={{ color: 'var(--o-ink3)' }}> · {r.film}</small> : null}</span></span></td>
+                <td><span {...filmAttrs(PERSON_CATS.has(cat) ? r.film : r.name)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={PERSON_CATS.has(cat) ? tmdbImg(personOf(d, r.name)?.photo, 'w92') : tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={24} round={PERSON_CATS.has(cat)} /><span><b>{r.name}</b>{r.film && r.film !== r.name ? <small style={{ color: 'var(--o-ink3)' }}> · {r.film}</small> : null}</span></span></td>
                 {columns.map(c => {
                   const hit = c.cats.flatMap(x => x.nominees).filter(n => sameContender(cat, n, r));
                   const won = hit.some(n => n.winner);
@@ -304,7 +305,7 @@ function CategoryView({ d, cat, now }: { d: AwardsData; cat: string; now: number
               {c.cats.slice(0, 2).map(x => (
                 <div key={x.name} style={{ fontSize: 12.5 }}>
                   <div style={{ color: 'var(--o-ink3)', fontSize: 11 }}>{x.name}</div>
-                  {x.nominees.slice(0, 6).map((n, i) => <div key={i} style={{ fontWeight: n.winner ? 700 : 400 }}><Score>{n.winner ? '★ ' : ''}{PERSON_CATS.has(cat) ? n.people : n.song ?? n.film ?? n.people}</Score></div>)}
+                  {x.nominees.slice(0, 6).map((n, i) => <div key={i} {...filmAttrs(n.film)} style={{ fontWeight: n.winner ? 700 : 400 }}><Score>{n.winner ? '★ ' : ''}{PERSON_CATS.has(cat) ? n.people : n.song ?? n.film ?? n.people}</Score></div>)}
                 </div>
               ))}
             </div>
@@ -325,7 +326,7 @@ function OddsBars({ d, rows, experts, users, person }: { d: AwardsData; rows: Od
         const delta = ex ? ex.pct - ex.was : 0;
         return (
           <div key={r.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr) 64px', gap: 8, alignItems: 'center', fontSize: 12.5 }}>
-            <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={person ? tmdbImg(personOf(d, r.name)?.photo, 'w92') : tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={26} round={person} /><span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}><b>{r.name}</b>{person && r.film ? <small style={{ color: 'var(--o-ink3)' }}> · {r.film}</small> : null}</span></div>
+            <div {...filmAttrs(person ? r.film : r.name)} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={person ? tmdbImg(personOf(d, r.name)?.photo, 'w92') : tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={26} round={person} /><span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}><b>{r.name}</b>{person && r.film ? <small style={{ color: 'var(--o-ink3)' }}> · {r.film}</small> : null}</span></div>
             <div style={{ display: 'grid', gap: 2 }}>
               <div style={{ height: 6, borderRadius: 3, width: `${e ?? 0}%`, background: 'var(--oc-cul)' }} />
               <div style={{ height: 6, borderRadius: 3, width: `${u ?? 0}%`, background: 'var(--o-other)' }} />
@@ -367,13 +368,10 @@ function Thumb({ src, h, round }: { src: string | null; h: number; round?: boole
   return <img src={src} alt="" loading="lazy" style={{ width: w, height: h, flex: 'none', objectFit: 'cover', borderRadius: round ? '50%' : 3, background: 'var(--o-grid)' }} />;
 }
 
-/** The leading Best Picture contenders as posters; one click opens the film's card. */
+/** The leading Best Picture contenders as posters; one click opens the film's sheet. */
 function Contenders({ d }: { d: AwardsData }) {
   const rows = d.odds?.categories.picture?.experts?.slice(0, 10) ?? [];
-  const [pick, setPick] = useState<string | null>(null);
   if (!rows.length || !d.tmdb) return null;
-  const sel = pick ?? rows[0].name;
-  const film = filmOf(d, sel);
   return (
     <section className="ocard">
       <h2>The Best Picture contenders</h2>
@@ -382,40 +380,18 @@ function Contenders({ d }: { d: AwardsData }) {
         {rows.map(r => {
           const f = filmOf(d, r.name);
           return (
-            <button key={r.name} onClick={() => setPick(r.name)} style={{ all: 'unset', cursor: 'pointer', display: 'grid', gap: 4, opacity: sel === r.name ? 1 : 0.8 }}>
-              <div style={{ position: 'relative', aspectRatio: '2 / 3', borderRadius: 6, overflow: 'hidden', background: 'var(--o-grid)', outline: sel === r.name ? '2px solid var(--oc-cul)' : 'none', outlineOffset: 2 }}>
+            <div key={r.name} {...filmAttrs(r.name)} role="button" style={{ cursor: 'pointer', display: 'grid', gap: 4, alignContent: 'start' }}>
+              <div style={{ position: 'relative', aspectRatio: '2 / 3', borderRadius: 6, overflow: 'hidden', background: 'var(--o-grid)' }}>
                 {f?.poster && <img src={tmdbImg(f.poster, 'w185')!} alt={r.name} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
                 <span style={{ position: 'absolute', right: 4, bottom: 4, background: 'rgba(0,0,0,.72)', color: '#fff', fontSize: 11, fontWeight: 700, padding: '1px 5px', borderRadius: 4 }}>{Math.round(r.pct)}%</span>
               </div>
               <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.2 }}>{r.name}</span>
-            </button>
+            </div>
           );
         })}
       </div>
-      {film && <FilmCard f={film} />}
       <div className="osrc">Posters and details: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</div>
     </section>
-  );
-}
-
-function FilmCard({ f }: { f: TmdbFilm }) {
-  return (
-    <div style={{ display: 'grid', gridTemplateColumns: '120px minmax(0, 1fr)', gap: 16, marginTop: 16, alignItems: 'start' }}>
-      {f.poster ? <img src={tmdbImg(f.poster, 'w342')!} alt={f.title} style={{ width: 120, borderRadius: 8 }} /> : <div />}
-      <div style={{ minWidth: 0 }}>
-        <h3 style={{ margin: 0 }}>{f.title}{f.original ? <small style={{ color: 'var(--o-ink3)', fontWeight: 400 }}> · {f.original}</small> : null}</h3>
-        <div style={{ color: 'var(--o-ink3)', fontSize: 12.5, margin: '2px 0 8px' }}>{[f.director ? `Directed by ${f.director}` : null, f.release ? dayLong(Date.parse(f.release)) : null, f.runtime ? `${f.runtime} min` : null, f.genres?.slice(0, 3).join(', ')].filter(Boolean).join(' · ')}</div>
-        {f.overview && <p style={{ margin: '0 0 10px', fontSize: 13.5, lineHeight: 1.45, maxWidth: '70ch' }}>{f.overview}</p>}
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          {(f.cast ?? []).slice(0, 6).map(c => (
-            <div key={c.name} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
-              <Thumb src={tmdbImg(c.photo, 'w92')} h={30} round />
-              <span><b>{c.name}</b><br /><small style={{ color: 'var(--o-ink3)' }}>{c.role}</small></span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -425,7 +401,7 @@ function Lineup({ d, titles }: { d: AwardsData; titles: string[] }) {
     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
       {titles.slice(0, 24).map(t => {
         const f = filmOf(d, t);
-        return <span key={t} title={f?.director ? `${t} · ${f.director}` : t} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, border: '1px solid var(--o-line)', borderRadius: 4, padding: '2px 6px 2px 2px' }}><Thumb src={tmdbImg(f?.poster, 'w92')} h={22} />{t}</span>;
+        return <span key={t} {...filmAttrs(t)} title={f?.director ? `${t} · ${f.director}` : t} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, border: '1px solid var(--o-line)', borderRadius: 4, padding: '2px 6px 2px 2px' }}><Thumb src={tmdbImg(f?.poster, 'w92')} h={22} />{t}</span>;
       })}
     </div>
   );
