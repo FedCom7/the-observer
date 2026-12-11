@@ -1,4 +1,5 @@
 import { MultiLine, PointsBars } from '../components/charts';
+import { F1Archive } from '../components/Archives';
 import { Score } from '../components/common';
 import { Hero, ocol } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
@@ -49,7 +50,7 @@ export function F1Page() {
         : tab === 'power' ? <PowerScreen d={season} />
         : tab === 'drivers' ? <DriversScreen d={season} />
         : tab === 'circuits' ? <CircuitsScreen d={season} />
-        : tab === 'history' ? <HistoryScreen d={season} />
+        : tab === 'history' ? <><F1Archive /><HistoryScreen d={season} /></>
         : <HowScreen d={season} />) : <>
 
       <section className="s-top">

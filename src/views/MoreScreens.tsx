@@ -12,7 +12,7 @@ export const MORE_TABS = [['now', 'Now'], ['motogp', 'MotoGP'], ['feeder', 'F2 &
 export type MoreTab = typeof MORE_TABS[number][0];
 
 interface MgpRow { pos: number | null; rider: string; number: number | null; nation: string; team: string; make: string; laps: number | null; time: string | null; gap: string | null; speed: number | null; points: number; status: string | null; grid?: number }
-interface MgpEvent { id: string; round: number; name: string; circuit: string; country: string; date: string; grid: MgpRow[]; sprint: MgpRow[]; race: MgpRow[] }
+interface MgpEvent { id: string; round: number; name: string; circuit: string; country: string; date: string; grid: MgpRow[]; sprint: MgpRow[]; race: MgpRow[]; practice?: { key: string; name: string; rows: MgpRow[] }[] }
 export interface MoreSeason {
   updated: string; year: number; rounds: { id: string; round: number; name: string; circuit: string; country: string; date: string }[];
   riders: { rider: string; number: number | null; nation: string; team: string; make: string; grid: number | null; race: number | null; sprint: number | null; gained: number | null; racePts: number; sprintPts: number; dnf: number; starts: number; wins: number; podiums: number }[];
@@ -32,28 +32,42 @@ const title = (s: string) => s.toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, a, b
 
 /* ───────────────────────────── MotoGP ───────────────────────────── */
 
-export function MotoGPScreen({ s, more }: { s: MoreSeason; more: MoreData }) {
+export function MotoGPScreen({ s: current, more }: { s: MoreSeason; more: MoreData }) {
   const [pick, setPick] = usePick('round');
+  // Seasons over are files of their own, listed in index.json
+  const [past, setPast] = useState<number[]>([]);
+  const [year, setYear] = useState(current.year);
+  const [old, setOld] = useState<MoreSeason | null>(null);
+  const base = `${import.meta.env.BASE_URL}data/motogp-events`;
+  useEffect(() => { getJSON<number[]>(`${base}/index.json`, 24 * 60 * 60e3).then(setPast).catch(() => {}); }, [base]);
+  useEffect(() => { if (year === current.year) return; let on = true; getJSON<MoreSeason>(`${base}/${year}/season.json`, 24 * 60 * 60e3).then(x => on && setOld(x)).catch(() => {}); return () => { on = false; }; }, [base, year, current.year]);
+  const s = year !== current.year && old?.year === year ? old : current;
   const r = s.rounds.find(x => String(x.round) === pick) ?? s.rounds.at(-1);
   const [ev, setEv] = useState<MgpEvent | null>(null);
-  const [kind, setKind] = useState<'race' | 'sprint' | 'grid'>('race');
+  const [kind, setKind] = useState<string>('race');
   useEffect(() => { if (!r) return; let on = true; setEv(null); fetch(`${import.meta.env.BASE_URL}data/motogp-events/${s.year}/${r.id}.json`).then(x => x.json()).then(x => on && setEv(x)).catch(() => {}); return () => { on = false; }; }, [s.year, r]);
   const rounds = s.rounds.map(x => String(x.round));
   const makeRows = s.makes.map(m => ({ id: m.make, label: <><span style={{ display: 'inline-block', width: 4, height: 12, background: makeInk(m.make), marginRight: 6, verticalAlign: -1 }} />{m.make}</>, values: { ...Object.fromEntries(rounds.map(k => [`b${k}`, m.best[k] ?? null])), total: m.total, wins: m.wins, avgBest: m.avgBest } }));
   const cols: GridCol[] = [{ key: 'total', label: 'Points', group: 'Season', fmt: v => String(v) }, { key: 'wins', label: 'Wins', group: 'Season', fmt: v => String(v) }, { key: 'avgBest', label: 'Avg best', group: 'Season', fmt: v => v.toFixed(1), low: true }, ...rounds.map(k => ({ key: `b${k}`, label: k, group: 'Best finish, round by round', fmt: (v: number) => String(v), low: true }))];
-  const list = ev ? (kind === 'race' ? ev.race : kind === 'sprint' ? ev.sprint : ev.grid.map(g => ({ ...g, pos: g.grid ?? g.pos }))) : [];
+  // Practice sessions are timed only: best lap and gap, no laps counted nor points
+  const practice = ev?.practice?.find(p => p.key === kind);
+  const timed = kind === 'grid' || Boolean(practice);
+  const sessions = [...(ev?.practice ?? []).filter(p => p.key !== 'wup').map(p => ({ k: p.key, label: p.name })), { k: 'grid', label: 'Grid (qualifying)' }, { k: 'sprint', label: 'Sprint' },
+    ...(ev?.practice ?? []).filter(p => p.key === 'wup').map(p => ({ k: p.key, label: p.name })), { k: 'race', label: 'Grand Prix' }];
+  const list = !ev ? [] : practice ? practice.rows : kind === 'sprint' ? ev.sprint : kind === 'grid' ? ev.grid.map(g => ({ ...g, pos: g.grid ?? g.pos })) : ev.race;
   const riders = s.riders.filter(x => x.starts >= 5);
   return (
     <>
       <section className="ocard">
         <h2>The {s.year} MotoGP season, round by round</h2>
+        {past.length > 0 && <Chips label="Season" items={[current.year, ...past].map(y => ({ k: y, label: String(y) }))} value={year} set={y => { setYear(y); setPick(null); }} />}
         <Chips label="Round" items={s.rounds.map(x => ({ k: String(x.round), label: `${x.round} ${shortCountry(x.country)}` }))} value={String(r?.round ?? '')} set={setPick} />
-        <Chips label="Session" items={[{ k: 'race', label: 'Grand Prix' }, { k: 'sprint', label: 'Sprint' }, { k: 'grid', label: 'Grid (qualifying)' }]} value={kind} set={setKind} />
+        <Chips label="Session" items={sessions} value={kind} set={setKind} />
         {!ev ? <p className="dek">{r ? 'Loading…' : 'No round yet.'}</p> : <>
           <p className="dek">{title(ev.name)} · {ev.circuit} · {dayLong(Date.parse(`${ev.date}T12:00:00Z`))}</p>
           <table className="otable" style={{ fontSize: 12.5 }}>
-            <thead><tr><th className="n">Pos</th><th>Rider</th><th>Team</th><th>Bike</th>{kind !== 'grid' && <th className="n">Laps</th>}<th className="n">{kind === 'grid' ? 'Best lap' : 'Time / gap'}</th>{kind !== 'grid' && <th className="n">Avg km/h</th>}{kind !== 'grid' && <th className="n">Pts</th>}</tr></thead>
-            <tbody>{list.map((x, i) => <tr key={x.rider + i}><td className="n">{x.pos ?? (x.status === 'OUTSTND' ? '–' : 'R')}</td><td><b>{x.number}</b> {x.rider} <small style={{ color: 'var(--o-ink3)' }}>{x.nation}</small></td><td>{x.team}</td><td><span style={{ display: 'inline-block', width: 4, height: 12, background: makeInk(x.make), marginRight: 5, verticalAlign: -1 }} />{x.make}</td>{kind !== 'grid' && <td className="n">{x.laps}</td>}<td className="n">{kind === 'grid' ? x.time : x.pos === 1 ? x.time : x.gap && x.gap !== '0.000' ? `+${x.gap}` : ''}</td>{kind !== 'grid' && <td className="n">{x.speed}</td>}{kind !== 'grid' && <td className="n">{x.points || ''}</td>}</tr>)}</tbody>
+            <thead><tr><th className="n">Pos</th><th>Rider</th><th>Team</th><th>Bike</th>{!timed && <th className="n">Laps</th>}<th className="n">{timed ? 'Best lap' : 'Time / gap'}</th>{!timed && <th className="n">Avg km/h</th>}{!timed && <th className="n">Pts</th>}</tr></thead>
+            <tbody>{list.map((x, i) => <tr key={x.rider + i}><td className="n">{x.pos ?? (x.status === 'OUTSTND' ? '–' : 'R')}</td><td><b>{x.number}</b> {x.rider} <small style={{ color: 'var(--o-ink3)' }}>{x.nation}</small></td><td>{x.team}</td><td><span style={{ display: 'inline-block', width: 4, height: 12, background: makeInk(x.make), marginRight: 5, verticalAlign: -1 }} />{x.make}</td>{!timed && <td className="n">{x.laps}</td>}<td className="n">{kind === 'grid' ? x.time : x.pos === 1 ? x.time : x.gap && x.gap !== '0.000' ? `+${x.gap}` : ''}</td>{!timed && <td className="n">{x.speed}</td>}{!timed && <td className="n">{x.points || ''}</td>}</tr>)}</tbody>
           </table>
         </>}
         <Src>Source: MotoGP results API</Src>
@@ -83,7 +97,7 @@ export function MotoGPScreen({ s, more }: { s: MoreSeason; more: MoreData }) {
           <thead><tr><th>#</th><th>Rider</th><th>Bike</th><th className="n">Points</th><th className="n">GP</th><th className="n">Sprint</th><th className="n">Wins</th><th className="n">Podiums</th><th className="n">Avg grid</th><th className="n">Avg finish</th><th className="n">Retired</th></tr></thead>
           <tbody>{s.riders.slice(0, 25).map((x, i) => <tr key={x.rider}><td>{i + 1}</td><td>{x.rider} <small style={{ color: 'var(--o-ink3)' }}>{x.nation}</small></td><td><span style={{ display: 'inline-block', width: 4, height: 12, background: makeInk(x.make), marginRight: 5, verticalAlign: -1 }} />{x.make}</td><td className="n"><b>{x.racePts + x.sprintPts}</b></td><td className="n">{x.racePts}</td><td className="n">{x.sprintPts}</td><td className="n">{x.wins}</td><td className="n">{x.podiums}</td><td className="n">{x.grid}</td><td className="n">{x.race}</td><td className="n">{x.dnf}</td></tr>)}</tbody>
         </table>
-        <p className="dek" style={{ fontSize: 11.5 }}>Computed from the classifications; the official standings (with any penalty) are on the home screen.{more.motogp?.moto2?.[0] ? ` Moto2 leader: ${more.motogp.moto2[0].name}; Moto3: ${more.motogp.moto3[0]?.name}.` : ''}</p>
+        <p className="dek" style={{ fontSize: 11.5 }}>Computed from the classifications; the official standings (with any penalty) are on the home screen.{s.year === current.year && more.motogp?.moto2?.[0] ? ` Moto2 leader: ${more.motogp.moto2[0].name}; Moto3: ${more.motogp.moto3[0]?.name}.` : ''}</p>
       </section>
     </>
   );
@@ -108,7 +122,7 @@ export function FeederScreen({ more }: { more: MoreData }) {
       <section className="ocard">
         <h2>Race by race</h2>
         <div style={{ overflowX: 'auto' }}>
-          <table className="otable" style={{ fontSize: 11 }}>
+          <table className="otable stick1" style={{ fontSize: 11 }}>
             <thead><tr><th>Driver</th><th className="n">Pts</th>{f.races.map((k, i) => <th key={i} className="n" style={{ color: k === 'FR' ? 'var(--o-ink)' : 'var(--o-ink3)' }}>{k}</th>)}</tr></thead>
             <tbody>{f.drivers.slice(0, 22).map(d => <tr key={d.name}><td style={{ whiteSpace: 'nowrap' }}>{d.pos}. {d.name}</td><td className="n"><b>{d.points}</b></td>{d.perRace.map((p, i) => <td key={i} className="n" style={{ background: p ? `color-mix(in srgb, var(--o-s1) ${Math.round(Math.min(1, p / 25) * 70 + 8)}%, var(--o-card))` : undefined, color: p && p >= 18 ? '#fff' : 'var(--o-ink2)', padding: '4px 2px' }}>{p ?? ''}</td>)}</tr>)}</tbody>
           </table>
@@ -133,7 +147,7 @@ export function WrcScreen({ more }: { more: MoreData }) {
       <section className="ocard">
         <h2>Who wins where</h2>
         <p className="dek">Rally wins this season by surface: asphalt, gravel, snow and ice, mixed. Each surface rewards a different car set-up and a different kind of driver.</p>
-        <table className="otable" style={{ fontSize: 12.5, maxWidth: 640 }}>
+        <table className="otable stick1" style={{ fontSize: 12.5, maxWidth: 640 }}>
           <thead><tr><th>Driver</th>{surfaces.map(s => <th key={s} className="n">{s}</th>)}<th className="n">Total</th></tr></thead>
           <tbody>{winners.map(d => <tr key={d}><td>{d}</td>{surfaces.map(s => { const n = count(d, s); return <td key={s} className="n" style={{ background: n ? `color-mix(in srgb, var(--o-s1) ${n * 25 + 15}%, var(--o-card))` : undefined }}>{n || ''}</td>; })}<td className="n"><b>{w.rounds.filter(r => r.winner?.driver === d).length}</b></td></tr>)}</tbody>
         </table>

@@ -1044,6 +1044,12 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
   .term-body > nav.ocard .btn, .lw .btn { min-height: 38px; }
   .term-body [role="group"] .btn { min-height: 32px; }
 
+  /* A card with a wide table scrolls sideways: its title, text and toggles stay put,
+     and in team grids the name column does too */
+  .term-body .ocard:has(table) > :is(h2, .lab, .dek, .osrc, p, [role="group"], .phone-select) { position: sticky; left: 0; max-width: calc(100vw - 58px); }
+  .term-body .otable.stick1 td:first-child, .term-body .otable.stick1 thead tr:last-child th:first-child { position: sticky; left: 0; z-index: 1; background: var(--o-card); padding-right: 8px; }
+  .term-body .otable.stick1 tr.me td:first-child { background: color-mix(in srgb, var(--o-accent) 18%, var(--o-card)); }
+
   /* Thumb bar */
   .mbar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--mbar-h); padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(12,16,22,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--edge); }
   .mbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; background: none; border: 0; padding: 0; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--ink-3); cursor: pointer; }
@@ -1149,6 +1155,63 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
   .fs { border: 0; border-radius: 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .fs-close { top: calc(10px + env(safe-area-inset-top, 0px)); width: 44px; height: 44px; }
 }
+
+/* ===== Games that open a match report, and the report itself (MatchSheet) ===== */
+[data-match] { cursor: pointer; }
+.olist .r[data-match]:hover b { text-decoration: underline; text-underline-offset: 2px; }
+.rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 8px; }
+.rs-game { display: grid; gap: 3px; padding: 8px 10px; border: 1px solid var(--o-line); border-radius: 10px; min-width: 0; font-size: 13px; }
+.rs-game:hover { border-color: var(--o-accent); }
+.rs-game small { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--o-ink3); }
+.rs-game em { font-style: normal; font-weight: 700; padding: 0 5px; border-radius: 3px; color: #fff; background: var(--o-other); }
+.rs-game em.r-W { background: var(--o-s3); }
+.rs-game em.r-L { background: var(--o-s2); }
+.rs-t { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.rs-t > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-t img { width: 18px; height: 18px; object-fit: contain; }
+.rs-t b { font-variant-numeric: tabular-nums; font-weight: inherit; }
+.rs-more, .mt-open { justify-self: start; margin-top: 10px; color: var(--o-ink); background: transparent; border-color: var(--o-line); }
+.mt-open { margin: 0; }
+
+.fs.match { width: min(760px, 100%); }
+.mt-body { grid-area: auto; padding: 16px clamp(10px, 3vw, 20px) 24px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.mt-eyebrow { padding-right: 48px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); min-height: 36px; }
+.mt-card { min-width: 0; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 12px 14px; }
+.mt-card > h3 { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.mt-card > h3 span { font-family: var(--f-mono); letter-spacing: 0; color: var(--ink-3); font-weight: 400; }
+.match .ochart { --o-card: var(--panel); --o-ink: var(--ink); --o-ink2: var(--ink-2); --o-ink3: var(--ink-3); --o-grid: var(--grid); }
+.match .ochart svg { display: block; width: 100%; height: auto; }
+.match .ochart text { font-size: 11px; fill: var(--ink-3); }
+.mt-pitch { position: relative; display: grid; gap: 14px; padding: 12px 2px; border-radius: 8px; background: linear-gradient(#12341f, #0f2b1a); border: 1px solid rgba(255,255,255,.14); }
+.mt-pitch::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid rgba(255,255,255,.18); }
+.mt-half { display: flex; flex-direction: column; justify-content: space-around; gap: 10px; z-index: 1; }
+.mt-half.home { flex-direction: column-reverse; }
+.mt-line { display: flex; justify-content: space-around; gap: 2px; }
+.mt-player { display: grid; justify-items: center; gap: 2px; flex: 1 1 0; min-width: 0; max-width: 92px; text-align: center; }
+.mt-player b { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 2px solid; background: var(--bg); font: 600 11px/1 var(--f-mono); }
+.mt-player span { font-size: 10.5px; line-height: 1.2; color: #fff; overflow-wrap: anywhere; }
+.mt-story { list-style: none; margin: 0; padding: 0; }
+.mt-story li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--grid); }
+.mt-story time { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); }
+.mt-story p { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.match .lw-box { margin-bottom: 12px; }
+.mt-link { color: var(--now); justify-self: start; }
+@media (max-width: 820px) { .mt-body { padding-top: calc(16px + env(safe-area-inset-top, 0px)); } .rs-more, .mt-open { min-height: 40px; } }
+
+/* Past editions: tennis scores, Wikipedia tables, team picker */
+.term-body .arc, .arc { grid-column: 1 / -1; min-width: 0; }
+.rs-set { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.rs-set > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-set small { color: var(--o-ink3); font-weight: 400; }
+.rs-set b { display: flex; gap: 6px; font-weight: inherit; font-variant-numeric: tabular-nums; }
+.rs-set i { font-style: normal; }
+.rs-set sup { font-size: .7em; }
+.arc-select { font: inherit; font-size: 13px; color: var(--o-ink); background: var(--o-card); border: 1px solid var(--o-line); border-radius: 8px; padding: 6px 10px; margin: 0 0 10px; max-width: 100%; }
+.wk-table { overflow-x: auto; margin-top: 10px; }
+.wk-table .otable { font-size: 12.5px; }
+.wk-table td, .wk-table th { white-space: pre-line; vertical-align: top; padding-right: 10px; }
+.wk-link { font: inherit; text-align: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--o-accent); white-space: pre-line; }
+.wk-trail { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
 
 /* No scrollbars anywhere: everything still scrolls (swipe, trackpad, wheel, keys) */
 * { scrollbar-width: none !important; }

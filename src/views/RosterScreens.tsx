@@ -22,12 +22,12 @@ function AgeStrips({ groups, unit = 'yrs' }: { groups: { label: string; values: 
   const all = groups.flatMap(g => g.values.map(x => x.v));
   if (!all.length) return null;
   const lo = Math.floor(Math.min(...all)), hi = Math.ceil(Math.max(...all));
-  const row = 34, l = 120, r = 60, H = groups.length * row + 24;
+  const row = 34, l = W < 420 ? 88 : 120, r = W < 420 ? 52 : 60, H = groups.length * row + 24;
   const x = (v: number) => l + ((v - lo) / (hi - lo || 1)) * (W - l - r);
   return (
     <div ref={ref} className="ochart">
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Distribution by group">
-        {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter(v => (hi - lo > 12 ? v % 2 === 0 : true)).map(v => <g key={v}><line x1={x(v)} x2={x(v)} y1={4} y2={H - 18} stroke="var(--o-grid)" /><text x={x(v)} y={H - 4} textAnchor="middle">{v}</text></g>)}
+        {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter(v => v % Math.max(1, Math.ceil(22 / ((W - l - r) / (hi - lo || 1)))) === 0).map(v => <g key={v}><line x1={x(v)} x2={x(v)} y1={4} y2={H - 18} stroke="var(--o-grid)" /><text x={x(v)} y={H - 4} textAnchor="middle">{v}</text></g>)}
         {groups.map((g, i) => {
           const yy = 16 + i * row, avg = g.values.reduce((a, b) => a + b.v, 0) / (g.values.length || 1);
           return (
@@ -356,6 +356,7 @@ export function MilanRoster({ r }: { r: RostersFile['milan'] }) {
   const attackers = played.filter(p => p.xg!.shots > 0 || p.xg!.xa > 0.2);
   const nations = Object.entries(P.reduce<Record<string, number>>((a, p) => { const n = p.nation ?? '–'; a[n] = (a[n] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
   const st = (p: SoccerRosterPlayer, k: string) => p.stats?.[k] ?? null;
+  const maxApps = Math.max(1, ...P.map(p => st(p, 'appearances') ?? 0));
   return (
     <>
       <section className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
@@ -381,9 +382,10 @@ export function MilanRoster({ r }: { r: RostersFile['milan'] }) {
       </section>
       <section className="ocard">
         <h2>Squad profile</h2>
-        <p className="dek">Age against Serie A minutes played. A squad in good shape has its regulars in the peak years, roughly 24 to 29.</p>
-        <QuadrantScatter height={340} xLabel="Age" yLabel="Serie A minutes" fmt={v => v.toFixed(0)} corners={['Experienced regulars', 'Young regulars', 'Experienced, little used', 'Young, little used']}
-          points={P.filter(p => p.age).map(p => ({ id: p.espn, label: p.short.split(' ').slice(-1)[0], x: p.age!, y: p.xg?.min ?? 0, color: (p.xg?.min ?? 0) > totalMin * 0.6 ? '#fb090b' : undefined, tip: <><div className="k">{p.name} · {p.pos}</div>{p.age} years · {p.nation} · {p.xg?.min ?? 0} minutes in {p.xg?.games ?? 0} games</> }))} />
+        {/* Understat sometimes has no minutes: then appearances measure who plays */}
+        <p className="dek">Age against Serie A {played.length ? 'minutes played' : 'appearances'}. A squad in good shape has its regulars in the peak years, roughly 24 to 29.</p>
+        <QuadrantScatter height={340} xLabel="Age" yLabel={played.length ? 'Serie A minutes' : 'Serie A appearances'} fmt={v => v.toFixed(0)} corners={['Experienced regulars', 'Young regulars', 'Experienced, little used', 'Young, little used']}
+          points={P.filter(p => p.age).map(p => { const use = played.length ? p.xg?.min ?? 0 : st(p, 'appearances') ?? 0; return { id: p.espn, label: p.short.split(' ').slice(-1)[0], x: p.age!, y: use, color: use > (played.length ? totalMin : maxApps) * 0.6 ? '#fb090b' : undefined, tip: <><div className="k">{p.name} · {p.pos}</div>{p.age} years · {p.nation} · {played.length ? `${p.xg?.min ?? 0} minutes in ${p.xg?.games ?? 0} games` : `${use} appearances`}</> }; })} />
       </section>
       <section className="ocard">
         <h2>The squad</h2>

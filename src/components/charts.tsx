@@ -67,19 +67,22 @@ export function DiffBars({ bars, color }: { bars: Bar[]; color: string }) {
 /** Horizontal bars for a points table (for example the F1 drivers' championship). */
 export function PointsBars({ rows, color, unit = 'pts', labelWidth = 110 }: { rows: { name: string; value: number; sub?: string }[]; color: string; unit?: string; labelWidth?: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
-  const row = 26, H = rows.length * row + 6, l = labelWidth, r = 150;
+  // On a phone there is no room for the name beside its bar: it goes on its own line above
+  const side = rows.some(x => x.sub) ? 150 : 70;
+  const stacked = W - labelWidth - side < 110;
+  const row = stacked ? 38 : 26, H = rows.length * row + 6, l = stacked ? 0 : labelWidth, r = stacked ? 70 : 150;
   const max = Math.max(1, ...rows.map(x => x.value));
   return (
     <div ref={ref} className="ochart">
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Points table">
         {rows.map((x, i) => {
-          const w = ((W - l - r) * x.value) / max, yy = i * row + 4;
+          const w = ((W - l - r) * x.value) / max, top = i * row + 4, yy = stacked ? top + 17 : top;
           return (
             <g key={x.name}>
-              <text x={0} y={yy + 13} style={{ fill: 'var(--o-ink)', fontSize: 12 }}>{x.name}</text>
+              <text x={0} y={top + 13} style={{ fill: 'var(--o-ink)', fontSize: 12 }}>{x.name}</text>
               <path d={w > 4 ? `M${l},${yy}H${l + w - 4}q4,0 4,4V${yy + 12}q0,4 -4,4H${l}Z` : `M${l},${yy}h${Math.max(1, w)}v16h${-Math.max(1, w)}Z`} fill={color} opacity={i === 0 ? 1 : 0.75} />
               <text x={l + w + 6} y={yy + 13} style={{ fill: 'var(--o-ink2)', fontWeight: 600 }}>{x.value} {i === 0 ? unit : ''}</text>
-              {x.sub && <text x={W} y={yy + 13} textAnchor="end">{x.sub}</text>}
+              {x.sub && <text x={W} y={top + 13} textAnchor="end">{x.sub}</text>}
             </g>
           );
         })}
@@ -268,7 +271,11 @@ export function BumpChart({ weeks, series, maxRank = 25 }: { weeks: number[]; se
         {[1, 5, 10, 15, 20, 25].filter(v => v <= maxRank).map(v => (
           <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 8} y={y(v) + 4} textAnchor="end">{v}</text></g>
         ))}
-        {weeks.map((w, i) => <text key={w} x={x(i)} y={H - 6} textAnchor="middle">{i === 0 ? `Wk ${w}` : w}</text>)}
+        {weeks.map((w, i) => {
+          // On a phone only every second or third week is numbered
+          const every = Math.max(1, Math.ceil(22 / ((x(weeks.length - 1) - x(0)) / Math.max(1, weeks.length - 1))));
+          return i % every === 0 ? <text key={w} x={x(i)} y={H - 6} textAnchor="middle">{i === 0 ? `Wk ${w}` : w}</text> : null;
+        })}
         {ordered.map(s => {
           const c = s.color ?? 'var(--o-other)';
           const dim = hot !== null && hot !== s.id;
@@ -299,7 +306,8 @@ export interface LineSeries { name: string; values: (number | null)[]; color: st
 export function MultiLine({ steps, series, unit = '' }: { steps: string[]; series: LineSeries[]; unit?: string }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
-  const H = 300, l = 40, r = 120, t = 14, b = 26;
+  const narrow = W < 460;
+  const H = 300, l = 40, r = narrow ? 40 : 120, t = 14, b = 26;
   const n = steps.length;
   const all = series.flatMap(s => s.values.filter((v): v is number => v != null));
   const max = Math.max(10, ...all);
@@ -319,6 +327,7 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
         setHover(i >= 0 && i < n ? i : null);
       }}
       onPointerLeave={() => setHover(null)}>
+      {narrow && <div className="olegend">{ends.map(({ s }) => <span key={s.name}><i style={{ background: s.color, height: 8 }} />{s.name}</span>)}</div>}
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Cumulative ${unit}`}>
         {Array.from({ length: hi / step + 1 }, (_, k) => k * step).map(v => (
           <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v}</text></g>
@@ -332,7 +341,7 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
         {ends.map(({ s, i, yy }) => (
           <g key={s.name}>
             <circle cx={x(i)} cy={y(s.values[i]!)} r={4} fill={s.color} stroke="var(--o-card)" strokeWidth={2} />
-            <text className="lbl" x={x(i) + 9} y={yy + 4} style={{ fontSize: 11.5 }}>{s.name} {s.values[i]}</text>
+            <text className="lbl" x={x(i) + 9} y={yy + 4} style={{ fontSize: 11.5 }}>{narrow ? '' : `${s.name} `}{s.values[i]}</text>
           </g>
         ))}
         {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={t} y2={H - b} stroke="var(--o-ink3)" />}

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SpoilerProvider } from './components/common';
 import { FilmSheet } from './components/FilmSheet';
+import { MatchSheet } from './components/MatchSheet';
 import { DataProvider } from './core/store';
 import './styles/app.css';
 import { ControlRoom } from './views/ControlRoom';
@@ -19,6 +20,7 @@ createRoot(document.getElementById('root')!).render(
             </Route>
           </Routes>
           <FilmSheet />
+          <MatchSheet />
         </BrowserRouter>
       </SpoilerProvider>
     </DataProvider>

@@ -11,6 +11,8 @@ import { useRosters } from '../sources/rosters';
 import { DodgersRoster, MilanRoster, PatsRoster, TexasRoster } from './RosterScreens';
 import { TexasPower, TexasSeason, useCfbSeason } from './CfbScreens';
 import { DodgersPower, DodgersSeason, useMlbSeason } from './MlbScreens';
+import { ResultsList } from '../components/Results';
+import type { ResultTeam } from '../sources/results';
 import { MilanPower, MilanSeason, useFootballSeason } from './FootballScreens';
 
 export type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
@@ -20,7 +22,18 @@ const ALL: [TeamTab, string][] = [['now', 'Now'], ['season', 'Season'], ['power'
 const BUILT: Record<TeamId, TeamTab[]> = { pats: ['now', 'season', 'power', 'roster'], milan: ['now', 'season', 'power', 'roster'], texas: ['now', 'season', 'power', 'roster'], dodgers: ['now', 'season', 'power', 'roster'] };
 export const teamTabs = (id: TeamId) => ALL.filter(([k]) => BUILT[id].includes(k));
 
+/** ESPN's id of each followed team, for its results */
+const ESPN_TEAM: Record<TeamId, ResultTeam> = {
+  milan: { sport: 'soccer', league: 'ita.1', id: '103' }, pats: { sport: 'football', league: 'nfl', id: '17' },
+  texas: { sport: 'football', league: 'college-football', id: '251' }, dodgers: { sport: 'baseball', league: 'mlb', id: '19' },
+};
+
+/** The season tab opens with every game and its report, then the season's charts. */
 export function TeamScreens({ id, tab }: { id: TeamId; tab: TeamTab }) {
+  return <>{tab === 'season' && <ResultsList key={id} team={ESPN_TEAM[id]} />}<TeamScreen id={id} tab={tab} /></>;
+}
+
+function TeamScreen({ id, tab }: { id: TeamId; tab: TeamTab }) {
   const nfl = useNflSeason(id === 'pats' && tab !== 'roster');
   const rosters = useRosters(tab === 'roster');
   const cfb = useCfbSeason(id === 'texas' && tab !== 'roster');

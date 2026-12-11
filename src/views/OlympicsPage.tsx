@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { OlympicsPast } from '../components/Archives';
 import { PointsBars } from '../components/charts';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { HistoryScreen as OlyHistoryScreen, HowScreen as OlyHowScreen, ItalyScreen as OlyItalyScreen, OLY_TABS, PowerScreen as OlyPowerScreen, useOlyHistory } from './OlympicsScreens';
@@ -29,7 +30,7 @@ export function OlympicsPage() {
       <Hero id="oly" dek={<>{editions.map(e => e.next).map(g => `${gamesName(g)}: ${span(g)}${days(g) !== null && days(g)! > 0 ? `, in ${days(g)} days` : ''}`).join(' · ')}. {olympics.summer.italy ? `Italy has ${olympics.summer.italy.total} athletes qualified for ${gamesName(olympics.summer.next)} so far.` : ''}</>} />
       <ScreenTabs tabs={OLY_TABS} tab={tab} set={setTab} label="Olympic screens" />
       {tab !== 'now' ? (tab === 'how' ? <OlyHowScreen /> : !oh ? <section className="ocard"><p className="dek">Loading…</p></section>
-        : tab === 'power' ? <OlyPowerScreen h={oh} /> : tab === 'italy' ? <OlyItalyScreen h={oh} /> : <OlyHistoryScreen h={oh} />) : <>
+        : tab === 'power' ? <OlyPowerScreen h={oh} /> : tab === 'italy' ? <OlyItalyScreen h={oh} /> : <><OlympicsPast /><OlyHistoryScreen h={oh} /></>) : <>
 
       <section className="s-top">
         {editions.map(e => <GamesCard key={e.next.season} e={e} now={now} />)}

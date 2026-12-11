@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LeaguePast } from '../components/Archives';
 import { useWidth } from '../components/charts';
 import { NflLogo, Score } from '../components/common';
 import { Hero } from '../components/sheet';
@@ -65,7 +66,7 @@ export function NflPage() {
         : tab === 'teams' ? <TeamsScreen d={season} />
         : tab === 'leaders' ? <LeadersScreen d={season} />
         : tab === 'race' ? <RaceScreen d={season} />
-        : tab === 'history' ? <HistoryScreen d={season} />
+        : tab === 'history' ? <><LeaguePast id="nfl" /><HistoryScreen d={season} /></>
         : <HowScreen d={season} />) : <>
       <section className="s-top">
         <div className="ocard s-next">

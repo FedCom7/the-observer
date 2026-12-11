@@ -1,4 +1,5 @@
 import { PointsBars } from '../components/charts';
+import { LeMansPast, WecPast } from '../components/Archives';
 import { Score, Tbc } from '../components/common';
 import { Hero, ocol } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
@@ -41,10 +42,10 @@ export function WecPage() {
       <Hero id="wec" dek={`${next ? `${weekend ? 'This weekend' : 'Next'}: ${next.name}, round ${roundOf(wec, next)} of ${season.length}. ` : ''}${manuf[0] ? `${manuf[0].name} leads the Hypercar manufacturers by ${(manuf[0].points ?? 0) - (manuf[1]?.points ?? 0)} points` : ''}${leader ? `; ${shortNames(leader.names)} lead the drivers.` : '.'}`} />
       <ScreenTabs tabs={WEC_TABS} tab={tab} set={setTab} label="WEC screens" />
       {tab !== 'now' ? (tab === 'how' ? <HowScreen /> : !wecSeason ? <section className="ocard"><p className="dek">Loading the season…</p></section>
-        : tab === 'season' ? <SeasonScreen d={wecSeason} />
+        : tab === 'season' ? <><SeasonScreen d={wecSeason} /><WecPast /></>
         : tab === 'power' ? <PowerScreen d={wecSeason} />
         : tab === 'cars' ? <CarsScreen d={wecSeason} />
-        : <LeMansScreen d={wecSeason} />) : <>
+        : <><LeMansPast /><LeMansScreen d={wecSeason} /></>) : <>
 
       <section className="s-top">
         <div className="ocard s-next">

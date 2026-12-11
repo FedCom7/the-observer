@@ -6,6 +6,7 @@ import { DiffBars, MultiLine } from '../components/charts';
 import { Dumbbells, PercentileGrid, QuadrantScatter, RankStrips, Spaghetti, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
 import { getJSON } from '../core/fetcher';
 import { COUNTRY, EURO_WINNERS, WC_WINNERS } from '../sources/football';
+import { ResultsList } from '../components/Results';
 import { fmt } from '../core/time';
 
 export const WC_TABS = [['now', 'Now'], ['power', 'Power'], ['italy', 'Italy'], ['history', 'History'], ['how', 'How it works']] as const;
@@ -72,9 +73,10 @@ export function ItalyScreen({ s }: { s: FootballSeason }) {
         <p className="dek">The last {ms.length} matches: {w} wins, {d} draws, {ms.length - w - d} defeats. The bars show how many Elo points each result won or lost.{peak ? ` Italy's best year-end rating since 1990: ${peak[1]} in ${peak[0]}.` : ''}</p>
         <DiffBars color={AZZURRO} bars={[...ms].reverse().map(m => ({ label: '', value: m.change, tip: `${fmt(Date.parse(m.date), { day: 'numeric', month: 'short', year: 'numeric' })} · ${m.home === 'IT' ? 'Italy' : m.opp} ${m.hs}–${m.as} ${m.home === 'IT' ? m.opp : 'Italy'} · ${TYPE[m.type] ?? m.type} · Elo ${m.change > 0 ? '+' : ''}${m.change} → ${m.after}` }))} />
       </section>
+      <ResultsList team={{ sport: 'soccer', league: 'all', id: '162' }} />
       <section className="ocard">
         <h2>Every recent match</h2>
-        <table className="otable" style={{ fontSize: 12.5 }}><tbody>{ms.map(m => { const home = m.home === 'IT', gf = home ? m.hs : m.as, ga = home ? m.as : m.hs; return <tr key={m.date + m.opp}><td style={{ whiteSpace: 'nowrap' }}>{fmt(Date.parse(m.date), { day: 'numeric', month: 'short', year: 'numeric' })}</td><td>{home ? '' : 'at '}{m.opp}</td><td className="n" style={{ fontWeight: 700, color: gf > ga ? 'var(--o-s3)' : gf < ga ? 'var(--o-s2)' : 'var(--o-ink2)' }}>{gf}–{ga}</td><td style={{ color: 'var(--o-ink3)' }}>{TYPE[m.type] ?? m.type}</td><td className="n">{m.change > 0 ? '+' : ''}{m.change}</td><td className="n">{m.after}</td></tr>; })}</tbody></table>
+        <table className="otable" style={{ fontSize: 12.5 }}><tbody>{ms.map(m => { const home = m.home === 'IT', gf = home ? m.hs : m.as, ga = home ? m.as : m.hs; return <tr key={m.date + m.opp}><td style={{ whiteSpace: 'nowrap' }}>{fmt(Date.parse(m.date), { day: 'numeric', month: 'short', year: 'numeric' })}</td><td>{home ? '' : 'at '}{m.opp}</td><td className="n" style={{ whiteSpace: 'nowrap', fontWeight: 700, color: gf > ga ? 'var(--o-s3)' : gf < ga ? 'var(--o-s2)' : 'var(--o-ink2)' }}>{gf}–{ga}</td><td style={{ color: 'var(--o-ink3)' }}>{TYPE[m.type] ?? m.type}</td><td className="n">{m.change > 0 ? '+' : ''}{m.change}</td><td className="n">{m.after}</td></tr>; })}</tbody></table>
         <Src>Source: eloratings.net</Src>
       </section>
     </>

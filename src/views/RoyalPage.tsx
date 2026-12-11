@@ -244,15 +244,16 @@ function Person({ p, n, max, now, where, today }: { p: RoyalPerson; n: number; m
 function TravelChart({ events, now }: { events: (RoyalEvent & { t: number })[]; now: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const from = now - 60 * DAY, to = now + 300 * DAY;
-  const l = 140, r = 20, rowH = 46, H = TRAVELLERS.length * rowH + 30;
+  const narrow = W < 520, l = narrow ? 6 : 140, r = narrow ? 6 : 20, rowH = 46, H = TRAVELLERS.length * rowH + 30;
   const x = (t: number) => l + ((t - from) / (to - from)) * (W - l - r);
   const months: number[] = [];
   for (let d = new Date(from); d.getTime() < to; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) if (d.getTime() > from) months.push(d.getTime());
+  const every = Math.max(1, Math.ceil(30 / ((W - l - r) / 12)));
   return (
     <div ref={ref} className="ochart">
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Royal travels by person">
         {months.map(m => (
-          <g key={m}><line x1={x(m)} x2={x(m)} y1={4} y2={H - 22} stroke="var(--o-grid)" /><text x={x(m) + 3} y={H - 6}>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(m)}</text></g>
+          <g key={m}><line x1={x(m)} x2={x(m)} y1={4} y2={H - 22} stroke="var(--o-grid)" />{new Date(m).getMonth() % every === 0 && x(m) < W - 24 && <text x={x(m) + 3} y={H - 6}>{new Intl.DateTimeFormat('en-GB', { month: 'short' }).format(m)}</text>}</g>
         ))}
         <line x1={x(now)} x2={x(now)} y1={0} y2={H - 22} stroke="var(--o-accent)" strokeWidth={2} />
         <text x={x(now) + 4} y={10} style={{ fill: 'var(--o-accent)', fontWeight: 700 }}>Today</text>
@@ -260,7 +261,7 @@ function TravelChart({ events, now }: { events: (RoyalEvent & { t: number })[]; 
           const y = 20 + i * rowH;
           return (
             <g key={id}>
-              <text x={0} y={y + 4} style={{ fill: 'var(--o-ink)', fontWeight: 600, fontSize: 12 }}>{label}</text>
+              <text x={0} y={narrow ? y - 11 : y + 4} style={{ fill: 'var(--o-ink)', fontWeight: 600, fontSize: 12 }}>{label}</text>
               <line x1={l} x2={W - r} y1={y} y2={y} stroke="var(--o-line)" />
               {events.filter(e => e.people?.includes(id) && e.t > from && e.t < to).map(e => (
                 <g key={e.id}>

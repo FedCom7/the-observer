@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LeaguePast } from '../components/Archives';
 import { Score } from '../components/common';
 import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
 import { Hero, Row } from '../components/sheet';
@@ -67,7 +68,7 @@ export function NbaPage() {
         : tab === 'teams' ? <TeamsScreen d={season} />
         : tab === 'players' ? <PlayersScreen d={season} />
         : tab === 'awards' ? <AwardsScreen d={season} />
-        : tab === 'history' ? <HistoryScreen d={season} />
+        : tab === 'history' ? <><LeaguePast id="nba" /><HistoryScreen d={season} /></>
         : <HowScreen d={season} />) : <>
       <section className="s-top">
         <div className="ocard s-next">

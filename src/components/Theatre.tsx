@@ -165,6 +165,24 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
   const labelled = new Set<string>();
   const merged = stops(route);
   const ink = only ? passionColor(only) : 'var(--signal)';
+  // On a phone a name that would cover another is left out (tap the dot to read it)
+  const narrow = size.w < 520;
+  const taken: number[][] = [];
+  const place = (p: [number, number], text: string, gap: number): number | null => {
+    if (!narrow) return p[0] + gap;
+    const w = text.length * 6;
+    for (const x of [p[0] + gap, p[0] - gap - w]) {
+      if (x < 2 || x + w > size.w - 2 || taken.some(([a, b, c, d]) => x < c && x + w > a && p[1] - 5 < d && p[1] + 5 > b)) continue;
+      taken.push([x, p[1] - 5, x + w, p[1] + 5]);
+      return x;
+    }
+    return null;
+  };
+  if (narrow && local) {
+    // The dots and the stage numbers keep their room
+    for (const r of merged) { const p = proj(r.loc); if (p) taken.push([p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5]); }
+    for (const l of lines?.filter(l => !l.dashed) ?? []) { const p = proj(l.coords[Math.floor(l.coords.length / 2)]); if (p) taken.push([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8]); }
+  }
   // Countries the route crosses stand out from their neighbours
   const lit = (name: string) => (country ? name === country : !!hosts?.includes(name));
 
@@ -196,11 +214,13 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
               {merged.map(r => {
                 const p = proj(r.loc);
                 if (!p) return null;
+                const text = fit && merged.length > 8 ? r.n ?? '' : `${r.label}${r.n ? ` · ${r.n}` : ''}`;
+                const lx = place(p, text, 9);
                 return (
                   <g key={r.label} className="marker" onPointerMove={ev => setTip({ x: ev.clientX, y: ev.clientY, k: only ? PASSION[only].name : '', t: r.label, w: r.n ?? '' })}>
                     {r.hot && <circle className="ring" cx={p[0]} cy={p[1]} r={7} stroke={ink} />}
                     <circle cx={p[0]} cy={p[1]} r={4.5} fill={ink} stroke="var(--bg)" strokeWidth={1.5} />
-                    <text className="mk-label" x={p[0] + 9} y={p[1] + 3.5}>{fit && merged.length > 8 ? r.n : <>{r.label}{r.n ? ` · ${r.n}` : ''}</>}</text>
+                    {lx != null && <text className="mk-label" x={lx} y={p[1] + 3.5}>{text}</text>}
                     <circle cx={p[0]} cy={p[1]} r={12} fill="transparent" />
                   </g>
                 );
@@ -236,11 +256,12 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
             const key = e.place ?? e.title;
             const showLabel = (keep ? keep.size <= 12 : isLive || ((e.weight ?? 1) >= 3 && e.start - now < 7 * DAY)) && !labelled.has(key) && (labelled.add(key), true);
             const label = isLive && e.home ? `${e.away?.abbr} ${e.away?.score ?? ''}–${e.home.score ?? ''} ${e.home.abbr}` : e.title.split(' · ')[0];
+            const lx = showLabel ? place(p, label, r + 5) : null;
             return (
               <g key={e.id} className="marker" onPointerMove={ev => hover(ev, e)} onClick={() => open(e.passion)}>
                 {isLive && <circle className="ring" cx={p[0]} cy={p[1]} r={r + 2} stroke={color} />}
                 <circle cx={p[0]} cy={p[1]} r={r} fill={color} stroke="var(--bg)" strokeWidth={1.5} />
-                {showLabel && <text className="mk-label" x={p[0] + r + 5} y={p[1] + 3.5}>{label}</text>}
+                {lx != null && <text className="mk-label" x={lx} y={p[1] + 3.5}>{label}</text>}
                 <circle cx={p[0]} cy={p[1]} r={12} fill="transparent" />
               </g>
             );

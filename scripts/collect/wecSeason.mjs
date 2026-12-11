@@ -73,15 +73,18 @@ async function leMans() {
 export async function collectWecSeason() {
   const now = Date.now();
   const cal = JSON.parse(await readFile(new URL('wec.json', DATA), 'utf8'));
-  const year = cal.season;
   let prev = null;
   try { prev = JSON.parse(await readFile(new URL('wec-season.json', DATA), 'utf8')); } catch { /* first run */ }
+  const run = y => cal.races.filter(r => r.year === y && r.sessions[0] && Date.parse(r.sessions[0].start) < now);
+  // Over the winter the calendar already lists next year's races: keep showing the last season run
+  const over = !run(cal.season).length && prev?.rounds?.length > 0;
+  const year = over ? prev.year : cal.season;
   const dir = new URL(`wec-sessions/${year}/`, DATA);
   await mkdir(dir, { recursive: true });
   const have = new Set(await readdir(dir).catch(() => []));
-  const rounds = [];
+  const rounds = over ? [...prev.rounds] : [];
   const cars = { ...(prev?.year === year ? prev.cars : {}) };
-  const started = cal.races.filter(r => r.year === year && r.sessions[0] && Date.parse(r.sessions[0].start) < now);
+  const started = over ? [] : run(year);
   for (const [i, r] of started.entries()) {
     const page = await get(r.url, { browser: true }).catch(() => null);
     const ids = page ? [...page.matchAll(/resultats-1\?raceId=(\d+)&amp;sessionId=(\d+)/g)] : [];

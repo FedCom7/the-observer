@@ -21,12 +21,12 @@ interface EspnCompetitor { id: string; winner?: boolean; seed?: string; athlete?
 interface EspnCompetition { id: string; date?: string; round?: { displayName?: string }; status?: { type?: { state?: 'pre' | 'in' | 'post'; detail?: string } }; venue?: { court?: string }; competitors?: EspnCompetitor[] }
 
 /** The men's singles matches of today's Slam from ESPN (CORS-friendly), to refresh the draw live. */
-export async function liveDraw(day: string): Promise<DrawMatch[]> {
+export async function liveDraw(day: string, event: 'Men' | 'Women' = 'Men'): Promise<DrawMatch[]> {
   const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=${day.replace(/-/g, '')}`);
   if (!res.ok) return [];
   const j = await res.json();
   const ev = (j.events ?? []).find((e: { major?: boolean }) => e.major);
-  const g = ev?.groupings?.find((x: { grouping?: { displayName?: string } }) => /^Men's Singles$/i.test(x.grouping?.displayName ?? ''));
+  const g = ev?.groupings?.find((x: { grouping?: { displayName?: string } }) => x.grouping?.displayName?.toLowerCase() === `${event.toLowerCase()}'s singles`);
   return ((g?.competitions ?? []) as EspnCompetition[]).map(c => ({
     id: c.id, round: c.round?.displayName ?? '', r: ROUNDS.indexOf(c.round?.displayName ?? ''), date: c.date ?? null,
     state: c.status?.type?.state ?? 'pre', detail: c.status?.type?.detail ?? '', court: c.venue?.court ?? null,

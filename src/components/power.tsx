@@ -36,7 +36,9 @@ export function QuadrantScatter({ points, xLabel, yLabel, invertY = false, corne
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hot, setHot] = useState<string | null>(null);
   if (!points.length) return null;
-  const H = height, l = 46, r = 16, t = 16, b = 40;
+  // On a phone the corner names move out of the plot, into a band above and one below it
+  const narrow = W < 520;
+  const H = narrow ? Math.max(height, 420) : height, l = narrow ? 48 : 46, r = narrow ? 10 : 16, t = narrow ? 24 : 16, b = narrow ? 54 : 40;
   const xs = points.map(p => p.x), ys = points.map(p => p.y);
   const pad = (lo: number, hi: number) => { const d = (hi - lo || 1) * 0.08; return [lo - d, hi + d]; };
   const [x0, x1] = pad(Math.min(...xs), Math.max(...xs)), [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
@@ -45,7 +47,12 @@ export function QuadrantScatter({ points, xLabel, yLabel, invertY = false, corne
   const mx = xs.reduce((a, v) => a + v, 0) / xs.length, my = ys.reduce((a, v) => a + v, 0) / ys.length;
   const ticks = (lo: number, hi: number) => { const s = niceStep((hi - lo) / 5); const out = []; for (let v = Math.ceil(lo / s) * s; v <= hi; v += s) out.push(+v.toFixed(6)); return out; };
   const hp = points.find(p => p.id === hot);
-  const cs = { fontSize: 11, fontWeight: 600, fill: 'var(--o-ink2)', letterSpacing: '.04em', textTransform: 'uppercase' } as const;
+  const cs = { fontSize: narrow ? 9 : 11, fontWeight: 600, fill: 'var(--o-ink2)', letterSpacing: narrow ? 0 : '.04em', textTransform: 'uppercase' } as const;
+  const placed = placeLabels(points, x, y, { left: l, right: W - r, top: t, bottom: H - b }, narrow ? [] : [
+    [l, t, 150, 18], [W - r - 190, t, 190, 18], [l, H - b - 20, 150, 18], [W - r - 190, H - b - 20, 190, 18],
+  ], (mx_ => (p: QPoint) => Math.hypot((p.x - mx_[0]) / (x1 - x0), (p.y - mx_[1]) / (y1 - y0)))([mx, my]));
+  const cornerY = narrow ? [11, H - b + 28] : [t + 12, H - b - 8];
+  const cornerX = narrow ? [2, W - 2] : [l + 6, W - r - 4];
   return (
     <div ref={ref} className="ochart" style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`${xLabel} against ${yLabel}`}>
@@ -53,23 +60,48 @@ export function QuadrantScatter({ points, xLabel, yLabel, invertY = false, corne
         {ticks(y0, y1).map(v => <g key={`y${v}`}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
         <line x1={x(mx)} x2={x(mx)} y1={t} y2={H - b} stroke="var(--o-ink3)" strokeDasharray="3 3" />
         <line x1={l} x2={W - r} y1={y(my)} y2={y(my)} stroke="var(--o-ink3)" strokeDasharray="3 3" />
-        <text x={W - r - 4} y={t + 12} textAnchor="end" style={cs}>{corners[0]}</text>
-        <text x={l + 6} y={t + 12} style={cs}>{corners[1]}</text>
-        <text x={W - r - 4} y={H - b - 8} textAnchor="end" style={cs}>{corners[2]}</text>
-        <text x={l + 6} y={H - b - 8} style={cs}>{corners[3]}</text>
+        <text x={cornerX[1]} y={cornerY[0]} textAnchor="end" style={cs}>{corners[0]}</text>
+        <text x={cornerX[0]} y={cornerY[0]} style={cs}>{corners[1]}</text>
+        <text x={cornerX[1]} y={cornerY[1]} textAnchor="end" style={cs}>{corners[2]}</text>
+        <text x={cornerX[0]} y={cornerY[1]} style={cs}>{corners[3]}</text>
         <text x={(l + W - r) / 2} y={H - 6} textAnchor="middle" style={{ fill: 'var(--o-ink2)' }}>{xLabel} →</text>
-        <text x={12} y={(t + H - b) / 2} textAnchor="middle" transform={`rotate(-90 12 ${(t + H - b) / 2})`} style={{ fill: 'var(--o-ink2)' }}>{yLabel} →</text>
+        <text x={10} y={(t + H - b) / 2} textAnchor="middle" transform={`rotate(-90 10 ${(t + H - b) / 2})`} style={{ fill: 'var(--o-ink2)' }}>{yLabel} →</text>
         {[...points].sort((a, b) => Number(Boolean(a.color)) - Number(Boolean(b.color))).map(p => (
-          <g key={p.id} onPointerEnter={() => setHot(p.id)} onPointerLeave={() => setHot(null)}>
+          <g key={p.id} onPointerEnter={() => setHot(p.id)} onPointerLeave={() => setHot(null)} onClick={() => setHot(p.id)}>
             <circle cx={x(p.x)} cy={y(p.y)} r={12} fill="transparent" />
             <circle cx={x(p.x)} cy={y(p.y)} r={p.color ? 6 : 4.5} fill={p.color ?? 'var(--o-other)'} stroke="var(--o-card)" strokeWidth={1.5} opacity={hot && hot !== p.id ? 0.35 : 1} />
-            <text x={x(p.x) + 7} y={y(p.y) + 4} style={{ fontSize: p.color ? 11.5 : 10, fontWeight: p.color ? 700 : 500, fill: p.color ? 'var(--o-ink)' : 'var(--o-ink2)' }} opacity={hot && hot !== p.id ? 0.35 : 1}>{p.label}</text>
+            {(placed.has(p.id) || hot === p.id) && <text x={placed.get(p.id)?.x ?? Math.min(x(p.x) + 7, W - r - textW(p.label, 11.5))} y={placed.get(p.id)?.y ?? y(p.y) + 4} style={{ fontSize: p.color ? 11.5 : 10, fontWeight: p.color ? 700 : 500, fill: p.color ? 'var(--o-ink)' : 'var(--o-ink2)' }} opacity={hot && hot !== p.id ? 0.35 : 1}>{p.label}</text>}
           </g>
         ))}
       </svg>
-      {hp && <div className="tip obs" style={{ position: 'absolute', left: Math.min(W - 230, x(hp.x) + 14), top: Math.max(0, y(hp.y) - 30) }}>{hp.tip}</div>}
+      {hp && <div className="tip obs" style={{ position: 'absolute', left: Math.max(0, Math.min(W - 230, x(hp.x) + 14)), top: Math.max(0, y(hp.y) - (narrow ? 90 : 30)), pointerEvents: 'none' }}>{hp.tip}</div>}
     </div>
   );
+}
+
+const textW = (s: string, size: number) => s.length * size * 0.58;
+
+/**
+ * Where each dot's name goes: right of it, else left, above or below; a name that would cover
+ * another one or leave the plot is not drawn (hover or tap the dot). Teams in colour first,
+ * then the ones furthest from the average, which are the ones worth naming.
+ */
+function placeLabels(points: QPoint[], x: (v: number) => number, y: (v: number) => number, box: { left: number; right: number; top: number; bottom: number }, taken: number[][], far: (p: QPoint) => number) {
+  const out = new Map<string, { x: number; y: number }>();
+  const used = taken.map(([a, b, w, h]) => ({ x0: a, y0: b, x1: a + w, y1: b + h }));
+  const dots = points.map(p => ({ id: p.id, x: x(p.x), y: y(p.y) }));
+  for (const p of [...points].sort((a, b) => Number(Boolean(b.color)) - Number(Boolean(a.color)) || far(b) - far(a))) {
+    const size = p.color ? 11.5 : 10, w = textW(p.label, size), cx = x(p.x), cy = y(p.y);
+    for (const [lx, ly] of [[cx + 7, cy + 4], [cx - 7 - w, cy + 4], [cx - w / 2, cy - 8], [cx - w / 2, cy + 15]]) {
+      const r = { x0: lx, y0: ly - size * 0.8, x1: lx + w, y1: ly + size * 0.2 };
+      if (r.x0 < box.left || r.x1 > box.right || r.y0 < box.top - 6 || r.y1 > box.bottom + 2) continue;
+      if (used.some(u => r.x0 < u.x1 && r.x1 > u.x0 && r.y0 < u.y1 && r.y1 > u.y0)) continue;
+      if (dots.some(d => d.id !== p.id && d.x > r.x0 - 3 && d.x < r.x1 + 3 && d.y > r.y0 - 3 && d.y < r.y1 + 3)) continue;
+      used.push(r); out.set(p.id, { x: lx, y: ly });
+      break;
+    }
+  }
+  return out;
 }
 
 function niceStep(raw: number) {
@@ -86,7 +118,7 @@ export interface GridRow { id: string; label: ReactNode; values: Record<string, 
  * the worst). Click a column to sort by it.
  */
 export function PercentileGrid({ rows, cols, initial }: { rows: GridRow[]; cols: GridCol[]; initial?: string }) {
-  const [sort, setSort] = useState(initial ?? cols[0].key);
+  const [sort, setSort] = useState(initial ?? cols[0]?.key ?? '');
   const rk = Object.fromEntries(cols.map(c => [c.key, ranks(Object.fromEntries(rows.map(r => [r.id, r.values[c.key]])), c.low)]));
   const n = rows.length;
   const sorted = [...rows].sort((a, b) => (rk[sort][a.id] ?? 99) - (rk[sort][b.id] ?? 99));
@@ -94,7 +126,7 @@ export function PercentileGrid({ rows, cols, initial }: { rows: GridRow[]; cols:
   for (const c of cols) { const g = c.group ?? ''; if (groups.length && groups[groups.length - 1].g === g) groups[groups.length - 1].span++; else groups.push({ g, span: 1 }); }
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table className="otable" style={{ fontSize: 12, minWidth: 140 + cols.length * 58 }}>
+      <table className="otable stick1" style={{ fontSize: 12, minWidth: 140 + cols.length * 58 }}>
         <thead>
           {groups.some(g => g.g) && <tr><th style={{ border: 0 }} />{groups.map((g, i) => <th key={i} colSpan={g.span} style={{ textAlign: 'center', borderBottom: g.g ? '1px solid var(--o-line)' : 0 }}>{g.g}</th>)}</tr>}
           <tr><th>Team</th>{cols.map(c => <th key={c.key} className="n" title={c.title} style={{ cursor: 'pointer', color: sort === c.key ? 'var(--o-ink)' : undefined, whiteSpace: 'nowrap' }} onClick={() => setSort(c.key)}>{c.label}{sort === c.key ? ' ↓' : ''}</th>)}</tr>
@@ -129,7 +161,8 @@ export function RankStrips({ metrics, values, me, color, labelOf, compare = [], 
 }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<{ m: string; id: string } | null>(null);
-  const row = 44, l = Math.min(190, W * 0.34), r = 78, H = metrics.length * row + 8;
+  const narrow = W < 480;
+  const row = narrow ? 56 : 44, l = narrow ? 8 : Math.min(190, W * 0.34), r = narrow ? 46 : 78, H = metrics.length * row + (narrow ? 14 : 8);
   const ids = Object.keys(values);
   return (
     <div ref={ref} className="ochart" style={{ position: 'relative' }}>
@@ -140,11 +173,13 @@ export function RankStrips({ metrics, values, me, color, labelOf, compare = [], 
           const lo = Math.min(...vals), hi = Math.max(...vals);
           const x = (v: number) => { const f = (v - lo) / (hi - lo || 1); return l + (m.low ? 1 - f : f) * (W - l - r); };
           const rk = ranks(Object.fromEntries(ids.map(id => [id, values[id][m.key]])), m.low);
-          const yy = i * row + row / 2 + 2, mine = values[me]?.[m.key];
+          const yy = i * row + (narrow ? 30 : row / 2 + 2), mine = values[me]?.[m.key];
           return (
             <g key={m.key}>
-              <text x={0} y={yy - 2} style={{ fill: 'var(--o-ink)', fontSize: 12 }}>{m.label}</text>
-              {m.note && <text x={0} y={yy + 11} style={{ fontSize: 10 }}>{m.note}</text>}
+              {narrow ? <text x={0} y={yy - 16} style={{ fill: 'var(--o-ink)', fontSize: 12 }}>{m.label}{m.note && m.label.length + m.note.length < 52 ? <tspan dx={6} style={{ fontSize: 10, fill: 'var(--o-ink3)' }}>{m.note}</tspan> : null}</text> : <>
+                <text x={0} y={yy - 2} style={{ fill: 'var(--o-ink)', fontSize: 12 }}>{m.label}</text>
+                {m.note && <text x={0} y={yy + 11} style={{ fontSize: 10 }}>{m.note}</text>}
+              </>}
               <line x1={l} x2={W - r} y1={yy} y2={yy} stroke="var(--o-grid)" />
               {ids.filter(id => id !== me && !compare.some(c => c.id === id)).map(id => values[id][m.key] == null ? null : (
                 <circle key={id} cx={x(values[id][m.key]!)} cy={yy} r={4} fill="var(--o-other)" opacity={0.55} onPointerEnter={() => setHover({ m: m.key, id })} onPointerLeave={() => setHover(null)} />
@@ -153,10 +188,10 @@ export function RankStrips({ metrics, values, me, color, labelOf, compare = [], 
               {mine != null && <>
                 <circle cx={x(mine)} cy={yy} r={7} fill={color} stroke="var(--o-card)" strokeWidth={2} onPointerEnter={() => setHover({ m: m.key, id: me })} onPointerLeave={() => setHover(null)} />
                 <text x={W} y={yy + 4} textAnchor="end" style={{ fill: 'var(--o-ink)', fontWeight: 700, fontSize: 12 }}>{ordinal(rk[me])}{m.neutral ? ' most' : ''}</text>
-                <text x={x(mine)} y={yy + 18} textAnchor="middle" style={{ fill: 'var(--o-ink2)', fontSize: 10.5, fontWeight: 600 }}>{m.fmt(mine)}</text>
+                <text x={Math.min(Math.max(x(mine), 20), W - r - 12)} y={yy + 18} textAnchor="middle" style={{ fill: 'var(--o-ink2)', fontSize: 10.5, fontWeight: 600 }}>{m.fmt(mine)}</text>
               </>}
               {hover?.m === m.key && values[hover.id]?.[m.key] != null && (
-                <text x={x(values[hover.id][m.key]!)} y={yy - 10} textAnchor="middle" style={{ fill: 'var(--o-ink)', fontWeight: 600 }}>{labelOf(hover.id)} {m.fmt(values[hover.id][m.key]!)} · {ordinal(rk[hover.id])}</text>
+                <text x={Math.min(Math.max(x(values[hover.id][m.key]!), 80), W - 90)} y={yy - 10} textAnchor="middle" style={{ fill: 'var(--o-ink)', fontWeight: 600 }}>{labelOf(hover.id)} {m.fmt(values[hover.id][m.key]!)} · {ordinal(rk[hover.id])}</text>
               )}
             </g>
           );

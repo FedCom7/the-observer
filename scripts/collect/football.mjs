@@ -91,7 +91,7 @@ async function euro() {
   if (!w) return null;
   const box = k => w.match(new RegExp(`\\|\\s*${k}\\s*=([^\\n]*)`))?.[1] ?? '';
   const dates = span(`${box('dates')} ${year}`, year);
-  const hosts = ['country', 'country2', 'country3', 'country4', 'country5'].map(k => unwiki(box(k))).filter(Boolean);
+  const hosts = ['', '2', '3', '4', '5'].map(n => unwiki(box(`host_country${n}`).trim() || box(`country${n}`))).filter(Boolean);
   // Host stadiums from the location map: label, coordinates, stadium
   const map = w.match(/\{\{OSM Location map[\s\S]*?\}\}\}\}/)?.[0] ?? w.match(/\{\{OSM Location map[\s\S]*?\n/)?.[0] ?? '';
   const venues = [...map.matchAll(/label(\d+)='''\[\[(?:[^\]|]+\|)?([^\]]+)\]\]'''\|mark-coord\1=\{\{coord\|([-\d.]+)\|([-\d.]+)\}\}/g)].map(m => {
@@ -137,7 +137,7 @@ async function nextWorldCup() {
   if (!w) return null;
   const box = k => w.match(new RegExp(`\\|\\s*${k}\\s*=([^\\n]*)`))?.[1] ?? '';
   const dates = span(`${box('dates')} ${year}`, year);
-  const hosts = ['country', 'country2', 'country3', 'country4'].map(k => unwiki(box(k))).filter(Boolean);
+  const hosts = ['', '2', '3', '4'].map(n => unwiki(box(`host_country${n}`).trim() || box(`country${n}`))).filter(Boolean);
   const centenary = [...(w.match(/centenary match co-host[\s\S]{0,0}/) ? w.matchAll(/\{\{fb\|([A-Z]{3})\}\} \(centenary match co-host\)/g) : [])].map(m => m[1]);
   // How each confederation qualifies, once announced: the first paragraph of each "===== X =====" section
   const formats = [...w.matchAll(/=====\s*([A-Z]+)\s*=====\s*\n([\s\S]*?)(?=\n=====|\n====[^=]|\n===[^=])/g)].map(m => ({

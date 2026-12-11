@@ -135,6 +135,7 @@ export function FootballBox({ id, live, league, away: A, home: H, Logo }: { id: 
   const away = box.teams.find(t => !t.home), home = box.teams.find(t => t.home);
   return (
     <div style={{ marginTop: 10, display: 'grid', gap: 14 }}>
+      <button className="btn mt-open" data-match={`football/${league}/${id}`}>Full match report</button>
       {box.wp.length > 5 && <div>
         <div className="lab">Chance of winning, play by play</div>
         <WinProb points={box.wp} home={H.name} away={A.name} homeColor={H.color} awayColor={A.color} />
@@ -216,7 +217,7 @@ function ResultsGrid({ d, upTo }: { d: NflSeasonFile; upTo: number }) {
       <p className="dek">Every team's games, week by week, in order of record. Blue is a win, orange a loss; the deeper the colour, the wider the margin. “@” means on the road.</p>
       <Chips label="Conference" items={[{ k: 'AFC', label: 'AFC' }, { k: 'NFC', label: 'NFC' }]} value={conf} set={setConf} />
       <div style={{ overflowX: 'auto' }}>
-        <table className="otable" style={{ fontSize: 11, minWidth: 760 }}>
+        <table className="otable stick1" style={{ fontSize: 11, minWidth: 760 }}>
           <thead><tr><th>Team</th><th className="n">W-L</th>{Array.from({ length: upTo }, (_, i) => <th key={i} className="n">{i + 1}</th>)}</tr></thead>
           <tbody>{teams.map(t => <tr key={t.abbr} className={t.abbr === ME ? 'me' : ''}><td style={{ whiteSpace: 'nowrap' }}><NflLogo abbr={t.abbr} />{t.short}</td><td className="n">{rec(table[t.abbr])}</td>{Array.from({ length: upTo }, (_, i) => cell(t.abbr, i + 1))}</tr>)}</tbody>
         </table>
@@ -648,7 +649,7 @@ export function HistoryScreen({ d }: { d: NflSeasonFile }) {
         <p className="dek">Winning percentage of every season since the league went to 32 teams and eight divisions. Deep blue is a great season, deep orange a terrible one; ★ won the Super Bowl, ◆ lost it, a small number is the playoff seed. Dynasties show up as long blue rows.</p>
         <Chips label="Conference" items={[{ k: 'AFC', label: 'AFC' }, { k: 'NFC', label: 'NFC' }]} value={conf} set={setConf} />
         <div style={{ overflowX: 'auto' }}>
-          <table className="otable" style={{ fontSize: 10.5, minWidth: 820 }}>
+          <table className="otable stick1" style={{ fontSize: 10.5, minWidth: 820 }}>
             <thead><tr><th>Team</th>{seasons.map(y => <th key={y} className="n" style={{ padding: '4px 1px' }}>{String(y).slice(2)}</th>)}</tr></thead>
             <tbody>{DIVS.flatMap(dv => d.teams.filter(t => t.div === `${conf} ${dv}`)).map((t, i) => (
               <tr key={t.abbr} className={t.abbr === ME ? 'me' : ''} style={{ borderTop: i % 4 === 0 ? '2px solid var(--o-line)' : undefined }}>

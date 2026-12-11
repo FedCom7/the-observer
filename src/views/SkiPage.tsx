@@ -1,4 +1,5 @@
 import { PointsBars, useWidth } from '../components/charts';
+import { SkiPast } from '../components/Archives';
 import { Score } from '../components/common';
 import { Hero, ocol } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
@@ -42,7 +43,7 @@ export function SkiPage() {
         : tab === 'athletes' ? <AthletesScreen d={season} />
         : tab === 'venues' ? <VenuesScreen d={season} cal={ski} />
         : tab === 'worlds' ? <WorldsScreen d={season} cal={ski} now={now} />
-        : <HistoryScreen d={season} />) : <>
+        : <><SkiPast /><HistoryScreen d={season} /></>) : <>
 
       <section className="s-top">
         <div className="ocard s-next">

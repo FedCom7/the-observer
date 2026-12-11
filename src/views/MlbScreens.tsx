@@ -126,6 +126,7 @@ function BaseballBox({ id, live }: { id: string; live: boolean }) {
   if (!b) return <p className="dek">Loading the box score…</p>;
   return (
     <div style={{ marginTop: 10, display: 'grid', gap: 14 }}>
+      <button className="btn mt-open" data-match={`baseball/${'mlb'}/${id}`}>Full match report</button>
       <div style={{ overflowX: 'auto' }}><table className="otable" style={{ fontSize: 12, maxWidth: 560 }}>
         <thead><tr><th />{Array.from({ length: b.innings }, (_, i) => <th key={i} className="n">{i + 1}</th>)}<th className="n">R</th><th className="n">H</th><th className="n">E</th></tr></thead>
         <tbody>{b.lines.map(l => <tr key={l.abbr}><td><b>{l.abbr}</b></td>{Array.from({ length: b.innings }, (_, i) => <td key={i} className="n">{l.runs[i] ?? ''}</td>)}<td className="n"><b>{l.r}</b></td><td className="n">{l.h}</td><td className="n">{l.e}</td></tr>)}</tbody>
@@ -304,12 +305,12 @@ export function TeamProfile({ d, id }: { d: MlbFile; id: number }) {
       <section className="s-two">
         <div className="ocard">
           <h2>Best hitters by WAR</h2>
-          <table className="otable" style={{ fontSize: 12 }}><thead><tr><th>Player</th><th className="n">PA</th><th className="n">OPS</th><th className="n">HR</th><th className="n">wRC+</th><th className="n">WAR</th></tr></thead>
+          <table className="otable stick1" style={{ fontSize: 12 }}><thead><tr><th>Player</th><th className="n">PA</th><th className="n">OPS</th><th className="n">HR</th><th className="n">wRC+</th><th className="n">WAR</th></tr></thead>
             <tbody>{bats.map(b => <tr key={b.id}><td>{b.name} <small style={{ color: 'var(--o-ink3)' }}>{b.pos}</small></td><td className="n">{b.pa}</td><td className="n">{f3(b.ops)}</td><td className="n">{b.hr}</td><td className="n">{b.wrc}</td><td className="n"><b>{b.war}</b></td></tr>)}</tbody></table>
         </div>
         <div className="ocard">
           <h2>Best pitchers by WAR</h2>
-          <table className="otable" style={{ fontSize: 12 }}><thead><tr><th>Pitcher</th><th className="n">IP</th><th className="n">ERA</th><th className="n">FIP</th><th className="n">K</th><th className="n">WAR</th></tr></thead>
+          <table className="otable stick1" style={{ fontSize: 12 }}><thead><tr><th>Pitcher</th><th className="n">IP</th><th className="n">ERA</th><th className="n">FIP</th><th className="n">K</th><th className="n">WAR</th></tr></thead>
             <tbody>{arms.map(b => <tr key={b.id}><td>{b.name} <small style={{ color: 'var(--o-ink3)' }}>{b.gs >= 10 ? 'SP' : 'RP'}</small></td><td className="n">{b.ip}</td><td className="n">{f2(b.era)}</td><td className="n">{f2(b.fip)}</td><td className="n">{b.so}</td><td className="n"><b>{b.war}</b></td></tr>)}</tbody></table>
         </div>
       </section>
@@ -366,7 +367,7 @@ export function PlayersScreen({ d }: { d: MlbFile }) {
         </div>
         <div className="ocard">
           <h2>Relievers</h2>
-          <table className="otable" style={{ fontSize: 12 }}><thead><tr><th>Pitcher</th><th>Team</th><th className="n">IP</th><th className="n">SV</th><th className="n">ERA</th><th className="n">FIP</th><th className="n">K/9</th><th className="n">WAR</th></tr></thead>
+          <table className="otable stick1" style={{ fontSize: 12 }}><thead><tr><th>Pitcher</th><th>Team</th><th className="n">IP</th><th className="n">SV</th><th className="n">ERA</th><th className="n">FIP</th><th className="n">K/9</th><th className="n">WAR</th></tr></thead>
             <tbody>{rp.slice(0, 15).map(p => <tr key={p.id} className={p.team === LAD ? 'me' : ''}><td>{p.name}</td><td>{T[p.team]?.abbr}</td><td className="n">{p.ip}</td><td className="n">{p.sv || ''}</td><td className="n">{f2(p.era)}</td><td className="n">{f2(p.fip)}</td><td className="n">{p.k9?.toFixed(1)}</td><td className="n"><b>{p.war}</b></td></tr>)}</tbody></table>
         </div>
       </section>
@@ -452,7 +453,7 @@ export function HistoryScreen({ d }: { d: MlbFile }) {
         <p className="dek">Winning percentage of every season; ★ won the World Series, ◆ lost it, • won the division.</p>
         <Chips label="League" items={[{ k: 'NL', label: 'National League' }, { k: 'AL', label: 'American League' }]} value={lg} set={setLg} />
         <div style={{ overflowX: 'auto' }}>
-          <table className="otable" style={{ fontSize: 10.5, minWidth: 760 }}>
+          <table className="otable stick1" style={{ fontSize: 10.5, minWidth: 760 }}>
             <thead><tr><th>Team</th>{seasons.map(y => <th key={y} className="n" style={{ padding: '4px 1px' }}>{String(y).slice(2)}</th>)}</tr></thead>
             <tbody>{DIVS.flatMap(dv => d.teams.filter(t => t.league === lg && t.division === dv)).map(t => (
               <tr key={t.id} className={t.id === LAD ? 'me' : ''}><td style={{ whiteSpace: 'nowrap' }}><MlbLogo t={t} />{t.short}</td>

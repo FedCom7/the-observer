@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DakarPast } from '../components/Archives';
 import { Score } from '../components/common';
 import { Hero } from '../components/sheet';
 import { Chips, ScreenTabs, useTab } from '../components/tabs';
@@ -39,7 +40,7 @@ export function DakarPage() {
       {tab === 'results' ? <ResultsScreen dk={dakar} />
         : tab === 'route' ? <RouteScreen dk={dakar} />
         : tab === 'how' ? <HowScreen />
-        : tab !== 'now' ? (!ds ? <section className="ocard"><p className="dek">Loading…</p></section> : tab === 'power' ? <PowerScreen dk={dakar} s={ds} /> : <HistoryScreen s={ds} />)
+        : tab !== 'now' ? (!ds ? <section className="ocard"><p className="dek">Loading…</p></section> : tab === 'power' ? <PowerScreen dk={dakar} s={ds} /> : <><DakarPast /><HistoryScreen s={ds} /></>)
         : <>
           {/* In the terminal the left stack and the day-by-day flank the map */}
           <div className="s-two">

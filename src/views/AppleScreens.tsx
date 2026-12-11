@@ -738,6 +738,16 @@ function PriceChart({ d, range }: { d: AppleData; range: 1 | 5 }) {
   const years = range === 5;
   const ticks: number[] = [];
   for (let dd = new Date(pts[0].t); dd.getTime() <= last.t; dd = years ? new Date(dd.getFullYear() + 1, 0, 1) : new Date(dd.getFullYear(), dd.getMonth() + 1, 1)) ticks.push(years ? new Date(dd.getFullYear() + 1, 0, 1).getTime() : new Date(dd.getFullYear(), dd.getMonth() + 1, 1).getTime());
+  const tickEvery = years ? 1 : Math.max(1, Math.ceil(30 / ((W - l - r) / 12)));
+  // Event names go on two lines; one that would still cover its neighbour shows on hover only
+  const free = [0, 0], labels = new Map<string, { x: number; y: number }>();
+  if (!years) for (const e of [...events].sort((a, b) => historyTime(a) - historyTime(b))) {
+    const lx = x(historyTime(e)) + 3, w = (e.kind === 'wwdc' ? 'WWDC' : e.tagline ?? 'Event').length * 6.1;
+    const row = free.findIndex(end => lx > end);
+    if (row < 0 || lx + w > W) continue;
+    free[row] = lx + w + 4;
+    labels.set(e.date, { x: lx, y: row ? t - 18 : t - 6 });
+  }
   return (
     <div ref={ref} className="ochart" style={{ position: 'relative' }}
       onPointerMove={ev => {
@@ -749,11 +759,12 @@ function PriceChart({ d, range }: { d: AppleData; range: 1 | 5 }) {
       <div className="olegend"><span><i style={{ background: 'var(--oc-tech)' }} />AAPL close</span><span><i style={{ width: 2, height: 12, background: 'var(--o-s1)' }} />Apple event</span><span><i style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--o-s4)' }} />Quarterly results</span></div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="AAPL price with Apple events">
         {Array.from({ length: Math.round((y1 - y0) / step) + 1 }, (_, i) => y0 + i * step).map(v => <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">${v}</text></g>)}
-        {ticks.filter(tk => tk <= last.t).map(tk => <text key={tk} x={x(tk)} y={H - 6} textAnchor="middle">{years ? new Date(tk).getFullYear() : fmt(tk, { month: 'short' })}</text>)}
+        {ticks.filter(tk => tk <= last.t && (years || new Date(tk).getMonth() % tickEvery === 0)).map(tk => <text key={tk} x={x(tk)} y={H - 6} textAnchor="middle">{years ? new Date(tk).getFullYear() : fmt(tk, { month: 'short' })}</text>)}
         {events.map(e => (
           <g key={e.date}>
             <line x1={x(historyTime(e))} x2={x(historyTime(e))} y1={t - 4} y2={H - b} stroke="var(--o-s1)" strokeOpacity={0.55} />
-            {!years && <text x={x(historyTime(e)) + 3} y={t - 8} style={{ fill: 'var(--o-s1)', fontSize: 10.5 }}>{e.kind === 'wwdc' ? 'WWDC' : e.tagline ?? 'Event'}</text>}
+            <title>{e.kind === 'wwdc' ? 'WWDC' : e.tagline ?? 'Event'}</title>
+            {labels.has(e.date) && <text x={labels.get(e.date)!.x} y={labels.get(e.date)!.y} style={{ fill: 'var(--o-s1)', fontSize: 10.5 }}>{e.kind === 'wwdc' ? 'WWDC' : e.tagline ?? 'Event'}</text>}
           </g>
         ))}
         <polyline points={pts.map(p => `${x(p.t)},${y(p.v)}`).join(' ')} fill="none" stroke="var(--oc-tech)" strokeWidth={years ? 1.5 : 2} strokeLinejoin="round" />

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { SlamArchive } from '../components/Archives';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
 import { ScreenTabs, useTab } from '../components/tabs';
@@ -35,7 +36,7 @@ export function TennisPage() {
         {one ? `${one.name} is world No. 1 with ${one.points.toLocaleString('en-US')} points.` : ''}
       </>} />
       <ScreenTabs tabs={TENNIS_TABS} tab={tab} set={setTab} label="Tennis screens" />
-      {tab !== 'now' ? (tab === 'slams' ? <SlamsScreen t={d} /> : tab === 'how' ? <HowScreen /> : !ts ? <section className="ocard"><p className="dek">Loading…</p></section>
+      {tab !== 'now' ? (tab === 'slams' ? <><SlamArchive /><SlamsScreen t={d} /></> : tab === 'how' ? <HowScreen /> : !ts ? <section className="ocard"><p className="dek">Loading…</p></section>
         : tab === 'season' ? <SeasonScreen s={ts} />
         : tab === 'power' ? <PowerScreen s={ts} />
         : <PlayersScreen s={ts} t={d} />) : <>
@@ -136,7 +137,8 @@ function SlamStrip({ slams, now }: { slams: Slam[]; now: number }) {
   if (!list.length) return null;
   const t0 = Date.UTC(new Date(list[0].start).getUTCFullYear(), 0, 1), t1 = Date.parse(list[list.length - 1].end) + 30 * DAY;
   const x = (t: number) => 8 + ((t - t0) / (t1 - t0)) * (W - 16);
-  const H = 70;
+  // On a phone neighbouring Slams are too close for one row of names: they alternate above and below
+  const narrow = W < 520, H = narrow ? 76 : 70;
   return (
     <div ref={ref} className="ochart">
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Grand Slam calendar">
@@ -144,11 +146,14 @@ function SlamStrip({ slams, now }: { slams: Slam[]; now: number }) {
         {now > t0 && now < t1 && <line x1={x(now)} x2={x(now)} y1={14} y2={54} stroke="var(--o-ink)" strokeDasharray="2 3" />}
         {list.map(s => {
           const a = x(Date.parse(s.start)), b = x(Date.parse(s.end));
+          const i = list.indexOf(s), up = i % 2 === 0, end = narrow && a > W - 46;
+          const tx = end ? W : a, anchor = end ? 'end' : 'start';
+          const date = dayShort(Date.parse(s.start)).split(' ').slice(1).join(' ');
           return (
             <g key={s.key + s.year} opacity={Date.parse(s.end) < now ? 0.45 : 1}>
               <rect x={a} y={28} width={Math.max(6, b - a)} height={12} rx={4} fill={SLAM_COLOR[s.name] ?? s.color}><title>{`${s.name} ${s.year} · ${dayShort(Date.parse(s.start))} – ${dayShort(Date.parse(s.end))}`}</title></rect>
-              <text x={a} y={20} style={{ fontSize: 11, fill: 'var(--o-ink)', fontWeight: 600 }}>{s.short} {String(s.year).slice(2)}</text>
-              <text x={a} y={56} style={{ fontSize: 10.5 }}>{dayShort(Date.parse(s.start)).split(' ').slice(1).join(' ')}</text>
+              <text x={tx} y={narrow ? (up ? 11 : 55) : 20} textAnchor={anchor} style={{ fontSize: 11, fill: 'var(--o-ink)', fontWeight: 600 }}>{s.short} {String(s.year).slice(2)}</text>
+              <text x={tx} y={narrow ? (up ? 23 : 68) : 56} textAnchor={anchor} style={{ fontSize: 10.5 }}>{date}</text>
             </g>
           );
         })}

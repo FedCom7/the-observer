@@ -1,4 +1,5 @@
 import { useWidth } from '../components/charts';
+import { LeaguePast } from '../components/Archives';
 import { Score } from '../components/common';
 import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
 import { Hero, Row } from '../components/sheet';
@@ -48,7 +49,7 @@ export function MlbPage() {
         : tab === 'players' ? <PlayersScreen d={season} />
         : tab === 'awards' ? <AwardsScreen d={season} />
         : tab === 'offseason' ? <OffseasonScreen d={season} />
-        : <HistoryScreen d={season} />) : <>
+        : <><LeaguePast id="mlb" /><HistoryScreen d={season} /></>) : <>
       <section className="s-top">
         <div className="ocard s-next">
           <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now · {live.length}</span> : 'Next first pitch'}</div>

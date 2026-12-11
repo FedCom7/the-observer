@@ -731,6 +731,27 @@ function Timeline({ items, now }: { items: Launch[]; now: number }) {
   const x = (t: number) => 20 + ((t - from) / (to - from)) * (W - 40);
   const years: number[] = [];
   for (let y = new Date(from).getFullYear() + 1; y <= new Date(to).getFullYear(); y++) years.push(Date.UTC(y, 0, 1));
+  // On a phone the flights get a row each: side by side their names would overlap
+  if (W < 520) {
+    const row = 24, H = items.length * row + 22, left = 112;
+    const nx = (t: number) => left + ((t - from) / (to - from)) * (W - left - 14);
+    return (
+      <div ref={ref} className="ochart">
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Artemis timeline">
+          {years.map(y => <g key={y}><line x1={nx(y)} x2={nx(y)} y1={0} y2={H - 18} stroke="var(--o-grid)" />{(years.length <= 5 || new Date(y).getUTCFullYear() % 2 === 0) && <text x={nx(y)} y={H - 4} textAnchor="middle">{new Date(y).getUTCFullYear()}</text>}</g>)}
+          <line x1={nx(now)} x2={nx(now)} y1={0} y2={H - 18} stroke="var(--o-accent)" strokeWidth={2} />
+          {items.map((l, i) => (
+            <g key={l.id}>
+              <text x={0} y={i * row + 16} style={{ fill: 'var(--o-ink)', fontWeight: 600, fontSize: 11.5 }}>{l.mission.replace(/\s*\(.*\)$/, '')}{l.tbc && !l.past ? ' ?' : ''}</text>
+              <circle cx={nx(Date.parse(l.net))} cy={i * row + 12} r={6} fill={l.past ? 'var(--oc-spa)' : 'var(--o-card)'} stroke="var(--oc-spa)" strokeWidth={2.5} />
+              <title>{`${l.mission} · ${dayShort(Date.parse(l.net))} · ${pill(l.status).label}`}</title>
+            </g>
+          ))}
+        </svg>
+        {items.some(l => l.tbc && !l.past) && <div className="osrc">? = date to be confirmed</div>}
+      </div>
+    );
+  }
   return (
     <div ref={ref} className="ochart">
       <svg viewBox={`0 0 ${W} 120`} width="100%" height={120} role="img" aria-label="Artemis timeline">
@@ -809,7 +830,8 @@ export function MissionGantt({ space, now }: { space: SpaceData; now: number }) 
     if (!gb.length) continue;
     rows.push({ head: g === 'Moon' ? 'Artemis · the Moon' : g === 'Commercial' ? 'Commercial stations' : 'International Space Station' }, ...gb);
   }
-  const L = Math.min(190, W * 0.3), R = 8, row = 22, head = 26, top = 22;
+  const L = W < 520 ? W * 0.38 : Math.min(190, W * 0.3), R = 8, row = 22, head = 26, top = 22;
+  const fit = Math.min(26, Math.floor(L / 6.6));
   const x = (t: number) => L + ((Math.max(from, Math.min(to, t)) - from) / (to - from)) * (W - L - R);
   let yy = top;
   const ys = rows.map(r => { const y0 = yy; yy += 'head' in r ? head : row; return y0; });
@@ -818,6 +840,8 @@ export function MissionGantt({ space, now }: { space: SpaceData; now: number }) 
   const d0 = new Date(from);
   for (let m = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1)).getTime(); m < to; m = Date.UTC(new Date(m).getUTCFullYear(), new Date(m).getUTCMonth() + 1, 1)) months.push(m);
   const fmtDay = (t: number) => `${dayShort(t)} ${new Date(t).getUTCFullYear()}`;
+  // Name only every second or third month when they would run into each other
+  const every = Math.max(1, Math.ceil(30 / (((W - L - R) * 30.4 * DAY) / (to - from))));
   return (
     <div ref={ref} className="ochart sp-gantt">
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Mission timeline">
@@ -827,7 +851,7 @@ export function MissionGantt({ space, now }: { space: SpaceData; now: number }) 
             <g key={m}>
               <line x1={x(m)} x2={x(m)} y1={top - 4} y2={H} stroke="var(--o-grid)" strokeWidth={jan ? 2 : 1} />
               {/* Month labels make room for "Today" */}
-              {(x(m) - x(now) > 22 || x(now) - x(m) > 52) && <text x={x(m) + 3} y={12} style={{ fontWeight: jan ? 700 : 400 }}>{jan ? new Date(m).getUTCFullYear() : new Date(m).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}</text>}
+              {new Date(m).getUTCMonth() % every === 0 && x(m) < W - 26 && (x(m) - x(now) > 22 || x(now) - x(m) > 52) && <text x={x(m) + 3} y={12} style={{ fontWeight: jan ? 700 : 400 }}>{jan ? new Date(m).getUTCFullYear() : new Date(m).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}</text>}
             </g>
           );
         })}
@@ -841,7 +865,7 @@ export function MissionGantt({ space, now }: { space: SpaceData; now: number }) 
           return (
             <g key={r.key}>
               <title>{tip}</title>
-              <text x={0} y={y + 15} style={{ fill: r.planned ? 'var(--o-ink3)' : 'var(--o-ink)', fontSize: 11.5, fontWeight: r.crewed ? 600 : 400 }}>{r.label.length > 26 ? `${r.label.slice(0, 25)}…` : r.label}</text>
+              <text x={0} y={y + 15} style={{ fill: r.planned ? 'var(--o-ink3)' : 'var(--o-ink)', fontSize: 11.5, fontWeight: r.crewed ? 600 : 400 }}>{r.label.length > fit ? `${r.label.slice(0, fit - 1)}…` : r.label}</text>
               {solidEnd - s > 0 && <rect x={s} y={y + 5} width={Math.max(3, solidEnd - s)} height={row - 9} rx={3} fill={color} opacity={r.crewed ? 1 : 0.85} />}
               {tailEnd > solidEnd + 1 && <rect x={solidEnd} y={y + 5.5} width={tailEnd - solidEnd} height={row - 10} rx={3} fill="none" stroke={color} strokeDasharray="4 3" opacity={r.tbc ? 0.5 : 0.9} />}
               {r.planned && <circle cx={s} cy={y + row / 2 - 0.5} r={3.5} fill={color} />}

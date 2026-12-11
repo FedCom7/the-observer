@@ -141,6 +141,7 @@ function NbaBox({ id, live }: { id: string; live: boolean }) {
   const away = b.teams.find(t => !t.home), home = b.teams.find(t => t.home);
   return (
     <div style={{ marginTop: 10, display: 'grid', gap: 14 }}>
+      <button className="btn mt-open" data-match={`basketball/${'nba'}/${id}`}>Full match report</button>
       <table className="otable" style={{ maxWidth: 420 }}>
         <thead><tr><th />{b.lines[0].q.map((_, i) => <th key={i} className="n">{i < 4 ? `Q${i + 1}` : `OT${i > 4 ? i - 3 : ''}`}</th>)}</tr></thead>
         <tbody>{b.lines.map(l => <tr key={l.abbr}><td><NbaLogo abbr={l.abbr} />{l.abbr}</td>{l.q.map((v, i) => <td key={i} className="n"><Score>{v}</Score></td>)}</tr>)}</tbody>
@@ -180,7 +181,7 @@ function ResultsGrid({ d }: { d: NbaSeasonFile }) {
       <p className="dek">Each team's games in order, by record. Blue a win, orange a loss; the deeper the colour, the wider the margin. “@” is on the road.</p>
       <Chips label="Conference" items={[{ k: 'East', label: 'East' }, { k: 'West', label: 'West' }]} value={conf} set={setConf} />
       <div style={{ overflowX: 'auto' }}>
-        <table className="otable" style={{ fontSize: 10.5 }}>
+        <table className="otable stick1" style={{ fontSize: 10.5 }}>
           <thead><tr><th>Team</th><th className="n">W-L</th>{Array.from({ length: n }, (_, i) => <th key={i} className="n">{i + 1}</th>)}</tr></thead>
           <tbody>{teams.map(t => (
             <tr key={t.abbr}><td style={{ whiteSpace: 'nowrap' }}><NbaLogo abbr={t.abbr} />{t.short}</td><td className="n">{d.power[t.abbr]?.w ?? 0}-{d.power[t.abbr]?.l ?? 0}</td>
@@ -436,7 +437,7 @@ export function TeamsScreen({ d }: { d: NbaSeasonFile }) {
         </div>
         <div className="ocard">
           <h2>The rotation</h2>
-          <table className="otable" style={{ fontSize: 12 }}>
+          <table className="otable stick1" style={{ fontSize: 12 }}>
             <thead><tr><th>Player</th><th className="n">G</th><th className="n">MIN</th><th className="n">PTS</th><th className="n">REB</th><th className="n">AST</th><th className="n">TS%</th><th className="n">USG%</th><th className="n">+/-</th></tr></thead>
             <tbody>{roster.slice(0, 12).map(x => <tr key={x.id}><td style={{ whiteSpace: 'nowrap' }}><span style={{ color: 'var(--o-ink3)' }}>{x.pos}</span> {x.name}</td><td className="n">{x.g}</td><td className="n">{(x.min / x.g).toFixed(1)}</td><td className="n">{(x.pts / x.g).toFixed(1)}</td><td className="n">{(x.reb / x.g).toFixed(1)}</td><td className="n">{(x.ast / x.g).toFixed(1)}</td><td className="n">{x.ts != null ? pc1(x.ts) : '–'}</td><td className="n">{x.usg?.toFixed(1) ?? '–'}</td><td className="n">{x.pm > 0 ? '+' : ''}{x.pm}</td></tr>)}</tbody>
           </table>
@@ -508,7 +509,7 @@ export function AwardsScreen({ d }: { d: NbaSeasonFile }) {
       {champ && <section className="ocard">
         <h2>Who wins the title</h2>
         <p className="dek">Two forecasts side by side: the price traders pay on Kalshi (a prediction market) and ESPN's BPI simulations. Where they disagree, one of them is wrong.</p>
-        <table className="otable" style={{ fontSize: 12.5 }}>
+        <table className="otable stick1" style={{ fontSize: 12.5 }}>
           <thead><tr><th>Team</th><th className="n">Market</th><th className="n">ESPN BPI</th><th className="n">Record</th></tr></thead>
           <tbody>{champ.rows.slice(0, 12).map(r => { const t = teamOf(r.name); return <tr key={r.name}><td>{t ? <><NbaLogo abbr={t.abbr} />{t.name}</> : r.name}</td><ProbCell p={r.p} color="var(--o-s4)" /><ProbCell p={t ? d.bpi[t.abbr]?.title : null} /><td className="n">{t && d.power[t.abbr] ? `${d.power[t.abbr].w}-${d.power[t.abbr].l}` : '–'}</td></tr>; })}</tbody>
         </table>
@@ -582,7 +583,7 @@ export function HistoryScreen({ d }: { d: NbaSeasonFile }) {
         <p className="dek">Winning percentage of every season since the league reached 30 teams. ★ champions, ◆ lost the Finals, a small number is the playoff seed.</p>
         <Chips label="Conference" items={[{ k: 'West', label: 'West' }, { k: 'East', label: 'East' }]} value={conf} set={setConf} />
         <div style={{ overflowX: 'auto' }}>
-          <table className="otable" style={{ fontSize: 10.5, minWidth: 760 }}>
+          <table className="otable stick1" style={{ fontSize: 10.5, minWidth: 760 }}>
             <thead><tr><th>Team</th>{seasons.map(y => <th key={y} className="n" style={{ padding: '4px 1px' }}>{String(y).slice(2)}</th>)}</tr></thead>
             <tbody>{d.teams.filter(t => t.conf === conf).sort((a, b) => a.div.localeCompare(b.div)).map(t => (
               <tr key={t.abbr}><td style={{ whiteSpace: 'nowrap' }}><NbaLogo abbr={t.abbr} />{t.short}</td>

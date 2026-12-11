@@ -74,6 +74,7 @@ export function SeasonScreen({ d }: { d: WecSeasonFile }) {
 export function PowerScreen({ d }: { d: WecSeasonFile }) {
   const brands = Object.keys(d.pace);
   const rounds = d.rounds;
+  if (!rounds.length) return <section className="ocard"><p className="dek">No round run yet.</p></section>;
   const avg = (b: string, k: string) => { const xs = rounds.map(r => d.pace[b]?.[`${k}${r.round}`]).filter((x): x is number => x != null); return xs.length ? xs.reduce((a, v) => a + v, 0) / xs.length : null; };
   const V = Object.fromEntries(brands.map(b => [b, { quali: avg(b, 'hyperpole') ?? avg(b, 'quali'), race: avg(b, 'race'), avgGap: avg(b, 'avg'), pos: avg(b, 'pos'), ...Object.fromEntries(rounds.flatMap(r => [[`q${r.round}`, d.pace[b]?.[`hyperpole${r.round}`] ?? d.pace[b]?.[`quali${r.round}`] ?? null], [`r${r.round}`, d.pace[b]?.[`race${r.round}`] ?? null], [`p${r.round}`, d.pace[b]?.[`pos${r.round}`] ?? null]])) }])) as Record<string, Record<string, number | null>>;
   const rows = brands.map(b => ({ id: b, label: <><span style={{ display: 'inline-block', width: 4, height: 12, background: brandInk(b), marginRight: 6, verticalAlign: -1 }} />{b}</>, values: V[b] }));

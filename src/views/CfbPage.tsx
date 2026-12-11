@@ -1,4 +1,5 @@
 import { BumpChart } from '../components/charts';
+import { LeaguePast } from '../components/Archives';
 import { Score, Tbc } from '../components/common';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { CFB_TABS, ConferencesScreen, HeismanScreen, HistoryScreen, HowScreen, PowerScreen, RankingsScreen, SeasonScreen, useCfbSeason } from './CfbScreens';
@@ -40,7 +41,7 @@ export function CfbPage() {
         : tab === 'rankings' ? <RankingsScreen d={season} />
         : tab === 'conferences' ? <ConferencesScreen d={season} />
         : tab === 'heisman' ? <HeismanScreen d={season} />
-        : tab === 'history' ? <HistoryScreen d={season} />
+        : tab === 'history' ? <><LeaguePast id="cfb" /><HistoryScreen d={season} /></>
         : <HowScreen d={season} />) : <>
       <section className="s-top">
         <div className="ocard s-next">

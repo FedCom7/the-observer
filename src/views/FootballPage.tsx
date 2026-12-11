@@ -1,4 +1,5 @@
 import { PointsBars } from '../components/charts';
+import { CupsPast } from '../components/Archives';
 import { Score } from '../components/common';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { HistoryScreen, HowScreen as WcHowScreen, ItalyScreen, PowerScreen as WcPowerScreen, WC_TABS, useFootballSeason } from './FootballScreens';
@@ -6,6 +7,7 @@ import { Hero, ocol } from '../components/sheet';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
 import type { ObsEvent } from '../core/types';
+import { matchAttrs } from '../components/matchAttrs';
 import { COUNTRY, EURO_WINNERS, WC_WINNERS, type Euro, type FootballData, type NationsGroup, type NextWorldCup, type WcMatch, type WorldCup } from '../sources/football';
 
 const cname = (code: string | null) => (code ? COUNTRY[code] ?? code : 'TBD');
@@ -33,7 +35,7 @@ export function FootballPage() {
         {wc?.champion ? <>{wc.champion.name} are world champions.</> : null}
       </>} />
       <ScreenTabs tabs={WC_TABS} tab={tab} set={setTab} label="World Cup and Euros screens" />
-      {tab !== 'now' ? (tab === 'history' ? <HistoryScreen wcLatest={football.worldCup?.champion ? { year: football.worldCup.year, abbr: football.worldCup.champion.abbr } : null} /> : tab === 'how' ? <WcHowScreen />
+      {tab !== 'now' ? (tab === 'history' ? <><CupsPast /><HistoryScreen wcLatest={football.worldCup?.champion ? { year: football.worldCup.year, abbr: football.worldCup.champion.abbr } : null} /></> : tab === 'how' ? <WcHowScreen />
         : !fs ? <section className="ocard"><p className="dek">Loading…</p></section>
         : tab === 'power' ? <WcPowerScreen s={fs} /> : <ItalyScreen s={fs} />) : <>
 
@@ -109,7 +111,7 @@ function ItalyRow({ e }: { e: ObsEvent }) {
   const res = done && me?.score != null && them?.score != null ? (Number(me.score) > Number(them.score) ? 'W' : Number(me.score) < Number(them.score) ? 'L' : 'D') : null;
   const color = res === 'W' ? 'var(--oc-spa)' : res === 'L' ? '#e5484d' : 'var(--o-ink3)';
   return (
-    <div className={`r${done ? ' past' : ''}`}>
+    <div className={`r${done ? ' past' : ''}`} {...matchAttrs(done ? e.espn : null)}>
       <time>{dayShort(e.start)}<small>{done ? e.start < Date.now() - 300 * DAY ? new Date(e.start).getFullYear() : '' : hhmm(e.start)}</small></time>
       <div><b>{e.home?.name} – {e.away?.name}</b><small>{e.sub}</small></div>
       <span className="x">{done ? <Score><b style={{ color: 'var(--o-ink)' }}>{e.home?.score}–{e.away?.score}</b> <span style={{ color, fontWeight: 700 }}>{res}</span></Score> : e.state === 'in' ? <span className="tag-live">{e.clock}</span> : ''}</span>
@@ -266,6 +268,12 @@ function LastWorldCup({ wc }: { wc: WorldCup }) {
         </div>
       </div>
       <details style={{ marginTop: 16 }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 13 }}>Every match, with its report</summary>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 8, marginTop: 10 }}>
+          {wc.matches.filter(m => m.state === 'post').map(m => <div key={m.id}><div className="lab">{dayShort(Date.parse(m.date))} · {m.group ?? m.round}</div><BracketMatch m={m} /></div>)}
+        </div>
+      </details>
+      <details style={{ marginTop: 16 }}>
         <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 13 }}>Group tables</summary>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 14, marginTop: 10 }}>
           {wc.groups.map(g => (
@@ -289,7 +297,7 @@ function BracketMatch({ m }: { m: WcMatch }) {
     </div>
   );
   return (
-    <div style={{ border: '1px solid var(--o-line)', borderRadius: 6, padding: '4px 7px', fontSize: 12, fontFamily: 'var(--f-chart)' }} title={`${dayShort(Date.parse(m.date))} · ${m.venue}, ${m.city}`}>
+    <div style={{ border: '1px solid var(--o-line)', borderRadius: 6, padding: '4px 7px', fontSize: 12, fontFamily: 'var(--f-chart)' }} title={`${dayShort(Date.parse(m.date))} · ${m.venue}, ${m.city}`} {...matchAttrs(m.state === 'post' ? { sport: 'soccer', league: 'fifa.world', id: m.id } : null)}>
       {line(m.home)}{line(m.away)}
     </div>
   );

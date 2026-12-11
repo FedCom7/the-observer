@@ -93,7 +93,8 @@ function teamStats(j: any, sport: string, homeId: string): [string, string, stri
 }
 
 /** Player box score: the tables that matter per sport, trimmed to the players who did something. */
-function boxOf(j: any, sport: string): Pair<CastBox[]> | undefined {
+/** `full`: every player and every column (the match report), not the live wall's summary. */
+function boxOf(j: any, sport: string, full: boolean): Pair<CastBox[]> | undefined {
   const ps: any[] = j.boxscore?.players ?? [];
   if (!ps.length) return undefined;
   const homeId = String(j.header?.competitions?.[0]?.competitors?.find((c: any) => c.homeAway === 'home')?.team?.id ?? '');
@@ -102,10 +103,10 @@ function boxOf(j: any, sport: string): Pair<CastBox[]> | undefined {
     const table = (st: any, title: string, take: number, keep?: number[], sortBy?: number): CastBox | null => {
       if (!st?.athletes?.length) return null;
       const cols: string[] = st.labels ?? st.names ?? [];
-      const idx = keep ?? cols.map((_, i) => i);
+      const idx = full ? cols.map((_, i) => i) : keep ?? cols.map((_, i) => i);
       let rows = st.athletes.filter((a: any) => a.stats?.length && !a.didNotPlay).map((a: any) => ({ name: athleteName(a.athlete), vals: a.stats as string[], pos: a.position?.abbreviation }));
       if (sortBy !== undefined) rows = rows.sort((a: any, b: any) => Number(b.vals[sortBy]) - Number(a.vals[sortBy]));
-      return { title, cols: idx.map(i => cols[i]), rows: rows.slice(0, take).map((r: any) => ({ name: r.name, vals: idx.map(i => r.vals[i] ?? '') })) };
+      return { title, cols: idx.map(i => cols[i]), rows: rows.slice(0, full ? undefined : take).map((r: any) => ({ name: r.name, vals: idx.map(i => r.vals[i] ?? '') })) };
     };
     if (sport === 'football') {
       const by = (n: string) => s.find(x => x.name === n);
@@ -164,7 +165,7 @@ function situationOf(j: any, sport: string, comp: any): { situation?: string; la
 }
 
 /** Parse a summary into a Cast. Exported for tests on saved payloads. */
-export function parseCast(j: any, sport: string): Cast | null {
+export function parseCast(j: any, sport: string, full = false): Cast | null {
   const comp = j.header?.competitions?.[0];
   if (!comp) return null;
   const cs: any[] = comp.competitors ?? [];
@@ -298,7 +299,7 @@ export function parseCast(j: any, sport: string): Cast | null {
     stats: state === 'pre' ? [] : teamStats(j, sport, home.id),
     ...sit,
     linescore,
-    box: state === 'pre' ? undefined : boxOf(j, sport),
+    box: state === 'pre' ? undefined : boxOf(j, sport, full),
     decisions: dec || undefined,
     news: (j.news?.articles ?? []).slice(0, 4).map((a: any) => ({ headline: a.headline, url: a.links?.web?.href })),
   };

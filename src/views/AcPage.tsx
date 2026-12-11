@@ -1,4 +1,5 @@
 import { MultiLine, PointsBars } from '../components/charts';
+import { AcPast } from '../components/Archives';
 import { Score } from '../components/common';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { AC_TABS, HistoryScreen, HowScreen, NaplesScreen, PowerScreen, RacesScreen, useAcHistory } from './AcScreens';
@@ -29,7 +30,7 @@ export function AcPage() {
       <Hero id="ac" dek={`${ac.edition}. ${ac.regattas.map(r => `${r.standings[0]?.team} won the ${r.name} preliminary regatta`).join('; ')}.${matchStart ? ` The Match in Naples starts ${dayLong(matchStart.start)}.` : ''}`} />
       <ScreenTabs tabs={AC_TABS} tab={tab} set={setTab} label="America's Cup screens" />
       {tab !== 'now' ? (tab === 'season' ? <RacesScreen ac={ac} /> : tab === 'power' ? <PowerScreen ac={ac} /> : tab === 'naples' ? <NaplesScreen /> : tab === 'how' ? <HowScreen />
-        : !hist ? <section className="ocard"><p className="dek">Loading…</p></section> : <HistoryScreen h={hist} />) : <>
+        : !hist ? <section className="ocard"><p className="dek">Loading…</p></section> : <><AcPast /><HistoryScreen h={hist} /></>) : <>
       <section className="s-top">
         <div className="ocard s-next">
           <div className="lab">{upcoming[0] ? 'Next race' : 'The Match, Naples'}</div>

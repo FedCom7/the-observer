@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { CyclingPast } from '../components/Archives';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
 import { Hero } from '../components/sheet';
@@ -98,6 +99,7 @@ export function CyclingPage() {
       <Hero id="cicl" dek={tab === 'grand' && grand
         ? <>{grand.name} {grand.year}: {Date.parse(grand.end) < now ? 'the race is over' : Date.parse(grand.start) <= now ? 'under way' : `starts ${dayLong(Date.parse(grand.start))}`}.</>
         : section ? <>{section.label}, {year}.</>
+        : tab === 'past' ? <>The great races, year by year.</>
         : <>
           {live ? `${live.name} is under way. ` : next ? `Next: ${next.name}, ${dayLong(Date.parse(next.start))}. ` : ''}
           {nextMonument && `The next Monument, ${nextMonument.name}, is in ${Math.ceil((Date.parse(nextMonument.start) - now) / DAY)} days`}
@@ -105,17 +107,18 @@ export function CyclingPage() {
         </>} />
 
       <nav className="ocard cy-nav" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', padding: '10px 12px', gridColumn: '1 / -1' }} aria-label="Cycling screens">
-        {([['season', 'Season'], ...SECTIONS.map(s => [s.key, s.label])] as [CyTab, string][]).map(([k, label]) => <button key={k} className="btn" aria-pressed={tab === k} onClick={() => setCyView({ tab: k })} style={{ color: 'var(--o-ink)', background: tab === k ? 'var(--o-accent-soft)' : 'transparent', borderColor: tab === k ? 'var(--o-accent)' : 'var(--o-line)', fontSize: 12.5, letterSpacing: '.04em' }}>{label}{live && sectionOf(live) === k ? ' ●' : ''}</button>)}
+        {([['season', 'Season'], ...SECTIONS.map(s => [s.key, s.label]), ['past', 'Past editions']] as [CyTab, string][]).map(([k, label]) => <button key={k} className="btn" aria-pressed={tab === k} onClick={() => setCyView({ tab: k })} style={{ color: 'var(--o-ink)', background: tab === k ? 'var(--o-accent-soft)' : 'transparent', borderColor: tab === k ? 'var(--o-accent)' : 'var(--o-line)', fontSize: 12.5, letterSpacing: '.04em' }}>{label}{live && sectionOf(live) === k ? ' ●' : ''}</button>)}
         <span style={{ marginLeft: 'auto', display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {tab === 'grand' && [...new Set(grands.map(g => g.name))].map(n => {
             const g = grands.find(x => x.name === n && x.year === gYear) ?? grands.find(x => x.name === n)!;
             return <button key={n} className="btn" aria-pressed={g.id === grand?.id} onClick={() => setCyView({ pick: g.id })} style={{ color: 'var(--o-ink)', background: g.id === grand?.id ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)', textTransform: 'none', letterSpacing: 0 }}>{n}</button>;
           })}
-          {years.map(y => <button key={y} className="btn" aria-pressed={y === (tab === 'grand' ? gYear : year)} onClick={() => { setSeason(y); if (tab === 'grand' && grand) setCyView({ pick: grands.find(g => g.name === grand.name && g.year === y)?.id ?? grand.id }); }} style={{ color: 'var(--o-ink)', background: y === (tab === 'grand' ? gYear : year) ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>{y}</button>)}
+          {tab !== 'past' && years.map(y => <button key={y} className="btn" aria-pressed={y === (tab === 'grand' ? gYear : year)} onClick={() => { setSeason(y); if (tab === 'grand' && grand) setCyView({ pick: grands.find(g => g.name === grand.name && g.year === y)?.id ?? grand.id }); }} style={{ color: 'var(--o-ink)', background: y === (tab === 'grand' ? gYear : year) ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>{y}</button>)}
         </span>
       </nav>
 
-      {tab === 'grand' ? (grand && <RaceScreen r={grand} now={now} teamOf={teamOf} />)
+      {tab === 'past' ? <CyclingPast />
+        : tab === 'grand' ? (grand && <RaceScreen r={grand} now={now} teamOf={teamOf} />)
         : section ? <SectionScreen races={inSeason.filter(r => sectionOf(r) === tab)} now={now} teamOf={teamOf} />
         : <>
           <section className="s-top">
@@ -174,7 +177,7 @@ export function CyclingMap({ open }: { open: (p: PassionId) => void }) {
   const year = view.year ?? new Date(now).getUTCFullYear();
   const keep = useMemo(() => new Set(all.filter(r => r.year === year && sectionOf(r) === tab).map(r => r.id)), [all, tab, year]);
   if (tab === 'grand' && route.length) return <Theatre key={grand!.id} open={open} only="cicl" initial="world" fit route={route} />;
-  return <Theatre key={`${tab}${year}`} open={open} only="cicl" initial="world" keep={tab === 'season' || tab === 'grand' ? undefined : keep} />;
+  return <Theatre key={`${tab}${year}`} open={open} only="cicl" initial="world" keep={tab === 'season' || tab === 'grand' || tab === 'past' ? undefined : keep} />;
 }
 
 /** A group of races on one screen: the race under way in full, a card for every race run, what comes next, who wins most. */

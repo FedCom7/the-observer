@@ -89,7 +89,7 @@ function ResultsGrid({ d }: { d: F1SeasonFile }) {
       <h2>Every result</h2>
       <p className="dek">Finishing position in every Grand Prix, drivers in championship order. Gold, silver and bronze for the podium, blue for the points, R for a retirement; the small number is the sprint.</p>
       <div style={{ overflowX: 'auto' }}>
-        <table className="otable" style={{ fontSize: 11 }}>
+        <table className="otable stick1" style={{ fontSize: 11 }}>
           <thead><tr><th>Driver</th><th className="n">Pts</th>{rounds.map(m => <th key={m.key} className="n" title={m.country}>{shortName(m).slice(0, 3).toUpperCase()}</th>)}</tr></thead>
           <tbody>{st.drivers.map(([n, , pts]) => (
             <tr key={n}><td style={{ whiteSpace: 'nowrap' }}><span style={{ display: 'inline-block', width: 4, height: 12, background: colourOf(d, D[n]?.team), marginRight: 6, verticalAlign: -1 }} />{D[n]?.code ?? n}</td><td className="n"><b>{pts}</b></td>

@@ -12,6 +12,7 @@ import type { Rival, Season, TeamData } from '../sources/teams';
 import { DODGERS } from '../sources/mlb';
 import { Bracket, SeriesBox, seriesSentence } from './MlbPage';
 import { ScreenTabs, useTab } from '../components/tabs';
+import { matchAttrs } from '../components/matchAttrs';
 import { TeamScreens, teamTabs } from './TeamScreens';
 
 type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
@@ -176,7 +177,7 @@ function FormStrip({ games }: { games: ObsEvent[] }) {
     <div style={{ display: 'flex', gap: 3, marginTop: 12 }} aria-label="Recent form">
       {rows.map(({ e, m }) => {
         const d = Number(m![0].score) - Number(m![1].score);
-        return <span key={e.id} title={`${dayShort(e.start)} · ${m![0].name} ${m![0].score}–${m![1].score} ${m![1].name}`} style={{ flex: 1, height: 20, borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10.5, fontWeight: 700, color: '#fff', background: d > 0 ? 'var(--o-s3)' : d < 0 ? 'var(--o-s2)' : 'var(--o-other)' }}>{d > 0 ? 'W' : d < 0 ? 'L' : 'D'}</span>;
+        return <span key={e.id} {...matchAttrs(e.espn)} title={`${dayShort(e.start)} · ${m![0].name} ${m![0].score}–${m![1].score} ${m![1].name}`} style={{ flex: 1, height: 20, borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10.5, fontWeight: 700, color: '#fff', background: d > 0 ? 'var(--o-s3)' : d < 0 ? 'var(--o-s2)' : 'var(--o-other)' }}>{d > 0 ? 'W' : d < 0 ? 'L' : 'D'}</span>;
       })}
     </div>
   );
@@ -271,7 +272,9 @@ function HistoryChart({ t, id }: { t: TeamData; id: TeamId }) {
   const y0 = h[0].start, y1 = h[h.length - 1].start;
   const x = (yr: number) => l + ((yr - y0) / Math.max(1, y1 - y0)) * (W - l - r);
   const bw = Math.max(2, (W - l - r) / h.length - 1);
-  const decades = []; for (let d = Math.ceil(y0 / 10) * 10; d <= y1; d += 10) decades.push(d);
+  // Labels every ten years, or every twenty or thirty where they would run into each other
+  const gap = 10 * Math.max(1, Math.ceil(34 / ((10 * (W - l - r)) / Math.max(1, y1 - y0))));
+  const decades = []; for (let d = Math.ceil(y0 / gap) * gap; d <= y1; d += gap) decades.push(d);
   if (soccer) {
     // Positions 1–20 in the top flight; Serie B in a band underneath
     const topH = H - top - b - 46;

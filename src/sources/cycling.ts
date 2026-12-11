@@ -68,7 +68,7 @@ export function cyclingEvents(d: CyclingData): ObsEvent[] {
 
 /** The screens of the cycling page: the season, then the races grouped as in the season chart. */
 export type CySection = 'monument' | 'grand' | 'classic' | 'week' | 'other';
-export type CyTab = 'season' | CySection;
+export type CyTab = 'season' | 'past' | CySection;
 export const SECTIONS: { key: CySection; label: string }[] = [
   { key: 'grand', label: 'Grand Tours' }, { key: 'monument', label: 'Monuments' }, { key: 'classic', label: 'Major classics' }, { key: 'week', label: 'Week-long tours' }, { key: 'other', label: 'Other races' },
 ];

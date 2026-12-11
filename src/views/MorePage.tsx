@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ClassicsPast, FeederPast, VendeePast, WrcPast } from '../components/Archives';
 import { MultiLine, PointsBars, useWidth } from '../components/charts';
 import { Score, Tbc } from '../components/common';
 import { ScreenTabs, useTab } from '../components/tabs';
@@ -30,10 +31,10 @@ export function MorePage() {
       <Hero id="more" dek={<>{next ? <>Next: {next.title}, {dayLong(next.start)}. </> : null}{big.map(b => `${b.name} ${b.next.tbc ? 'expected' : 'on'} ${dayShort(Date.parse(b.next.start))} ${b.next.year}`).join(' · ')}.</>} />
       <ScreenTabs tabs={MORE_TABS} tab={tab} set={setTab} label="More Sports screens" />
       {tab !== 'now' ? (tab === 'motogp' ? (mseason ? <MotoGPScreen s={mseason} more={more} /> : <section className="ocard"><p className="dek">Loading…</p></section>)
-        : tab === 'feeder' ? <FeederScreen more={more} />
-        : tab === 'wrc' ? <WrcScreen more={more} />
-        : tab === 'classics' ? <ClassicsScreen more={more} />
-        : <VendeeScreen more={more} />) : <>
+        : tab === 'feeder' ? <><FeederScreen more={more} /><FeederPast /></>
+        : tab === 'wrc' ? <><WrcScreen more={more} /><WrcPast /></>
+        : tab === 'classics' ? <><ClassicsScreen more={more} /><ClassicsPast /></>
+        : <><VendeeScreen more={more} /><VendeePast /></>) : <>
 
       <section className="s-top">
         <div className="ocard s-next">
@@ -298,7 +299,9 @@ function VendeeTimes({ v }: { v: Vendee }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const rows = [...v.winners].filter(x => x.days).sort((a, b) => a.year - b.year);
   if (!rows.length) return null;
-  const H = 220, l = 34, b = 40, t = 18;
+  // On a phone the winners' names are tilted so they do not run into each other
+  const tilt = W < 520;
+  const H = tilt ? 260 : 220, l = 34, b = tilt ? 80 : 40, t = 18;
   const hi = Math.ceil(Math.max(...rows.map(r => r.days!)) / 20) * 20;
   const band = (W - l) / rows.length, bw = Math.min(34, band * 0.6);
   const y = (d: number) => t + ((hi - d) / hi) * (H - t - b);
@@ -312,8 +315,8 @@ function VendeeTimes({ v }: { v: Vendee }) {
             <g key={r.year}>
               <rect x={cx - bw / 2} y={y(r.days!)} width={bw} height={y(0) - y(r.days!)} rx={3} fill={i === rows.length - 1 ? 'var(--oc-mot)' : 'var(--o-grid)'}><title>{`${r.edition}: ${r.winner} (${r.boat}) in ${Math.floor(r.days!)} days ${Math.round((r.days! % 1) * 24)} h`}</title></rect>
               <text x={cx} y={y(r.days!) - 5} textAnchor="middle" style={{ fontSize: 10.5, fill: 'var(--o-ink2)' }}>{Math.round(r.days!)}</text>
-              <text x={cx} y={H - 24} textAnchor="middle" style={{ fontSize: 10.5, fill: 'var(--o-ink2)' }}>{String(r.year)}</text>
-              <text x={cx} y={H - 10} textAnchor="middle" style={{ fontSize: 9.5 }}>{surname(r.winner)}</text>
+              <text x={cx} y={H - b + 16} textAnchor="middle" style={{ fontSize: 10.5, fill: 'var(--o-ink2)' }}>{String(r.year)}</text>
+              <text x={cx} y={H - b + 30} textAnchor={tilt ? 'end' : 'middle'} transform={tilt ? `rotate(-50 ${cx} ${H - b + 30})` : undefined} style={{ fontSize: 9.5 }}>{surname(r.winner)}</text>
             </g>
           );
         })}
