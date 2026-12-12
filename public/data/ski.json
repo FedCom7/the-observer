@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T10:11:56.244Z",
+ "updated": "2026-12-12T03:19:36.582Z",
  "season": 2027,
  "races": [
   {
@@ -374,7 +374,8 @@
      "start": "2026-12-11T18:00:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": false,
+   "results": []
   },
   {
    "raceid": "131706",
@@ -2043,6 +2044,16 @@
     "SL": 260
    },
    {
+    "name": "AICHER Emma",
+    "nation": "GER",
+    "rank": 2,
+    "points": 254,
+    "DH": 14,
+    "SG": null,
+    "GS": 72,
+    "SL": 168
+   },
+   {
     "name": "RAST Camille",
     "nation": "SUI",
     "rank": 2,
@@ -2051,16 +2062,6 @@
     "SG": null,
     "GS": 85,
     "SL": 169
-   },
-   {
-    "name": "AICHER Emma",
-    "nation": "GER",
-    "rank": 3,
-    "points": 240,
-    "DH": null,
-    "SG": null,
-    "GS": 72,
-    "SL": 168
    },
    {
     "name": "HECTOR Sara",
@@ -2103,24 +2104,24 @@
     "SL": 100
    },
    {
+    "name": "ROBINSON Alice",
+    "nation": "NZL",
+    "rank": 8,
+    "points": 145,
+    "DH": 13,
+    "SG": null,
+    "GS": 132,
+    "SL": null
+   },
+   {
     "name": "SWENN LARSSON Anna",
     "nation": "SWE",
-    "rank": 8,
+    "rank": 9,
     "points": 137,
     "DH": null,
     "SG": null,
     "GS": null,
     "SL": 137
-   },
-   {
-    "name": "ROBINSON Alice",
-    "nation": "NZL",
-    "rank": 9,
-    "points": 132,
-    "DH": null,
-    "SG": null,
-    "GS": 132,
-    "SL": null
    },
    {
     "name": "HURT A J",
@@ -2153,9 +2154,19 @@
     "SL": 94
    },
    {
+    "name": "HUETTER Cornelia",
+    "nation": "AUT",
+    "rank": 13,
+    "points": 100,
+    "DH": 100,
+    "SG": null,
+    "GS": null,
+    "SL": null
+   },
+   {
     "name": "DELLA MEA Lara",
     "nation": "ITA",
-    "rank": 13,
+    "rank": 14,
     "points": 97,
     "DH": null,
     "SG": null,
@@ -2165,7 +2176,7 @@
    {
     "name": "CHEVRIER Marion",
     "nation": "FRA",
-    "rank": 14,
+    "rank": 15,
     "points": 86,
     "DH": null,
     "SG": null,
@@ -2173,9 +2184,19 @@
     "SL": 86
    },
    {
+    "name": "MOLLIN Allison",
+    "nation": "USA",
+    "rank": 16,
+    "points": 80,
+    "DH": 80,
+    "SG": null,
+    "GS": null,
+    "SL": null
+   },
+   {
     "name": "LAMURE Marie",
     "nation": "FRA",
-    "rank": 15,
+    "rank": 17,
     "points": 69,
     "DH": null,
     "SG": null,
@@ -2183,9 +2204,29 @@
     "SL": 69
    },
    {
+    "name": "LEDECKA Ester",
+    "nation": "CZE",
+    "rank": 18,
+    "points": 60,
+    "DH": 60,
+    "SG": null,
+    "GS": null,
+    "SL": null
+   },
+   {
+    "name": "GOGGIA Sofia",
+    "nation": "ITA",
+    "rank": 19,
+    "points": 59,
+    "DH": 50,
+    "SG": null,
+    "GS": 9,
+    "SL": null
+   },
+   {
     "name": "ZENERE Asja",
     "nation": "ITA",
-    "rank": 16,
+    "rank": 19,
     "points": 59,
     "DH": null,
     "SG": null,
@@ -2195,7 +2236,7 @@
    {
     "name": "GERMANE Dzenifera",
     "nation": "LAT",
-    "rank": 17,
+    "rank": 21,
     "points": 57,
     "DH": null,
     "SG": null,
@@ -2205,7 +2246,7 @@
    {
     "name": "DVORNIK Neja",
     "nation": "SLO",
-    "rank": 17,
+    "rank": 21,
     "points": 57,
     "DH": null,
     "SG": null,
@@ -2215,7 +2256,7 @@
    {
     "name": "GRITSCH Franziska",
     "nation": "AUT",
-    "rank": 19,
+    "rank": 23,
     "points": 55,
     "DH": null,
     "SG": null,
@@ -2225,7 +2266,7 @@
    {
     "name": "DUERR Lena",
     "nation": "GER",
-    "rank": 20,
+    "rank": 24,
     "points": 53,
     "DH": null,
     "SG": null,
@@ -2235,51 +2276,11 @@
    {
     "name": "GASIENICA-DANIEL Maryna",
     "nation": "POL",
-    "rank": 21,
+    "rank": 25,
     "points": 51,
     "DH": null,
     "SG": null,
     "GS": 51,
-    "SL": null
-   },
-   {
-    "name": "HOLDENER Wendy",
-    "nation": "SUI",
-    "rank": 22,
-    "points": 43,
-    "DH": null,
-    "SG": null,
-    "GS": 17,
-    "SL": 26
-   },
-   {
-    "name": "HOEPLI Aline",
-    "nation": "SUI",
-    "rank": 22,
-    "points": 43,
-    "DH": null,
-    "SG": null,
-    "GS": null,
-    "SL": 43
-   },
-   {
-    "name": "FRITZ Jana",
-    "nation": "GER",
-    "rank": 24,
-    "points": 40,
-    "DH": null,
-    "SG": null,
-    "GS": 40,
-    "SL": null
-   },
-   {
-    "name": "STJERNESUND Thea Louise",
-    "nation": "NOR",
-    "rank": 24,
-    "points": 40,
-    "DH": null,
-    "SG": null,
-    "GS": 40,
     "SL": null
    }
   ]
