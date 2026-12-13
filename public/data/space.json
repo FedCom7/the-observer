@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T19:36:02.324Z",
- "llAt": "2026-12-12T19:36:02.324Z",
+ "updated": "2026-12-13T08:34:15.000Z",
+ "llAt": "2026-12-13T08:34:15.000Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -2400,7 +2400,7 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-12T03:20:18.510Z",
+  "at": "2026-12-13T08:33:56.536Z",
   "stats": {
    "total": 755,
    "successes": 740,
@@ -2410,7 +2410,7 @@
    "landingAttempts": 728,
    "landingStreak": 9,
    "dragonReturns": 65,
-   "pending": 135
+   "pending": 136
   },
   "year": 2026,
   "yearCount": 136,
@@ -3208,20 +3208,6 @@
   ],
   "upcoming": [
    {
-    "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
-    "name": "NROL-53",
-    "rocket": "Falcon 9",
-    "net": "2026-12-11T14:00:00Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "N/A",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
     "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
     "name": "USSF-321",
     "rocket": "Falcon 9",
@@ -3237,11 +3223,11 @@
    },
    {
     "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-    "name": "USSF-xxx (\"R-8\")",
+    "name": "USSF-491",
     "rocket": "Falcon 9",
     "net": "2026-12-17T02:21:00Z",
-    "status": "TBC",
-    "tbc": true,
+    "status": "Go",
+    "tbc": false,
     "pad": "Space Launch Complex 4E",
     "location": "Vandenberg SFB, CA, USA",
     "orbit": "LEO",
@@ -3415,6 +3401,20 @@
     "orbit": "LEO",
     "type": "Communications",
     "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "de3d5d91-f115-4a86-b923-203a91a08735",
+    "name": "Axiom Space Mission 5",
+    "rocket": "Falcon 9",
+    "net": "2027-01-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "LEO",
+    "type": "Tourism",
+    "kind": "Dragon",
     "webcast": false
    }
   ],
@@ -3658,7 +3658,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-12T19:35:52.065Z",
+  "at": "2026-12-13T08:34:03.821Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4063,7 +4063,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-12T19:35:56.442Z",
+  "at": "2026-12-13T08:34:08.081Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4576,7 +4576,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-12T19:36:02.323Z",
+  "at": "2026-12-13T08:34:14.999Z",
   "items": [
    {
     "id": "agenda:3epnga8cddu2th97u03kg3bp92@google.com",
