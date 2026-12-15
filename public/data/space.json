@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T15:36:53.509Z",
- "llAt": "2026-12-14T15:36:53.509Z",
+ "updated": "2026-12-15T12:39:52.916Z",
+ "llAt": "2026-12-15T12:39:52.916Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -155,15 +155,15 @@
     "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
     "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
     "mission": "Starlink Group 31-3 (Starship Flight 16)",
-    "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
+    "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
     "rocket": "Starship",
     "provider": "SpaceX",
-    "net": "2026-12-31T00:00:00Z",
-    "windowEnd": "2026-12-31T00:00:00Z",
-    "precision": "Month",
+    "net": "2026-12-20T21:00:00Z",
+    "windowEnd": "2026-12-20T22:15:00Z",
+    "precision": "Minute",
     "tbc": true,
-    "status": "TBD",
-    "statusName": "To Be Determined",
+    "status": "TBC",
+    "statusName": "To Be Confirmed",
     "crewed": false,
     "starship": true,
     "artemis": false,
@@ -1496,7 +1496,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-14T00:50:41.195Z",
+  "at": "2026-12-15T12:39:33.096Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1531,7 +1531,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P507DT3H25M18S",
+     "inSpace": "P508DT4H9M16S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1543,7 +1543,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P151DT23H40M12S",
+     "inSpace": "P153DT24M27S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1555,7 +1555,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P72DT23H17M34S",
+     "inSpace": "P74DT1M31S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1567,7 +1567,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P72DT23H17M48S",
+     "inSpace": "P74DT2M3S",
      "evaTime": "P0D"
     },
     {
@@ -1579,7 +1579,7 @@
      "age": 37,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P72DT23H18M22S",
+     "inSpace": "P74DT3M8S",
      "evaTime": "P0D"
     },
     {
@@ -1591,7 +1591,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P309DT9H41M2S",
+     "inSpace": "P310DT10H25M",
      "evaTime": "P0D"
     },
     {
@@ -1603,7 +1603,7 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P243DT12H19M32S",
+     "inSpace": "P244DT13H3M16S",
      "evaTime": "P0D"
     }
    ]
@@ -1640,37 +1640,13 @@
     "since": null
    },
    {
-    "name": "Zvezda",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Unity nadir",
-    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
-    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
-    "since": "2026-12-01T07:54:00Z"
-   },
-   {
-    "name": "Destiny forward",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Zvezda nadir",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Zvezda aft",
-    "vehicle": "Progress MS-34",
-    "mission": "Progress MS-34 (95P)",
-    "since": "2026-04-28T00:00:48Z"
-   },
-   {
-    "name": "Pirs nadir",
+    "name": "Zvezda",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1682,16 +1658,10 @@
     "since": null
    },
    {
-    "name": "Harmony forward",
-    "vehicle": "Crew Dragon Grace",
-    "mission": "Crew-13",
-    "since": "2026-10-01T23:05:00Z"
-   },
-   {
-    "name": "Poisk zenith",
-    "vehicle": "Progress MS-35",
-    "mission": "Progress MS-35 (96P)",
-    "since": "2026-09-19T13:44:20Z"
+    "name": "Unity nadir",
+    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
+    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+    "since": "2026-12-01T07:54:00Z"
    },
    {
     "name": "Nauka nadir",
@@ -1700,10 +1670,40 @@
     "since": null
    },
    {
+    "name": "Destiny forward",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Pirs nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Zvezda aft",
+    "vehicle": "Progress MS-34",
+    "mission": "Progress MS-34 (95P)",
+    "since": "2026-04-28T00:00:48Z"
+   },
+   {
+    "name": "Harmony forward",
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "since": "2026-10-01T23:05:00Z"
+   },
+   {
     "name": "Zarya nadir",
     "vehicle": null,
     "mission": null,
     "since": null
+   },
+   {
+    "name": "Poisk zenith",
+    "vehicle": "Progress MS-35",
+    "mission": "Progress MS-35 (96P)",
+    "since": "2026-09-19T13:44:20Z"
    },
    {
     "name": "Harmony nadir",
@@ -3507,6 +3507,24 @@
  },
  "news": [
   {
+   "title": "Biotechnology, Spacewalk Gear Start the Week for Expedition 75",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-14T23:09:06.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/14/biotechnology-spacewalk-gear-start-the-week-for-expedition-75/"
+  },
+  {
+   "title": "NASA Invites Media to Boeing’s Starliner Launch",
+   "source": "NASA · News releases",
+   "time": "2026-12-14T21:57:22.000Z",
+   "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/"
+  },
+  {
+   "title": "ULA Team Begins Early Atlas V Preps for NASA’s Boeing Starliner-1",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-14T20:16:19.000Z",
+   "url": "https://www.nasa.gov/blogs/commercialcrew/2026/12/14/ula-team-begins-early-atlas-v-preps-for-nasas-boeing-starliner-1/"
+  },
+  {
    "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
    "source": "NASA · News releases",
    "time": "2026-12-13T16:59:26.000Z",
@@ -3579,22 +3597,10 @@
    "url": "https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/"
   },
   {
-   "title": "Crew Studies Medicine for New Muscle and Cancer Treatments, Insights",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-03T19:00:01.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/03/crew-studies-medicine-for-new-muscle-and-cancer-treatments-insights/"
-  },
-  {
    "title": "I Am Artemis: Patricia Ortiz",
    "source": "NASA · Artemis",
    "time": "2026-12-03T17:00:00.000Z",
    "url": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/"
-  },
-  {
-   "title": "Tons of New Science and Supplies Unpacked and Activated Aboard Station",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-02T20:39:32.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/02/tons-of-new-science-and-supplies-unpacked-and-activated-aboard-station/"
   },
   {
    "title": "Artemis III Astronaut Andre Douglas Visits VAB",
@@ -3649,16 +3655,10 @@
    "source": "NASA · Artemis blog",
    "time": "2026-10-07T16:12:54.000Z",
    "url": "https://www.nasa.gov/blogs/missions/2026/10/07/nasa-releases-artemis-ii-lunar-science-data-images/"
-  },
-  {
-   "title": "NASA’s SpaceX Crew-12 Closes Dragon Hatch, Preps for Departure",
-   "source": "NASA · Commercial Crew blog",
-   "time": "2026-10-07T10:21:00.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/10/07/nasas-spacex-crew-12-closes-dragon-hatch-preps-for-departure/"
   }
  ],
  "corps": {
-  "at": "2026-12-14T15:36:42.355Z",
+  "at": "2026-12-15T12:39:42.044Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4063,7 +4063,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-14T15:36:47.487Z",
+  "at": "2026-12-15T12:39:47.368Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4576,21 +4576,8 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-14T15:36:53.508Z",
+  "at": "2026-12-15T12:39:52.916Z",
   "items": [
-   {
-    "id": "agenda:7aoqqpifd47vicej04jifp260c@google.com",
-    "kind": "broadcast",
-    "name": "AstronautiCAST Live: Telecronaca informale della cattura di Ship 42",
-    "vehicle": null,
-    "station": null,
-    "eva": null,
-    "crewed": null,
-    "date": "2026-11-14T20:20:00.000Z",
-    "allDay": false,
-    "description": "Live:",
-    "location": ""
-   },
    {
     "id": "agenda:024anvjqtjv6ecucsqivb172ld@google.com",
     "kind": "broadcast",
