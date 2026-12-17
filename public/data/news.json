@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-17T18:23:23.734Z",
+ "updated": "2026-12-17T22:46:31.811Z",
  "status": {
   "The Guardian (royal)": "Error: 403 https://www.theguardian.com/uk/monarchy/rss",
   "Royal Central (royal)": "10 items",
-  "BBC News (royal)": "0 items",
+  "BBC News (royal)": "1 items",
   "WWD (fashion)": "0 items",
-  "Vogue (fashion)": "3 items",
+  "Vogue (fashion)": "1 items",
   "Google News (fashion)": "12 items",
   "Variety (awards)": "10 items",
-  "Politico (elez)": "6 items",
+  "Politico (elez)": "7 items",
   "Cyclingnews (cicl)": "12 items",
   "Ski Racing (sci)": "12 items",
   "ESPN (tennis)": "0 items",
   "Sportscar365 (wec)": "1 items",
-  "Motorsport.com (more)": "0 items",
+  "Motorsport.com (more)": "1 items",
   "Google News (dakar)": "12 items",
   "Google News (ac)": "12 items",
   "Google News (wec)": "12 items",
   "Google News (space)": "12 items",
-  "Google News (more)": "6 items",
+  "Google News (more)": "8 items",
   "Google News (wc)": "12 items",
-  "Google News (oly)": "12 items"
+  "Google News (oly)": "Error: 429 https://news.google.com/rss/search?q=%22LA28%22%20OR%20%22Los%20Angel"
  },
  "items": [
   {
@@ -104,28 +104,20 @@
    "url": "https://royalcentral.co.uk/uk/princess-wales-christmas-3-220085/"
   },
   {
+   "id": "BBC News:https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&amp;at_campaign=rss",
+   "passion": "royal",
+   "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
+   "source": "BBC News",
+   "time": "2026-12-17T20:47:12.000Z",
+   "url": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&amp;at_campaign=rss"
+  },
+  {
    "id": "Vogue:https://www.vogue.com/article/juergen-teller-paris-sidewalk-couture",
    "passion": "fashion",
    "title": "Souvenir Chic: Juergen Teller Shoots Couture on the Sidewalks of Paris",
    "source": "Vogue",
    "time": "2026-12-17T13:00:00.000Z",
    "url": "https://www.vogue.com/article/juergen-teller-paris-sidewalk-couture"
-  },
-  {
-   "id": "Vogue:https://www.vogue.com/article/best-taupe-bags",
-   "passion": "fashion",
-   "title": "The Taupe Bag Is Spring 2027’s New Favorite Neutral Accessory",
-   "source": "Vogue",
-   "time": "2026-12-16T19:05:40.000Z",
-   "url": "https://www.vogue.com/article/best-taupe-bags"
-  },
-  {
-   "id": "Vogue:https://www.vogue.com/article/the-london-fashion-week-fall-winter-2027-schedule-is-here",
-   "passion": "fashion",
-   "title": "The London Fashion Week Fall/Winter 2027 Schedule Is Here",
-   "source": "Vogue",
-   "time": "2026-12-16T18:09:09.000Z",
-   "url": "https://www.vogue.com/article/the-london-fashion-week-fall-winter-2027-schedule-is-here"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMikAFBVV95cUxQYlMxM21hOG85ald5dUUtQ25BLU9kTVBnZHpydDVhVVFIYlBiZ1NBTzFrMXB3WTdMZWhRWU5JTWxBakp3d3FmU0Vlb2ZpcnViU1VnS2ZBTnZVY2EtNnZEX2hwMlcwUG9pdzNDcGd3Y1RLWjJqTkhzRElOWkpKc3o1Yk9nQnRiTzBOUDkxR1BsZVc?oc=5",
@@ -168,12 +160,28 @@
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY0RFd1ZjU2p2a1RZOFV2R2YyLW1TNWNQWHZvTXVubjl3aGppODVHT2Y0Mmdtc19zQkU4cXlLcE1pZUNROHI2RHl0b0plZzFMZ3h3UjdlQkk4TEZJMjJxMTRmM0NLenBrVTdIUEV3a2FOUHk1aGhQNnllVFpOQ0hTTzJJbTR5WEdxck0tcHlYQ3ZXV1AtcW52a1JRWDcxVnhVc0k0aDQ4bWV2cGc1cXpnUkVocw?oc=5"
   },
   {
+   "id": "Google News:https://news.google.com/rss/articles/CBMi6AFBVV95cUxNVno5LXEzdUEyc1VEUmFfak1hQjdYYk4yMnFvU2tSWjVGMVA2ZUtZQmZVVk1Bc0NWcVJRRzBGT3RFbFNoak05Nm82WUc0dEFIbVZZdHBwWnRCMV9PX3hRMG5EdzZ2M1hPZzhvTlFSLUlsQ3ZEcnlRSnJWQ1hXQlFqVVcxM1pUUTRwLVhzNHQ1elpjbHZGMmZwdVR1M2licE5FaFktTWFXbFItY2ZkV2ltNWh6N2NfaDZWM3ZkbWNXZ1Q3cW56ekN1RUZSNl9mbWJnUkU3ckg4XzByUkRPSlBnbVBaUzdXNlha?oc=5",
+   "passion": "fashion",
+   "title": "On the runway and backstage at Congo's Kivu Fashion Week, in photos",
+   "source": "Idaho Press",
+   "time": "2026-12-14T08:41:47.000Z",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNVno5LXEzdUEyc1VEUmFfak1hQjdYYk4yMnFvU2tSWjVGMVA2ZUtZQmZVVk1Bc0NWcVJRRzBGT3RFbFNoak05Nm82WUc0dEFIbVZZdHBwWnRCMV9PX3hRMG5EdzZ2M1hPZzhvTlFSLUlsQ3ZEcnlRSnJWQ1hXQlFqVVcxM1pUUTRwLVhzNHQ1elpjbHZGMmZwdVR1M2licE5FaFktTWFXbFItY2ZkV2ltNWh6N2NfaDZWM3ZkbWNXZ1Q3cW56ekN1RUZSNl9mbWJnUkU3ckg4XzByUkRPSlBnbVBaUzdXNlha?oc=5"
+  },
+  {
    "id": "Google News:https://news.google.com/rss/articles/CBMiuAFBVV95cUxOenNkX21ZZ1FYZ0JIOUpqWWc4WTRCenBvdnJOdlZjMGZLV20tTlVTWmdTM1dzSUhwTkFHODRjRjY1U1dOcTFySWpscVg5UE1fUDBqb2pZX1pTTHdLMWdxcWJnOThoS0g5WXFfQXNtc3hhZnEyREJhaUhDeE93UmtRNU9aWTdhb01uQkVuczh4RWVGY0R2OC16QUgwSjBlTE1TVUxFUlZzSEl4R2pUSDF3aF96UGNibk5X?oc=5",
    "passion": "fashion",
    "title": "Milan Men’s Fashion Week will see Woolrich debut as Dsquared2 returns - FashionNetwork",
    "source": "The World's Fashion Business News",
    "time": "2026-12-15T00:27:08.000Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOenNkX21ZZ1FYZ0JIOUpqWWc4WTRCenBvdnJOdlZjMGZLV20tTlVTWmdTM1dzSUhwTkFHODRjRjY1U1dOcTFySWpscVg5UE1fUDBqb2pZX1pTTHdLMWdxcWJnOThoS0g5WXFfQXNtc3hhZnEyREJhaUhDeE93UmtRNU9aWTdhb01uQkVuczh4RWVGY0R2OC16QUgwSjBlTE1TVUxFUlZzSEl4R2pUSDF3aF96UGNibk5X?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMijgFBVV95cUxQNkZOMEExNEhkMUhabGJicmV3WVRqcnFHUXlaLWFWbmd1MzhFMnVxOVdVNUlIa3g1bTBPczlmcUlyRV8tYmNGNmdIaUhXTEZwVEYzRkN1ZjhKZHVhUlRaRXV6VWhWbkxYMVpNQVVMdHlXUWlmajA2TzkxZGhhdEdHTkNwRU5TTDdTOWp5OFB3?oc=5",
+   "passion": "fashion",
+   "title": "EXCLUSIVE: Rains Returning to Copenhagen Fashion Week",
+   "source": "WWD",
+   "time": "2026-12-15T06:01:14.000Z",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNkZOMEExNEhkMUhabGJicmV3WVRqcnFHUXlaLWFWbmd1MzhFMnVxOVdVNUlIa3g1bTBPczlmcUlyRV8tYmNGNmdIaUhXTEZwVEYzRkN1ZjhKZHVhUlRaRXV6VWhWbkxYMVpNQVVMdHlXUWlmajA2TzkxZGhhdEdHTkNwRU5TTDdTOWp5OFB3?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMi6AFBVV95cUxQcG1nLXV2VFBoaVRmZmlDUnRVdzlabHkxOWh3Mk9WNVhxcy1EcHNrbUctWmlQdVVoUk5sa3BFUVp6UEhhM2VLYXpncmdwWHI4NHFEWVowZUpTUXdiQlpVWVBpM2c0WDUzOVctajAyOGI2WTZPeXVwWUIyMkluNHZOSzNGNHoyQ1hzOXh5T3VjNm1OeG1lVU1BZWdOOHptSEZMX1dnQ1hmSUdwNFVMdW51UzcxTFR0MWlIZ2JzZ1BDZ1U2ck5mdzczeVVUMDRTaVA1Z05DVWhRY1ZQbzJmRktEdTJFdUxobU9C?oc=5",
@@ -206,22 +214,6 @@
    "source": "The Impression",
    "time": "2026-12-14T20:49:05.000Z",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9JamlwVFlIeGJwRDgyaTBxb3hNaThkc0FYS21leEg0Rl9GQm8zUVhYeU1Na1pmQjBNYUJPSUlvbDk2dUdwOHpIeTRlYXZ0dlhybjhTS0o0LS1aSHdHU3YtSmU0QkxWU3FEY09GVG5HcXNpSHctRVFNRQ?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMiogFBVV95cUxOOUl1U3NOeko5OTcwY1djeFRSek5nXzQteHJ0UVFIQUVUYkgyZndsQjNxWjJTTmJQcEZGNmt2M1VEV2RqWW1GV1k1dU5wblRCM3puYUx3VDZpTWk0VFZUN0xlUGRLVFh6amI4ZFc0TGlGZlFucldIN0FjNjFNZU9RQng5SXF2SEt4RWIzeDlVVWFJU1lJbVJXTjZHei0zMXJ0NWc?oc=5",
-   "passion": "fashion",
-   "title": "The Top 5 Trends We Saw At Vancouver Indigenous Fashion Week",
-   "source": "Cowboys and Indians Magazine",
-   "time": "2026-12-16T07:50:43.000Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOOUl1U3NOeko5OTcwY1djeFRSek5nXzQteHJ0UVFIQUVUYkgyZndsQjNxWjJTTmJQcEZGNmt2M1VEV2RqWW1GV1k1dU5wblRCM3puYUx3VDZpTWk0VFZUN0xlUGRLVFh6amI4ZFc0TGlGZlFucldIN0FjNjFNZU9RQng5SXF2SEt4RWIzeDlVVWFJU1lJbVJXTjZHei0zMXJ0NWc?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUndXVTdxNFc0NXV2ZGxIbjdKTG8tVnRkMkpHVl8yc0xhQS02eS1yTzFuYWZaeFZQUmRXR2RjVU4zcTdBSHVfNVFsdUJVRmg5Mldlc0xuZGZJMlpTcXpNUXJIeVo2WGVxUkdPNmhsVXNkRGtLajFFWGE3SWtwblptSGVMM2ZJYXNlVGlHVEt0OC1qTkljZ2pRWEVSZlF1RllGeDRCOUNNbXJDWHfSAbABQVVfeXFMT1dSQVJkNUZaNWhRdFFFSldxWG9renI5OUFhb1hETGtYc2w5aGduTFBSRExWLUYxNm5pUTgtUlF0ZjBUV1hvT3dBeDVBbWxra1o1Y20waEgxN3dZcUlvbVBacklGejQwUU1SMVNfMjI4RTBybHI2MGUyam0yZUJHNGF5MFAwOExZUlVVWHZWVU5xamRsZ2dCY19RRjBqYm8yZWx4bHNHNmZuUUFIcy1HU0g?oc=5",
-   "passion": "fashion",
-   "title": "Designer turns DR Congo's Kivu Fashion Week runway into Ebola warning",
-   "source": "Africanews",
-   "time": "2026-12-14T07:04:26.000Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUndXVTdxNFc0NXV2ZGxIbjdKTG8tVnRkMkpHVl8yc0xhQS02eS1yTzFuYWZaeFZQUmRXR2RjVU4zcTdBSHVfNVFsdUJVRmg5Mldlc0xuZGZJMlpTcXpNUXJIeVo2WGVxUkdPNmhsVXNkRGtLajFFWGE3SWtwblptSGVMM2ZJYXNlVGlHVEt0OC1qTkljZ2pRWEVSZlF1RllGeDRCOUNNbXJDWHfSAbABQVVfeXFMT1dSQVJkNUZaNWhRdFFFSldxWG9renI5OUFhb1hETGtYc2w5aGduTFBSRExWLUYxNm5pUTgtUlF0ZjBUV1hvT3dBeDVBbWxra1o1Y20waEgxN3dZcUlvbVBacklGejQwUU1SMVNfMjI4RTBybHI2MGUyam0yZUJHNGF5MFAwOExZUlVVWHZWVU5xamRsZ2dCY19RRjBqYm8yZWx4bHNHNmZuUUFIcy1HU0g?oc=5"
   },
   {
    "id": "Variety:https://variety.com/2026/film/awards/london-critics-circle-film-awards-2027-nominations-1236977739/",
@@ -304,6 +296,14 @@
    "url": "https://variety.com/feature/2027-oscars-best-makeup-and-hairstyling-predictions-1236878518/"
   },
   {
+   "id": "Politico:https://www.politico.com/live-updates/2026/12/17/congress/house-ethics-andy-ogles-campaign-finance-01218835",
+   "passion": "elez",
+   "title": "Ethics Committee refers Ogles to DOJ in campaign finance probe",
+   "source": "Politico",
+   "time": "2026-12-17T20:47:17.000Z",
+   "url": "https://www.politico.com/live-updates/2026/12/17/congress/house-ethics-andy-ogles-campaign-finance-01218835"
+  },
+  {
    "id": "Politico:https://www.politico.com/live-updates/2026/12/17/congress/nvidia-board-kessler-must-testify-before-senate-banking-scott-says-01217587",
    "passion": "elez",
    "title": "Nvidia board, Kessler must testify before Senate Banking, Scott says",
@@ -350,6 +350,30 @@
    "source": "Politico",
    "time": "2026-12-15T23:50:58.000Z",
    "url": "https://www.politico.com/news/2026/12/15/mike-johnson-house-farewell-chaos-01213268"
+  },
+  {
+   "id": "Cyclingnews:https://www.cyclingnews.com/races/hg-cross-mol-zilvermeercross-2026/elite-men/results/",
+   "passion": "cicl",
+   "title": "Laurens Sweeck back on top in HG Cross in Mol",
+   "source": "Cyclingnews",
+   "time": "2026-12-17T18:47:26.000Z",
+   "url": "https://www.cyclingnews.com/races/hg-cross-mol-zilvermeercross-2026/elite-men/results/"
+  },
+  {
+   "id": "Cyclingnews:https://www.cyclingnews.com/pro-cycling/teams-riders/i-would-love-to-be-fighting-for-the-win-sepp-kuss-hints-at-leadership-roles-as-his-contract-situation-remains-unresolved/",
+   "passion": "cicl",
+   "title": "'I would love to be fighting for the win' - Sepp Kuss hints at leadership roles as his contract situation remains unresolved",
+   "source": "Cyclingnews",
+   "time": "2026-12-17T18:46:06.000Z",
+   "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/i-would-love-to-be-fighting-for-the-win-sepp-kuss-hints-at-leadership-roles-as-his-contract-situation-remains-unresolved/"
+  },
+  {
+   "id": "Cyclingnews:https://www.cyclingnews.com/pro-cycling/training-camps/i-would-love-to-race-with-him-jonas-vingegaard-says-paul-seixas-more-than-welcome-at-lease-a-bike-as-he-weighs-up-his-own-future-in-cycling/",
+   "passion": "cicl",
+   "title": "'I would love to race with him' – Jonas Vingegaard says Paul Seixas 'more than welcome' at Lease a Bike as he weighs up his own future in cycling",
+   "source": "Cyclingnews",
+   "time": "2026-12-17T18:31:24.000Z",
+   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/i-would-love-to-race-with-him-jonas-vingegaard-says-paul-seixas-more-than-welcome-at-lease-a-bike-as-he-weighs-up-his-own-future-in-cycling/"
   },
   {
    "id": "Cyclingnews:https://www.cyclingnews.com/races/hg-cross-mol-zilvermeercross-2026/elite-women/results/",
@@ -424,28 +448,20 @@
    "url": "https://www.cyclingnews.com/pro-cycling/womens-cycling/roubaix-cobbles-to-feature-in-tour-de-france-femmes-as-2028-grand-depart-revealed/"
   },
   {
-   "id": "Cyclingnews:https://www.cyclingnews.com/pro-cycling/training-camps/a-new-smell-in-the-bakery-the-ghost-of-quinn-simmons-and-not-just-visma-2-0-taking-the-temperature-at-lidl-treks-training-camp/",
-   "passion": "cicl",
-   "title": "A 'new smell in the bakery', the ghost of Quinn Simmons, and not just Visma 2.0 – Taking the temperature at Lidl-Trek’s training camp",
-   "source": "Cyclingnews",
-   "time": "2026-12-17T10:27:18.000Z",
-   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/a-new-smell-in-the-bakery-the-ghost-of-quinn-simmons-and-not-just-visma-2-0-taking-the-temperature-at-lidl-treks-training-camp/"
+   "id": "Ski Racing:https://skiracing.com/us-womens-alpine-ski-racing-friendship-success/",
+   "passion": "sci",
+   "title": "The Power of Friendship Fuels U.S. Women’s Alpine Ski Racing Success",
+   "source": "Ski Racing",
+   "time": "2026-12-17T19:06:31.000Z",
+   "url": "https://skiracing.com/us-womens-alpine-ski-racing-friendship-success/"
   },
   {
-   "id": "Cyclingnews:https://www.cyclingnews.com/pro-cycling/training-camps/sd-worx-preparing-to-lodge-appeal-at-court-of-arbitration-for-sport-over-lorena-wiebes-bike-weight-disqualification-from-the-giro-d-italia-women/",
-   "passion": "cicl",
-   "title": "SD Worx preparing to lodge appeal at Court of Arbitration for Sport over Lorena Wiebes’ bike weight disqualification from the Giro d'Italia Women",
-   "source": "Cyclingnews",
-   "time": "2026-12-17T09:48:00.000Z",
-   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/sd-worx-preparing-to-lodge-appeal-at-court-of-arbitration-for-sport-over-lorena-wiebes-bike-weight-disqualification-from-the-giro-d-italia-women/"
-  },
-  {
-   "id": "Cyclingnews:https://www.cyclingnews.com/pro-cycling/training-camps/hector-alvarez-was-knocked-unconscious-in-tree-root-crash-during-lidl-trek-photoshoot-as-rising-spanish-star-provides-injury-update/",
-   "passion": "cicl",
-   "title": "Héctor Álvarez knocked unconscious in tree root crash during Lidl-Trek photoshoot, as rising Spanish star provides injury update",
-   "source": "Cyclingnews",
-   "time": "2026-12-17T09:42:08.000Z",
-   "url": "https://www.cyclingnews.com/pro-cycling/training-camps/hector-alvarez-was-knocked-unconscious-in-tree-root-crash-during-lidl-trek-photoshoot-as-rising-spanish-star-provides-injury-update/"
+   "id": "Ski Racing:https://skiracing.com/ski-wax-temperature-chart/",
+   "passion": "sci",
+   "title": "Ski Wax Temperature Chart: Which TOKO Wax for Your Snow",
+   "source": "Ski Racing",
+   "time": "2026-12-17T19:03:49.000Z",
+   "url": "https://skiracing.com/ski-wax-temperature-chart/"
   },
   {
    "id": "Ski Racing:https://skiracing.com/st-moritz-womens-super-g-2026-december-18-start-list/",
@@ -526,22 +542,6 @@
    "source": "Ski Racing",
    "time": "2026-12-14T23:33:20.000Z",
    "url": "https://skiracing.com/beetroot-alpine-ski-racing-performance/"
-  },
-  {
-   "id": "Ski Racing:https://skiracing.com/copper-mountain-noram-2026-results/",
-   "passion": "sci",
-   "title": "Copper Mountain Stifel Success NorAm Cup: Hurt Wins Three, Sunshine Returns",
-   "source": "Ski Racing",
-   "time": "2026-12-14T20:03:34.000Z",
-   "url": "https://skiracing.com/copper-mountain-noram-2026-results/"
-  },
-  {
-   "id": "Ski Racing:https://skiracing.com/national-ski-academy-is-hiring-an-athletic-program-director-head-coach-to-lead-its-relaunch/",
-   "passion": "sci",
-   "title": "National Ski Academy Is Hiring an Athletic Program Director / Head Coach to Lead Its Relaunch",
-   "source": "Ski Racing",
-   "time": "2026-12-14T16:14:38.000Z",
-   "url": "https://skiracing.com/national-ski-academy-is-hiring-an-athletic-program-director-head-coach-to-lead-its-relaunch/"
   },
   {
    "id": "Sportscar365:https://sportscar365.com/imsa/iwsc/imsa-endurance-hour-podcast-ep-46-gounon-juncadella/",
@@ -976,6 +976,14 @@
    "url": "https://www.motorsport.com/indycar/news/jacob-abel-reevaluating-everything-after-solid-imsa-endurance-campaign-targets-2027-indy-500-return/10871314/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-INDYCAR&amp;utm_term=News&amp;utm_content=www"
   },
   {
+   "id": "Motorsport.com:https://www.motorsport.com/nascar-cup/news/alex-bowman-to-run-no-55-in-2027-daytona-500-for-hendrick-motorsports/10883554/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-NASCAR-CUP&amp;utm_term=News&amp;utm_content=www",
+   "passion": "more",
+   "title": "Alex Bowman to drive No. 55 in 2027 Daytona 500 for Hendrick Motorsports",
+   "source": "Motorsport.com",
+   "time": "2026-12-17T18:25:11.000Z",
+   "url": "https://www.motorsport.com/nascar-cup/news/alex-bowman-to-run-no-55-in-2027-daytona-500-for-hendrick-motorsports/10883554/?utm_source=RSS&amp;utm_medium=referral&amp;utm_campaign=RSS-NASCAR-CUP&amp;utm_term=News&amp;utm_content=www"
+  },
+  {
    "id": "Google News:https://news.google.com/rss/articles/CBMioAFBVV95cUxQUVJQNnVULXZTNXRFaWQtcy1hMzNzMkcwNlhWeFRqZDU5RTZzcnRfaExmSk1GREF4aGRfWlRkREc1MGxxREhTY3RxVlo0bFg1VjZmMjFoZlFKekliOWd3cTZLcHNyMnVxSWRwQzctN3E0VVRLd0VFUTJUdW10ZkZoYjE3RXp4clJYTnRHdTlOMGt0VXpNSlBhaUJ1Vk5Pc2Ew?oc=5",
    "passion": "dakar",
    "title": "Defender Unravelled: bringing the Dakar Rally to Wales",
@@ -992,14 +1000,6 @@
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5lUWVOOEFQM05xaHJRSDBPODFtTno3RXNoczJZd29jNlNmdDZOc21YbkpWWlNaZURITUNiQ1E3MHB3dHM4b3h2OWhvWk9SQ29aTVAtcmVRV1c5OFh1WVhpVG5xOHhWaVNjdUNVSDhBVU9EMUZPRVVtcFh3?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMigAFBVV95cUxQNkRyanZENk1FcVI0MUZhNXNPa3BzYUN3VUZ4cHhxVnoxNEdYeFA3eE4yMVc4ZUc3TEhoOUdnQkVzdmNPeElwV2xVUzhEYXVXMjZKRUl1TFhwUDB0WEVPRVRrR01PX2ZLT1BFTlZDYzRjaU9IelhsQ00zbkV5VnFfWg?oc=5",
-   "passion": "dakar",
-   "title": "Everything You Need to Know About the 2027 Dakar Rally",
-   "source": "Ford From the Road",
-   "time": "2026-12-14T15:38:37.000Z",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNkRyanZENk1FcVI0MUZhNXNPa3BzYUN3VUZ4cHhxVnoxNEdYeFA3eE4yMVc4ZUc3TEhoOUdnQkVzdmNPeElwV2xVUzhEYXVXMjZKRUl1TFhwUDB0WEVPRVRrR01PX2ZLT1BFTlZDYzRjaU9IelhsQ00zbkV5VnFfWg?oc=5"
-  },
-  {
    "id": "Google News:https://news.google.com/rss/articles/CBMiigFBVV95cUxPU281R1N0d0xRRjBGRTN3VThRUWR1WWw5NDdDRk1zdEh5NjZraEJ5MmFzWkJnV3BwT05WWkNDNmgtV3NPNWNGdTdWS3hnWDMtMG9zVG53QnB0T2ZLS3h1TEprLTIzV1piWkd2d2FNLVVxTlcyUk11NXVVbWtLWDZfVEdPeXM3enp0YVE?oc=5",
    "passion": "dakar",
    "title": "Brabec To Retire After 2027 Dakar Rally",
@@ -1014,6 +1014,14 @@
    "source": "UTV Guide",
    "time": "2026-12-11T00:23:48.000Z",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5SQjFnbWxDR1ZFel9hSTVpZ1lvX05DczB2Q0h2T0RzQnFLNFdZa2RfUHd0aTN1MmJkVjdrbFVHeVpRZWgtTlk2Y1FZNDBkcTNhTEZzaEFEZHR4RXN1eU9CakdR?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMikAFBVV95cUxQYkNqaThwc1o5OFNDbDBTVE9Eal9wX1BWWWdDbzFwYS1vV1dWWGw5aE1rZFN6Sk8xSmlYRmQ4SFFJZWxncTY0QWo3MXNUcldHaXdtS0ZHS2VrdHZKLTZDalhBWDFSZUFDM0JGNDJMcFJyNEdpcnpOU3FudDlKRXRhaTN3em1ZalVHN3Q1Z3dYeVo?oc=5",
+   "passion": "dakar",
+   "title": "Carlos Sainz is Aiming High for his 20th Dakar",
+   "source": "Ford From the Road",
+   "time": "2026-12-17T14:22:49.000Z",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYkNqaThwc1o5OFNDbDBTVE9Eal9wX1BWWWdDbzFwYS1vV1dWWGw5aE1rZFN6Sk8xSmlYRmQ4SFFJZWxncTY0QWo3MXNUcldHaXdtS0ZHS2VrdHZKLTZDalhBWDFSZUFDM0JGNDJMcFJyNEdpcnpOU3FudDlKRXRhaTN3em1ZalVHN3Q1Z3dYeVo?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMiggFBVV95cUxQMTZZUF9fX19mSVJTRTI3MUhUX1dUeG1iVnZZRW1pZzh0NkJ6Z2JiZ2llUmlIaDhwSGVkUTlVMEVzMlFVZ1h3TUJYSGJNdDFLTDd1cVhQWEJCLUdxRTZZN0JXQkpwUWQtQ1I3eVJndkl5WndKOXpnbmNGYTNGRnIwQlhn?oc=5",
@@ -1040,6 +1048,14 @@
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUVRacDVPRDJVWUczanN1SDJOYWdlVmdUMVhYd012VFI0ZWJTWFhWTnVLZkREemU0QnlfN2tJazlBTnNIaXF2V2M4b2k5eVdpQWF5dkg3Tm5ld1lVWlpfTTUyM2VlSDNMdVB2UzIzVUZWdFp2TmNRbU9vSVduazhlb0ZVdnA0U3EwR1FvV1hzbkVuUDZxdTluSDh3?oc=5"
   },
   {
+   "id": "Google News:https://news.google.com/rss/articles/CBMia0FVX3lxTE5tWjRLNW5rLXdoakdBWjVsQ1RteXpaSS1VTFpKZmtId2hkaXl6STNMNndnTGFvci1zY0hHX2c4NTRPMGlLQUNFVVRmWE9EQVdSemU0V3l1bjJZRGdkV2NadnhVOGxaNmptVzA4?oc=5",
+   "passion": "dakar",
+   "title": "Where to watch Alonso at Dakar - RACER",
+   "source": "Racing News",
+   "time": "2026-12-17T14:49:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5tWjRLNW5rLXdoakdBWjVsQ1RteXpaSS1VTFpKZmtId2hkaXl6STNMNndnTGFvci1zY0hHX2c4NTRPMGlLQUNFVVRmWE9EQVdSemU0V3l1bjJZRGdkV2NadnhVOGxaNmptVzA4?oc=5"
+  },
+  {
    "id": "Google News:https://news.google.com/rss/articles/CBMikAFBVV95cUxQYlROSWJFdnFXMHowQWNQdERXU1d4RGhxQ09rVVBCcDR4a0dEMkpSWmRRLVJ5ZnBVVENuVTk4aW83aWRreHlNenQ5NFpjTEhiQXFJT0QyU2pfZllXQmNLeThpazdiTkRFRzkzRkxxdmd6emdkSUdIeWhRbVRjOVhLSnNraFRtUno2Vm85a1pHa1Q?oc=5",
    "passion": "dakar",
    "title": "In 2027, Dakar Changes Everything By Going Back To Its Roots",
@@ -1048,12 +1064,12 @@
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYlROSWJFdnFXMHowQWNQdERXU1d4RGhxQ09rVVBCcDR4a0dEMkpSWmRRLVJ5ZnBVVENuVTk4aW83aWRreHlNenQ5NFpjTEhiQXFJT0QyU2pfZllXQmNLeThpazdiTkRFRzkzRkxxdmd6emdkSUdIeWhRbVRjOVhLSnNraFRtUno2Vm85a1pHa1Q?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMia0FVX3lxTE5tWjRLNW5rLXdoakdBWjVsQ1RteXpaSS1VTFpKZmtId2hkaXl6STNMNndnTGFvci1zY0hHX2c4NTRPMGlLQUNFVVRmWE9EQVdSemU0V3l1bjJZRGdkV2NadnhVOGxaNmptVzA4?oc=5",
+   "id": "Google News:https://news.google.com/rss/articles/CBMijgFBVV95cUxNcmpiektTZjNraEVUc01NMnpmVUZlRkZIVjlaUzBVQWRJcWZIRU0tMk5JZDRELUJYeTNPWHY1VW8yRTYwc05hVjU1RS01NjROQVJtVDE4TXBGeHVpd3Z5cUNUTGFubGdDN195Q29LZWd3NUVMOV93LV85V2ltcGtCLWtKYmZTUUlYdkxya25R?oc=5",
    "passion": "dakar",
-   "title": "Where to watch Alonso at Dakar - RACER",
-   "source": "Racing News",
-   "time": "2026-12-17T14:49:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5tWjRLNW5rLXdoakdBWjVsQ1RteXpaSS1VTFpKZmtId2hkaXl6STNMNndnTGFvci1zY0hHX2c4NTRPMGlLQUNFVVRmWE9EQVdSemU0V3l1bjJZRGdkV2NadnhVOGxaNmptVzA4?oc=5"
+   "title": "Everything You Need to Know About the 2027 Dakar Rally",
+   "source": "Ford Racing",
+   "time": "2026-12-14T19:59:12.000Z",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcmpiektTZjNraEVUc01NMnpmVUZlRkZIVjlaUzBVQWRJcWZIRU0tMk5JZDRELUJYeTNPWHY1VW8yRTYwc05hVjU1RS01NjROQVJtVDE4TXBGeHVpd3Z5cUNUTGFubGdDN195Q29LZWd3NUVMOV93LV85V2ltcGtCLWtKYmZTUUlYdkxya25R?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMi9AFBVV95cUxNSi1mMXJEejlXOXI0ZGw2R1V6bmhqRWN6czQwcFVBZUhPR2JETTN5Q2NHNW9VcXJLMXpYcnBzZHdXSTM5T2owcjdtNDZUbHlieWtBZHRHQ2h4MVVxcTRtUjVWLUxQMGJwRDRIVmpjR3J0S0ZWY0J4TDJaeFhBTDJiT01GY0VXX0RsMWtzdlltdlpKOEF4dkJCd3dhSmRxaF9YRUlqX0NfSGcxNEFzZGQwS25Yb1RmRGJ0M0FFM0RtOG56R3hSX0RDQ2hvYlZvX3FTWi0zbnp5NW9DYWJpY2JVVzd6UElFZGNRSHQ5bUpERVFjbFZx?oc=5",
@@ -1064,18 +1080,10 @@
    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNSi1mMXJEejlXOXI0ZGw2R1V6bmhqRWN6czQwcFVBZUhPR2JETTN5Q2NHNW9VcXJLMXpYcnBzZHdXSTM5T2owcjdtNDZUbHlieWtBZHRHQ2h4MVVxcTRtUjVWLUxQMGJwRDRIVmpjR3J0S0ZWY0J4TDJaeFhBTDJiT01GY0VXX0RsMWtzdlltdlpKOEF4dkJCd3dhSmRxaF9YRUlqX0NfSGcxNEFzZGQwS25Yb1RmRGJ0M0FFM0RtOG56R3hSX0RDQ2hvYlZvX3FTWi0zbnp5NW9DYWJpY2JVVzd6UElFZGNRSHQ5bUpERVFjbFZx?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMitwFBVV95cUxOM3Jkd19uZ2VFWVRXOHdjQ0dGamRXMHRKNnFCZmtyTGNYQWp6V3JRV21fSldta3VoWHJUc2NlTUlzTzBtUHNLemNPQTZzbFVoeTBseXFJSHBWUER4OEkteFFDRkxocmVfRHpRQWtTQU05NVBVZ19qOEhuQ0xHU2FqT0ZsaEtoNmlVZm90V1VaN19HbldHTWxmUnF0SUlQclJzUjZncFhXb3RybFJrV3VBYkxaaHJMNkE?oc=5",
-   "passion": "dakar",
-   "title": "Ricky Brabec to call it a career following the 2027 W2RC Dakar Rally",
-   "source": "Monster Energy",
-   "time": "2026-12-17T14:51:06.000Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOM3Jkd19uZ2VFWVRXOHdjQ0dGamRXMHRKNnFCZmtyTGNYQWp6V3JRV21fSldta3VoWHJUc2NlTUlzTzBtUHNLemNPQTZzbFVoeTBseXFJSHBWUER4OEkteFFDRkxocmVfRHpRQWtTQU05NVBVZ19qOEhuQ0xHU2FqT0ZsaEtoNmlVZm90V1VaN19HbldHTWxmUnF0SUlQclJzUjZncFhXb3RybFJrV3VBYkxaaHJMNkE?oc=5"
-  },
-  {
    "id": "Google News:https://news.google.com/rss/articles/CBMingFBVV95cUxNeUFCenpqaWo4N1l6bzZyelNlc0UzV1M2Z2VkWUFiS2NpNEJ3MjRSamllZUlYMGxnRFZjWlFYMkZKT1o2SnpZMDF3dGpDUnZJVFBzZzRsb29wSkUtUHRDOXV5SGJnYTVzLWFJUGpVM3pNc2Y0TGlSa2YtTTVaR2pZSUUyaUpLQUFuS050TUZLdndGWXZPUFh2MWxRWC1yQQ?oc=5",
    "passion": "ac",
    "title": "AMERICA'S CUP OPENS FIRST OFFICIAL FLAGSHIP STORE IN NAPLES",
-   "source": "Louis Vuitton 38th America’s Cup",
+   "source": "America's Cup",
    "time": "2026-12-14T07:14:00.000Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNeUFCenpqaWo4N1l6bzZyelNlc0UzV1M2Z2VkWUFiS2NpNEJ3MjRSamllZUlYMGxnRFZjWlFYMkZKT1o2SnpZMDF3dGpDUnZJVFBzZzRsb29wSkUtUHRDOXV5SGJnYTVzLWFJUGpVM3pNc2Y0TGlSa2YtTTVaR2pZSUUyaUpLQUFuS050TUZLdndGWXZPUFh2MWxRWC1yQQ?oc=5"
   },
@@ -1094,6 +1102,14 @@
    "source": "Google News",
    "time": "2026-12-15T11:29:00.000Z",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQdW9RT1NoYU15d24yempsZXZ4Ylgya1pUUjVRcExuU25Wd1Vyb0FCN3hvdHMzLWdPdmVIdmh6M25YM19PdkNZMkZlNkpjdVM1QWdDRjctVm1ObVp5MzVhbVlTWnQwQUpxZWRVXzBLYjhlT0FYNHE5T3ZJT0RlRlNhQVN3?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMihgFBVV95cUxNQzQxUHVleTgtODh0M2pBR0MtM0lmUExBc2MtcUc0UzJneE1WcEZ3MVE1RnhaMzFLOE42ZnpUZGhRMTFPdk9IOFUxLVY5X1BXNFNKOS1idl9aX20xbUNRYk8wUVg1MkJaN2ZnSEJDVzZyZDlrTXNRUEhQWDUzNUFLaU9RM3FUQQ?oc=5",
+   "passion": "ac",
+   "title": "Xavi Fernandez on GB1's light-air AC75 day in Naples",
+   "source": "Live Sail Die",
+   "time": "2026-12-17T11:09:25.000Z",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQzQxUHVleTgtODh0M2pBR0MtM0lmUExBc2MtcUc0UzJneE1WcEZ3MVE1RnhaMzFLOE42ZnpUZGhRMTFPdk9IOFUxLVY5X1BXNFNKOS1idl9aX20xbUNRYk8wUVg1MkJaN2ZnSEJDVzZyZDlrTXNRUEhQWDUzNUFLaU9RM3FUQQ?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSzZjcWJtRE5aM1dvdnZESVJRUGc5bjlINm5kU29nbWllZnJ1QWl4SzZZT3F5OHVDY2ppNEF4WmRZdzljNGhFbDFtUTJWNEwyeDl0dDJNOUN1VS1fUFhJX2FybTl3TWFsNkJOVUxWNGlLMG1mczRiQnhNbC1Zb0FwRUthQ1RXNlN5WUxz?oc=5",
@@ -1120,14 +1136,6 @@
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWm9MaUVHT00xdUxXV1R1OU54ZWdnV2pBdGFHbkJlSmd3Z0NtOTktNEJqS3B6MXlOMUxMeUkwelMwZE1XX3ZJZmxkcnRiZ09GdkpZMUsxLTMyQ0JuOGp5QWZSamhwaC1abE4yODEzUV9uandtQkZUMFl2QzdSU29xcXZtLXprSkI3?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMikAFBVV95cUxPR2lyYk1MQ1RWUXN0V3MtUGM1QU5YUDA1eDNXR3hOX3kzUG9FRjdmM2ZGb1c2dExZZU02OWZqdjlOSkVtam1TVVlBRlh0eHhRM0xnNHYzdWdyS0owZDd5dXM2aGhtYjllYjRIZWN2T3hmQjg4RUNOT1NzR2NRUTlyZHhnU2wwelVybWp5WFpSOXE?oc=5",
-   "passion": "ac",
-   "title": "Ben Ainslie returns as GB1 skipper and helm for Naples",
-   "source": "Live Sail Die",
-   "time": "2026-12-10T20:18:05.000Z",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPR2lyYk1MQ1RWUXN0V3MtUGM1QU5YUDA1eDNXR3hOX3kzUG9FRjdmM2ZGb1c2dExZZU02OWZqdjlOSkVtam1TVVlBRlh0eHhRM0xnNHYzdWdyS0owZDd5dXM2aGhtYjllYjRIZWN2T3hmQjg4RUNOT1NzR2NRUTlyZHhnU2wwelVybWp5WFpSOXE?oc=5"
-  },
-  {
    "id": "Google News:https://news.google.com/rss/articles/CBMitgFBVV95cUxPM2w0cm1MeDdhQXphNVlpdnd0c1RpdDB4bko3bk5kTnZ6dC03Vmw0c2dKNjltYVA0MVlpelluTUh2Ym11WTBVOFg2djFnc1dFSU9PYmlpNEF0ZWhHWDFJX2I0elhja2ZNQ3h3VzRVRWR4Vjk1LUNkNnRQeEpxMVptYUYxSEZJT053TkxySXZtZF9RNVpkOXhhZVFGSkJEeWFfYXhxaW9laTJNNHo0ajdBQndhSzVVQQ?oc=5",
    "passion": "ac",
    "title": "America Cup Naples Italy Roadtrips",
@@ -1147,17 +1155,17 @@
    "id": "Google News:https://news.google.com/rss/articles/CBMinAFBVV95cUxPQ1ZnZXE3MFdoS2FhOVl5NnNhNzRfSHJaTEh4RHp3ZnF4NVQtVzVpS0s1X0czWmwxRUhoQTB6X0czXzRIX1U5dlE4czRsd0prNUZYYXRuUi1KdlltdXNYbnlaY1c3M2RHcWd6Nm5Qc2pSdXhyZFJHQmswTmMxNEx1eWxGM1FkTTVKQjVwT1MxZzlSLTIyUHB6R21WVEY?oc=5",
    "passion": "ac",
    "title": "LA ROCHE-POSAY RACING TEAM UNVEILS ITS YOUTH & WOMEN'S CREWS",
-   "source": "Louis Vuitton 38th America’s Cup",
+   "source": "America's Cup",
    "time": "2026-12-14T19:43:00.000Z",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQ1ZnZXE3MFdoS2FhOVl5NnNhNzRfSHJaTEh4RHp3ZnF4NVQtVzVpS0s1X0czWmwxRUhoQTB6X0czXzRIX1U5dlE4czRsd0prNUZYYXRuUi1KdlltdXNYbnlaY1c3M2RHcWd6Nm5Qc2pSdXhyZFJHQmswTmMxNEx1eWxGM1FkTTVKQjVwT1MxZzlSLTIyUHB6R21WVEY?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMihgFBVV95cUxNQzQxUHVleTgtODh0M2pBR0MtM0lmUExBc2MtcUc0UzJneE1WcEZ3MVE1RnhaMzFLOE42ZnpUZGhRMTFPdk9IOFUxLVY5X1BXNFNKOS1idl9aX20xbUNRYk8wUVg1MkJaN2ZnSEJDVzZyZDlrTXNRUEhQWDUzNUFLaU9RM3FUQQ?oc=5",
+   "id": "Google News:https://news.google.com/rss/articles/CBMinAFBVV95cUxNd1I1OWxmMFhRZGVCdlk2Q0JLOVJVWXAtYk4tcllOc2U1VmNKNGdRNVdoVzJxcWFpV3Fmbk5Xd1BoMHFMUTl0SG5XQTBfNGdyWGZBZkNLa1JGYWFCZndQVUxiSlNJUGMwc084cElTdXZfXzczUXZQdnpQejItLWt3b3F1MU9GZnRGNVB2ZG8yQmJQMEdXRnBRNjR3b2w?oc=5",
    "passion": "ac",
-   "title": "Xavi Fernandez on GB1's light-air AC75 day in Naples",
+   "title": "Delapierre on AC75 start box drills, Naples Day 27",
    "source": "Live Sail Die",
-   "time": "2026-12-17T11:09:25.000Z",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQzQxUHVleTgtODh0M2pBR0MtM0lmUExBc2MtcUc0UzJneE1WcEZ3MVE1RnhaMzFLOE42ZnpUZGhRMTFPdk9IOFUxLVY5X1BXNFNKOS1idl9aX20xbUNRYk8wUVg1MkJaN2ZnSEJDVzZyZDlrTXNRUEhQWDUzNUFLaU9RM3FUQQ?oc=5"
+   "time": "2026-12-16T19:08:11.000Z",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNd1I1OWxmMFhRZGVCdlk2Q0JLOVJVWXAtYk4tcllOc2U1VmNKNGdRNVdoVzJxcWFpV3Fmbk5Xd1BoMHFMUTl0SG5XQTBfNGdyWGZBZkNLa1JGYWFCZndQVUxiSlNJUGMwc084cElTdXZfXzczUXZQdnpQejItLWt3b3F1MU9GZnRGNVB2ZG8yQmJQMEdXRnBRNjR3b2w?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMijgFBVV95cUxNMWFvUU5ZcWJhZEdocW4yRDNWcDVDcHB1eW9TeTE5QkxrTzRrMExYREVGYjdCNkk0dnhwdWMyNEtuQzNFMWxlcW9lOWpOeDdVdjBEWHlaODZzVkZqU1BULUN4UHcyaGM4SHZyMmNwbmZ4NzZwbXo4U3lKdHMwUzJkY3p1TEJOZVo2a3QyLWJR?oc=5",
@@ -1176,12 +1184,12 @@
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQM2ItZnhEOUNnTWFubzk2S0NSMDhDczBZN1kxNDQxTEhRamk2RlR6czkySC1kVmJ3WHF0b1JnaDIyZFNYYnE4c0lZbXBhRWcycDFDWDBNcUhlcHFZeUZNMWFSd3I0TlNXWGREYnE4TXl4UC1RWUhGc0hLUmpXOHYzMzBqVEMyS0gwajVEN1RkVzl6M0NiVUxwSjRKbk13eVU5RjFUa0owMjUwaThUNHlITw?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMitwFBVV95cUxPVVdXbTZ1dFdyUFh2d1hzSFBiWU00bEVXQUJMeEI4NzlaUlFGRzdsMHRINWtJdGNlMVg5dkctY1I2TkhYWU9ZTXVtWVJLSGZGWUdOdDBueWRvdDhRVnRzQnFPRVMzb1pkci01WWdKbkhKZHB4Nkl0NEdJSG5qMGVjbXZKN3JnOVZpQ0lfdWRrc1A0WFlBS1Y3eFhuOFBsZHd5SHlRTEdhb2NTVjd0X3JpRzhzWVRQVWc?oc=5",
+   "id": "Google News:https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU0ZiMjdVTnFaa1V0SGZ0d0tRV0pSN0NFT2R4alFOTi1UZ2R6QXlzMlhBenNlemVIWFZ3UjJWN2lpTHV1M3FCX0dLWlJyRk9IX0w0VWRJVkc3RWp2clNsY1NfYS1SaVpIRXZSang0aEpXZ1BlSnA2ZEhHX0V6Vng4cl9kQW1rVG9TMW1HN2ZxcnVKdUdUV01XbXh0YVRhOUthbThncjBMWGlMNXM3THVBLW5HaU1MMkVyTGpKNU1pQzNOUQ?oc=5",
    "passion": "wec",
-   "title": "Could Porsche and Lamborghini return to WEC under the 2030 Hypercar regulations?",
+   "title": "Eight manufacturers, 17 Hypercars and two new challengers: Inside the 2027 WEC grid",
    "source": "Grande Prêmio",
-   "time": "2026-12-10T21:30:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVVdXbTZ1dFdyUFh2d1hzSFBiWU00bEVXQUJMeEI4NzlaUlFGRzdsMHRINWtJdGNlMVg5dkctY1I2TkhYWU9ZTXVtWVJLSGZGWUdOdDBueWRvdDhRVnRzQnFPRVMzb1pkci01WWdKbkhKZHB4Nkl0NEdJSG5qMGVjbXZKN3JnOVZpQ0lfdWRrc1A0WFlBS1Y3eFhuOFBsZHd5SHlRTEdhb2NTVjd0X3JpRzhzWVRQVWc?oc=5"
+   "time": "2026-12-14T13:00:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU0ZiMjdVTnFaa1V0SGZ0d0tRV0pSN0NFT2R4alFOTi1UZ2R6QXlzMlhBenNlemVIWFZ3UjJWN2lpTHV1M3FCX0dLWlJyRk9IX0w0VWRJVkc3RWp2clNsY1NfYS1SaVpIRXZSang0aEpXZ1BlSnA2ZEhHX0V6Vng4cl9kQW1rVG9TMW1HN2ZxcnVKdUdUV01XbXh0YVRhOUthbThncjBMWGlMNXM3THVBLW5HaU1MMkVyTGpKNU1pQzNOUQ?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMihgFBVV95cUxOQjRFak1NaU9JcWxzQ24zM2F0eUxfSUY1OXhycE5aeVY4dGZQUFd4d0F2SXpob2FaRmhaZjhndllIU3ZFWTVLWFhTWDE3UkZ4RDdGUlpOR25wbzY2VjVUR3ZqWFlPRzZoQUpxdU80bVpRNmxSbWFPNnVxbTlNdlBocWx1Zkw5dw?oc=5",
@@ -1248,20 +1256,20 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaXluUEpELThkejBqOWEtLWpaQ0xSQ3NseFJfRmI4djR4UFdrZm5wTnVWUC1sc1RnTk5WY3RzN2JqTHBpWm5ucTZWNmRpbllwSWpYcUlFb3ZCLVh4NjVQOU1ZSXRBdW9mbUw5WEh3OC1uUmdMa18wcWpZWFJBalBCMmxiMUJXWGdtbjBkOFlxRXctbFJLNGlLbHFPNFVzZ0dRRS05UWJEVQ?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMitAFBVV95cUxPa1dQOWJ5dU85NjV3eTQyOEtrTTR2Y1FIcGxraG5lcGFaY2dEUjZ5TVFLUnlaRkxhRTBqcWJ5WlVPeXg2SHlyNVZmNUlsWWpqQ3VIMVVHNHlUZjBPajVvcXR6bklGMXUxU3dxUFAzTG52REdra0xEVFBNTWJZRXRISVFqYjdRbnd5YTRnY0ZTaEtSc1VGQWExd1lqQWRmeFc2UXI4OTdsa2Zqc2hNd0c1QTF6bG0?oc=5",
-   "passion": "wec",
-   "title": "Revealed! How Mercedes is quietly helping McLaren with its Le Mans project",
-   "source": "GPblog",
-   "time": "2026-12-10T21:30:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPa1dQOWJ5dU85NjV3eTQyOEtrTTR2Y1FIcGxraG5lcGFaY2dEUjZ5TVFLUnlaRkxhRTBqcWJ5WlVPeXg2SHlyNVZmNUlsWWpqQ3VIMVVHNHlUZjBPajVvcXR6bklGMXUxU3dxUFAzTG52REdra0xEVFBNTWJZRXRISVFqYjdRbnd5YTRnY0ZTaEtSc1VGQWExd1lqQWRmeFc2UXI4OTdsa2Zqc2hNd0c1QTF6bG0?oc=5"
-  },
-  {
    "id": "Google News:https://news.google.com/rss/articles/CBMikAFBVV95cUxPOWp4ak5VTWdvZjNrQnI2cnVYTmVOWFhXNmVJUnB0RTdQZmpNUXlCVnhFMXc3SW8xUFpJVUZMVU44UDBEZHdzRWlOY2xWbFhHaTRwb0xVYkNSUTZxcmFRODZCT3dKdkJiRWlLbm1NVXpNdTJPMV9ZNGVMaGNHR004dmpWbjh6SUgxU0M5VkdWdFc?oc=5",
    "passion": "wec",
    "title": "Ferrari-AF Corse: a lost crown, another conquest",
    "source": "24 Heures du Mans",
    "time": "2026-12-16T17:01:00.000Z",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOWp4ak5VTWdvZjNrQnI2cnVYTmVOWFhXNmVJUnB0RTdQZmpNUXlCVnhFMXc3SW8xUFpJVUZMVU44UDBEZHdzRWlOY2xWbFhHaTRwb0xVYkNSUTZxcmFRODZCT3dKdkJiRWlLbm1NVXpNdTJPMV9ZNGVMaGNHR004dmpWbjh6SUgxU0M5VkdWdFc?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMijgFBVV95cUxOUklUalNtQkxWZTZjM0NyUGREWWNpSEtkTmNlNVFjUG1qVjVZUVROX01sajNuQ2U3OWRmZGVOMHZIZlJFLTdCSXlCMF9kdHZRV0l3bWR3WlB5eGdJM3JlcUlHdi1vSzdDM3VKSEhpeTdTbGw1b2VYa3E1cDJ2bjlMZTVpMkFzdzZuNFpybFpR?oc=5",
+   "passion": "wec",
+   "title": "FIA grants NASCAR and IndyCar ten-year permit for international events",
+   "source": "Yahoo Sports",
+   "time": "2026-12-12T17:12:58.000Z",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUklUalNtQkxWZTZjM0NyUGREWWNpSEtkTmNlNVFjUG1qVjVZUVROX01sajNuQ2U3OWRmZGVOMHZIZlJFLTdCSXlCMF9kdHZRV0l3bWR3WlB5eGdJM3JlcUlHdi1vSzdDM3VKSEhpeTdTbGw1b2VYa3E1cDJ2bjlMZTVpMkFzdzZuNFpybFpR?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMipgFBVV95cUxQVWg5dWZicmN6Xy1LMVZiLXNjN20xdnRoUkQ4T0l4STg3Y2s2azJwZk1lS2NSdnlYd3EtZHdVYXFlUDl3NVpzazdPdWp4TGsyQ3o3elhxNU1WUXBlcFlEMXZSbjgtYU9ELWJrbnJ2am1Sc1ZrTkdWSkVPZEY1WlM4bnNVTFJ1dkFLRVNGZjdhWUJKYzY0RDVoTXdWbTRWWl82ZkJwdW5n?oc=5",
@@ -1272,28 +1280,12 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVWg5dWZicmN6Xy1LMVZiLXNjN20xdnRoUkQ4T0l4STg3Y2s2azJwZk1lS2NSdnlYd3EtZHdVYXFlUDl3NVpzazdPdWp4TGsyQ3o3elhxNU1WUXBlcFlEMXZSbjgtYU9ELWJrbnJ2am1Sc1ZrTkdWSkVPZEY1WlM4bnNVTFJ1dkFLRVNGZjdhWUJKYzY0RDVoTXdWbTRWWl82ZkJwdW5n?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWGFGZ3pvejZLWkt2c3dNQWx1dURIZjlZcV8tQnlfWU1LeTNkVlJCdGtYSHBMMEtwQUxlenpsN2s5Xzl6bGJrd0ozcGNfbU1zVW9LLUVkQk5FVkUxMTdZTjF3MHdpWFR2Z0U2N2pQcFVuRVZHS3o5UEVFNW4yTDgxTHJEUU9xNzI4M0FHcmJOWWpJSjNRdGpucFU0UjNfcnIxM3U1dWhneEVpbHJFaDIxNm9pSU9Ddkh1ZTFtaWVHdHFhMURZXzJNcmRBWXVOVmFISENOMnUtQ05WRlphMF8w?oc=5",
-   "passion": "space",
-   "title": "10,000 Starship launches per year? Audacious cadence won't affect air travel, SpaceX says",
-   "source": "Space",
-   "time": "2026-12-10T21:46:26.000Z",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWGFGZ3pvejZLWkt2c3dNQWx1dURIZjlZcV8tQnlfWU1LeTNkVlJCdGtYSHBMMEtwQUxlenpsN2s5Xzl6bGJrd0ozcGNfbU1zVW9LLUVkQk5FVkUxMTdZTjF3MHdpWFR2Z0U2N2pQcFVuRVZHS3o5UEVFNW4yTDgxTHJEUU9xNzI4M0FHcmJOWWpJSjNRdGpucFU0UjNfcnIxM3U1dWhneEVpbHJFaDIxNm9pSU9Ddkh1ZTFtaWVHdHFhMURZXzJNcmRBWXVOVmFISENOMnUtQ05WRlphMF8w?oc=5"
-  },
-  {
    "id": "Google News:https://news.google.com/rss/articles/CBMivAFBVV95cUxQbTFKczExa2ExZDFBS01Ia0FkeUFsSXI0YWJhV2tpdkFtdTRvWUUwQWRZOEtqT3dXdVJZZkV5dlZVc2oxNGVtVUVFcWE2T1dJOUxHVFRhMmczVE4yMVdvOTN5LTRSdThXc3RLVXlHY2twbE0tMG54X3loWHpGXzVjRDRIakI5MHotNjNXbk83bWlXTEVoS3czSWVldFhDVUFNSER4WXhjRk9meURaUmxDM2pkejlpa1pCcnBBYw?oc=5",
    "passion": "space",
    "title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy",
    "source": "Spaceflight Now",
    "time": "2026-12-13T12:59:40.000Z",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbTFKczExa2ExZDFBS01Ia0FkeUFsSXI0YWJhV2tpdkFtdTRvWUUwQWRZOEtqT3dXdVJZZkV5dlZVc2oxNGVtVUVFcWE2T1dJOUxHVFRhMmczVE4yMVdvOTN5LTRSdThXc3RLVXlHY2twbE0tMG54X3loWHpGXzVjRDRIakI5MHotNjNXbk83bWlXTEVoS3czSWVldFhDVUFNSER4WXhjRk9meURaUmxDM2pkejlpa1pCcnBBYw?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMipwFBVV95cUxQTVRYeGRKbXVCTTdMaG5VcTM2TUhYQlJNQzl3MVF0U19mNlVubXNDTGw5QnNibGZneWFUMm9LWlR2bWFLUGxQR25PR3Z4Vml0LVdzY0k0WkE5cjhqMFJEblI1djlGRUgyNWxzNXhaS3JoUHpJTU5laE11TGJEaWhDZnFmNlc1TDFVX3R3TTdGMW5UNlZCWGZDTzZzWjhYNW1hLWNQOWdqb9IBrAFBVV95cUxQcGZ1QkhHUTA1T1N3d2pQQVZNODM0djVDOWJ1ZnJFTHZDdEZJVVJCQkd5aC01ZzZra0hvTlFtNnNDODl1aFVZUEY2OWM4d2FNZUZ4eGRiYWJ2VzNrVHRGZUVWTjdPZFZFa0FvMlI5U0lpT3ZZMU1HbUtJMWNaUlFNemNNb2psNGRNcVBDVXBoWnp4d3hiNjhmbGhkQ296MEtJWmtsbDEzaDR0blli?oc=5",
-   "passion": "space",
-   "title": "Starship Flight 16 countdown heats up as SpaceX eyes rapid December turnaround in Texas",
-   "source": "FOX Weather",
-   "time": "2026-12-10T20:09:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTVRYeGRKbXVCTTdMaG5VcTM2TUhYQlJNQzl3MVF0U19mNlVubXNDTGw5QnNibGZneWFUMm9LWlR2bWFLUGxQR25PR3Z4Vml0LVdzY0k0WkE5cjhqMFJEblI1djlGRUgyNWxzNXhaS3JoUHpJTU5laE11TGJEaWhDZnFmNlc1TDFVX3R3TTdGMW5UNlZCWGZDTzZzWjhYNW1hLWNQOWdqb9IBrAFBVV95cUxQcGZ1QkhHUTA1T1N3d2pQQVZNODM0djVDOWJ1ZnJFTHZDdEZJVVJCQkd5aC01ZzZra0hvTlFtNnNDODl1aFVZUEY2OWM4d2FNZUZ4eGRiYWJ2VzNrVHRGZUVWTjdPZFZFa0FvMlI5U0lpT3ZZMU1HbUtJMWNaUlFNemNNb2psNGRNcVBDVXBoWnp4d3hiNjhmbGhkQ296MEtJWmtsbDEzaDR0blli?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMieEFVX3lxTE84YUhyTGtzVWp3bVBzMHgzTGJyU29Ya3hpcVZrOUpXb0FtUWd6NVZKaHhiT0NrckhTMG1xbVdOMWRrczk3RjIzbnNxRFJVZ2VvbTVkUmJpQ0NuUnM2dkxTdmlQby1lSGU2RlpramVvQW1BWkRrU1hXYQ?oc=5",
@@ -1312,12 +1304,44 @@
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYk54c3YzMjRmQUpyTzAwN2VXeFBoUm1JTG5FTy1kVmlfRmg4dFBUTVVyajVsMURHT1g4VDhLbVpYNUZYNmRvX3dxREh4UUxLdFdmVVo5MWNKZkVGTlZwdDNsNW1RWXlraXBKenhVcWN3dlJvRkVfNkhHcVBEX05UejYyTVNkMUZjQU1GQlQwWGJKc1hsVkYyV3NFWm93Yk5YNDV2NU5Rck01VnF6WjJfdA?oc=5"
   },
   {
+   "id": "Google News:https://news.google.com/rss/articles/CBMihAJBVV95cUxPS2kyWno3clBGbUxVLXZOWEJueE5fUmxsSjYxcExieW1mR2FsS3NqLU9iaEE1UDE4SUd3amdQcjRtYlphQmxTVmtxSjM3MVJWR28tNC1ta3ZoNEI5ZUNNdjk3ay1yOEZVOUZsemJkTTZpc0hnMlFaRGFMWE1EZVFGeWxacVJwOGlqUHJGbllmclI5cWsyemdpR1ZpeWFPVk42MUFNZmloMkVFcnFsZFI1ZHRiVnlJdHg1YjVwUzduWmZQbkVDdm1MbnRvWC02UVlWUEdTX2p6T0F1X2d6aEE5d29Nc3Z1Rmw4Z1libnAxTU5XNGNQV0FycTIyMXJDTXlDRGtwNw?oc=5",
+   "passion": "space",
+   "title": "SpaceX fires Super Heavy ahead of Starship Flight 16, welcomes different booster to Florida",
+   "source": "Space",
+   "time": "2026-12-14T20:36:19.000Z",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPS2kyWno3clBGbUxVLXZOWEJueE5fUmxsSjYxcExieW1mR2FsS3NqLU9iaEE1UDE4SUd3amdQcjRtYlphQmxTVmtxSjM3MVJWR28tNC1ta3ZoNEI5ZUNNdjk3ay1yOEZVOUZsemJkTTZpc0hnMlFaRGFMWE1EZVFGeWxacVJwOGlqUHJGbllmclI5cWsyemdpR1ZpeWFPVk42MUFNZmloMkVFcnFsZFI1ZHRiVnlJdHg1YjVwUzduWmZQbkVDdm1MbnRvWC02UVlWUEdTX2p6T0F1X2d6aEE5d29Nc3Z1Rmw4Z1libnAxTU5XNGNQV0FycTIyMXJDTXlDRGtwNw?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMiqwFBVV95cUxPako4Umh3d3ZnR0dXSy0yUFAybTNVdG96NWJqZU55VnQxbFA1Zl90NDdVU1BqWG1HRnZaajc3d0xYYk1GN0U4Ull2blZDSTlpeUlUZjNWSS0xVTU3NzAzYnNadndFRGhqSDJUUkx5cERNVVRKQUhrbnlGVF9PcmgyM3BacUw1Z2Y2U2ZDMGNDQmNEYlplM2RFZkhMMVJSVnczZEp0T1I4SEFReGs?oc=5",
+   "passion": "space",
+   "title": "SpaceX gears up for first Florida launch of giant Starship-Super Heavy rocket",
+   "source": "CBS News",
+   "time": "2026-12-17T18:22:20.000Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPako4Umh3d3ZnR0dXSy0yUFAybTNVdG96NWJqZU55VnQxbFA1Zl90NDdVU1BqWG1HRnZaajc3d0xYYk1GN0U4Ull2blZDSTlpeUlUZjNWSS0xVTU3NzAzYnNadndFRGhqSDJUUkx5cERNVVRKQUhrbnlGVF9PcmgyM3BacUw1Z2Y2U2ZDMGNDQmNEYlplM2RFZkhMMVJSVnczZEp0T1I4SEFReGs?oc=5"
+  },
+  {
    "id": "Google News:https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTHZPXy1VX2VDZzdJZGJFSFlDcFRpbkxjZENtMXlqdjBja0JTUWtwd3JZOUdPdGlzVnhHajFSQkZEc09MRnB5VlZrMnJOVHFaV2RQd3pxalZYcm9HdHpXZU5IVmh1cWY3QWRqSG1ydklUN1Y5UEZXelQwODRKRFBPUVdZYXNvNnRmanRJR21MU2pGZmN5UWZNamVBSW1NalVzekkyOVpUV3E?oc=5",
    "passion": "space",
    "title": "SpaceX, Musk Plan Double-Tower Catch For Starship Flight 16 Mission This Weekend",
    "source": "Investor's Business Daily",
    "time": "2026-12-15T22:00:00.000Z",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTHZPXy1VX2VDZzdJZGJFSFlDcFRpbkxjZENtMXlqdjBja0JTUWtwd3JZOUdPdGlzVnhHajFSQkZEc09MRnB5VlZrMnJOVHFaV2RQd3pxalZYcm9HdHpXZU5IVmh1cWY3QWRqSG1ydklUN1Y5UEZXelQwODRKRFBPUVdZYXNvNnRmanRJR21MU2pGZmN5UWZNamVBSW1NalVzekkyOVpUV3E?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMilAFBVV95cUxNN20ybDNmeUlTRG1FZ3hNaGVQdzNjeFFKcU1OcTdtWDdhWVhIWklFemZDTGNRVFVmOEk3Qk5aTmZ5a2JESVdFRG1lUHJHb1lTU1dFOWhNYlB4ZjJKcU1FamNwV3RHV1R6SnJKRVdjUV9DMHA3Zkt4UUZEYnRuaXFpRGtKTU9SdWJZbGNzQlFySnJIREtZ0gGaAUFVX3lxTE9IcXhYcDNiSmVWeXpnVzVOWFJGXy1vbDh5WG5iT0lWc0JFNUNJdGdpMDBVQnU1Qjl0YkR0UThiMDNWZ042RVpROU8xRmJGQjAyaEQzNURGbzVjUUxrS1JOQTZxcWdkNWxXdWNzVUJsQzBJSWdUSjh0enRMaGpUNml0ZlgzNkdKazNmZVVWc1VERE5ONXE1ZFI3Nnc?oc=5",
+   "passion": "space",
+   "title": "Artemis II's moon mission is the 1st in more than 50 years. Why did it take the US so long to return? - ABC News",
+   "source": "Breaking News, Latest News and Videos",
+   "time": "2026-12-16T07:27:08.000Z",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN20ybDNmeUlTRG1FZ3hNaGVQdzNjeFFKcU1OcTdtWDdhWVhIWklFemZDTGNRVFVmOEk3Qk5aTmZ5a2JESVdFRG1lUHJHb1lTU1dFOWhNYlB4ZjJKcU1FamNwV3RHV1R6SnJKRVdjUV9DMHA3Zkt4UUZEYnRuaXFpRGtKTU9SdWJZbGNzQlFySnJIREtZ0gGaAUFVX3lxTE9IcXhYcDNiSmVWeXpnVzVOWFJGXy1vbDh5WG5iT0lWc0JFNUNJdGdpMDBVQnU1Qjl0YkR0UThiMDNWZ042RVpROU8xRmJGQjAyaEQzNURGbzVjUUxrS1JOQTZxcWdkNWxXdWNzVUJsQzBJSWdUSjh0enRMaGpUNml0ZlgzNkdKazNmZVVWc1VERE5ONXE1ZFI3Nnc?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMixwFBVV95cUxPZjJfTHdnV29TMjUySVFnaWFvWnliU195XzIwaHI0TjY4empzb2lTNHpwWk5Hb3RnVFlJdlExVV9zQWJtb1FYLW1hSVBtRUZaSER5MXlBQUNhMXlORHZOaFlfU3RQYUliMnJESjN1bUVWblNBa3dxU0hnNEFJU3hDUzJLTU1MYUZOUkNHMWpocmtVZjFGX1AwcnZ2VmtrU3JxWFEyRzVRSnRwZHpPOUxyVER4X0kyOHdLMmZUeU4yaEpUbGh0N0tn?oc=5",
+   "passion": "space",
+   "title": "Artemis II astronauts visit ESA",
+   "source": "ESA",
+   "time": "2026-12-16T19:48:18.000Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZjJfTHdnV29TMjUySVFnaWFvWnliU195XzIwaHI0TjY4empzb2lTNHpwWk5Hb3RnVFlJdlExVV9zQWJtb1FYLW1hSVBtRUZaSER5MXlBQUNhMXlORHZOaFlfU3RQYUliMnJESjN1bUVWblNBa3dxU0hnNEFJU3hDUzJLTU1MYUZOUkNHMWpocmtVZjFGX1AwcnZ2VmtrU3JxWFEyRzVRSnRwZHpPOUxyVER4X0kyOHdLMmZUeU4yaEpUbGh0N0tn?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa3h4UGRFdWpCVlFaUkFRejFUY3p5WGNjRXUzUkh2RHRUaFdOcUNRVEZKNWZMaHo4NHN4SzVkVUt1OElkVTI2OGFUaFA2SEIzdEVvWFl5bWViZTMtMzBRZHZQLW1FZWV6N2JURDJOamlQUFNXYkVzcnh5LURVVlJodzdSVUh2SEN5OUdLQ2F0YTBiVGJyQk9obDdnQkpneVg5UTZ4WUh0Zk8?oc=5",
@@ -1328,28 +1352,12 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa3h4UGRFdWpCVlFaUkFRejFUY3p5WGNjRXUzUkh2RHRUaFdOcUNRVEZKNWZMaHo4NHN4SzVkVUt1OElkVTI2OGFUaFA2SEIzdEVvWFl5bWViZTMtMzBRZHZQLW1FZWV6N2JURDJOamlQUFNXYkVzcnh5LURVVlJodzdSVUh2SEN5OUdLQ2F0YTBiVGJyQk9obDdnQkpneVg5UTZ4WUh0Zk8?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMixwFBVV95cUxNN1MwOG9ZQ0tSNGx5cHEtOVlMT2lXLWRTX2p5ZHRRamE4Ny1seXVJVlZ2ZDdCMnd0a005Y0RkZXZKdnJHODBfQlBUTGpReUN5ZEluNFdBU1RVSzFSZFVvZFJ5NVR6OGpHSnlTaGhtOW9zWTBSMGRVcWR6RjBPdFNDQlpXaERvSHFuMjdtR1JNUEpDMVRvc3FXZXpXbzZvdVVNbnFzdUg1Z29JcFpadDdtNHZ5bjBuY1BZZHVqekZUak83QzV3OGVV?oc=5",
-   "passion": "space",
-   "title": "Artemis II astronauts visit ESA",
-   "source": "ESA",
-   "time": "2026-12-16T03:17:21.000Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNN1MwOG9ZQ0tSNGx5cHEtOVlMT2lXLWRTX2p5ZHRRamE4Ny1seXVJVlZ2ZDdCMnd0a005Y0RkZXZKdnJHODBfQlBUTGpReUN5ZEluNFdBU1RVSzFSZFVvZFJ5NVR6OGpHSnlTaGhtOW9zWTBSMGRVcWR6RjBPdFNDQlpXaERvSHFuMjdtR1JNUEpDMVRvc3FXZXpXbzZvdVVNbnFzdUg1Z29JcFpadDdtNHZ5bjBuY1BZZHVqekZUak83QzV3OGVV?oc=5"
-  },
-  {
    "id": "Google News:https://news.google.com/rss/articles/CBMisgFBVV95cUxNSzVXTnBtck1QTXN4LWFHR1lZZTlkMDBtNGpPWm5JLTBBRnpSd3RpaURjSENkVTU0VWRQRDhqUjNETXVUYkZGb1Z5NUxWekJocmNGMmJQa2xzSGZ6QmVLaDFrdnlWQmFoVGFFSnJsNTZUd3JxM2haeFVaU0l6WXlJVTRxd3dQbl9hbXMzcmYybXMtbGl4UEJySlMzZHB2S1gwamtLODhCR3NjRUZRc1RFcTJ3?oc=5",
    "passion": "space",
    "title": "SpaceX Starship booster heads to Florida ahead of 2027 debut",
    "source": "USA Today",
    "time": "2026-12-11T16:00:00.000Z",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSzVXTnBtck1QTXN4LWFHR1lZZTlkMDBtNGpPWm5JLTBBRnpSd3RpaURjSENkVTU0VWRQRDhqUjNETXVUYkZGb1Z5NUxWekJocmNGMmJQa2xzSGZ6QmVLaDFrdnlWQmFoVGFFSnJsNTZUd3JxM2haeFVaU0l6WXlJVTRxd3dQbl9hbXMzcmYybXMtbGl4UEJySlMzZHB2S1gwamtLODhCR3NjRUZRc1RFcTJ3?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMihgFBVV95cUxNWmJraXhyY19oM3FEM1VZSEhfQzQ4cmNseUVGZkM5cm12R1gzWjQtQjdfbzNFMTJzRDdORC1URnlQd2FJUzkyMXV5SzZTaGZGQWpuWThSdVdGcVZfVlF5RU80VEF6cGJpc1J1VE0tcFlJOUJVSXg2MmpydTF0dmN1czlMZDlMdw?oc=5",
-   "passion": "space",
-   "title": "Moon Joy: What Captivated the Artemis II Astronauts",
-   "source": "The New York Times",
-   "time": "2026-12-13T10:00:05.000Z",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWmJraXhyY19oM3FEM1VZSEhfQzQ4cmNseUVGZkM5cm12R1gzWjQtQjdfbzNFMTJzRDdORC1URnlQd2FJUzkyMXV5SzZTaGZGQWpuWThSdVdGcVZfVlF5RU80VEF6cGJpc1J1VE0tcFlJOUJVSXg2MmpydTF0dmN1czlMZDlMdw?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkNCMVZkaU5SZlY2ZmhDRk91UnlHQlpZV1NBc0dWMllYXzRvZXd1VEJFemMyMWtkQ2FUTFhYZXRkTEpWd1hwd0lGOE11ZmZtQnJyTlZ4YXpZUFpRbk5hbHhjWnNBZFFLQ05hSjFoWFhhNXV5VkJjMmJHenVneGdoMVFZMzlNaDd3WXV0N09LcWltOTZKMWFkdFllSGdVVFB0SnNPRjdodThwN0FocUU0Mw?oc=5",
@@ -1360,12 +1368,28 @@
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkNCMVZkaU5SZlY2ZmhDRk91UnlHQlpZV1NBc0dWMllYXzRvZXd1VEJFemMyMWtkQ2FUTFhYZXRkTEpWd1hwd0lGOE11ZmZtQnJyTlZ4YXpZUFpRbk5hbHhjWnNBZFFLQ05hSjFoWFhhNXV5VkJjMmJHenVneGdoMVFZMzlNaDd3WXV0N09LcWltOTZKMWFkdFllSGdVVFB0SnNPRjdodThwN0FocUU0Mw?oc=5"
   },
   {
+   "id": "Google News:https://news.google.com/rss/articles/CBMiowFBVV95cUxPLWdmMjExclZEdXBXdGxhbTREYllqRFJSQ3YyOTRvRHo1ZEtaRUEtbXk5UHR0ZXZYdzhGanR0ODRrSGQyNGNMU2RPYnpYMllISmphQVF2TUxySzlXa0szeHZhdVBNemVibWVaWUdKQmVEblpiTkxfd1gzRThvYWtKOEJnRVM3ZHdnSF9LZEpRT1RrX0g5azBLTXVBMVVpSUswMlBZ?oc=5",
+   "passion": "more",
+   "title": "Vendée Globe 2028: five highlights of 2026 on the road to the start",
+   "source": "Vendée Globe",
+   "time": "2026-12-17T20:24:34.000Z",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLWdmMjExclZEdXBXdGxhbTREYllqRFJSQ3YyOTRvRHo1ZEtaRUEtbXk5UHR0ZXZYdzhGanR0ODRrSGQyNGNMU2RPYnpYMllISmphQVF2TUxySzlXa0szeHZhdVBNemVibWVaWUdKQmVEblpiTkxfd1gzRThvYWtKOEJnRVM3ZHdnSF9LZEpRT1RrX0g5azBLTXVBMVVpSUswMlBZ?oc=5"
+  },
+  {
    "id": "Google News:https://news.google.com/rss/articles/CBMi1wFBVV95cUxOSlByQVlOUWF2Qi1CRjZSNFR0SXR6MDN4ZTJiOFdBa1huNmlCZnY3LWdMWFdxOFltdUw4Q3VyVlliY2pwVVNFaERRblRPT2V3a1ZmcFBjX3dZd3hOMmxUV3RLUHFzSG51RU9zbkN4YUVHcEZ2eEpIMTZzQVFuSVdKS0p4YkwwME5rc1JnN0I0U3pueDJMU3ZZUmg1VjVGa3JWMWUwOGRxX0MtZGRIb1NudlBaODZjMmQ5eEhOMWhqZ3VzNEJ1X1lMOWlXVHpKX0d1Tl93QXh2UQ?oc=5",
    "passion": "more",
    "title": "After a high-caliber IMOCA podium: some lessons can be drawn from the Route du Rhum-Destination Guadeloupe",
    "source": "IMOCA",
    "time": "2026-12-11T08:00:00.000Z",
    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOSlByQVlOUWF2Qi1CRjZSNFR0SXR6MDN4ZTJiOFdBa1huNmlCZnY3LWdMWFdxOFltdUw4Q3VyVlliY2pwVVNFaERRblRPT2V3a1ZmcFBjX3dZd3hOMmxUV3RLUHFzSG51RU9zbkN4YUVHcEZ2eEpIMTZzQVFuSVdKS0p4YkwwME5rc1JnN0I0U3pueDJMU3ZZUmg1VjVGa3JWMWUwOGRxX0MtZGRIb1NudlBaODZjMmQ5eEhOMWhqZ3VzNEJ1X1lMOWlXVHpKX0d1Tl93QXh2UQ?oc=5"
+  },
+  {
+   "id": "Google News:https://news.google.com/rss/articles/CBMikAFBVV95cUxPaTZGVVRkbjMwNkdNSnY5R3Y2ZW1zUnR1RkZlUzd2TEl2a1RYZ1ZRUEYwaERsMFdaMVp2TllqQnl6cF9taFR1T3NmVDlHSXBnWGdYN0ZCdmpvWXB6MHpkaFVMWl9fVWQ4UjluWGR1Y3Vra0RtVXBLdmlvdUtPdlBPckhLS0FwZGpvZEpRTlBtc0E?oc=5",
+   "passion": "more",
+   "title": "Embrace The Challenge names crew for opening leg of The Ocean Race - Sail-World.com",
+   "source": "Google News",
+   "time": "2026-12-17T08:44:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaTZGVVRkbjMwNkdNSnY5R3Y2ZW1zUnR1RkZlUzd2TEl2a1RYZ1ZRUEYwaERsMFdaMVp2TllqQnl6cF9taFR1T3NmVDlHSXBnWGdYN0ZCdmpvWXB6MHpkaFVMWl9fVWQ4UjluWGR1Y3Vra0RtVXBLdmlvdUtPdlBPckhLS0FwZGpvZEpRTlBtc0E?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMizwFBVV95cUxOMTJkZnBUdUJPSG50UkRCbjVXMERRZW5tTEdMS3NyZmtOQmlmNUsxc3JtdldVV29ZdmZ0MzkwaVJMUUxZZXpnamtJdEtiaFRFdHRKdFRDcGUzOWtVZDZrRUNhME1FVHBqLTRlbTZNTHpfRUdjR3NXXzFWV2ctYVhFRXRfMkVpM1NZMUR6UDNhTElqUEhwanVReV9qMUlKcTVsNEYwaTBZWTUzM09DS09YUDRBMFBTWHFJcW5wSzdOUE5CNGw5dXpUZ1ZNVEt4VE0?oc=5",
@@ -1392,12 +1416,12 @@
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQa1FlNEQ2R21BS0VyQ3BNN1dEaEZ2TnJWT2V6ZnRIWkRoVUo4NHhQR21EVjZMSWkxb1JMcEhEWFJ4YU11ZlVNNjN0N0tpSWtHQS1pcHFuWkNvUTgyd05Wa003RVU3QlR4SjlOT280OWowY2hnUTlpdnZPX3BYMWZ6SmRkV2VUSGJTbVdJVlVTc2lqeWFKdGZjU2ZkM29ab1czVlJCallUeWJvY3JoZW9wa0hhcVc0UnB4eE9GaHpsWDFLajcxSjJLYnJn?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMimgFBVV95cUxPUS1zQTF0M296Z1FwMHdRY3NEd3ZUdGVzZlRka01wQnk0VkJfOXFTNlpSaV92ek9GYWxrZEMyaVZSNWN6S0JwYk5ta3p6Q1h3ZkNWbXZpbHBQTy05REhPbGhUMmNIVW5NMEthNzBhNlc3aVdOZ1dRc2dTRmRFMFgzdXh5RWR5dy1OOG5RTDJNZG9yZzdXazRycEpn?oc=5",
+   "id": "Google News:https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HWloyWi1SSExwU25wbkhzbVVUTVNvYXRtM1JQVWwtMmVqT3ZIZGNFdklUa0E0azY5QkhyaVFiUFJCMmduSUhSbkxvYVlmVi1TQ0o4OWFTRQ?oc=5",
    "passion": "more",
-   "title": "Embrace The Challenge names crew for opening leg of The Ocean Race",
-   "source": "Yachts and Yachting Online",
-   "time": "2026-12-17T08:44:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUS1zQTF0M296Z1FwMHdRY3NEd3ZUdGVzZlRka01wQnk0VkJfOXFTNlpSaV92ek9GYWxrZEMyaVZSNWN6S0JwYk5ta3p6Q1h3ZkNWbXZpbHBQTy05REhPbGhUMmNIVW5NMEthNzBhNlc3aVdOZ1dRc2dTRmRFMFgzdXh5RWR5dy1OOG5RTDJNZG9yZzdXazRycEpn?oc=5"
+   "title": "French sailor Kevin Escoffier handed two-year suspended sentence",
+   "source": "İdman.Biz",
+   "time": "2026-12-14T13:50:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HWloyWi1SSExwU25wbkhzbVVUTVNvYXRtM1JQVWwtMmVqT3ZIZGNFdklUa0E0azY5QkhyaVFiUFJCMmduSUhSbkxvYVlmVi1TQ0o4OWFTRQ?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMif0FVX3lxTE1jVjNRMTM5aXdBS0F1TFVpZzJZem1TWFNoTlJ2RDZOdFY5VzNyNUVnVkVnYlBiM01RcnhiQXQyaldSVUlSNmowQWQ3ZWhhMEZIMlFFUzZ0b1dCcHlGdW1CalNWODNKa1lKUmtLNmpRQVBrNTJkUzZRNEdMS2ZDY00?oc=5",
@@ -1408,12 +1432,12 @@
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1jVjNRMTM5aXdBS0F1TFVpZzJZem1TWFNoTlJ2RDZOdFY5VzNyNUVnVkVnYlBiM01RcnhiQXQyaldSVUlSNmowQWQ3ZWhhMEZIMlFFUzZ0b1dCcHlGdW1CalNWODNKa1lKUmtLNmpRQVBrNTJkUzZRNEdMS2ZDY00?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMigAFBVV95cUxOWGRDdnZzUm1nVFVCcTNqY1BPcXVOcWFHTndzclNSMDdtRTVzSWRnYVlKQWQtZG9Nel9lYmU4NjVjU0RhVlV1VERPbEtmYzJLR0dKbVJNbVhiQmhfY3JER0FPbHpob2hqcHZTVlFwQTlDSzZOOWh6TUlzX3c2cU1INA?oc=5",
+   "id": "Google News:https://news.google.com/rss/articles/CBMigAFBVV95cUxOWGRDdnZzUm1nVFVCcTNqY1BPcXVOcWFHTndzclNSMDdtRTVzSWRnYVlKQWQtZG9Nel9lYmU4NjVjU0RhVlV1VERPbEtmYzJLR0dKbVJNbVhiQmhfY3JER0FPbHpob2hqcHZTVlFwQTlDSzZOOWh6TUlzX3c2cU1INNIBgAFBVV95cUxQNkFxMF9mczVHRVc1eUNzZU9QN09yeTVEelNBZmhLa2RROUtSTVZyY21qU3U2MlN4ZFZJQzVOTkJveXJVSExQVGlNYzVJYTk0MVdwMERWbWhXUTdCQlRxMWY4UFljelhhSWxySm9MdHZuc1Z5aGhIdW9pQlB6c19nbg?oc=5",
    "passion": "wc",
    "title": "FIFA Sticks With 48 Teams, Not 64, For 2030 World Cup",
    "source": "FOX Sports",
    "time": "2026-12-16T16:16:51.000Z",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWGRDdnZzUm1nVFVCcTNqY1BPcXVOcWFHTndzclNSMDdtRTVzSWRnYVlKQWQtZG9Nel9lYmU4NjVjU0RhVlV1VERPbEtmYzJLR0dKbVJNbVhiQmhfY3JER0FPbHpob2hqcHZTVlFwQTlDSzZOOWh6TUlzX3c2cU1INA?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWGRDdnZzUm1nVFVCcTNqY1BPcXVOcWFHTndzclNSMDdtRTVzSWRnYVlKQWQtZG9Nel9lYmU4NjVjU0RhVlV1VERPbEtmYzJLR0dKbVJNbVhiQmhfY3JER0FPbHpob2hqcHZTVlFwQTlDSzZOOWh6TUlzX3c2cU1INNIBgAFBVV95cUxQNkFxMF9mczVHRVc1eUNzZU9QN09yeTVEelNBZmhLa2RROUtSTVZyY21qU3U2MlN4ZFZJQzVOTkJveXJVSExQVGlNYzVJYTk0MVdwMERWbWhXUTdCQlRxMWY4UFljelhhSWxySm9MdHZuc1Z5aGhIdW9pQlB6c19nbg?oc=5"
   },
   {
    "id": "Google News:https://news.google.com/rss/articles/CBMitgFBVV95cUxPX29Zbmw1dDVQV2l2NVVyd2Q1SU1FVmZHUFp4NnNMRW95Rm9ZQ1c5eHhxX3hDUXQ4eEZrRi01SUJwYUhiS2VYWlpaZDYzS2lqTWZMTzZvOXY2SW0ybFpXb0FHSWJydWRkaXQwZHZwYVF6M21WRzBRemZOVklJcnlSVGg3b0VxRm1oNGxSVEFBUDBXbGFLZllWZnByV1RLOW56Njd5Q2VUODVYeUcxNFpkcHh6cHYtQQ?oc=5",
@@ -1496,108 +1520,12 @@
    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPWlhpbktaWi1kR2tZY1lpa3BVSHNLeEpGTWZNeXpLcWFGTW91QVB5MzBlN0YtcWdITEVDM2ZuQVcyNG9OQUtibEhELXdnVXRBTTFTeU1hWFBjRUx6WlJhWndUR0xpd2NMZ29IdUFlNzF5V09iV1lGZkFQNUk3VVBIdThnOE5oMTgtTXYxaE5LckhuU2tlblFVajBoZEN4RFJwTkoySmdsd2VNUmRqaFBmUkZGenJGdDYzLWRhdXpJNGViVFVKTGdXX3Rwb3ItSTdFVmxia3BrYmM5NWMwYkZBMFhndDBpR0ZSa3ViY3drYTMyYW8wOHdNaGNsZw?oc=5"
   },
   {
-   "id": "Google News:https://news.google.com/rss/articles/CBMiywFBVV95cUxPX3JPV1M5dVp4dUhITGxSRm11NGVYX1pPSVBHQldIeXg4X25fQVRYV0JrOE5fVFVWTnFsQW5WWmRpS3RtS3hpWDk1UDM4YUtGLUpVSlZiZWVmVjg2T3h3TEphNDR4R2ZNS2UzNGpuM2VPbHUxd1B2bGtZejBXTThBYUp6NmVFSXVaX1RBMi13RXI5RTRDSUxpNEthZUhFSU1FNXcybm52SThxYUFUSnBha1R2Xy1CWHdtUXl4SkRGc243N0pCbGRabUVRUdIB0AFBVV95cUxPSkt3eEpZNXdFM0szOHBQdEhuWmMzNkRXeDd4emRqVmlXZFdjOVhGUFpNdnNhZ3ZqVU1Ba0xmUnVma29FRzZUeVBDdmRzb2htOURZZ19DT1MxUXBkeVQtRmF1cS1wV2lIOE56VWtTSi1UUTV3c0VnZFlQMlFsckRZbmw4bVJjSExidVFzZG9uVHphUUt4cHI1X21BWFRnR3psYUFwb0J0UEpLdDN3OWhSWUlIaEhsbUpGa2I1cG54SUtENWdwMnVJT1RuTVQ3ZHk1?oc=5",
+   "id": "Google News:https://news.google.com/rss/articles/CBMilgFBVV95cUxOTUJnX2twNUNiU3BEaTRPR1FXVkcwZXdsNkFYN1hmS2xzUmF0d1ZtSDVBdzhiejQ3UTJLRGxFd0pZUGt6aHpJOUx3dXJkMjY1RlFXS29xOXdIenFWVFVtYV9SYW56SzlvQ1AxZ1dxdURuTXJ1TnA4aGNiVEdvZkduMmxEZ1ktTWUxUTdSRExvQ2ZRUWE1SWc?oc=5",
    "passion": "wc",
-   "title": "FIFA approves more 2030 World Cup spots for South America with three Conmebol teams already qualified",
-   "source": "Bolavip US",
-   "time": "2026-12-16T14:15:47.000Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPX3JPV1M5dVp4dUhITGxSRm11NGVYX1pPSVBHQldIeXg4X25fQVRYV0JrOE5fVFVWTnFsQW5WWmRpS3RtS3hpWDk1UDM4YUtGLUpVSlZiZWVmVjg2T3h3TEphNDR4R2ZNS2UzNGpuM2VPbHUxd1B2bGtZejBXTThBYUp6NmVFSXVaX1RBMi13RXI5RTRDSUxpNEthZUhFSU1FNXcybm52SThxYUFUSnBha1R2Xy1CWHdtUXl4SkRGc243N0pCbGRabUVRUdIB0AFBVV95cUxPSkt3eEpZNXdFM0szOHBQdEhuWmMzNkRXeDd4emRqVmlXZFdjOVhGUFpNdnNhZ3ZqVU1Ba0xmUnVma29FRzZUeVBDdmRzb2htOURZZ19DT1MxUXBkeVQtRmF1cS1wV2lIOE56VWtTSi1UUTV3c0VnZFlQMlFsckRZbmw4bVJjSExidVFzZG9uVHphUUt4cHI1X21BWFRnR3psYUFwb0J0UEpLdDN3OWhSWUlIaEhsbUpGa2I1cG54SUtENWdwMnVJT1RuTVQ3ZHk1?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMimwFBVV95cUxPT0E4MUZlXzR5d09TQnQtWl9zbUxMNmdicWtrNGt2c180X0c5NTRBeUo5MDdVcXJIZjFuUmdXd1JKNk1xel9VNFptNTBkV1dKZ1dzUHVoQ0pwSkxDWjdjZnhMZ3N0d2c5YUZHcmJLWFpleGhudGVkNHlJWldiUXdZci1ubDVDdkJlWjB1RG1HSFk2c0doS1VHemlxWQ?oc=5",
-   "passion": "oly",
-   "title": "Suni Lee: \"Happiest I’ve ever been\" as U.S. gymnastics star targets LA28",
-   "source": "Olympics",
-   "time": "2026-12-15T11:54:49.000Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT0E4MUZlXzR5d09TQnQtWl9zbUxMNmdicWtrNGt2c180X0c5NTRBeUo5MDdVcXJIZjFuUmdXd1JKNk1xel9VNFptNTBkV1dKZ1dzUHVoQ0pwSkxDWjdjZnhMZ3N0d2c5YUZHcmJLWFpleGhudGVkNHlJWldiUXdZci1ubDVDdkJlWjB1RG1HSFk2c0doS1VHemlxWQ?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMiekFVX3lxTFBIVFBZek5iODV0Skp5N2RUSEJDOUlXRU1Fd1NzVU42aEJqckQyVDVybW1jWmRYTjRWVEo5Y2R2MTNET1VDWUJhMnZENm5ZU3VkamxjTWk1ZGpQcDJCYlZkNkVrdk5jWTR5TmpVbzVUQzF3X1V5Tlo5SFdR?oc=5",
-   "passion": "oly",
-   "title": "Los Angeles 2028 Summer Olympic Games | Bidding, Host, Venues, Planning, Sports, Marketing, & Facts",
-   "source": "Britannica",
-   "time": "2026-12-14T08:00:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBIVFBZek5iODV0Skp5N2RUSEJDOUlXRU1Fd1NzVU42aEJqckQyVDVybW1jWmRYTjRWVEo5Y2R2MTNET1VDWUJhMnZENm5ZU3VkamxjTWk1ZGpQcDJCYlZkNkVrdk5jWTR5TmpVbzVUQzF3X1V5Tlo5SFdR?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMi4AFBVV95cUxORTNpcFdIOFVJeklPNjJKN0hfNjdtT0c3Y21XMkdPVGhJVHU5cEJpWFN1YXlGeXJnbzJiZnFRb21haDJESzd2V3pDeGhGSzFiSFZJMmpvUU1EWk5QZHpvRkVZY3BaNW9PMkpDVnp4VlhMNWRyeVE4NlYyVEYyNk1JY3JIMUFVNWNPVlR0YjY0MHVTZ2xXSDU0SGdCNjZqMFRFQmh4Sm5zNWdNSGNwQ21YVmdSc1ZJb0dtQlZpbVF2TjhVUlJDMm9LUFA3NUp3allNVUtoYm9jNldwaHd3RzNLdQ?oc=5",
-   "passion": "oly",
-   "title": "New report: LA28 games can generate up to $40 billion and support more than 200,000 jobs across greater Los Angeles",
-   "source": "www.olympics.com",
-   "time": "2026-12-11T23:48:04.000Z",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxORTNpcFdIOFVJeklPNjJKN0hfNjdtT0c3Y21XMkdPVGhJVHU5cEJpWFN1YXlGeXJnbzJiZnFRb21haDJESzd2V3pDeGhGSzFiSFZJMmpvUU1EWk5QZHpvRkVZY3BaNW9PMkpDVnp4VlhMNWRyeVE4NlYyVEYyNk1JY3JIMUFVNWNPVlR0YjY0MHVTZ2xXSDU0SGdCNjZqMFRFQmh4Sm5zNWdNSGNwQ21YVmdSc1ZJb0dtQlZpbVF2TjhVUlJDMm9LUFA3NUp3allNVUtoYm9jNldwaHd3RzNLdQ?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMijAFBVV95cUxQeGpNX1JVVWlUUjBNYjZaenFfN3VrN19kdE5aY2phc3lPT1ZWSHdtem1kaW9iOW9LMEp2aEM0RDFGb3RMNTVOT3dJaWk3MGFRQm85VGJBMFBCVGdFNU5yNDNXZHpPU3cxUjUzYklyMTB1bFd3V09GRjdYbFU1cVFjNUVKSWhiWXFYUEc5SQ?oc=5",
-   "passion": "oly",
-   "title": "The role of a lifetime is open: LA28 calls on the world to volunteer",
-   "source": "www.olympics.com",
-   "time": "2026-12-12T21:56:30.000Z",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeGpNX1JVVWlUUjBNYjZaenFfN3VrN19kdE5aY2phc3lPT1ZWSHdtem1kaW9iOW9LMEp2aEM0RDFGb3RMNTVOT3dJaWk3MGFRQm85VGJBMFBCVGdFNU5yNDNXZHpPU3cxUjUzYklyMTB1bFd3V09GRjdYbFU1cVFjNUVKSWhiWXFYUEc5SQ?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSnBhNnJJa2NhUVhQdFg4ZVNfQzBtVUxVeFdwbXBjV2hqcU5pTGdhOTRiWXM3T2lYWmRjRTdKNjJSWnJldjhfUVlBaV92blRKaTMwcXBURE1vSDdqMl9weFZ3a2xSQ0FvckxlTGJlOTlmYno5S0ZWcmQxbUNXYU9vNVFvRXk0bERLaTczYzlLdWdsb2JQUHdCa3RvbU1jX214UjJqM1g5M2pSZGN2WnNzR2h5N29pc1VBQ3dOWXpBQjhZd3pvbU9nUGZIVGhMMG5Zb3lUTzhQRWU?oc=5",
-   "passion": "oly",
-   "title": "LA28 Prepares to Open Games-Time Volunteer Applications on July 14 for the Role of a Lifetime",
-   "source": "www.olympics.com",
-   "time": "2026-12-13T01:59:58.000Z",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSnBhNnJJa2NhUVhQdFg4ZVNfQzBtVUxVeFdwbXBjV2hqcU5pTGdhOTRiWXM3T2lYWmRjRTdKNjJSWnJldjhfUVlBaV92blRKaTMwcXBURE1vSDdqMl9weFZ3a2xSQ0FvckxlTGJlOTlmYno5S0ZWcmQxbUNXYU9vNVFvRXk0bERLaTczYzlLdWdsb2JQUHdCa3RvbU1jX214UjJqM1g5M2pSZGN2WnNzR2h5N29pc1VBQ3dOWXpBQjhZd3pvbU9nUGZIVGhMMG5Zb3lUTzhQRWU?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMiwwFBVV95cUxNNGx3bmxCTXowckwxVTh6SE1BRVByNDdSYWJ4QkQteFhqSXJFdE15dTRBY2JBYUF1VGdiak1YVjhOdEcwbGUzX29XWEcyZXQ2QmQwMUQ4MGNFNWgxaDVKZURaVGh5T0lLVGlLZEtaV0gtaFpYREpGLTRacnNuTUhhMWxrMHZxTVdDM24yeFk2WWt1V1lXRjhjRjNhOEtUemhsQlFiYks1cm1wV0pRc3pLLU96TW5LRUFfUFZuWDlvcElZV2s?oc=5",
-   "passion": "oly",
-   "title": "Initial Details of the LA28 Olympic and Paralympic Triathlon Courses Unveiled",
-   "source": "www.olympics.com",
-   "time": "2026-12-13T00:04:11.000Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNNGx3bmxCTXowckwxVTh6SE1BRVByNDdSYWJ4QkQteFhqSXJFdE15dTRBY2JBYUF1VGdiak1YVjhOdEcwbGUzX29XWEcyZXQ2QmQwMUQ4MGNFNWgxaDVKZURaVGh5T0lLVGlLZEtaV0gtaFpYREpGLTRacnNuTUhhMWxrMHZxTVdDM24yeFk2WWt1V1lXRjhjRjNhOEtUemhsQlFiYks1cm1wV0pRc3pLLU96TW5LRUFfUFZuWDlvcElZV2s?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMijgFBVV95cUxNOVIzNElIWlNGcW1oZ040Tk1GaGdzN1VLa0xieTAzREd3ZVhEeVJhZnFyLUEzQlJGU09PbVAzV2tXYTdKYWVnNlB4blBueHVacUJRTEFiaFpJLXBzNDVDOFBMNTVVbG5Mck9CNHZwcUdCZjFYcGVuOVRCcHYzY3A1aFprRTBZRXZIYWJkWWJ3?oc=5",
-   "passion": "oly",
-   "title": "Squash at LA28: Amina Orfi, Hania El Hammamy, Paul Coll explain why the Olympics will change everything",
-   "source": "Olympics",
-   "time": "2026-12-11T09:18:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNOVIzNElIWlNGcW1oZ040Tk1GaGdzN1VLa0xieTAzREd3ZVhEeVJhZnFyLUEzQlJGU09PbVAzV2tXYTdKYWVnNlB4blBueHVacUJRTEFiaFpJLXBzNDVDOFBMNTVVbG5Mck9CNHZwcUdCZjFYcGVuOVRCcHYzY3A1aFprRTBZRXZIYWJkWWJ3?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMikAJBVV95cUxPWEJaVURjWVcyMmY3ZUpKVHNHbk5yNWVnc2RnaHc2WjFsUHdtUkt4QXhMV2x1RTV3N2YzY2xrWTR0QThZUEhkMjBuQmlDdUZxTEFrRGhEU1ZwSTNQcWwtWXo2VTdpM1k1Qm5aQlJrQlA3bkJnOXJWMjM1dXh2UVNmRWIyblVXY0ZkOTIxZ1NYVVdkSVA2VF9ZU0EzY2RqaEVOM0JMNFNkTWNCWHFBdWhwYjh3SGZnSlBrNWo4NlJZNkoxaS1uTWZvSXRKbU9wYk1EVE9DcU9Qc2g2QUNmcjFOcWhISU1YYThIcjBwbTI1WjQ1NnFqYlBtQThxYk9HeWFmN0s5c0xlZVBnQkRkRDhBRg?oc=5",
-   "passion": "oly",
-   "title": "Fage Becomes Official Supporter Of Team USA and LA28 Olympic and Paralympic Games",
-   "source": "www.olympics.com",
-   "time": "2026-12-11T14:56:26.000Z",
-   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPWEJaVURjWVcyMmY3ZUpKVHNHbk5yNWVnc2RnaHc2WjFsUHdtUkt4QXhMV2x1RTV3N2YzY2xrWTR0QThZUEhkMjBuQmlDdUZxTEFrRGhEU1ZwSTNQcWwtWXo2VTdpM1k1Qm5aQlJrQlA3bkJnOXJWMjM1dXh2UVNmRWIyblVXY0ZkOTIxZ1NYVVdkSVA2VF9ZU0EzY2RqaEVOM0JMNFNkTWNCWHFBdWhwYjh3SGZnSlBrNWo4NlJZNkoxaS1uTWZvSXRKbU9wYk1EVE9DcU9Qc2g2QUNmcjFOcWhISU1YYThIcjBwbTI1WjQ1NnFqYlBtQThxYk9HeWFmN0s5c0xlZVBnQkRkRDhBRg?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMilwFBVV95cUxNU29XYkhfUkVhRmQ1bUUwT1VsSFhFUl9DTGVBeEpISlN5ZlF0VEdwb210aW14ZTJ1bl91VVVWQmtsNGRqV295eDNscWx6aWxSWnY0b2FhVmJXWFJtX2JuTm1RX3Q0MHVUNW9jM1dtLV9xaDVDSC1fMXlzVEhCZGRsSGhwMVJjSjd5S1NScEtOaUREend0S0NJ?oc=5",
-   "passion": "oly",
-   "title": "How fast is the road to LA28 moving? Olympians such as Ellie Black and Georgia Hunter-Bell give their verdict",
-   "source": "Olympics",
-   "time": "2026-12-13T10:51:13.000Z",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU29XYkhfUkVhRmQ1bUUwT1VsSFhFUl9DTGVBeEpISlN5ZlF0VEdwb210aW14ZTJ1bl91VVVWQmtsNGRqV295eDNscWx6aWxSWnY0b2FhVmJXWFJtX2JuTm1RX3Q0MHVUNW9jM1dtLV9xaDVDSC1fMXlzVEhCZGRsSGhwMVJjSjd5S1NScEtOaUREend0S0NJ?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMioAFBVV95cUxQNkVuaDZtXzJiNEdxdkxPdHJ0aTVscUMxUlZLMFBRb2p6eUl5RThKLTgzZ2llSEVrZXhRUnZGUU1uRWxENThkSEtyRjF0UFVwN29OZEF6YWRuelJlZWsyR1Z6M3lMSjY3QUM5MkozTlNlQWs1bHZoUEcyZWFrR2I3MHNyQWtnTEJMc2xVN0M4alYwRjlTOFZ1RDJWbkNyLW50?oc=5",
-   "passion": "oly",
-   "title": "Venus Williams eyes homecoming at LA28 Olympic Games: \"It would be the most incredible dream\"",
-   "source": "Olympics",
-   "time": "2026-12-12T22:06:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNkVuaDZtXzJiNEdxdkxPdHJ0aTVscUMxUlZLMFBRb2p6eUl5RThKLTgzZ2llSEVrZXhRUnZGUU1uRWxENThkSEtyRjF0UFVwN29OZEF6YWRuelJlZWsyR1Z6M3lMSjY3QUM5MkozTlNlQWs1bHZoUEcyZWFrR2I3MHNyQWtnTEJMc2xVN0M4alYwRjlTOFZ1RDJWbkNyLW50?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMiygFBVV95cUxOQzNaSTl6S01QRlYxa3E4THRVQTFtMXFZdV94ZjZpSS1CLXhiOHdFdU4yVk5hUnE1YThUekZINWQ1YUZUX0pIWGpHMkk2Z1BXakUwQkJobzB1Rl9qWGRQQk9CME1QR0taTXFZZ0FyM3FxVTBzUE13ZmJKWnEyVWVad0g2dUs3d25vOS1hNmlLZHZwaGF2VUFlUkJkdHgtWWZ3d0lQdXh4Q000eEhxb3U0MVNIVDVFZThJdS1tblhjcFk4QVFhUmdELTJ3?oc=5",
-   "passion": "oly",
-   "title": "La28 Hosts Volunteer Cleanup Event In Sepulveda Basin With Friends Of The La River",
-   "source": "www.olympics.com",
-   "time": "2026-12-11T17:55:52.000Z",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQzNaSTl6S01QRlYxa3E4THRVQTFtMXFZdV94ZjZpSS1CLXhiOHdFdU4yVk5hUnE1YThUekZINWQ1YUZUX0pIWGpHMkk2Z1BXakUwQkJobzB1Rl9qWGRQQk9CME1QR0taTXFZZ0FyM3FxVTBzUE13ZmJKWnEyVWVad0g2dUs3d25vOS1hNmlLZHZwaGF2VUFlUkJkdHgtWWZ3d0lQdXh4Q000eEhxb3U0MVNIVDVFZThJdS1tblhjcFk4QVFhUmdELTJ3?oc=5"
-  },
-  {
-   "id": "Google News:https://news.google.com/rss/articles/CBMifkFVX3lxTFA3RnoxMERTUzJkSkotcTFveXpHWmNUZUNtS1A2WE1wLUJWT3J0eGtpNzhpVko5SlgxbW1XQ2I4MnJmNGZ5M3B0NjJhcXRfWEtTRUxTVUJoUF93VkZCb2ZmVzBWbFJoTXU0UlBBRkcyN0w2MmFGRDVDUGNTdjNhUQ?oc=5",
-   "passion": "oly",
-   "title": "Olympic Torch Relay ‘A’ | LA28 Stories",
-   "source": "www.olympics.com",
-   "time": "2026-12-11T20:52:15.000Z",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA3RnoxMERTUzJkSkotcTFveXpHWmNUZUNtS1A2WE1wLUJWT3J0eGtpNzhpVko5SlgxbW1XQ2I4MnJmNGZ5M3B0NjJhcXRfWEtTRUxTVUJoUF93VkZCb2ZmVzBWbFJoTXU0UlBBRkcyN0w2MmFGRDVDUGNTdjNhUQ?oc=5"
+   "title": "6 Teams Have Already Qualified for the 2030 World Cup - Here's How",
+   "source": "FanBuzz",
+   "time": "2026-12-16T21:15:15.000Z",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTUJnX2twNUNiU3BEaTRPR1FXVkcwZXdsNkFYN1hmS2xzUmF0d1ZtSDVBdzhiejQ3UTJLRGxFd0pZUGt6aHpJOUx3dXJkMjY1RlFXS29xOXdIenFWVFVtYV9SYW56SzlvQ1AxZ1dxdURuTXJ1TnA4aGNiVEdvZkduMmxEZ1ktTWUxUTdSRExvQ2ZRUWE1SWc?oc=5"
   }
  ]
 }

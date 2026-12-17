@@ -1,48 +1,8 @@
 {
- "updated": "2026-12-17T18:23:22.869Z",
+ "updated": "2026-12-17T22:46:30.578Z",
  "since": "2026-10-04T18:00:00.000Z",
- "total": 501,
+ "total": 505,
  "recent": [
-  {
-   "id": "royal:cc:2026-10-22:anne:13rl04",
-   "people": [
-    "anne"
-   ],
-   "start": "2026-10-22T11:00:00.000Z",
-   "title": "Attended a National Council Meeting onboard HMS WELLINGTON",
-   "kind": "Event",
-   "place": "Victoria Embankment, London WC2"
-  },
-  {
-   "id": "royal:cc:2026-10-22:anne:1xxmp6n",
-   "people": [
-    "anne"
-   ],
-   "start": "2026-10-22T11:00:00.000Z",
-   "title": "His Majesty",
-   "kind": "Other",
-   "place": null
-  },
-  {
-   "id": "royal:cc:2026-10-22:catherine:3fj4w0",
-   "people": [
-    "catherine"
-   ],
-   "start": "2026-10-22T13:00:00.000Z",
-   "title": "Visited Café 98",
-   "kind": "Visit",
-   "place": "114 Station Road, Hoveton"
-  },
-  {
-   "id": "royal:cc:2026-10-22:anne:14912ff",
-   "people": [
-    "anne"
-   ],
-   "start": "2026-10-22T13:00:00.000Z",
-   "title": "Attended a Senior Fellows Luncheon Reception at Octavia House",
-   "kind": "Reception",
-   "place": "54 Ayres Street, London SE1"
-  },
   {
    "id": "royal:cc:2026-10-22:anne:fmxrd",
    "people": [
@@ -4034,6 +3994,46 @@
    "title": "Attended a Carol Service at the Guards Chapel",
    "kind": "Armed forces",
    "place": "Birdcage Walk, London SW1"
+  },
+  {
+   "id": "royal:cc:2026-12-16:william:1t4oiz8",
+   "people": [
+    "william"
+   ],
+   "start": "2026-12-16T12:00:00.000Z",
+   "title": "Held a Meeting in London",
+   "kind": "Meeting",
+   "place": null
+  },
+  {
+   "id": "royal:cc:2026-12-16:william:ci4ny0",
+   "people": [
+    "william"
+   ],
+   "start": "2026-12-16T12:00:00.000Z",
+   "title": "Held a Meeting in London",
+   "kind": "Meeting",
+   "place": null
+  },
+  {
+   "id": "royal:cc:2026-12-16:william:15bq0d1",
+   "people": [
+    "william"
+   ],
+   "start": "2026-12-16T14:00:00.000Z",
+   "title": "Visited Centrepoint",
+   "kind": "Visit",
+   "place": "59-63 Whitechapel High Street, London E1"
+  },
+  {
+   "id": "royal:cc:2026-12-16:birgitte:jk04is",
+   "people": [
+    "birgitte"
+   ],
+   "start": "2026-12-16T19:00:00.000Z",
+   "title": "Attended the Metropolitan Police Carol Service in Westminster Abbey",
+   "kind": "Service or commemoration",
+   "place": "London SW1"
   }
  ],
  "weeks": {
@@ -4058,7 +4058,8 @@
    "2026-11-09": 1,
    "2026-11-16": 1,
    "2026-11-23": 1,
-   "2026-12-07": 1
+   "2026-12-07": 1,
+   "2026-12-14": 1
   },
   "edward": {
    "2026-10-05": 6,
@@ -4106,7 +4107,7 @@
    "2026-11-23": 5,
    "2026-11-30": 8,
    "2026-12-07": 5,
-   "2026-12-14": 1
+   "2026-12-14": 4
   },
   "king": {
    "2026-10-05": 4,
@@ -4167,7 +4168,7 @@
   "birgitte": {
    "Travel": 3,
    "Other": 4,
-   "Service or commemoration": 2,
+   "Service or commemoration": 3,
    "Visit": 6,
    "Reception": 2,
    "Audience": 2,
@@ -4209,8 +4210,8 @@
    "State business": 1
   },
   "william": {
-   "Visit": 9,
-   "Meeting": 15,
+   "Visit": 10,
+   "Meeting": 17,
    "Investiture": 3,
    "State business": 6,
    "Audience": 7,
@@ -4277,7 +4278,7 @@
   "birgitte": [
    2,
    8,
-   7,
+   8,
    1,
    1,
    1,
@@ -4313,7 +4314,7 @@
   "william": [
    13,
    22,
-   13,
+   16,
    10,
    5,
    1,
@@ -4499,6 +4500,10 @@
    [
     -0.08,
     51.52
+   ],
+   [
+    -0.13,
+    51.49
    ]
   ],
   "edward": [
@@ -4937,6 +4942,18 @@
    [
     -0.6,
     51.48
+   ],
+   [
+    -0.13,
+    51.51
+   ],
+   [
+    -0.13,
+    51.51
+   ],
+   [
+    -0.08,
+    51.51
    ]
   ],
   "king": [
@@ -5671,7 +5688,7 @@
    {
     "title": "Founder",
     "org": "and President, the Earthshot Prize",
-    "n": 4
+    "n": 5
    },
    {
     "title": "Founder",

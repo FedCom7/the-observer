@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T18:24:54.198Z",
- "llAt": "2026-12-17T18:24:54.198Z",
+ "updated": "2026-12-17T22:47:39.236Z",
+ "llAt": "2026-12-17T22:47:39.236Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1142,7 +1142,7 @@
    "id": 365,
    "name": "Boeing Starliner-1 Docking",
    "type": "Docking",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-01-31T00:00:00Z",
    "description": "The Starliner-1 spacecraft will dock autonomously to the International Space Station, carrying four astronauts to the International Space Station.",
    "location": "International Space Station",
    "webcast": false
@@ -1151,7 +1151,7 @@
    "id": 415,
    "name": "Boeing Starliner-1 Landing",
    "type": "Spacecraft Landing",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-03-31T00:00:00Z",
    "description": "Following its deorbit burn, the Boeing CST-100 Starliner will reenter the Earth's atmosphere and land at the White Sands Missile Range using its parachutes.",
    "location": "White Sands Missile Range",
    "webcast": false
@@ -1160,7 +1160,7 @@
    "id": 414,
    "name": "Boeing Starliner-1 Undocking",
    "type": "Spacecraft Undocking",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-03-31T00:00:00Z",
    "description": "The Boeing CST-100 Starliner will undock from the International Space Station and conduct a deorbit burn as part of its first operational mission.\r\n\r\nFollowing the deorbit burn the capsule will renter the Earth's atmosphere and land at the 'White Sands Missile Range' using its parachutes.",
    "location": "International Space Station",
    "webcast": false
@@ -1169,7 +1169,7 @@
    "id": 362,
    "name": "SNC-1 Dream Chaser Berthing",
    "type": "Spacecraft Berthing",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-12-31T00:00:00Z",
    "description": "NASA TV will livestream the rendezvous and capture of Sierra Nevada Corporation's Dream Chaser cargo craft to the International Space Station.",
    "location": "International Space Station",
    "webcast": false
@@ -1178,7 +1178,7 @@
    "id": 364,
    "name": "SNC-1 Dream Chaser Landing",
    "type": "Spacecraft Landing",
-   "date": "2026-12-31T02:00:00Z",
+   "date": "2027-12-31T02:00:00Z",
    "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will land autonomously at the Launch and Landing Facility of Kennedy Space Center.",
    "location": "Kennedy Space Center, FL, USA",
    "webcast": false
@@ -1192,24 +1192,6 @@
    "date": "2026-12-21T11:20:00Z",
    "description": "The Crew-13 Dragon spacecraft will be moved from the forward port of Harmony/PMA-2 to the zenith port of Harmony module/PMA-3, to clear the Harmony module’s forward port for upcoming spacecraft operations with Starliner-1.",
    "location": "International Space Station",
-   "webcast": false
-  },
-  {
-   "id": 362,
-   "name": "SNC-1 Dream Chaser Berthing",
-   "type": "Spacecraft Berthing",
-   "date": "2026-12-31T00:00:00Z",
-   "description": "NASA TV will livestream the rendezvous and capture of Sierra Nevada Corporation's Dream Chaser cargo craft to the International Space Station.",
-   "location": "International Space Station",
-   "webcast": false
-  },
-  {
-   "id": 364,
-   "name": "SNC-1 Dream Chaser Landing",
-   "type": "Spacecraft Landing",
-   "date": "2026-12-31T02:00:00Z",
-   "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will land autonomously at the Launch and Landing Facility of Kennedy Space Center.",
-   "location": "Kennedy Space Center, FL, USA",
    "webcast": false
   },
   {
@@ -1255,6 +1237,24 @@
    "webcast": false,
    "allDay": true,
    "source": "AstronauticAgenda"
+  },
+  {
+   "id": 415,
+   "name": "Boeing Starliner-1 Landing",
+   "type": "Spacecraft Landing",
+   "date": "2027-03-31T00:00:00Z",
+   "description": "Following its deorbit burn, the Boeing CST-100 Starliner will reenter the Earth's atmosphere and land at the White Sands Missile Range using its parachutes.",
+   "location": "White Sands Missile Range",
+   "webcast": false
+  },
+  {
+   "id": 414,
+   "name": "Boeing Starliner-1 Undocking",
+   "type": "Spacecraft Undocking",
+   "date": "2027-03-31T00:00:00Z",
+   "description": "The Boeing CST-100 Starliner will undock from the International Space Station and conduct a deorbit burn as part of its first operational mission.\r\n\r\nFollowing the deorbit burn the capsule will renter the Earth's atmosphere and land at the 'White Sands Missile Range' using its parachutes.",
+   "location": "International Space Station",
+   "webcast": false
   },
   {
    "id": "agenda:5repea0no7f7u0bvopn9fqid81@google.com",
@@ -1310,6 +1310,24 @@
    "webcast": false,
    "allDay": true,
    "source": "AstronauticAgenda"
+  },
+  {
+   "id": 362,
+   "name": "SNC-1 Dream Chaser Berthing",
+   "type": "Spacecraft Berthing",
+   "date": "2027-12-31T00:00:00Z",
+   "description": "NASA TV will livestream the rendezvous and capture of Sierra Nevada Corporation's Dream Chaser cargo craft to the International Space Station.",
+   "location": "International Space Station",
+   "webcast": false
+  },
+  {
+   "id": 364,
+   "name": "SNC-1 Dream Chaser Landing",
+   "type": "Spacecraft Landing",
+   "date": "2027-12-31T02:00:00Z",
+   "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will land autonomously at the Launch and Landing Facility of Kennedy Space Center.",
+   "location": "Kennedy Space Center, FL, USA",
+   "webcast": false
   }
  ],
  "people": [
@@ -1514,7 +1532,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-17T12:56:19.588Z",
+  "at": "2026-12-17T22:47:18.729Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1549,7 +1567,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P510DT3H47M39S",
+     "inSpace": "P511DT3H50M39S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1561,7 +1579,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P155DT2M46S",
+     "inSpace": "P156DT5M47S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1573,7 +1591,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P75DT23H39M53S",
+     "inSpace": "P76DT23H42M53S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1585,7 +1603,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P75DT23H40M23S",
+     "inSpace": "P76DT23H43M23S",
      "evaTime": "P0D"
     },
     {
@@ -1597,7 +1615,7 @@
      "age": 37,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P75DT23H41M16S",
+     "inSpace": "P76DT23H44M30S",
      "evaTime": "P0D"
     },
     {
@@ -1609,7 +1627,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P312DT10H3M22S",
+     "inSpace": "P313DT10H6M22S",
      "evaTime": "P0D"
     },
     {
@@ -1621,68 +1639,14 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P246DT12H41M44S",
+     "inSpace": "P247DT12H44M37S",
      "evaTime": "P0D"
     }
    ]
   },
   "ports": [
    {
-    "name": "Harmony forward",
-    "vehicle": "Crew Dragon Grace",
-    "mission": "Crew-13",
-    "since": "2026-10-01T23:05:00Z"
-   },
-   {
-    "name": "Zarya nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Harmony nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Harmony zenith",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Unity nadir",
-    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
-    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
-    "since": "2026-12-01T07:54:00Z"
-   },
-   {
-    "name": "Zvezda aft",
-    "vehicle": "Progress MS-34",
-    "mission": "Progress MS-34 (95P)",
-    "since": "2026-04-28T00:00:48Z"
-   },
-   {
-    "name": "Zvezda nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Poisk zenith",
-    "vehicle": "Progress MS-35",
-    "mission": "Progress MS-35 (96P)",
-    "since": "2026-09-19T13:44:20Z"
-   },
-   {
-    "name": "Zvezda zenith",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Nauka nadir",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1718,13 +1682,67 @@
     "since": null
    },
    {
+    "name": "Zvezda nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
     "name": "Destiny forward",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
+    "name": "Zvezda zenith",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
     "name": "Pirs nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Unity nadir",
+    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
+    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+    "since": "2026-12-01T07:54:00Z"
+   },
+   {
+    "name": "Nauka nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Harmony forward",
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "since": "2026-10-01T23:05:00Z"
+   },
+   {
+    "name": "Zvezda aft",
+    "vehicle": "Progress MS-34",
+    "mission": "Progress MS-34 (95P)",
+    "since": "2026-04-28T00:00:48Z"
+   },
+   {
+    "name": "Zarya nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Poisk zenith",
+    "vehicle": "Progress MS-35",
+    "mission": "Progress MS-35 (96P)",
+    "since": "2026-09-19T13:44:20Z"
+   },
+   {
+    "name": "Harmony nadir",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -3676,7 +3694,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-17T12:56:28.792Z",
+  "at": "2026-12-17T22:47:27.565Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4081,7 +4099,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-17T12:56:33.930Z",
+  "at": "2026-12-17T22:47:33.129Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4594,7 +4612,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-17T18:24:54.197Z",
+  "at": "2026-12-17T22:47:39.235Z",
   "items": [
    {
     "id": "agenda:024anvjqtjv6ecucsqivb172ld@google.com",
