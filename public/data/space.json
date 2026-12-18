@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18T15:03:34.689Z",
- "llAt": "2026-12-18T15:03:34.689Z",
+ "updated": "2026-12-18T19:44:56.280Z",
+ "llAt": "2026-12-18T19:44:56.280Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1532,7 +1532,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-18T08:16:13.451Z",
+  "at": "2026-12-18T19:44:49.656Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1567,7 +1567,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P511DT3H50M39S",
+     "inSpace": "P512DT3H50M50S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1579,7 +1579,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P156DT5M47S",
+     "inSpace": "P157DT5M55S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1591,7 +1591,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P76DT23H42M53S",
+     "inSpace": "P77DT23H43M6S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1603,7 +1603,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P76DT23H43M23S",
+     "inSpace": "P77DT23H43M31S",
      "evaTime": "P0D"
     },
     {
@@ -1615,7 +1615,7 @@
      "age": 37,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P76DT23H44M30S",
+     "inSpace": "P77DT23H44M27S",
      "evaTime": "P0D"
     },
     {
@@ -1627,7 +1627,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P313DT10H6M22S",
+     "inSpace": "P314DT10H6M34S",
      "evaTime": "P0D"
     },
     {
@@ -1639,7 +1639,7 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P247DT12H44M37S",
+     "inSpace": "P248DT12H44M56S",
      "evaTime": "P0D"
     }
    ]
@@ -1676,19 +1676,13 @@
     "since": null
    },
    {
-    "name": "Zvezda",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Zvezda nadir",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Destiny forward",
+    "name": "Zvezda",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1700,16 +1694,16 @@
     "since": null
    },
    {
-    "name": "Pirs nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Unity nadir",
     "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
     "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
     "since": "2026-12-01T07:54:00Z"
+   },
+   {
+    "name": "Destiny forward",
+    "vehicle": null,
+    "mission": null,
+    "since": null
    },
    {
     "name": "Nauka nadir",
@@ -1718,16 +1712,22 @@
     "since": null
    },
    {
-    "name": "Harmony forward",
-    "vehicle": "Crew Dragon Grace",
-    "mission": "Crew-13",
-    "since": "2026-10-01T23:05:00Z"
+    "name": "Pirs nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
    },
    {
     "name": "Zvezda aft",
     "vehicle": "Progress MS-34",
     "mission": "Progress MS-34 (95P)",
     "since": "2026-04-28T00:00:48Z"
+   },
+   {
+    "name": "Harmony forward",
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "since": "2026-10-01T23:05:00Z"
    },
    {
     "name": "Zarya nadir",
@@ -3543,16 +3543,28 @@
  },
  "news": [
   {
+   "title": "Biotech, Spacesuits, and Dragon Preps Wrap Up Workweek",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-18T19:15:39.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/18/biotech-spacesuits-and-dragon-preps-wrap-up-workweek/"
+  },
+  {
+   "title": "Space Station Festivities",
+   "source": "NASA · News releases",
+   "time": "2026-12-18T17:10:13.000Z",
+   "url": "https://www.nasa.gov/image-article/space-station-festivities/"
+  },
+  {
+   "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+   "source": "NASA · News releases",
+   "time": "2026-12-18T16:56:28.000Z",
+   "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/"
+  },
+  {
    "title": "Advanced Space Biology, Spacesuit Duties Keep Station Crew Busy",
    "source": "NASA · Space Station blog",
    "time": "2026-12-17T23:24:11.000Z",
    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/17/advanced-space-biology-spacesuit-duties-keep-station-crew-busy/"
-  },
-  {
-   "title": "NASA Leaders, Gene Kranz to Discuss Moon Base Mission Control",
-   "source": "NASA · News releases",
-   "time": "2026-12-17T23:11:51.000Z",
-   "url": "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/"
   },
   {
    "title": "NASA, Boeing Programs Evaluate Starliner Readiness During Review for Starliner-1",
@@ -3601,12 +3613,6 @@
    "source": "NASA · Space Station blog",
    "time": "2026-12-11T18:47:19.000Z",
    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/11/muscle-and-stem-cell-studies-on-station-aim-to-improve-human-health/"
-  },
-  {
-   "title": "Heart, Breath, and Exercise Studies Pack Crew Research Schedule on Station",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-10T19:02:24.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/10/heart-breath-and-exercise-studies-pack-crew-research-schedule-on-station/"
   },
   {
    "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
@@ -3685,12 +3691,6 @@
    "source": "NASA · Artemis blog",
    "time": "2026-10-07T16:12:54.000Z",
    "url": "https://www.nasa.gov/blogs/missions/2026/10/07/nasa-releases-artemis-ii-lunar-science-data-images/"
-  },
-  {
-   "title": "NASA’s SpaceX Crew-12 Closes Dragon Hatch, Preps for Departure",
-   "source": "NASA · Commercial Crew blog",
-   "time": "2026-10-07T10:21:00.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/10/07/nasas-spacex-crew-12-closes-dragon-hatch-preps-for-departure/"
   }
  ],
  "corps": {
@@ -4612,7 +4612,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-18T15:03:34.688Z",
+  "at": "2026-12-18T19:44:56.280Z",
   "items": [
    {
     "id": "agenda:024anvjqtjv6ecucsqivb172ld@google.com",
