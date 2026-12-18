@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T08:15:43.600Z",
+ "updated": "2026-12-18T15:00:50.648Z",
  "season": 2027,
  "races": [
   {
@@ -499,7 +499,8 @@
      "start": "2026-12-18T09:30:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": false,
+   "results": []
   },
   {
    "raceid": "131711",
@@ -509,16 +510,16 @@
    "country": "ITA",
    "discipline": "Super G",
    "gender": "men",
-   "start": "2026-12-18T11:00:00.000Z",
+   "start": "2026-12-18T12:30:00.000Z",
    "approxTime": false,
    "tz": "Europe/Rome",
    "runs": [
     {
      "run": "1st",
-     "start": "2026-12-18T11:00:00.000Z"
+     "start": "2026-12-18T12:30:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": true
   },
   {
    "raceid": "131605",
@@ -2092,9 +2093,29 @@
     "SL": 168
    },
    {
+    "name": "HUETTER Cornelia",
+    "nation": "AUT",
+    "rank": 3,
+    "points": 280,
+    "DH": 200,
+    "SG": 80,
+    "GS": null,
+    "SL": null
+   },
+   {
+    "name": "GOGGIA Sofia",
+    "nation": "ITA",
+    "rank": 4,
+    "points": 279,
+    "DH": 110,
+    "SG": 160,
+    "GS": 9,
+    "SL": null
+   },
+   {
     "name": "RAST Camille",
     "nation": "SUI",
-    "rank": 3,
+    "rank": 5,
     "points": 254,
     "DH": null,
     "SG": null,
@@ -2102,9 +2123,19 @@
     "SL": 169
    },
    {
+    "name": "SHIFFRIN Mikaela",
+    "nation": "USA",
+    "rank": 6,
+    "points": 231,
+    "DH": null,
+    "SG": 55,
+    "GS": 116,
+    "SL": 60
+   },
+   {
     "name": "HECTOR Sara",
     "nation": "SWE",
-    "rank": 4,
+    "rank": 6,
     "points": 231,
     "DH": null,
     "SG": null,
@@ -2112,19 +2143,19 @@
     "SL": 145
    },
    {
-    "name": "GOGGIA Sofia",
-    "nation": "ITA",
-    "rank": 5,
+    "name": "ROBINSON Alice",
+    "nation": "NZL",
+    "rank": 8,
     "points": 219,
-    "DH": 110,
-    "SG": 100,
-    "GS": 9,
+    "DH": 13,
+    "SG": 74,
+    "GS": 132,
     "SL": null
    },
    {
     "name": "MOLTZAN Paula",
     "nation": "USA",
-    "rank": 6,
+    "rank": 9,
     "points": 204,
     "DH": null,
     "SG": null,
@@ -2132,39 +2163,29 @@
     "SL": 44
    },
    {
-    "name": "SHIFFRIN Mikaela",
+    "name": "BASSINO Marta",
+    "nation": "ITA",
+    "rank": 10,
+    "points": 185,
+    "DH": 54,
+    "SG": 116,
+    "GS": 15,
+    "SL": null
+   },
+   {
+    "name": "HURT A J",
     "nation": "USA",
-    "rank": 7,
-    "points": 202,
+    "rank": 11,
+    "points": 181,
     "DH": null,
-    "SG": 26,
-    "GS": 116,
-    "SL": 60
-   },
-   {
-    "name": "HUETTER Cornelia",
-    "nation": "AUT",
-    "rank": 8,
-    "points": 200,
-    "DH": 200,
-    "SG": null,
-    "GS": null,
-    "SL": null
-   },
-   {
-    "name": "ROBINSON Alice",
-    "nation": "NZL",
-    "rank": 9,
-    "points": 174,
-    "DH": 13,
-    "SG": 29,
-    "GS": 132,
-    "SL": null
+    "SG": 58,
+    "GS": 28,
+    "SL": 95
    },
    {
     "name": "LJUTIC Zrinka",
     "nation": "CRO",
-    "rank": 9,
+    "rank": 12,
     "points": 174,
     "DH": null,
     "SG": null,
@@ -2172,39 +2193,49 @@
     "SL": 100
    },
    {
-    "name": "HURT A J",
-    "nation": "USA",
-    "rank": 11,
-    "points": 173,
-    "DH": null,
-    "SG": 50,
-    "GS": 28,
-    "SL": 95
-   },
-   {
     "name": "LEDECKA Ester",
     "nation": "CZE",
-    "rank": 12,
-    "points": 149,
+    "rank": 13,
+    "points": 159,
     "DH": 140,
-    "SG": 9,
+    "SG": 19,
     "GS": null,
     "SL": null
    },
    {
-    "name": "BASSINO Marta",
+    "name": "PIROVANO Laura",
     "nation": "ITA",
-    "rank": 12,
-    "points": 149,
-    "DH": 54,
+    "rank": 14,
+    "points": 157,
+    "DH": 85,
+    "SG": 72,
+    "GS": null,
+    "SL": null
+   },
+   {
+    "name": "SUTER Corinne",
+    "nation": "SUI",
+    "rank": 15,
+    "points": 140,
+    "DH": 60,
     "SG": 80,
-    "GS": 15,
+    "GS": null,
+    "SL": null
+   },
+   {
+    "name": "MACUGA Lauren",
+    "nation": "USA",
+    "rank": 16,
+    "points": 139,
+    "DH": 33,
+    "SG": 106,
+    "GS": null,
     "SL": null
    },
    {
     "name": "SWENN LARSSON Anna",
     "nation": "SWE",
-    "rank": 14,
+    "rank": 17,
     "points": 137,
     "DH": null,
     "SG": null,
@@ -2214,7 +2245,7 @@
    {
     "name": "RAEDLER Ariane",
     "nation": "AUT",
-    "rank": 15,
+    "rank": 18,
     "points": 136,
     "DH": 76,
     "SG": 60,
@@ -2222,9 +2253,29 @@
     "SL": null
    },
    {
+    "name": "WILES Jacqueline",
+    "nation": "USA",
+    "rank": 19,
+    "points": 122,
+    "DH": 62,
+    "SG": 60,
+    "GS": null,
+    "SL": null
+   },
+   {
+    "name": "HAASER Ricarda",
+    "nation": "AUT",
+    "rank": 20,
+    "points": 113,
+    "DH": 59,
+    "SG": 54,
+    "GS": null,
+    "SL": null
+   },
+   {
     "name": "TRUPPE Katharina",
     "nation": "AUT",
-    "rank": 16,
+    "rank": 21,
     "points": 110,
     "DH": null,
     "SG": null,
@@ -2232,19 +2283,9 @@
     "SL": 110
    },
    {
-    "name": "PIROVANO Laura",
-    "nation": "ITA",
-    "rank": 17,
-    "points": 107,
-    "DH": 85,
-    "SG": 22,
-    "GS": null,
-    "SL": null
-   },
-   {
     "name": "ARONSSON ELFMAN Hanna",
     "nation": "SWE",
-    "rank": 18,
+    "rank": 22,
     "points": 106,
     "DH": null,
     "SG": null,
@@ -2252,29 +2293,19 @@
     "SL": 94
    },
    {
-    "name": "WILES Jacqueline",
-    "nation": "USA",
-    "rank": 19,
-    "points": 102,
-    "DH": 62,
+    "name": "ZENERE Asja",
+    "nation": "ITA",
+    "rank": 22,
+    "points": 106,
+    "DH": 7,
     "SG": 40,
-    "GS": null,
-    "SL": null
-   },
-   {
-    "name": "SUTER Corinne",
-    "nation": "SUI",
-    "rank": 20,
-    "points": 100,
-    "DH": 60,
-    "SG": 40,
-    "GS": null,
+    "GS": 59,
     "SL": null
    },
    {
     "name": "DELLA MEA Lara",
     "nation": "ITA",
-    "rank": 21,
+    "rank": 24,
     "points": 97,
     "DH": null,
     "SG": null,
@@ -2282,44 +2313,14 @@
     "SL": 60
    },
    {
-    "name": "ZENERE Asja",
-    "nation": "ITA",
-    "rank": 22,
-    "points": 92,
-    "DH": 7,
-    "SG": 26,
-    "GS": 59,
-    "SL": null
-   },
-   {
     "name": "CHEVRIER Marion",
     "nation": "FRA",
-    "rank": 23,
+    "rank": 25,
     "points": 86,
     "DH": null,
     "SG": null,
     "GS": null,
     "SL": 86
-   },
-   {
-    "name": "MOLLIN Allison",
-    "nation": "USA",
-    "rank": 24,
-    "points": 80,
-    "DH": 80,
-    "SG": null,
-    "GS": null,
-    "SL": null
-   },
-   {
-    "name": "HAASER Ricarda",
-    "nation": "AUT",
-    "rank": 25,
-    "points": 77,
-    "DH": 59,
-    "SG": 18,
-    "GS": null,
-    "SL": null
    }
   ]
  },
