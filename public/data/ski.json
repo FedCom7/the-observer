@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:02:01.286Z",
+ "updated": "2026-12-19T10:43:44.439Z",
  "season": 2027,
  "races": [
   {
@@ -538,7 +538,7 @@
      "start": "2026-12-19T09:30:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": true
   },
   {
    "raceid": "131712",
@@ -548,13 +548,13 @@
    "country": "ITA",
    "discipline": "Downhill",
    "gender": "men",
-   "start": "2026-12-19T11:00:00.000Z",
+   "start": "2026-12-19T12:00:00.000Z",
    "approxTime": false,
    "tz": "Europe/Rome",
    "runs": [
     {
      "run": "1st",
-     "start": "2026-12-19T11:00:00.000Z"
+     "start": "2026-12-19T12:00:00.000Z"
     }
    ],
    "cancelled": false
@@ -858,10 +858,19 @@
    "country": "SUI",
    "discipline": "Giant Slalom",
    "gender": "men",
-   "start": "2027-01-09T09:00:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-09T09:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Zurich",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-09T09:30:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-09T12:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -872,10 +881,15 @@
    "country": "ITA",
    "discipline": "Downhill",
    "gender": "women",
-   "start": "2027-01-09T10:00:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-09T10:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Rome",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-09T10:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -886,10 +900,19 @@
    "country": "SUI",
    "discipline": "Slalom",
    "gender": "men",
-   "start": "2027-01-10T09:00:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-10T09:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Zurich",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-10T09:30:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-10T12:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -901,9 +924,14 @@
    "discipline": "Super G",
    "gender": "women",
    "start": "2027-01-10T10:30:00.000Z",
-   "approxTime": true,
+   "approxTime": false,
    "tz": "Europe/Rome",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-10T10:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
