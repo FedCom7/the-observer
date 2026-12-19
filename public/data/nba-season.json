@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:52:40.943Z",
+ "updated": "2026-12-19T19:48:09.396Z",
  "season": 2027,
  "week": 9,
  "teams": [
@@ -35686,7 +35686,7 @@
   },
   {
    "wk": 9,
-   "at": "2026-12-19T15:52:40.943Z",
+   "at": "2026-12-19T19:48:09.396Z",
    "t": {
     "SA": [
      8.6,
@@ -35847,21 +35847,15 @@
    "rows": [
     {
      "name": "San Antonio",
-     "p": 25.5,
-     "bid": 25,
-     "ask": 26
+     "p": 26.5,
+     "bid": 26,
+     "ask": 27
     },
     {
      "name": "Boston",
      "p": 10.5,
      "bid": 10,
      "ask": 11
-    },
-    {
-     "name": "Oklahoma City",
-     "p": 9.5,
-     "bid": 9,
-     "ask": 10
     },
     {
      "name": "Philadelphia",
@@ -35871,6 +35865,12 @@
     },
     {
      "name": "Minnesota",
+     "p": 8.5,
+     "bid": 8,
+     "ask": 9
+    },
+    {
+     "name": "Oklahoma City",
      "p": 8.5,
      "bid": 8,
      "ask": 9
@@ -35937,6 +35937,101 @@
     }
    ]
   },
+  "KXNBAROY": {
+   "label": "Rookie of the Year",
+   "rows": [
+    {
+     "name": "Darius Acuff Jr.",
+     "p": 39,
+     "bid": 38,
+     "ask": 40
+    },
+    {
+     "name": "Yaxel Lendeborg",
+     "p": 22.5,
+     "bid": 22,
+     "ask": 23
+    },
+    {
+     "name": "AJ Dybantsa",
+     "p": 13.5,
+     "bid": 13,
+     "ask": 14
+    },
+    {
+     "name": "Cameron Boozer",
+     "p": 12.5,
+     "bid": 12,
+     "ask": 13
+    },
+    {
+     "name": "Mikel Brown Jr.",
+     "p": 1.5,
+     "bid": 1,
+     "ask": 2
+    },
+    {
+     "name": "Darryn Peterson",
+     "p": 1.5,
+     "bid": 1,
+     "ask": 2
+    },
+    {
+     "name": "Caleb Wilson",
+     "p": 1.5,
+     "bid": 1,
+     "ask": 2
+    },
+    {
+     "name": "Tie/Co-Winners",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Meleek Thomas",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Ryan Conwell",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Keaton Wagler",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Kingston Flemings",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Morez Johnson Jr.",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Aday Mara",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Nate Ament",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    }
+   ]
+  },
   "KXNBACOY": {
    "label": "Coach of the Year",
    "rows": [
@@ -35966,9 +36061,9 @@
     },
     {
      "name": "JJ Redick",
-     "p": 8.5,
-     "bid": 8,
-     "ask": 9
+     "p": 7.5,
+     "bid": 7,
+     "ask": 8
     },
     {
      "name": "Micah Nori",
@@ -36001,6 +36096,12 @@
      "ask": 3
     },
     {
+     "name": "Joe Mazzulla",
+     "p": 2.5,
+     "bid": 1,
+     "ask": 4
+    },
+    {
      "name": "Mike Brown",
      "p": 2,
      "bid": 0,
@@ -36023,9 +36124,383 @@
      "p": 2,
      "bid": 0,
      "ask": 1
+    }
+   ]
+  },
+  "KXNBACLUTCH": {
+   "label": "Clutch Player of the Year",
+   "rows": [
+    {
+     "name": "Luka Dončić",
+     "p": 17,
+     "bid": 14,
+     "ask": 20
     },
     {
-     "name": "Mark Daigneault",
+     "name": "Damian Lillard",
+     "p": 16,
+     "bid": 0,
+     "ask": 6
+    },
+    {
+     "name": "Cooper Flagg",
+     "p": 12,
+     "bid": 10,
+     "ask": 14
+    },
+    {
+     "name": "Jalen Brunson",
+     "p": 10.5,
+     "bid": 8,
+     "ask": 13
+    },
+    {
+     "name": "Cade Cunningham",
+     "p": 10,
+     "bid": 0,
+     "ask": 6
+    },
+    {
+     "name": "Jayson Tatum",
+     "p": 9,
+     "bid": 5,
+     "ask": 13
+    },
+    {
+     "name": "Tyrese Maxey",
+     "p": 9,
+     "bid": 8,
+     "ask": 10
+    },
+    {
+     "name": "Jamal Murray",
+     "p": 8,
+     "bid": 0,
+     "ask": 8
+    },
+    {
+     "name": "Kevin Durant",
+     "p": 5,
+     "bid": 0,
+     "ask": 5
+    },
+    {
+     "name": "Franz Wagner",
+     "p": 5,
+     "bid": 0,
+     "ask": 5
+    },
+    {
+     "name": "Shai Gilgeous-Alexander",
+     "p": 4,
+     "bid": 2,
+     "ask": 6
+    },
+    {
+     "name": "Scottie Barnes",
+     "p": 3.5,
+     "bid": 1,
+     "ask": 6
+    },
+    {
+     "name": "Victor Wembanyama",
+     "p": 3.5,
+     "bid": 1,
+     "ask": 6
+    },
+    {
+     "name": "Nickeil Alexander-Walker",
+     "p": 3,
+     "bid": 1,
+     "ask": 5
+    },
+    {
+     "name": "Paul George",
+     "p": 3,
+     "bid": 1,
+     "ask": 5
+    }
+   ]
+  },
+  "KXNBAMVP": {
+   "label": "Most Valuable Player",
+   "rows": [
+    {
+     "name": "Victor Wembanyama",
+     "p": 71.5,
+     "bid": 71,
+     "ask": 72
+    },
+    {
+     "name": "Luka Doncic",
+     "p": 23.5,
+     "bid": 23,
+     "ask": 24
+    },
+    {
+     "name": "Giannis Antetokounmpo",
+     "p": 3.5,
+     "bid": 3,
+     "ask": 4
+    },
+    {
+     "name": "Jayson Tatum",
+     "p": 1.5,
+     "bid": 1,
+     "ask": 2
+    },
+    {
+     "name": "Nikola Jokić",
+     "p": 1.5,
+     "bid": 1,
+     "ask": 2
+    },
+    {
+     "name": "Derrick White",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Austin Reaves",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Paul George",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Jimmy Butler",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Devin Booker",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Tyler Herro",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Tyrese Maxey",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Jaren Jackson Jr.",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "VJ Edgecombe",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Pascal Siakam",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    }
+   ]
+  },
+  "KXNBASIXTH": {
+   "label": "Sixth Man of the Year",
+   "rows": [
+    {
+     "name": "Jrue Holiday",
+     "p": 29,
+     "bid": 28,
+     "ask": 30
+    },
+    {
+     "name": "Payton Pritchard",
+     "p": 22.5,
+     "bid": 21,
+     "ask": 24
+    },
+    {
+     "name": "Cam Spencer",
+     "p": 11.5,
+     "bid": 11,
+     "ask": 12
+    },
+    {
+     "name": "Bones Hyland",
+     "p": 6,
+     "bid": 5,
+     "ask": 7
+    },
+    {
+     "name": "Ayo Dosunmu",
+     "p": 4.5,
+     "bid": 4,
+     "ask": 5
+    },
+    {
+     "name": "Hugo González",
+     "p": 3,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Scoot Henderson",
+     "p": 3,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Aaron Wiggins",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Landry Shamet",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Grayson Allen",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "CJ McCollum",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Sam Merrill",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Pelle Larsson",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Bennedict Mathurin",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Anfernee Simons",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    }
+   ]
+  },
+  "KXNBAMIMP": {
+   "label": "Most Improved Player",
+   "rows": [
+    {
+     "name": "Davion Mitchell",
+     "p": 37.5,
+     "bid": 36,
+     "ask": 39
+    },
+    {
+     "name": "Scottie Barnes",
+     "p": 20.5,
+     "bid": 18,
+     "ask": 23
+    },
+    {
+     "name": "Keegan Murray",
+     "p": 11,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Aaron Wiggins",
+     "p": 10,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Coby White",
+     "p": 10,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Egor Dëmin",
+     "p": 8,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Cedric Coward",
+     "p": 7.5,
+     "bid": 7,
+     "ask": 8
+    },
+    {
+     "name": "Jaden McDaniels",
+     "p": 4.5,
+     "bid": 3,
+     "ask": 6
+    },
+    {
+     "name": "Dylan Harper",
+     "p": 3,
+     "bid": 0,
+     "ask": 4
+    },
+    {
+     "name": "Ty Jerome",
+     "p": 3,
+     "bid": 0,
+     "ask": 2
+    },
+    {
+     "name": "Daniss Jenkins",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Ousmane Dieng",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Jalen Johnson",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Ajay Mitchell",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Zach Edey",
      "p": 2,
      "bid": 0,
      "ask": 1
@@ -36122,481 +36597,6 @@
     {
      "name": "Jimmy Butler",
      "p": 2,
-     "bid": 0,
-     "ask": 1
-    }
-   ]
-  },
-  "KXNBAMVP": {
-   "label": "Most Valuable Player",
-   "rows": [
-    {
-     "name": "Victor Wembanyama",
-     "p": 72.5,
-     "bid": 72,
-     "ask": 73
-    },
-    {
-     "name": "Luka Doncic",
-     "p": 25,
-     "bid": 24,
-     "ask": 26
-    },
-    {
-     "name": "Giannis Antetokounmpo",
-     "p": 3.5,
-     "bid": 3,
-     "ask": 4
-    },
-    {
-     "name": "Jayson Tatum",
-     "p": 2.5,
-     "bid": 2,
-     "ask": 3
-    },
-    {
-     "name": "Nikola Jokić",
-     "p": 1.5,
-     "bid": 1,
-     "ask": 2
-    },
-    {
-     "name": "Derrick White",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Austin Reaves",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Paul George",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Jimmy Butler",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Devin Booker",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Tyler Herro",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Tyrese Maxey",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Jaren Jackson Jr.",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "VJ Edgecombe",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Pascal Siakam",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    }
-   ]
-  },
-  "KXNBAMIMP": {
-   "label": "Most Improved Player",
-   "rows": [
-    {
-     "name": "Davion Mitchell",
-     "p": 37.5,
-     "bid": 36,
-     "ask": 39
-    },
-    {
-     "name": "Scottie Barnes",
-     "p": 21.5,
-     "bid": 20,
-     "ask": 23
-    },
-    {
-     "name": "Keegan Murray",
-     "p": 11,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Aaron Wiggins",
-     "p": 10,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Coby White",
-     "p": 10,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Cedric Coward",
-     "p": 8.5,
-     "bid": 8,
-     "ask": 9
-    },
-    {
-     "name": "Egor Dëmin",
-     "p": 8,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Jaden McDaniels",
-     "p": 4.5,
-     "bid": 3,
-     "ask": 6
-    },
-    {
-     "name": "Dylan Harper",
-     "p": 3,
-     "bid": 0,
-     "ask": 4
-    },
-    {
-     "name": "Ty Jerome",
-     "p": 3,
-     "bid": 0,
-     "ask": 2
-    },
-    {
-     "name": "Daniss Jenkins",
-     "p": 2.5,
-     "bid": 2,
-     "ask": 3
-    },
-    {
-     "name": "Ousmane Dieng",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Jalen Johnson",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Zach Edey",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Cason Wallace",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    }
-   ]
-  },
-  "KXNBACLUTCH": {
-   "label": "Clutch Player of the Year",
-   "rows": [
-    {
-     "name": "Luka Dončić",
-     "p": 16.5,
-     "bid": 13,
-     "ask": 20
-    },
-    {
-     "name": "Damian Lillard",
-     "p": 16,
-     "bid": 0,
-     "ask": 6
-    },
-    {
-     "name": "Cooper Flagg",
-     "p": 12.5,
-     "bid": 10,
-     "ask": 15
-    },
-    {
-     "name": "Jalen Brunson",
-     "p": 11,
-     "bid": 8,
-     "ask": 14
-    },
-    {
-     "name": "Jayson Tatum",
-     "p": 10,
-     "bid": 6,
-     "ask": 14
-    },
-    {
-     "name": "Cade Cunningham",
-     "p": 10,
-     "bid": 0,
-     "ask": 6
-    },
-    {
-     "name": "Tyrese Maxey",
-     "p": 9,
-     "bid": 8,
-     "ask": 10
-    },
-    {
-     "name": "Jamal Murray",
-     "p": 8,
-     "bid": 0,
-     "ask": 8
-    },
-    {
-     "name": "Kevin Durant",
-     "p": 5,
-     "bid": 0,
-     "ask": 5
-    },
-    {
-     "name": "Franz Wagner",
-     "p": 5,
-     "bid": 0,
-     "ask": 5
-    },
-    {
-     "name": "Shai Gilgeous-Alexander",
-     "p": 4,
-     "bid": 2,
-     "ask": 6
-    },
-    {
-     "name": "Victor Wembanyama",
-     "p": 4,
-     "bid": 1,
-     "ask": 7
-    },
-    {
-     "name": "Ty Jerome",
-     "p": 3.5,
-     "bid": 1,
-     "ask": 6
-    },
-    {
-     "name": "Scottie Barnes",
-     "p": 3.5,
-     "bid": 1,
-     "ask": 6
-    },
-    {
-     "name": "Nickeil Alexander-Walker",
-     "p": 3,
-     "bid": 1,
-     "ask": 5
-    }
-   ]
-  },
-  "KXNBASIXTH": {
-   "label": "Sixth Man of the Year",
-   "rows": [
-    {
-     "name": "Jrue Holiday",
-     "p": 29,
-     "bid": 28,
-     "ask": 30
-    },
-    {
-     "name": "Payton Pritchard",
-     "p": 18.5,
-     "bid": 17,
-     "ask": 20
-    },
-    {
-     "name": "Cam Spencer",
-     "p": 8.5,
-     "bid": 8,
-     "ask": 9
-    },
-    {
-     "name": "Bones Hyland",
-     "p": 6.5,
-     "bid": 5,
-     "ask": 8
-    },
-    {
-     "name": "Ayo Dosunmu",
-     "p": 4.5,
-     "bid": 4,
-     "ask": 5
-    },
-    {
-     "name": "Landry Shamet",
-     "p": 3.5,
-     "bid": 3,
-     "ask": 4
-    },
-    {
-     "name": "Hugo González",
-     "p": 3,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Scoot Henderson",
-     "p": 3,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Aaron Wiggins",
-     "p": 2.5,
-     "bid": 2,
-     "ask": 3
-    },
-    {
-     "name": "Grayson Allen",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "CJ McCollum",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Sam Merrill",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Pelle Larsson",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Bennedict Mathurin",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Anfernee Simons",
-     "p": 2,
-     "bid": 0,
-     "ask": 1
-    }
-   ]
-  },
-  "KXNBAROY": {
-   "label": "Rookie of the Year",
-   "rows": [
-    {
-     "name": "Darius Acuff Jr.",
-     "p": 39.5,
-     "bid": 39,
-     "ask": 40
-    },
-    {
-     "name": "Yaxel Lendeborg",
-     "p": 22.5,
-     "bid": 22,
-     "ask": 23
-    },
-    {
-     "name": "Cameron Boozer",
-     "p": 14,
-     "bid": 13,
-     "ask": 15
-    },
-    {
-     "name": "AJ Dybantsa",
-     "p": 13.5,
-     "bid": 13,
-     "ask": 14
-    },
-    {
-     "name": "Mikel Brown Jr.",
-     "p": 1.5,
-     "bid": 1,
-     "ask": 2
-    },
-    {
-     "name": "Darryn Peterson",
-     "p": 1.5,
-     "bid": 1,
-     "ask": 2
-    },
-    {
-     "name": "Caleb Wilson",
-     "p": 1.5,
-     "bid": 1,
-     "ask": 2
-    },
-    {
-     "name": "Tie/Co-Winners",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Meleek Thomas",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Ryan Conwell",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Keaton Wagler",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Kingston Flemings",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Morez Johnson Jr.",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Aday Mara",
-     "p": 1,
-     "bid": 0,
-     "ask": 1
-    },
-    {
-     "name": "Nate Ament",
-     "p": 1,
      "bid": 0,
      "ask": 1
     }
@@ -37401,28 +37401,88 @@
    "wk": 9,
    "t": {
     "KXNBA": {
-     "San Antonio": 25.5,
+     "San Antonio": 26.5,
      "Boston": 10.5,
-     "Oklahoma City": 9.5,
      "Philadelphia": 9.5,
      "Minnesota": 8.5,
+     "Oklahoma City": 8.5,
      "Houston": 6.5,
      "New York": 5.5,
      "Los Angeles L": 4.5,
      "Miami": 4.5,
      "Detroit": 3.5
     },
+    "KXNBAROY": {
+     "Darius Acuff Jr.": 39,
+     "Yaxel Lendeborg": 22.5,
+     "AJ Dybantsa": 13.5,
+     "Cameron Boozer": 12.5,
+     "Mikel Brown Jr.": 1.5,
+     "Darryn Peterson": 1.5,
+     "Caleb Wilson": 1.5,
+     "Tie/Co-Winners": 1,
+     "Meleek Thomas": 1,
+     "Ryan Conwell": 1
+    },
     "KXNBACOY": {
      "Tuomas Iisalo": 26.5,
      "Chris Finch": 17.5,
      "Ime Udoka": 10.5,
      "Erik Spoelstra": 10,
-     "JJ Redick": 8.5,
+     "JJ Redick": 7.5,
      "Micah Nori": 5.5,
      "Mitch Johnson": 3.5,
      "Charles Lee": 3,
      "Dusty May": 2.5,
      "J.B. Bickerstaff": 2.5
+    },
+    "KXNBACLUTCH": {
+     "Luka Dončić": 17,
+     "Damian Lillard": 16,
+     "Cooper Flagg": 12,
+     "Jalen Brunson": 10.5,
+     "Cade Cunningham": 10,
+     "Jayson Tatum": 9,
+     "Tyrese Maxey": 9,
+     "Jamal Murray": 8,
+     "Kevin Durant": 5,
+     "Franz Wagner": 5
+    },
+    "KXNBAMVP": {
+     "Victor Wembanyama": 71.5,
+     "Luka Doncic": 23.5,
+     "Giannis Antetokounmpo": 3.5,
+     "Jayson Tatum": 1.5,
+     "Nikola Jokić": 1.5,
+     "Derrick White": 1,
+     "Austin Reaves": 1,
+     "Paul George": 1,
+     "Jimmy Butler": 1,
+     "Devin Booker": 1
+    },
+    "KXNBASIXTH": {
+     "Jrue Holiday": 29,
+     "Payton Pritchard": 22.5,
+     "Cam Spencer": 11.5,
+     "Bones Hyland": 6,
+     "Ayo Dosunmu": 4.5,
+     "Hugo González": 3,
+     "Scoot Henderson": 3,
+     "Aaron Wiggins": 2.5,
+     "Landry Shamet": 2.5,
+     "Grayson Allen": 2
+    },
+    "KXNBAMIMP": {
+     "Davion Mitchell": 37.5,
+     "Scottie Barnes": 20.5,
+     "Keegan Murray": 11,
+     "Aaron Wiggins": 10,
+     "Coby White": 10,
+     "Egor Dëmin": 8,
+     "Cedric Coward": 7.5,
+     "Jaden McDaniels": 4.5,
+     "Dylan Harper": 3,
+     "Ty Jerome": 3
     },
     "KXNBADPOY": {
      "Victor Wembanyama": 79,
@@ -37435,66 +37495,6 @@
      "Paolo Banchero": 2,
      "Donovan Clingan": 2,
      "Amen Thompson": 2
-    },
-    "KXNBAMVP": {
-     "Victor Wembanyama": 72.5,
-     "Luka Doncic": 25,
-     "Giannis Antetokounmpo": 3.5,
-     "Jayson Tatum": 2.5,
-     "Nikola Jokić": 1.5,
-     "Derrick White": 1,
-     "Austin Reaves": 1,
-     "Paul George": 1,
-     "Jimmy Butler": 1,
-     "Devin Booker": 1
-    },
-    "KXNBAMIMP": {
-     "Davion Mitchell": 37.5,
-     "Scottie Barnes": 21.5,
-     "Keegan Murray": 11,
-     "Aaron Wiggins": 10,
-     "Coby White": 10,
-     "Cedric Coward": 8.5,
-     "Egor Dëmin": 8,
-     "Jaden McDaniels": 4.5,
-     "Dylan Harper": 3,
-     "Ty Jerome": 3
-    },
-    "KXNBACLUTCH": {
-     "Luka Dončić": 16.5,
-     "Damian Lillard": 16,
-     "Cooper Flagg": 12.5,
-     "Jalen Brunson": 11,
-     "Jayson Tatum": 10,
-     "Cade Cunningham": 10,
-     "Tyrese Maxey": 9,
-     "Jamal Murray": 8,
-     "Kevin Durant": 5,
-     "Franz Wagner": 5
-    },
-    "KXNBASIXTH": {
-     "Jrue Holiday": 29,
-     "Payton Pritchard": 18.5,
-     "Cam Spencer": 8.5,
-     "Bones Hyland": 6.5,
-     "Ayo Dosunmu": 4.5,
-     "Landry Shamet": 3.5,
-     "Hugo González": 3,
-     "Scoot Henderson": 3,
-     "Aaron Wiggins": 2.5,
-     "Grayson Allen": 2
-    },
-    "KXNBAROY": {
-     "Darius Acuff Jr.": 39.5,
-     "Yaxel Lendeborg": 22.5,
-     "Cameron Boozer": 14,
-     "AJ Dybantsa": 13.5,
-     "Mikel Brown Jr.": 1.5,
-     "Darryn Peterson": 1.5,
-     "Caleb Wilson": 1.5,
-     "Tie/Co-Winners": 1,
-     "Meleek Thomas": 1,
-     "Ryan Conwell": 1
     }
    }
   }

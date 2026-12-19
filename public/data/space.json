@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T15:53:45.705Z",
- "llAt": "2026-12-19T15:53:45.705Z",
+ "updated": "2026-12-19T19:49:33.752Z",
+ "llAt": "2026-12-19T19:49:33.752Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -2436,20 +2436,20 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-19T10:44:07.339Z",
+  "at": "2026-12-19T19:49:16.127Z",
   "stats": {
-   "total": 757,
-   "successes": 742,
+   "total": 758,
+   "successes": 743,
    "failures": 15,
-   "streak": 242,
-   "landings": 701,
-   "landingAttempts": 730,
-   "landingStreak": 11,
+   "streak": 243,
+   "landings": 702,
+   "landingAttempts": 731,
+   "landingStreak": 12,
    "dragonReturns": 65,
-   "pending": 135
+   "pending": 134
   },
   "year": 2026,
-  "yearCount": 138,
+  "yearCount": 139,
   "byMonth": [
    {
     "Starlink": 9,
@@ -2530,13 +2530,36 @@
    },
    {
     "Starlink": 0,
-    "Customer": 6,
+    "Customer": 7,
     "Dragon": 0,
     "Starship": 0,
     "failed": 0
    }
   ],
   "recent": [
+   {
+    "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+    "name": "Amazon Leo (LF-04)",
+    "rocket": "Falcon 9",
+    "net": "2026-12-19T11:18:00Z",
+    "status": "Success",
+    "tbc": false,
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Customer",
+    "webcast": false,
+    "boosters": [
+     {
+      "serial": "B1080",
+      "flight": 30,
+      "turnaround": "P96DT16H29M",
+      "result": "landed",
+      "where": "ASOG"
+     }
+    ]
+   },
    {
     "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
     "name": "USSF-491",
@@ -3217,29 +3240,6 @@
       "where": "OCISLY"
      }
     ]
-   },
-   {
-    "id": "ad358a4d-c541-409b-9366-9c2f2da4aeb9",
-    "name": "O3b mPower 11-13",
-    "rocket": "Falcon 9",
-    "net": "2026-09-13T18:49:00Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 40",
-    "location": "Cape Canaveral SFS, FL, USA",
-    "orbit": "MEO",
-    "type": "Communications",
-    "kind": "Customer",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1080",
-      "flight": 29,
-      "turnaround": "P61DT9H38M48S",
-      "result": "landed",
-      "where": "ASOG"
-     }
-    ]
    }
   ],
   "upcoming": [
@@ -3248,14 +3248,14 @@
     "name": "Amazon Leo (LF-04)",
     "rocket": "Falcon 9",
     "net": "2026-12-19T11:18:00Z",
-    "status": "Go",
+    "status": "Success",
     "tbc": false,
     "pad": "Space Launch Complex 40",
     "location": "Cape Canaveral SFS, FL, USA",
     "orbit": "LEO",
     "type": "Communications",
     "kind": "Customer",
-    "webcast": true
+    "webcast": false
    },
    {
     "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
@@ -3334,7 +3334,21 @@
     "net": "2027-01-31T00:00:00Z",
     "status": "TBD",
     "tbc": true,
-    "pad": "Unknown Pad",
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "602dd99f-c8da-43cb-b984-424ce57a50de",
+    "name": "Amazon Leo (LF-06)",
+    "rocket": "Falcon 9",
+    "net": "2027-01-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Space Launch Complex 40",
     "location": "Cape Canaveral SFS, FL, USA",
     "orbit": "LEO",
     "type": "Communications",
@@ -3438,20 +3452,6 @@
     "type": "Communications",
     "kind": "Customer",
     "webcast": false
-   },
-   {
-    "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
-    "name": "Transporter 19 (Dedicated SSO Rideshare)",
-    "rocket": "Falcon 9",
-    "net": "2027-02-28T00:00:00Z",
-    "status": "TBD",
-    "tbc": true,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "SSO",
-    "type": "Dedicated Rideshare",
-    "kind": "Customer",
-    "webcast": false
    }
   ],
   "fleet": [
@@ -3485,9 +3485,9 @@
    },
    {
     "serial": "B1080",
-    "flights": 29,
-    "last": "2026-09-13T18:49:00Z",
-    "lastMission": "O3b mPower 11-13",
+    "flights": 30,
+    "last": "2026-12-19T11:18:00Z",
+    "lastMission": "Amazon Leo (LF-04)",
     "status": "landed"
    },
    {
@@ -3694,7 +3694,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-19T10:44:15.303Z",
+  "at": "2026-12-19T19:49:24.131Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4099,7 +4099,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-19T10:44:19.856Z",
+  "at": "2026-12-19T19:49:29.035Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4612,21 +4612,8 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-19T15:53:45.704Z",
+  "at": "2026-12-19T19:49:33.751Z",
   "items": [
-   {
-    "id": "agenda:024anvjqtjv6ecucsqivb172ld@google.com",
-    "kind": "broadcast",
-    "name": "NASA Live: Discussione sullo status di Voyager 1 e 2",
-    "vehicle": null,
-    "station": null,
-    "eva": null,
-    "crewed": null,
-    "date": "2026-11-19T17:00:00.000Z",
-    "allDay": false,
-    "description": "Live:<br><a href=\"https://www.youtube.com/watch?v=oPgE-ECuJEs\">https://www.youtube.com/watch?v=oPgE-ECuJEs</a>",
-    "location": ""
-   },
    {
     "id": "agenda:1tbngo8rd627j8d5jand5sp51j@google.com",
     "kind": "undock",
