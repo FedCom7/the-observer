@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-20T14:28:18.282Z",
+ "updated": "2026-12-20T19:17:19.881Z",
  "pats": {
-  "at": "2026-12-20T14:28:18.282Z",
+  "at": "2026-12-20T19:17:19.881Z",
   "team": "NE",
   "sport": "nfl",
   "season": 2026,
@@ -6728,7 +6728,7 @@
   ]
  },
  "texas": {
-  "at": "2026-12-19T15:52:40.943Z",
+  "at": "2026-12-20T19:17:19.881Z",
   "team": "TEX",
   "sport": "cfb",
   "season": 2026,
@@ -6883,19 +6883,19 @@
     "injury": null,
     "stats": null,
     "season": {
+     "receiving.REC": 5,
+     "receiving.YPR": 14.2,
      "receiving.LONG": 35,
-     "receiving.YPR": 17.3,
      "receiving.TD": 0,
-     "receiving.REC": 4,
-     "receiving.YDS": 69
+     "receiving.YDS": 71
     },
     "ppa": {
      "plays": null,
-     "avg": 1.814,
-     "total": 7.256,
-     "pass": 7.256,
+     "avg": 1.332,
+     "total": 6.66,
+     "pass": 6.66,
      "rush": 0,
-     "third": 1.711
+     "third": 0.942
     }
    },
    {
@@ -6921,24 +6921,29 @@
     "stats": null,
     "season": {
      "defensive.QB HUR": 0,
+     "rushing.YPC": 3,
+     "rushing.YDS": 3,
      "receiving.TD": 2,
-     "receiving.YDS": 310,
+     "rushing.CAR": 1,
      "defensive.SOLO": 1,
      "defensive.TFL": 0,
+     "rushing.LONG": 3,
      "defensive.PD": 0,
-     "receiving.YPR": 10,
      "defensive.TD": 0,
      "receiving.LONG": 32,
+     "rushing.TD": 0,
+     "receiving.YDS": 328,
+     "receiving.YPR": 9.6,
      "defensive.SACKS": 0,
-     "defensive.TOT": 1,
-     "receiving.REC": 31
+     "receiving.REC": 34,
+     "defensive.TOT": 1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.245,
-     "total": 10.28,
-     "pass": 10.28,
-     "rush": 0,
+     "avg": 0.207,
+     "total": 9.951,
+     "pass": 10.14,
+     "rush": -0.189,
      "third": 0.672
     }
    },
@@ -7028,33 +7033,33 @@
     "injury": null,
     "stats": null,
     "season": {
-     "receiving.YPR": 6.6,
-     "receiving.YDS": 186,
+     "rushing.YPC": 4.3,
+     "receiving.YPR": 6.5,
      "fumbles.REC": 0,
+     "fumbles.FUM": 2,
      "passing.YDS": 0,
-     "fumbles.LOST": 1,
-     "rushing.CAR": 141,
+     "fumbles.LOST": 2,
      "rushing.TD": 6,
-     "rushing.YDS": 614,
-     "rushing.YPC": 4.4,
      "passing.PCT": 0,
+     "rushing.YDS": 638,
+     "receiving.YDS": 196,
      "receiving.TD": 3,
      "passing.YPA": 0,
      "rushing.LONG": 47,
      "passing.INT": 0,
-     "receiving.REC": 28,
-     "fumbles.FUM": 1,
+     "receiving.REC": 30,
      "passing.COMPLETIONS": 0,
      "passing.ATT": 1,
      "receiving.LONG": 30,
+     "rushing.CAR": 147,
      "passing.TD": 0
     },
     "ppa": {
      "plays": null,
      "avg": 0.022,
-     "total": 3.819,
-     "pass": 5.789,
-     "rush": -1.97,
+     "total": 4,
+     "pass": 5.806,
+     "rush": -1.805,
      "third": 0.496
     }
    },
@@ -7176,26 +7181,26 @@
     "injury": null,
     "stats": null,
     "season": {
-     "receiving.YPR": 16,
+     "receiving.YPR": 15.6,
      "defensive.SACKS": 0,
-     "receiving.YDS": 464,
+     "receiving.REC": 30,
      "defensive.TFL": 0,
      "defensive.PD": 0,
      "defensive.QB HUR": 0,
      "receiving.LONG": 47,
      "defensive.SOLO": 1,
-     "receiving.REC": 29,
+     "receiving.YDS": 468,
      "defensive.TD": 0,
      "receiving.TD": 8,
      "defensive.TOT": 1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.478,
-     "total": 26.779,
-     "pass": 26.779,
+     "avg": 0.44,
+     "total": 25.958,
+     "pass": 25.958,
      "rush": 0,
-     "third": 0.967
+     "third": 0.884
     }
    },
    {
@@ -7270,22 +7275,22 @@
     "season": {
      "receiving.YDS": 43,
      "receiving.LONG": 24,
-     "rushing.TD": 2,
-     "rushing.CAR": 54,
+     "rushing.LONG": 49,
      "receiving.REC": 4,
-     "rushing.LONG": 30,
      "receiving.YPR": 10.8,
-     "rushing.YPC": 3.8,
-     "rushing.YDS": 204,
+     "rushing.YPC": 4.7,
+     "rushing.YDS": 347,
+     "rushing.TD": 3,
+     "rushing.CAR": 74,
      "receiving.TD": 1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.058,
-     "total": 3.344,
-     "pass": 4.519,
-     "rush": -1.175,
-     "third": 0.589
+     "avg": 0.109,
+     "total": 8.607,
+     "pass": 3.605,
+     "rush": 5.002,
+     "third": 0.603
     }
    },
    {
@@ -7454,26 +7459,29 @@
     "injury": null,
     "stats": null,
     "season": {
+     "fumbles.FUM": 1,
      "passing.INT": 0,
+     "fumbles.REC": 0,
+     "rushing.CAR": 4,
      "passing.TD": 0,
-     "rushing.CAR": 2,
-     "rushing.YPC": 1.5,
      "rushing.LONG": 6,
-     "passing.COMPLETIONS": 11,
-     "passing.YDS": 108,
+     "passing.ATT": 13,
+     "rushing.YPC": -0.5,
+     "passing.COMPLETIONS": 12,
      "rushing.TD": 0,
-     "passing.PCT": 0.917,
-     "passing.YPA": 9,
-     "passing.ATT": 12,
-     "rushing.YDS": 3
+     "passing.YDS": 110,
+     "passing.PCT": 0.923,
+     "rushing.YDS": -2,
+     "fumbles.LOST": 0,
+     "passing.YPA": 8.5
     },
     "ppa": {
      "plays": null,
-     "avg": 0.587,
-     "total": 8.219,
-     "pass": 8.937,
-     "rush": -0.718,
-     "third": 0.952
+     "avg": 0.19,
+     "total": 3.236,
+     "pass": 8.341,
+     "rush": -5.105,
+     "third": 0.73
     }
    },
    {
@@ -7535,29 +7543,29 @@
     "injury": null,
     "stats": null,
     "season": {
-     "passing.YDS": 2825,
+     "rushing.YDS": 207,
+     "passing.COMPLETIONS": 269,
+     "passing.YPA": 7.4,
      "fumbles.REC": 0,
-     "passing.PCT": 0.642,
      "passing.INT": 12,
-     "passing.COMPLETIONS": 247,
+     "passing.TD": 26,
+     "passing.ATT": 416,
      "rushing.LONG": 20,
-     "passing.ATT": 385,
-     "rushing.CAR": 108,
-     "passing.YPA": 7.3,
+     "passing.PCT": 0.647,
      "fumbles.FUM": 5,
+     "passing.YDS": 3073,
      "rushing.TD": 5,
-     "passing.TD": 23,
      "rushing.YPC": 1.9,
-     "rushing.YDS": 210,
+     "rushing.CAR": 111,
      "fumbles.LOST": 4
     },
     "ppa": {
      "plays": null,
-     "avg": 0.118,
-     "total": 57.759,
-     "pass": 63.093,
-     "rush": 10.25,
-     "third": 0.352
+     "avg": 0.144,
+     "total": 75.406,
+     "pass": 79.145,
+     "rush": 11.846,
+     "third": 0.367
     }
    },
    {
@@ -7582,22 +7590,22 @@
     "injury": null,
     "stats": null,
     "season": {
+     "receiving.REC": 8,
      "kickReturns.TD": 0,
      "kickReturns.YDS": 12,
      "kickReturns.LONG": 12,
      "receiving.TD": 0,
-     "receiving.REC": 6,
      "kickReturns.AVG": 12,
+     "receiving.YPR": 9.9,
      "receiving.LONG": 18,
-     "receiving.YPR": 10.8,
      "kickReturns.NO": 1,
-     "receiving.YDS": 65
+     "receiving.YDS": 79
     },
     "ppa": {
      "plays": null,
-     "avg": -0.15,
-     "total": -1.654,
-     "pass": -1.654,
+     "avg": 0.022,
+     "total": 0.287,
+     "pass": 0.287,
      "rush": 0,
      "third": 0.041
     }
@@ -7679,29 +7687,29 @@
     "injury": null,
     "stats": null,
     "season": {
+     "receiving.YDS": 747,
      "defensive.PD": 1,
      "defensive.SACKS": 0,
      "defensive.TFL": 0,
-     "receiving.YDS": 695,
      "defensive.TOT": 0,
+     "receiving.REC": 51,
      "fumbles.LOST": 1,
      "fumbles.REC": 0,
      "defensive.TD": 0,
-     "receiving.REC": 47,
      "receiving.LONG": 62,
      "defensive.QB HUR": 0,
-     "receiving.YPR": 14.8,
      "defensive.SOLO": 0,
      "receiving.TD": 2,
-     "fumbles.FUM": 2
+     "fumbles.FUM": 2,
+     "receiving.YPR": 14.6
     },
     "ppa": {
      "plays": null,
-     "avg": 0.524,
-     "total": 35.13,
-     "pass": 38.607,
+     "avg": 0.499,
+     "total": 36.902,
+     "pass": 40.379,
      "rush": -3.477,
-     "third": 1.025
+     "third": 1.118
     }
    },
    {
@@ -7750,22 +7758,22 @@
     "injury": null,
     "stats": null,
     "season": {
-     "puntReturns.NO": 21,
+     "kickReturns.AVG": 19.6,
      "rushing.YPC": 5,
+     "puntReturns.NO": 22,
      "defensive.SACKS": 0,
      "fumbles.REC": 0,
-     "puntReturns.YDS": 228,
      "defensive.SOLO": 2,
      "rushing.LONG": 6,
      "rushing.CAR": 2,
-     "puntReturns.AVG": 10.9,
-     "kickReturns.AVG": 18.9,
-     "fumbles.FUM": 2,
      "receiving.LONG": 2,
-     "kickReturns.NO": 10,
+     "fumbles.LOST": 2,
      "kickReturns.TD": 0,
      "receiving.YDS": 2,
      "kickReturns.LONG": 32,
+     "kickReturns.NO": 11,
+     "defensive.TOT": 3,
+     "kickReturns.YDS": 216,
      "puntReturns.LONG": 63,
      "rushing.TD": 0,
      "defensive.TD": 1,
@@ -7773,12 +7781,12 @@
      "rushing.YDS": 10,
      "defensive.TFL": 0,
      "receiving.REC": 1,
-     "kickReturns.YDS": 189,
+     "fumbles.FUM": 3,
+     "puntReturns.AVG": 10.8,
      "defensive.PD": 0,
-     "defensive.TOT": 2,
+     "puntReturns.YDS": 237,
      "puntReturns.TD": 1,
      "receiving.TD": 0,
-     "fumbles.LOST": 1,
      "receiving.YPR": 2
     },
     "ppa": {
@@ -8088,18 +8096,18 @@
     "injury": null,
     "stats": null,
     "season": {
-     "rushing.YDS": 48,
      "rushing.LONG": 11,
-     "rushing.CAR": 11,
+     "rushing.YDS": 53,
+     "rushing.CAR": 13,
      "rushing.TD": 1,
-     "rushing.YPC": 4.4
+     "rushing.YPC": 4.1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.194,
-     "total": 2.13,
+     "avg": 0.102,
+     "total": 1.321,
      "pass": 0,
-     "rush": 2.13,
+     "rush": 1.321,
      "third": -0.498
     }
    },
@@ -8223,24 +8231,24 @@
     "injury": null,
     "stats": null,
     "season": {
-     "receiving.YDS": 26,
+     "rushing.YPC": 4.6,
      "receiving.LONG": 14,
-     "rushing.YDS": 226,
-     "rushing.TD": 2,
-     "rushing.CAR": 50,
+     "rushing.CAR": 53,
      "receiving.TD": 0,
-     "receiving.YPR": 8.7,
-     "receiving.REC": 3,
-     "rushing.YPC": 4.5,
+     "receiving.REC": 4,
+     "rushing.TD": 3,
+     "receiving.YDS": 31,
+     "rushing.YDS": 242,
+     "receiving.YPR": 7.8,
      "rushing.LONG": 19
     },
     "ppa": {
      "plays": null,
-     "avg": 0.092,
-     "total": 5.134,
-     "pass": 1.988,
-     "rush": 3.146,
-     "third": 0.605
+     "avg": 0.104,
+     "total": 6.347,
+     "pass": 1.19,
+     "rush": 5.158,
+     "third": 0.325
     }
    },
    {
@@ -8389,17 +8397,17 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.TFL": 14.5,
-     "defensive.TOT": 101,
+     "defensive.QB HUR": 13,
      "interceptions.YDS": 4,
+     "defensive.PD": 7,
      "interceptions.AVG": 1.3,
-     "defensive.PD": 6,
      "interceptions.INT": 3,
-     "defensive.SOLO": 50,
      "interceptions.TD": 0,
      "defensive.SACKS": 5,
-     "defensive.QB HUR": 12,
-     "defensive.TD": 0
+     "defensive.TOT": 106,
+     "defensive.TFL": 16,
+     "defensive.TD": 0,
+     "defensive.SOLO": 52
     },
     "ppa": null
    },
@@ -8509,7 +8517,7 @@
      "defensive.TD": 0,
      "defensive.SACKS": 1,
      "defensive.SOLO": 1,
-     "defensive.TOT": 2,
+     "defensive.TOT": 3,
      "defensive.TFL": 1,
      "defensive.PD": 0
     },
@@ -8594,15 +8602,15 @@
     "stats": null,
     "season": {
      "interceptions.AVG": 15,
+     "defensive.TOT": 80,
+     "defensive.SOLO": 37,
      "interceptions.TD": 0,
-     "defensive.SOLO": 36,
      "interceptions.YDS": 15,
      "defensive.TD": 0,
      "interceptions.INT": 1,
      "defensive.TFL": 6.5,
      "defensive.QB HUR": 4,
      "defensive.SACKS": 3,
-     "defensive.TOT": 75,
      "defensive.PD": 4
     },
     "ppa": null
@@ -8629,12 +8637,12 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.SOLO": 1,
      "defensive.TD": 0,
      "defensive.QB HUR": 0,
-     "defensive.TOT": 2,
+     "defensive.SOLO": 4,
+     "defensive.PD": 1,
+     "defensive.TOT": 6,
      "defensive.SACKS": 0,
-     "defensive.PD": 0,
      "defensive.TFL": 0
     },
     "ppa": null
@@ -8693,8 +8701,8 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.SOLO": 2,
-     "defensive.TOT": 4,
+     "defensive.TOT": 6,
+     "defensive.SOLO": 3,
      "defensive.TD": 0,
      "defensive.SACKS": 0,
      "defensive.PD": 0,
@@ -8808,10 +8816,10 @@
      "defensive.TFL": 2,
      "defensive.QB HUR": 2,
      "defensive.TD": 0,
-     "defensive.PD": 0,
      "defensive.SOLO": 13,
+     "defensive.PD": 1,
      "defensive.SACKS": 1,
-     "defensive.TOT": 28
+     "defensive.TOT": 29
     },
     "ppa": null
    },
@@ -8917,13 +8925,16 @@
     "injury": null,
     "stats": null,
     "season": {
+     "fumbles.FUM": 0,
      "defensive.TD": 0,
      "defensive.QB HUR": 2,
-     "defensive.SOLO": 20,
+     "fumbles.REC": 1,
+     "defensive.TOT": 46,
      "defensive.PD": 4,
+     "defensive.SOLO": 22,
      "defensive.SACKS": 2,
-     "defensive.TOT": 43,
-     "defensive.TFL": 4.5
+     "defensive.TFL": 4.5,
+     "fumbles.LOST": 0
     },
     "ppa": null
    },
@@ -8951,7 +8962,7 @@
     "season": {
      "defensive.SOLO": 9,
      "defensive.TFL": 1,
-     "defensive.TOT": 20,
+     "defensive.TOT": 22,
      "defensive.QB HUR": 1,
      "defensive.SACKS": 1,
      "defensive.PD": 4,
@@ -9070,19 +9081,19 @@
     "stats": null,
     "season": {
      "interceptions.AVG": 0,
-     "defensive.TOT": 50,
      "fumbles.FUM": 0,
      "interceptions.YDS": 0,
      "interceptions.TD": 0,
      "fumbles.REC": 2,
      "defensive.SACKS": 0,
      "interceptions.INT": 1,
-     "defensive.PD": 7,
      "defensive.TD": 1,
-     "defensive.SOLO": 31,
+     "defensive.SOLO": 33,
      "fumbles.LOST": 0,
      "defensive.QB HUR": 0,
-     "defensive.TFL": 0
+     "defensive.PD": 8,
+     "defensive.TFL": 0,
+     "defensive.TOT": 53
     },
     "ppa": null
    },
@@ -9133,15 +9144,15 @@
     "stats": null,
     "season": {
      "defensive.QB HUR": 1,
+     "defensive.TOT": 45,
      "fumbles.FUM": 0,
      "defensive.SACKS": 1,
-     "defensive.TOT": 43,
      "fumbles.REC": 1,
      "defensive.TFL": 2,
-     "defensive.SOLO": 32,
+     "defensive.SOLO": 33,
      "defensive.TD": 0,
-     "defensive.PD": 3,
-     "fumbles.LOST": 0
+     "fumbles.LOST": 0,
+     "defensive.PD": 4
     },
     "ppa": null
    },
@@ -9167,10 +9178,10 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.TOT": 8,
      "defensive.SACKS": 0.5,
      "defensive.TD": 0,
      "defensive.SOLO": 5,
+     "defensive.TOT": 9,
      "defensive.QB HUR": 0,
      "defensive.TFL": 0.5,
      "defensive.PD": 1
@@ -9200,17 +9211,17 @@
     "stats": null,
     "season": {
      "defensive.TD": 1,
+     "defensive.SOLO": 53,
      "fumbles.LOST": 0,
      "fumbles.REC": 1,
      "defensive.QB HUR": 1,
-     "defensive.TOT": 95,
      "fumbles.FUM": 0,
+     "defensive.TOT": 104,
      "defensive.SACKS": 0,
      "interceptions.INT": 5,
-     "defensive.PD": 4,
+     "defensive.PD": 5,
      "interceptions.AVG": 6.2,
      "interceptions.YDS": 31,
-     "defensive.SOLO": 48,
      "defensive.TFL": 4,
      "interceptions.TD": 1
     },
@@ -9244,11 +9255,11 @@
      "interceptions.INT": 1,
      "defensive.QB HUR": 0,
      "interceptions.AVG": 0,
+     "defensive.TOT": 3,
      "defensive.PD": 0,
-     "defensive.SOLO": 1,
+     "defensive.SOLO": 3,
      "interceptions.TD": 0,
-     "defensive.TD": 0,
-     "defensive.TOT": 1
+     "defensive.TD": 0
     },
     "ppa": null
    },
@@ -9338,13 +9349,13 @@
     "injury": null,
     "stats": null,
     "season": {
+     "defensive.PD": 4,
      "defensive.TFL": 3,
-     "defensive.PD": 2,
      "defensive.TD": 0,
-     "defensive.TOT": 48,
      "defensive.QB HUR": 0,
+     "defensive.SOLO": 35,
      "defensive.SACKS": 0,
-     "defensive.SOLO": 33
+     "defensive.TOT": 51
     },
     "ppa": null
    },
@@ -9519,10 +9530,10 @@
     "season": {
      "defensive.PD": 0,
      "defensive.TD": 0,
-     "defensive.TOT": 5,
      "defensive.QB HUR": 0,
      "defensive.TFL": 0,
      "defensive.SACKS": 0,
+     "defensive.TOT": 6,
      "defensive.SOLO": 4
     },
     "ppa": null
@@ -9551,11 +9562,11 @@
     "season": {
      "defensive.PD": 0,
      "defensive.TD": 0,
-     "defensive.SOLO": 14,
+     "defensive.TOT": 30,
+     "defensive.SOLO": 15,
      "defensive.QB HUR": 1,
      "defensive.SACKS": 1,
-     "defensive.TOT": 28,
-     "defensive.TFL": 2.5
+     "defensive.TFL": 3
     },
     "ppa": null
    },
@@ -9582,12 +9593,12 @@
     "stats": null,
     "season": {
      "defensive.PD": 0,
-     "defensive.SOLO": 6,
      "defensive.TD": 0,
      "defensive.SACKS": 1.5,
+     "defensive.TOT": 17,
      "defensive.QB HUR": 1,
-     "defensive.TFL": 2,
-     "defensive.TOT": 15
+     "defensive.TFL": 3,
+     "defensive.SOLO": 7
     },
     "ppa": null
    },
@@ -9686,10 +9697,10 @@
     "stats": null,
     "season": {
      "punting.LONG": 57,
-     "punting.YDS": 2265,
-     "punting.In 20": 14,
-     "punting.NO": 53,
+     "punting.NO": 55,
+     "punting.YDS": 2347,
      "punting.TB": 3,
+     "punting.In 20": 15,
      "punting.YPP": 42.7
     },
     "ppa": null
@@ -9788,18 +9799,18 @@
     "injury": null,
     "stats": null,
     "season": {
-     "kicking.XPA": 44,
+     "defensive.TOT": 3,
+     "kicking.FGA": 26,
+     "kicking.PCT": 0.962,
      "kicking.LONG": 54,
-     "kicking.PCT": 0.957,
      "defensive.TFL": 0,
-     "kicking.XPM": 44,
-     "defensive.SOLO": 1,
-     "kicking.FGM": 22,
-     "defensive.TOT": 2,
+     "kicking.XPM": 49,
+     "kicking.FGM": 25,
      "defensive.TD": 0,
+     "kicking.XPA": 49,
+     "defensive.SOLO": 2,
      "defensive.QB HUR": 0,
-     "kicking.PTS": 110,
-     "kicking.FGA": 23,
+     "kicking.PTS": 124,
      "defensive.SACKS": 0,
      "defensive.PD": 0
     },
@@ -9810,7 +9821,7 @@
   "cfbd": true
  },
  "dodgers": {
-  "at": "2026-12-20T14:28:18.282Z",
+  "at": "2026-12-20T19:17:19.881Z",
   "team": "LAD",
   "sport": "mlb",
   "season": 2026,
@@ -11131,7 +11142,7 @@
   ]
  },
  "milan": {
-  "at": "2026-12-20T14:28:18.282Z",
+  "at": "2026-12-20T19:17:19.881Z",
   "team": "MIL",
   "sport": "soccer",
   "season": 2026,
