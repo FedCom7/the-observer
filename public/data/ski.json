@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T08:00:49.741Z",
+ "updated": "2026-12-20T14:28:52.890Z",
  "season": 2027,
  "races": [
   {
@@ -580,7 +580,7 @@
      "start": "2026-12-20T11:30:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": true
   },
   {
    "raceid": "131713",
@@ -600,10 +600,11 @@
     },
     {
      "run": "2nd",
-     "start": "2026-12-20T12:30:00.000Z"
+     "start": "2026-12-20T13:00:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": false,
+   "results": []
   },
   {
    "raceid": "131714",
@@ -1852,76 +1853,116 @@
     "name": "PINHEIRO BRAATHEN Lucas",
     "nation": "BRA",
     "rank": 1,
-    "points": 580,
+    "points": 680,
     "DH": null,
     "SG": null,
-    "GS": 380,
+    "GS": 480,
     "SL": 200
    },
    {
     "name": "ODERMATT Marco",
     "nation": "SUI",
     "rank": 2,
-    "points": 492,
+    "points": 524,
     "DH": 180,
     "SG": 80,
-    "GS": 232,
+    "GS": 264,
     "SL": null
    },
    {
     "name": "MEILLARD Loic",
     "nation": "SUI",
     "rank": 3,
-    "points": 300,
+    "points": 380,
     "DH": null,
     "SG": null,
-    "GS": 229,
+    "GS": 309,
     "SL": 71
    },
    {
     "name": "HAASER Raphael",
     "nation": "AUT",
     "rank": 4,
-    "points": 291,
+    "points": 317,
     "DH": 40,
     "SG": 100,
-    "GS": 151,
+    "GS": 177,
     "SL": null
    },
    {
     "name": "SCHWARZ Marco",
     "nation": "AUT",
     "rank": 5,
-    "points": 233,
+    "points": 273,
     "DH": 82,
     "SG": 50,
-    "GS": 101,
+    "GS": 141,
     "SL": null
    },
    {
     "name": "BRENNSTEINER Stefan",
     "nation": "AUT",
     "rank": 6,
-    "points": 190,
+    "points": 250,
     "DH": null,
     "SG": null,
-    "GS": 190,
+    "GS": 250,
+    "SL": null
+   },
+   {
+    "name": "MCGRATH Atle Lie",
+    "nation": "NOR",
+    "rank": 7,
+    "points": 179,
+    "DH": null,
+    "SG": null,
+    "GS": 98,
+    "SL": 81
+   },
+   {
+    "name": "RADAMUS River",
+    "nation": "USA",
+    "rank": 8,
+    "points": 170,
+    "DH": null,
+    "SG": null,
+    "GS": 170,
     "SL": null
    },
    {
     "name": "VINATZER Alex",
     "nation": "ITA",
-    "rank": 7,
-    "points": 151,
+    "rank": 9,
+    "points": 167,
     "DH": null,
     "SG": null,
-    "GS": 92,
+    "GS": 108,
     "SL": 59
+   },
+   {
+    "name": "GRAMMEL Anton",
+    "nation": "GER",
+    "rank": 10,
+    "points": 152,
+    "DH": null,
+    "SG": null,
+    "GS": 152,
+    "SL": null
+   },
+   {
+    "name": "STURM Joshua",
+    "nation": "AUT",
+    "rank": 11,
+    "points": 150,
+    "DH": null,
+    "SG": null,
+    "GS": 104,
+    "SL": 46
    },
    {
     "name": "KRIECHMAYR Vincent",
     "nation": "AUT",
-    "rank": 8,
+    "rank": 12,
     "points": 142,
     "DH": 82,
     "SG": 60,
@@ -1929,49 +1970,19 @@
     "SL": null
    },
    {
-    "name": "RADAMUS River",
-    "nation": "USA",
-    "rank": 9,
-    "points": 141,
+    "name": "ANGUENOT Leo",
+    "nation": "FRA",
+    "rank": 13,
+    "points": 135,
     "DH": null,
     "SG": null,
-    "GS": 141,
+    "GS": 135,
     "SL": null
-   },
-   {
-    "name": "GRAMMEL Anton",
-    "nation": "GER",
-    "rank": 10,
-    "points": 138,
-    "DH": null,
-    "SG": null,
-    "GS": 138,
-    "SL": null
-   },
-   {
-    "name": "MCGRATH Atle Lie",
-    "nation": "NOR",
-    "rank": 11,
-    "points": 134,
-    "DH": null,
-    "SG": null,
-    "GS": 53,
-    "SL": 81
-   },
-   {
-    "name": "STURM Joshua",
-    "nation": "AUT",
-    "rank": 12,
-    "points": 128,
-    "DH": null,
-    "SG": null,
-    "GS": 82,
-    "SL": 46
    },
    {
     "name": "SOLBERG Eirik Hystad",
     "nation": "NOR",
-    "rank": 13,
+    "rank": 14,
     "points": 124,
     "DH": null,
     "SG": null,
@@ -1981,7 +1992,7 @@
    {
     "name": "HAUGAN Timon",
     "nation": "NOR",
-    "rank": 14,
+    "rank": 15,
     "points": 123,
     "DH": null,
     "SG": null,
@@ -1991,7 +2002,7 @@
    {
     "name": "PARIS Dominik",
     "nation": "ITA",
-    "rank": 15,
+    "rank": 16,
     "points": 121,
     "DH": 113,
     "SG": 8,
@@ -2001,7 +2012,7 @@
    {
     "name": "AX SWARTZ Fabian",
     "nation": "SWE",
-    "rank": 16,
+    "rank": 17,
     "points": 119,
     "DH": null,
     "SG": null,
@@ -2009,9 +2020,29 @@
     "SL": 119
    },
    {
+    "name": "KRISTOFFERSEN Henrik",
+    "nation": "NOR",
+    "rank": 18,
+    "points": 118,
+    "DH": null,
+    "SG": null,
+    "GS": 70,
+    "SL": 48
+   },
+   {
+    "name": "GRATZ Fabian",
+    "nation": "GER",
+    "rank": 19,
+    "points": 113,
+    "DH": null,
+    "SG": null,
+    "GS": 113,
+    "SL": null
+   },
+   {
     "name": "VON ALLMEN Franjo",
     "nation": "SUI",
-    "rank": 17,
+    "rank": 20,
     "points": 110,
     "DH": 65,
     "SG": 45,
@@ -2019,19 +2050,9 @@
     "SL": null
    },
    {
-    "name": "KRISTOFFERSEN Henrik",
-    "nation": "NOR",
-    "rank": 18,
-    "points": 106,
-    "DH": null,
-    "SG": null,
-    "GS": 58,
-    "SL": 48
-   },
-   {
     "name": "NOEL Clement",
     "nation": "FRA",
-    "rank": 19,
+    "rank": 21,
     "points": 104,
     "DH": null,
     "SG": null,
@@ -2039,9 +2060,9 @@
     "SL": 104
    },
    {
-    "name": "GRATZ Fabian",
-    "nation": "GER",
-    "rank": 20,
+    "name": "FAVROT Thibaut",
+    "nation": "FRA",
+    "rank": 22,
     "points": 100,
     "DH": null,
     "SG": null,
@@ -2051,7 +2072,7 @@
    {
     "name": "ROGENTIN Stefan",
     "nation": "SUI",
-    "rank": 21,
+    "rank": 23,
     "points": 97,
     "DH": 68,
     "SG": 29,
@@ -2061,7 +2082,7 @@
    {
     "name": "HALLBERG Eduard",
     "nation": "FIN",
-    "rank": 21,
+    "rank": 23,
     "points": 97,
     "DH": null,
     "SG": null,
@@ -2071,32 +2092,12 @@
    {
     "name": "COCHRAN-SIEGLE Ryan",
     "nation": "USA",
-    "rank": 23,
+    "rank": 25,
     "points": 95,
     "DH": 55,
     "SG": 40,
     "GS": null,
     "SL": null
-   },
-   {
-    "name": "AZZOLIN Antoine",
-    "nation": "FRA",
-    "rank": 24,
-    "points": 94,
-    "DH": null,
-    "SG": null,
-    "GS": null,
-    "SL": 94
-   },
-   {
-    "name": "MARCHANT Armand",
-    "nation": "BEL",
-    "rank": 25,
-    "points": 90,
-    "DH": null,
-    "SG": null,
-    "GS": null,
-    "SL": 90
    }
   ],
   "women": [

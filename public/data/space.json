@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T08:02:22.053Z",
- "llAt": "2026-12-20T08:02:22.053Z",
+ "updated": "2026-12-20T14:29:46.919Z",
+ "llAt": "2026-12-20T14:29:46.919Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1209,7 +1209,7 @@
    "id": "agenda:0v6jfobtr98i77c4krt5m8ei04@google.com",
    "name": "Docking · Starliner-1",
    "type": "Docking",
-   "date": "2027-01-15T11:00:00.000Z",
+   "date": "2027-01-20T11:00:00.000Z",
    "description": "",
    "location": "ISS",
    "webcast": false,
@@ -2436,7 +2436,7 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-20T01:53:34.073Z",
+  "at": "2026-12-20T14:29:29.197Z",
   "stats": {
    "total": 758,
    "successes": 743,
@@ -3244,24 +3244,10 @@
   ],
   "upcoming": [
    {
-    "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-    "name": "Amazon Leo (LF-04)",
-    "rocket": "Falcon 9",
-    "net": "2026-12-19T11:18:00Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 40",
-    "location": "Cape Canaveral SFS, FL, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
     "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
     "name": "Starlink Group 15-21",
     "rocket": "Falcon 9",
-    "net": "2026-12-20T20:45:00Z",
+    "net": "2026-12-20T20:59:29Z",
     "status": "Go",
     "tbc": false,
     "pad": "Space Launch Complex 4E",
@@ -3450,6 +3436,20 @@
     "location": "Cape Canaveral SFS, FL, USA",
     "orbit": "GTO",
     "type": "Communications",
+    "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
+    "name": "Transporter 19 (Dedicated SSO Rideshare)",
+    "rocket": "Falcon 9",
+    "net": "2027-02-28T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "SSO",
+    "type": "Dedicated Rideshare",
     "kind": "Customer",
     "webcast": false
    }
@@ -3694,7 +3694,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-20T08:02:10.303Z",
+  "at": "2026-12-20T14:29:36.521Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4099,7 +4099,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-20T08:02:14.769Z",
+  "at": "2026-12-20T14:29:40.776Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4612,7 +4612,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-20T08:02:22.052Z",
+  "at": "2026-12-20T14:29:46.918Z",
   "items": [
    {
     "id": "agenda:1tbngo8rd627j8d5jand5sp51j@google.com",
@@ -4745,6 +4745,19 @@
     "location": ""
    },
    {
+    "id": "agenda:74smap1m71hjeb9gckojcb9k60p32b9p64q66b9h60o62d316dh30oj470@google.com",
+    "kind": "landing",
+    "name": "Reentry · Ship 43",
+    "vehicle": "Ship 43",
+    "station": null,
+    "eva": null,
+    "crewed": false,
+    "date": "2026-12-21T19:00:00.000Z",
+    "allDay": false,
+    "description": "",
+    "location": ""
+   },
+   {
     "id": "agenda:0qhtqii6hm71autpf12jh63r5l@google.com",
     "kind": "deep",
     "name": "Solar Orbiter - flyby Venere #5",
@@ -4778,7 +4791,7 @@
     "station": "ISS",
     "eva": null,
     "crewed": false,
-    "date": "2027-01-15T11:00:00.000Z",
+    "date": "2027-01-20T11:00:00.000Z",
     "allDay": true,
     "description": "",
     "location": "Harmony"
