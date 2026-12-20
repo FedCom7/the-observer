@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T19:18:20.463Z",
- "llAt": "2026-12-20T19:18:20.463Z",
+ "updated": "2026-12-20T23:29:56.016Z",
+ "llAt": "2026-12-20T23:29:56.016Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -158,9 +158,9 @@
     "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
     "rocket": "Starship",
     "provider": "SpaceX",
-    "net": "2026-12-20T21:01:29Z",
-    "windowEnd": "2026-12-20T22:15:00Z",
-    "precision": "Second",
+    "net": "2026-12-21T21:00:00Z",
+    "windowEnd": "2026-12-21T22:15:00Z",
+    "precision": "Minute",
     "tbc": false,
     "status": "Go",
     "statusName": "Go for Launch",
@@ -174,7 +174,7 @@
      -97.15799,
      25.99677
     ],
-    "webcast": true,
+    "webcast": false,
     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
     "patch": null,
     "crew": null,
@@ -1185,6 +1185,17 @@
   }
  ],
  "events": [
+  {
+   "id": "agenda:4jh1q9mli125ot94kn0cqcm5kh@google.com",
+   "name": "AstronautiCAST Speciale: Flight 16",
+   "type": "NASA broadcast",
+   "date": "2026-12-20T20:30:00.000Z",
+   "description": "",
+   "location": "",
+   "webcast": true,
+   "allDay": false,
+   "source": "AstronauticAgenda"
+  },
   {
    "id": 1582,
    "name": "Crew-13 Crew Dragon Relocation",
@@ -2436,7 +2447,7 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-20T14:29:29.197Z",
+  "at": "2026-12-20T23:29:38.307Z",
   "stats": {
    "total": 758,
    "successes": 743,
@@ -3244,24 +3255,10 @@
   ],
   "upcoming": [
    {
-    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-    "name": "Starlink Group 15-21",
-    "rocket": "Falcon 9",
-    "net": "2026-12-20T20:59:29Z",
-    "status": "Go",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Starlink",
-    "webcast": false
-   },
-   {
     "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
     "name": "Starlink Group 31-3 (Starship Flight 16)",
     "rocket": "Starship",
-    "net": "2026-12-20T21:00:00Z",
+    "net": "2026-12-21T21:00:00Z",
     "status": "Go",
     "tbc": false,
     "pad": "Orbital Launch Pad 2",
@@ -3272,8 +3269,8 @@
     "webcast": false
    },
    {
-    "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-    "name": "Starlink Group 15-19",
+    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+    "name": "Starlink Group 15-21",
     "rocket": "Falcon 9",
     "net": "2026-12-23T20:02:00Z",
     "status": "Go",
@@ -3297,6 +3294,20 @@
     "orbit": "LEO",
     "type": "Government/Top Secret",
     "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+    "name": "Starlink Group 15-19",
+    "rocket": "Falcon 9",
+    "net": "2026-12-30T18:21:00Z",
+    "status": "Go",
+    "tbc": false,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Starlink",
     "webcast": false
    },
    {
@@ -3694,7 +3705,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-20T14:29:36.521Z",
+  "at": "2026-12-20T23:29:45.988Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4099,7 +4110,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-20T14:29:40.776Z",
+  "at": "2026-12-20T23:29:50.167Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4612,7 +4623,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-20T19:18:20.462Z",
+  "at": "2026-12-20T23:29:56.015Z",
   "items": [
    {
     "id": "agenda:7s0c2ak8nqg45r78i52h2enamh@google.com",
@@ -4732,6 +4743,19 @@
     "location": ""
    },
    {
+    "id": "agenda:4jh1q9mli125ot94kn0cqcm5kh@google.com",
+    "kind": "broadcast",
+    "name": "AstronautiCAST Speciale: Flight 16",
+    "vehicle": null,
+    "station": null,
+    "eva": null,
+    "crewed": null,
+    "date": "2026-12-20T20:30:00.000Z",
+    "allDay": false,
+    "description": "",
+    "location": ""
+   },
+   {
     "id": "agenda:74smap1m71hjeb9gckojcb9k60p32b9p64q66b9h60o62d316dh30oj470@google.com",
     "kind": "landing",
     "name": "Reentry · Ship 43",
@@ -4739,7 +4763,7 @@
     "station": null,
     "eva": null,
     "crewed": false,
-    "date": "2026-12-21T19:00:00.000Z",
+    "date": "2026-12-21T19:42:00.000Z",
     "allDay": false,
     "description": "",
     "location": ""
