@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:27:35.071Z",
+ "updated": "2026-12-21T15:00:10.914Z",
  "season": 2026,
  "teams": [
   {
@@ -7414,7 +7414,7 @@
   }
  ],
  "pbp": {
-  "at": "2026-12-21T05:27:35.071Z",
+  "at": "2026-12-21T15:00:10.914Z",
   "ftnPlays": 35351,
   "maxWeek": 15,
   "teams": {
@@ -17819,48 +17819,48 @@
     }
    },
    "MIN": {
-    "games": 13,
-    "plays": 805,
-    "offEpa": -0.054,
-    "defEpa": -0.088,
-    "offPassEpa": -0.035,
-    "offRushEpa": -0.084,
-    "defPassEpa": -0.101,
-    "defRushEpa": -0.069,
-    "offSr": 0.421,
-    "defSr": 0.397,
-    "offExp": 0.086,
-    "defExp": 0.081,
+    "games": 14,
+    "plays": 875,
+    "offEpa": -0.055,
+    "defEpa": -0.08,
+    "offPassEpa": -0.042,
+    "offRushEpa": -0.077,
+    "defPassEpa": -0.093,
+    "defRushEpa": -0.062,
+    "offSr": 0.431,
+    "defSr": 0.396,
+    "offExp": 0.083,
+    "defExp": 0.079,
     "off3rd": 0.352,
-    "def3rd": 0.308,
-    "offRz": 0.469,
-    "defRz": 0.438,
-    "offPtsDrive": 1.65,
-    "defPtsDrive": 1.43,
-    "sackRateAllowed": 0.07,
-    "sackRate": 0.106,
-    "give": 16,
+    "def3rd": 0.317,
+    "offRz": 0.5,
+    "defRz": 0.441,
+    "offPtsDrive": 1.69,
+    "defPtsDrive": 1.47,
+    "sackRateAllowed": 0.076,
+    "sackRate": 0.102,
+    "give": 18,
     "take": 23,
-    "toMargin": 7,
-    "earlyPass": 0.54,
+    "toMargin": 5,
+    "earlyPass": 0.551,
     "byQ": {
      "off": [
-      -0.033,
-      -0.088,
-      -0.173,
-      0.048
+      -0.013,
+      -0.087,
+      -0.155,
+      0.01
      ],
      "def": [
-      -0.047,
-      -0.091,
-      -0.034,
-      -0.183
+      -0.033,
+      -0.09,
+      -0.021,
+      -0.181
      ]
     },
     "close4": {
-     "off": 0.119,
-     "def": -0.236,
-     "plays": 253
+     "off": 0.025,
+     "def": -0.228,
+     "plays": 274
     },
     "weeks": [
      {
@@ -17940,29 +17940,35 @@
       "opp": "NE",
       "off": -0.128,
       "def": -0.233
+     },
+     {
+      "wk": 15,
+      "opp": "DET",
+      "off": -0.069,
+      "def": 0.033
      }
     ],
     "splits": {
      "off": {
       "d1": [
-       -0.052,
-       0.416,
-       341
+       -0.039,
+       0.431,
+       371
       ],
       "own": [
-       -0.064,
-       0.421,
-       354
+       -0.081,
+       0.418,
+       392
       ],
       "run_middle": [
-       -0.06,
-       0.423,
-       78
+       -0.063,
+       0.42,
+       81
       ],
       "gun": [
-       -0.073,
-       0.418,
-       464
+       -0.084,
+       0.426,
+       509
       ],
       "motion": [
        -0.099,
@@ -17975,24 +17981,24 @@
        141
       ],
       "d2": [
-       -0.042,
-       0.424,
-       264
+       -0.037,
+       0.433,
+       289
       ],
       "deep": [
-       0.34,
-       0.409,
-       44
+       0.388,
+       0.426,
+       47
       ],
       "pass_right": [
-       0.083,
-       0.475,
-       160
+       0.08,
+       0.472,
+       176
       ],
       "pz_right_deep": [
-       0.056,
-       0.417,
-       12
+       0.145,
+       0.462,
+       13
       ],
       "nomotion": [
        0.004,
@@ -18010,19 +18016,19 @@
        150
       ],
       "short": [
-       0.077,
-       0.508,
-       185
+       0.072,
+       0.529,
+       210
       ],
       "pz_right_short": [
-       0.041,
-       0.468,
-       109
+       0.021,
+       0.455,
+       121
       ],
       "center": [
-       -0.028,
-       0.425,
-       341
+       -0.015,
+       0.437,
+       366
       ],
       "pa": [
        0.028,
@@ -18035,9 +18041,9 @@
        82
       ],
       "run_left_end": [
-       0.003,
-       0.487,
-       39
+       0.045,
+       0.523,
+       44
       ],
       "lightbox": [
        -0.132,
@@ -18045,14 +18051,14 @@
        140
       ],
       "d3": [
-       -0.048,
+       -0.094,
        0.418,
-       182
+       196
       ],
       "behind": [
-       -0.157,
-       0.355,
-       76
+       -0.16,
+       0.345,
+       84
       ],
       "noblitz": [
        0.002,
@@ -18065,94 +18071,94 @@
        52
       ],
       "run_right_end": [
-       0.138,
-       0.457,
-       35
+       0.129,
+       0.459,
+       37
       ],
       "pass_left": [
-       -0.055,
-       0.404,
-       161
+       -0.026,
+       0.433,
+       178
       ],
       "pz_left_short": [
        0.021,
-       0.475,
-       99
+       0.496,
+       113
       ],
       "opp": [
-       -0.041,
-       0.387,
-       271
+       -0.016,
+       0.413,
+       288
       ],
       "run_right_tackle": [
-       -0.032,
-       0.382,
-       34
+       -0.026,
+       0.389,
+       36
       ],
       "mid": [
-       -0.068,
-       0.42,
-       100
+       -0.075,
+       0.439,
+       107
       ],
       "pz_right_mid": [
-       0.209,
-       0.513,
-       39
+       0.229,
+       0.524,
+       42
       ],
       "run_left_guard": [
-       -0.135,
-       0.357,
-       28
+       -0.145,
+       0.345,
+       29
       ],
       "rz": [
-       -0.184,
-       0.398,
-       103
+       -0.143,
+       0.426,
+       108
       ],
       "pz_left_mid": [
-       -0.614,
-       0.222,
-       36
+       -0.543,
+       0.263,
+       38
       ],
       "run_right_guard": [
        -0.179,
-       0.326,
-       46
+       0.34,
+       50
       ],
       "nohuddle": [
-       0.123,
-       0.491,
-       55
+       0.093,
+       0.507,
+       71
       ],
       "pass_middle": [
-       0.073,
-       0.476,
-       84
+       0.028,
+       0.5,
+       94
       ],
       "pz_middle_short": [
-       -0.08,
-       0.434,
-       53
+       -0.053,
+       0.483,
+       60
       ],
       "backed": [
-       0.12,
-       0.571,
-       77
+       0.04,
+       0.552,
+       87
       ],
       "pz_middle_mid": [
-       0.289,
-       0.56,
-       25
+       0.11,
+       0.556,
+       27
       ],
       "pz_left_deep": [
-       0.43,
-       0.385,
-       26
+       0.502,
+       0.407,
+       27
       ],
       "run_left_tackle": [
-       -0.102,
-       0.4,
-       40
+       -0.095,
+       0.415,
+       41
       ],
       "heavybox": [
        0.078,
@@ -18165,36 +18171,36 @@
        42
       ],
       "d4": [
-       -0.513,
-       0.438,
-       16
+       -0.397,
+       0.471,
+       17
       ],
       "pz_middle_deep": [
-       0.517,
-       0.5,
-       6
+       0.401,
+       0.429,
+       7
       ]
      },
      "def": {
       "d1": [
-       -0.014,
-       0.407,
-       332
+       -0.018,
+       0.404,
+       354
       ],
       "own": [
-       -0.127,
-       0.395,
-       352
+       -0.108,
+       0.392,
+       378
       ],
       "mid": [
-       0.175,
-       0.523,
-       86
+       0.188,
+       0.522,
+       90
       ],
       "pass_middle": [
-       0.126,
+       0.145,
        0.489,
-       88
+       94
       ],
       "pz_middle_mid": [
        -0.041,
@@ -18202,9 +18208,9 @@
        28
       ],
       "center": [
-       -0.044,
-       0.411,
-       338
+       -0.036,
+       0.406,
+       372
       ],
       "nomotion": [
        -0.163,
@@ -18222,14 +18228,14 @@
        296
       ],
       "d2": [
-       -0.093,
-       0.408,
-       262
+       -0.089,
+       0.404,
+       282
       ],
       "run_left_tackle": [
-       0.103,
-       0.41,
-       61
+       0.086,
+       0.4,
+       65
       ],
       "motion": [
        -0.028,
@@ -18243,13 +18249,13 @@
       ],
       "opp": [
        -0.021,
-       0.382,
-       233
+       0.384,
+       250
       ],
       "run_left_guard": [
-       -0.04,
-       0.395,
-       43
+       0.025,
+       0.383,
+       47
       ],
       "deep": [
        0.019,
@@ -18262,19 +18268,19 @@
        11
       ],
       "gun": [
-       -0.121,
-       0.387,
-       450
+       -0.115,
+       0.388,
+       472
       ],
       "d3": [
-       -0.228,
-       0.349,
-       172
+       -0.186,
+       0.355,
+       186
       ],
       "pass_right": [
-       -0.035,
-       0.418,
-       158
+       -0.049,
+       0.412,
+       170
       ],
       "pz_right_deep": [
        -0.069,
@@ -18287,39 +18293,39 @@
        70
       ],
       "backed": [
-       -0.032,
-       0.442,
-       113
+       -0.039,
+       0.443,
+       122
       ],
       "short": [
-       0.072,
-       0.492,
-       187
+       0.091,
+       0.502,
+       203
       ],
       "pz_right_short": [
-       -0.107,
-       0.409,
-       115
+       -0.116,
+       0.405,
+       126
       ],
       "run_left_end": [
-       -0.145,
-       0.306,
-       36
+       -0.116,
+       0.324,
+       37
       ],
       "pass_left": [
-       0.06,
-       0.474,
-       135
+       0.079,
+       0.483,
+       143
       ],
       "pz_left_short": [
-       0.002,
-       0.473,
-       93
+       0.013,
+       0.48,
+       98
       ],
       "nohuddle": [
-       -0.2,
-       0.358,
-       67
+       -0.156,
+       0.362,
+       69
       ],
       "noblitz": [
        -0.123,
@@ -18337,19 +18343,19 @@
        95
       ],
       "run_right_tackle": [
-       -0.211,
-       0.289,
-       38
+       -0.212,
+       0.267,
+       45
       ],
       "pz_left_mid": [
-       0.261,
-       0.531,
-       32
+       0.303,
+       0.543,
+       35
       ],
       "behind": [
-       -0.223,
-       0.371,
-       70
+       -0.256,
+       0.342,
+       76
       ],
       "screen": [
        -0.013,
@@ -18357,24 +18363,24 @@
        35
       ],
       "rz": [
-       -0.181,
-       0.389,
-       90
+       -0.176,
+       0.383,
+       94
       ],
       "run_right_guard": [
-       -0.117,
-       0.317,
-       41
+       -0.139,
+       0.295,
+       44
       ],
       "run_middle": [
-       0.031,
-       0.446,
-       74
+       0.045,
+       0.457,
+       81
       ],
       "pz_right_mid": [
-       0.303,
-       0.615,
-       26
+       0.276,
+       0.593,
+       27
       ],
       "rpo": [
        0.222,
@@ -18387,9 +18393,9 @@
        176
       ],
       "pz_middle_short": [
-       0.202,
-       0.551,
-       49
+       0.225,
+       0.545,
+       55
       ],
       "d4": [
        -0.017,
@@ -18397,9 +18403,9 @@
        19
       ],
       "run_right_end": [
-       0.071,
-       0.478,
-       23
+       0.056,
+       0.48,
+       25
       ],
       "heavybox": [
        0.007,
@@ -18409,55 +18415,55 @@
      }
     },
     "rates": {
-     "gun": 0.576,
-     "noHuddle": 0.068,
+     "gun": 0.582,
+     "noHuddle": 0.081,
      "motion": 0.565,
      "playAction": 0.33,
      "blitzFaced": 0.326,
      "outOfPocket": 0.178,
      "drops": 0.028,
      "intWorthy": 0.035,
-     "hitAllowed": 0.165,
-     "passOe": 2.5,
-     "goFourth": 0.588,
-     "fourthN": 17,
-     "penPerGame": 5.1,
+     "hitAllowed": 0.173,
+     "passOe": 2.7,
+     "goFourth": 0.611,
+     "fourthN": 18,
+     "penPerGame": 5,
      "penYdsPerGame": 40.5,
      "blitz": 0.67,
-     "hit": 0.233,
-     "havoc": 0.135,
+     "hit": 0.232,
+     "havoc": 0.134,
      "motionFaced": 0.555,
      "paFaced": 0.215,
      "intWorthyForced": 0.051
     },
     "drives": {
      "off": {
-      "n": 142,
-      "start": 31.6,
-      "plays": 5.6,
+      "n": 153,
+      "start": 31.1,
+      "plays": 5.7,
       "end": {
-       "to": 0.099,
-       "punt": 0.366,
-       "fg": 0.19,
-       "td": 0.155,
-       "half": 0.085,
-       "other": 0.014,
-       "downs": 0.056,
-       "missed": 0.035
+       "to": 0.098,
+       "punt": 0.373,
+       "fg": 0.183,
+       "td": 0.163,
+       "half": 0.078,
+       "other": 0.02,
+       "downs": 0.052,
+       "missed": 0.033
       }
      },
      "def": {
-      "n": 140,
-      "start": 28.2,
+      "n": 150,
+      "start": 28.5,
       "plays": 5.7,
       "end": {
-       "fg": 0.143,
-       "td": 0.143,
-       "punt": 0.436,
-       "downs": 0.043,
-       "to": 0.15,
-       "half": 0.043,
-       "missed": 0.036,
+       "fg": 0.147,
+       "td": 0.147,
+       "punt": 0.44,
+       "downs": 0.04,
+       "to": 0.14,
+       "half": 0.047,
+       "missed": 0.033,
        "other": 0.007
       }
      }
@@ -21709,48 +21715,48 @@
     }
    },
    "DET": {
-    "games": 13,
-    "plays": 858,
-    "offEpa": 0.126,
-    "defEpa": 0.06,
-    "offPassEpa": 0.204,
-    "offRushEpa": 0.024,
-    "defPassEpa": 0.102,
-    "defRushEpa": -0.033,
-    "offSr": 0.505,
-    "defSr": 0.468,
-    "offExp": 0.111,
-    "defExp": 0.078,
-    "off3rd": 0.381,
-    "def3rd": 0.412,
-    "offRz": 0.654,
-    "defRz": 0.667,
-    "offPtsDrive": 2.67,
+    "games": 14,
+    "plays": 914,
+    "offEpa": 0.121,
+    "defEpa": 0.051,
+    "offPassEpa": 0.196,
+    "offRushEpa": 0.023,
+    "defPassEpa": 0.086,
+    "defRushEpa": -0.029,
+    "offSr": 0.497,
+    "defSr": 0.473,
+    "offExp": 0.107,
+    "defExp": 0.077,
+    "off3rd": 0.385,
+    "def3rd": 0.408,
+    "offRz": 0.648,
+    "defRz": 0.681,
+    "offPtsDrive": 2.63,
     "defPtsDrive": 2.14,
-    "sackRateAllowed": 0.055,
-    "sackRate": 0.079,
+    "sackRateAllowed": 0.054,
+    "sackRate": 0.083,
     "give": 8,
-    "take": 12,
-    "toMargin": 4,
-    "earlyPass": 0.52,
+    "take": 14,
+    "toMargin": 6,
+    "earlyPass": 0.514,
     "byQ": {
      "off": [
-      0.04,
-      0.089,
-      0.315,
-      0.076
+      0.046,
+      0.079,
+      0.306,
+      0.068
      ],
      "def": [
-      0.018,
-      -0.015,
-      0.081,
-      0.14
+      0.037,
+      -0.02,
+      0.079,
+      0.1
      ]
     },
     "close4": {
-     "off": 0.006,
-     "def": 0.07,
-     "plays": 246
+     "off": -0.003,
+     "def": -0.024,
+     "plays": 267
     },
     "weeks": [
      {
@@ -21830,29 +21836,35 @@
       "opp": "TEN",
       "off": 0.172,
       "def": 0.125
+     },
+     {
+      "wk": 15,
+      "opp": "MIN",
+      "off": 0.033,
+      "def": -0.069
      }
     ],
     "splits": {
      "off": {
       "d1": [
-       0.148,
-       0.517,
-       393
+       0.136,
+       0.508,
+       415
       ],
       "backed": [
-       0.109,
-       0.478,
-       67
+       0.081,
+       0.474,
+       76
       ],
       "run_middle": [
-       0.067,
+       0.074,
        0.569,
-       116
+       123
       ],
       "center": [
-       0.072,
-       0.506,
-       478
+       0.07,
+       0.496,
+       512
       ],
       "motion": [
        0.1,
@@ -21865,29 +21877,29 @@
        178
       ],
       "d2": [
-       0.13,
-       0.532,
-       282
+       0.119,
+       0.52,
+       302
       ],
       "own": [
-       0.101,
-       0.511,
-       358
+       0.104,
+       0.5,
+       384
       ],
       "short": [
-       0.175,
-       0.599,
-       217
+       0.185,
+       0.601,
+       233
       ],
       "pass_left": [
-       0.299,
-       0.573,
-       171
+       0.304,
+       0.575,
+       179
       ],
       "pz_left_short": [
-       0.231,
-       0.575,
-       120
+       0.23,
+       0.576,
+       125
       ],
       "nomotion": [
        0.159,
@@ -21905,14 +21917,14 @@
        162
       ],
       "d3": [
-       -0.051,
-       0.406,
-       160
+       -0.02,
+       0.408,
+       174
       ],
       "run_left_tackle": [
-       0.084,
-       0.567,
-       67
+       0.07,
+       0.549,
+       71
       ],
       "normalbox": [
        -0.063,
@@ -21920,24 +21932,24 @@
        152
       ],
       "run_right_guard": [
-       -0.184,
-       0.333,
-       24
+       -0.213,
+       0.296,
+       27
       ],
       "gun": [
-       0.194,
-       0.503,
-       380
+       0.185,
+       0.498,
+       402
       ],
       "pass_middle": [
-       0.316,
-       0.568,
-       118
+       0.321,
+       0.565,
+       124
       ],
       "pz_middle_short": [
-       -0.048,
-       0.551,
-       69
+       -0.011,
+       0.547,
+       75
       ],
       "noblitz": [
        0.207,
@@ -21945,9 +21957,9 @@
        308
       ],
       "mid": [
-       0.558,
-       0.619,
-       97
+       0.554,
+       0.614,
+       101
       ],
       "pz_middle_mid": [
        0.769,
@@ -21955,24 +21967,24 @@
        36
       ],
       "opp": [
-       0.131,
-       0.502,
-       265
+       0.122,
+       0.496,
+       282
       ],
       "run_right_end": [
-       0.586,
-       0.679,
-       28
+       0.54,
+       0.667,
+       30
       ],
       "run_right_tackle": [
-       0.042,
-       0.418,
-       67
+       0.018,
+       0.392,
+       74
       ],
       "rz": [
-       0.179,
-       0.506,
-       168
+       0.174,
+       0.5,
+       172
       ],
       "pa": [
        0.14,
@@ -21990,24 +22002,24 @@
        14
       ],
       "pass_right": [
-       0.229,
-       0.517,
-       143
+       0.194,
+       0.503,
+       155
       ],
       "pz_right_short": [
-       0.079,
-       0.495,
-       103
+       0.051,
+       0.482,
+       114
       ],
       "pz_right_mid": [
-       0.591,
-       0.667,
-       24
+       0.55,
+       0.64,
+       25
       ],
       "behind": [
-       -0.073,
-       0.373,
-       75
+       -0.115,
+       0.346,
+       81
       ],
       "screen": [
        0.174,
@@ -22015,9 +22027,9 @@
        44
       ],
       "run_left_guard": [
-       0.051,
-       0.4,
-       25
+       0.144,
+       0.379,
+       29
       ],
       "heavybox": [
        0.357,
@@ -22030,19 +22042,19 @@
        56
       ],
       "nohuddle": [
-       0.127,
+       0.204,
        0.5,
-       30
+       32
       ],
       "pz_left_mid": [
-       0.331,
-       0.568,
-       37
+       0.362,
+       0.575,
+       40
       ],
       "run_left_end": [
-       -0.208,
-       0.276,
-       29
+       -0.17,
+       0.3,
+       30
       ],
       "rpo": [
        0.314,
@@ -22067,24 +22079,24 @@
      },
      "def": {
       "d1": [
-       0.035,
-       0.451,
-       379
+       0.04,
+       0.462,
+       409
       ],
       "own": [
-       -0.019,
-       0.451,
-       395
+       -0.038,
+       0.446,
+       433
       ],
       "run_left_tackle": [
-       0.088,
-       0.485,
-       33
+       0.09,
+       0.5,
+       34
       ],
       "center": [
-       0.024,
-       0.475,
-       295
+       0.034,
+       0.484,
+       320
       ],
       "motion": [
        0.084,
@@ -22098,28 +22110,28 @@
       ],
       "d2": [
        0.022,
-       0.465,
-       286
+       0.469,
+       311
       ],
       "short": [
-       0.177,
-       0.581,
-       272
+       0.165,
+       0.589,
+       297
       ],
       "pass_right": [
-       0.257,
-       0.506,
-       231
+       0.244,
+       0.502,
+       247
       ],
       "pz_right_short": [
-       0.223,
-       0.563,
-       151
+       0.195,
+       0.546,
+       163
       ],
       "gun": [
-       0.079,
-       0.464,
-       586
+       0.059,
+       0.468,
+       631
       ],
       "nomotion": [
        0.036,
@@ -22137,14 +22149,14 @@
        415
       ],
       "d3": [
-       0.055,
-       0.481,
-       187
+       0.004,
+       0.478,
+       201
       ],
       "run_middle": [
-       -0.029,
-       0.458,
-       96
+       -0.032,
+       0.455,
+       99
       ],
       "heavybox": [
        -0.243,
@@ -22167,49 +22179,49 @@
        125
       ],
       "run_right_tackle": [
-       0.028,
-       0.448,
-       29
+       0.031,
+       0.452,
+       31
       ],
       "pass_left": [
-       -0.036,
-       0.445,
-       164
+       -0.009,
+       0.47,
+       181
       ],
       "pz_left_short": [
-       0.059,
-       0.504,
-       121
+       0.056,
+       0.519,
+       135
       ],
       "backed": [
-       -0.055,
-       0.411,
-       95
+       -0.105,
+       0.41,
+       105
       ],
       "run_left_end": [
-       -0.18,
-       0.364,
-       33
+       -0.108,
+       0.421,
+       38
       ],
       "mid": [
-       0.42,
-       0.545,
-       99
+       0.38,
+       0.557,
+       106
       ],
       "pass_middle": [
-       0.446,
-       0.62,
-       100
+       0.374,
+       0.627,
+       110
       ],
       "pz_middle_mid": [
-       1.212,
-       0.889,
-       27
+       0.981,
+       0.862,
+       29
       ],
       "nohuddle": [
-       0.044,
-       0.451,
-       102
+       0.037,
+       0.466,
+       118
       ],
       "rpo": [
        0.01,
@@ -22222,34 +22234,34 @@
        26
       ],
       "deep": [
-       0.184,
-       0.294,
-       68
+       0.223,
+       0.31,
+       71
       ],
       "pz_middle_deep": [
-       0.507,
-       0.353,
-       17
+       0.462,
+       0.333,
+       18
       ],
       "run_right_guard": [
-       -0.085,
-       0.263,
-       19
+       -0.1,
+       0.304,
+       23
       ],
       "pz_right_mid": [
-       0.342,
-       0.467,
-       45
+       0.351,
+       0.479,
+       48
       ],
       "pz_left_deep": [
-       -0.405,
-       0.188,
-       16
+       -0.241,
+       0.235,
+       17
       ],
       "pz_middle_short": [
-       0.058,
-       0.571,
-       56
+       0.069,
+       0.603,
+       63
       ],
       "lightbox": [
        0.033,
@@ -22257,49 +22269,49 @@
        88
       ],
       "opp": [
-       0.174,
-       0.498,
-       257
+       0.188,
+       0.518,
+       274
       ],
       "behind": [
-       -0.069,
-       0.357,
-       56
+       -0.084,
+       0.344,
+       64
       ],
       "run_left_guard": [
-       -0.017,
-       0.417,
-       24
+       -0.033,
+       0.4,
+       25
       ],
       "pz_right_deep": [
-       0.297,
-       0.314,
-       35
+       0.322,
+       0.333,
+       36
       ],
       "rz": [
-       0.156,
-       0.5,
-       134
+       0.175,
+       0.518,
+       139
       ],
       "pz_left_mid": [
-       -0.242,
-       0.333,
-       27
+       -0.175,
+       0.379,
+       29
       ],
       "d4": [
-       0.92,
-       0.625,
-       24
+       0.942,
+       0.64,
+       25
       ],
       "run_right_end": [
-       0.008,
-       0.452,
-       31
+       0.006,
+       0.455,
+       33
       ]
      }
     },
     "rates": {
-     "gun": 0.443,
+     "gun": 0.44,
      "noHuddle": 0.035,
      "motion": 0.554,
      "playAction": 0.309,
@@ -22307,48 +22319,48 @@
      "outOfPocket": 0.119,
      "drops": 0.034,
      "intWorthy": 0.018,
-     "hitAllowed": 0.157,
-     "passOe": 0.6,
-     "goFourth": 0.75,
-     "fourthN": 8,
-     "penPerGame": 6.9,
-     "penYdsPerGame": 56.5,
+     "hitAllowed": 0.161,
+     "passOe": -0.2,
+     "goFourth": 0.667,
+     "fourthN": 9,
+     "penPerGame": 6.6,
+     "penYdsPerGame": 53.8,
      "blitz": 0.276,
-     "hit": 0.159,
-     "havoc": 0.114,
+     "hit": 0.165,
+     "havoc": 0.109,
      "motionFaced": 0.504,
      "paFaced": 0.241,
      "intWorthyForced": 0.025
     },
     "drives": {
      "off": {
-      "n": 140,
-      "start": 31,
+      "n": 150,
+      "start": 31.1,
       "plays": 6.2,
       "end": {
-       "punt": 0.314,
-       "td": 0.314,
-       "to": 0.057,
-       "half": 0.079,
-       "fg": 0.157,
-       "downs": 0.05,
-       "missed": 0.021,
+       "punt": 0.327,
+       "td": 0.307,
+       "to": 0.053,
+       "half": 0.08,
+       "fg": 0.16,
+       "downs": 0.047,
+       "missed": 0.02,
        "other": 0.007
       }
      },
      "def": {
-      "n": 138,
-      "start": 27.4,
+      "n": 149,
+      "start": 27.2,
       "plays": 6.3,
       "end": {
-       "punt": 0.384,
+       "punt": 0.389,
        "to": 0.087,
        "td": 0.268,
        "fg": 0.087,
-       "missed": 0.043,
-       "half": 0.058,
-       "downs": 0.065,
-       "other": 0.007
+       "missed": 0.04,
+       "half": 0.054,
+       "downs": 0.06,
+       "other": 0.013
       }
      }
     }
@@ -28242,20 +28254,20 @@
     "sr": 0.502
    },
    {
-    "name": "J.Goff",
-    "team": "DET",
-    "dropbacks": 467,
-    "epa": 0.181,
-    "cpoe": 1.2,
-    "sr": 0.514
-   },
-   {
     "name": "J.Burrow",
     "team": "CIN",
     "dropbacks": 560,
     "epa": 0.176,
     "cpoe": 6.8,
     "sr": 0.53
+   },
+   {
+    "name": "J.Goff",
+    "team": "DET",
+    "dropbacks": 494,
+    "epa": 0.174,
+    "cpoe": 1.2,
+    "sr": 0.51
    },
    {
     "name": "P.Mahomes",
@@ -28338,14 +28350,6 @@
     "sr": 0.453
    },
    {
-    "name": "K.Cousins",
-    "team": "MIN",
-    "dropbacks": 522,
-    "epa": 0.078,
-    "cpoe": 0.2,
-    "sr": 0.481
-   },
-   {
     "name": "M.Stafford",
     "team": "LAR",
     "dropbacks": 507,
@@ -28368,6 +28372,14 @@
     "epa": 0.06,
     "cpoe": 6.1,
     "sr": 0.444
+   },
+   {
+    "name": "K.Cousins",
+    "team": "MIN",
+    "dropbacks": 572,
+    "epa": 0.059,
+    "cpoe": 1,
+    "sr": 0.484
    },
    {
     "name": "G.Smith",
@@ -28613,65 +28625,65 @@
  },
  "fpi": {
   "SF": {
-   "fpi": 8.69,
+   "fpi": 8.67,
    "rank": 1,
    "projW": 15.5,
    "projL": 1.5,
    "playoff": 100,
    "div": 100,
-   "divRound": 99.8,
+   "divRound": 99.6,
    "conf": 75.7,
-   "sb": 58.8,
-   "title": 39,
+   "sb": 59.1,
+   "title": 38.9,
    "sosRemRank": 26,
    "sosRank": 20,
    "ingameWp": 69.2,
-   "epaOff": 7.55,
-   "epaDef": 1.35,
-   "epaSt": -0.21,
+   "epaOff": 7.49,
+   "epaDef": 1.38,
+   "epaSt": -0.2,
    "effOff": 80.1,
    "effDef": 63.4,
    "effSt": 39,
    "eff": null
   },
   "BUF": {
-   "fpi": 5.68,
+   "fpi": 5.75,
    "rank": 2,
    "projW": 14.3,
    "projL": 2.7,
    "playoff": 100,
    "div": 100,
-   "divRound": 96,
-   "conf": 63.6,
-   "sb": 38.4,
-   "title": 17.2,
-   "sosRemRank": 32,
-   "sosRank": 7,
+   "divRound": 95.2,
+   "conf": 63.2,
+   "sb": 37.6,
+   "title": 17.4,
+   "sosRemRank": 31,
+   "sosRank": 8,
    "ingameWp": 58.8,
-   "epaOff": 5.14,
+   "epaOff": 5.2,
    "epaDef": -0.57,
-   "epaSt": 1.11,
+   "epaSt": 1.12,
    "effOff": 67.8,
    "effDef": 47.9,
    "effSt": 75.5,
    "eff": null
   },
   "KC": {
-   "fpi": 5.49,
+   "fpi": 5.41,
    "rank": 3,
    "projW": 12,
    "projL": 5,
    "playoff": 99.9,
-   "div": 33.9,
-   "divRound": 62.5,
-   "conf": 33.3,
-   "sb": 17.8,
-   "title": 8.4,
-   "sosRemRank": 8,
+   "div": 26.3,
+   "divRound": 64.1,
+   "conf": 33.1,
+   "sb": 17.6,
+   "title": 8.1,
+   "sosRemRank": 13,
    "sosRank": 29,
    "ingameWp": 61,
-   "epaOff": 3.32,
-   "epaDef": 2.89,
+   "epaOff": 3.25,
+   "epaDef": 2.87,
    "epaSt": -0.72,
    "effOff": 65.3,
    "effDef": 69.1,
@@ -28679,21 +28691,21 @@
    "eff": null
   },
   "SEA": {
-   "fpi": 5.16,
+   "fpi": 5.09,
    "rank": 4,
-   "projW": 10.7,
-   "projL": 6.3,
-   "playoff": 67.8,
+   "projW": 10.6,
+   "projL": 6.4,
+   "playoff": 62.1,
    "div": 0,
-   "divRound": 39.4,
-   "conf": 13.4,
-   "sb": 6.8,
-   "title": 3.6,
-   "sosRemRank": 3,
-   "sosRank": 11,
+   "divRound": 33.6,
+   "conf": 11.3,
+   "sb": 5.8,
+   "title": 2.9,
+   "sosRemRank": 2,
+   "sosRank": 10,
    "ingameWp": 57.1,
-   "epaOff": 1.04,
-   "epaDef": 3.23,
+   "epaOff": 1,
+   "epaDef": 3.2,
    "epaSt": 0.89,
    "effOff": 49.3,
    "effDef": 69.4,
@@ -28701,382 +28713,404 @@
    "eff": null
   },
   "LAR": {
-   "fpi": 4.31,
+   "fpi": 4.38,
    "rank": 5,
-   "projW": 9.3,
-   "projL": 7.7,
-   "playoff": 21.8,
+   "projW": 9.6,
+   "projL": 7.4,
+   "playoff": 24.9,
    "div": 0,
-   "divRound": 12.4,
-   "conf": 4.1,
-   "sb": 2.1,
+   "divRound": 14.1,
+   "conf": 4.6,
+   "sb": 2.3,
    "title": 1.2,
-   "sosRemRank": 2,
+   "sosRemRank": 3,
    "sosRank": 9,
-   "ingameWp": 54.3,
-   "epaOff": 1.92,
-   "epaDef": 3.64,
-   "epaSt": -1.24,
-   "effOff": 56.3,
-   "effDef": 65.8,
-   "effSt": 31.3,
+   "ingameWp": 54.7,
+   "epaOff": 2.15,
+   "epaDef": 3.32,
+   "epaSt": -1.09,
+   "effOff": 59.1,
+   "effDef": 63.1,
+   "effSt": 34,
    "eff": null
   },
   "CHI": {
-   "fpi": 3.93,
+   "fpi": 4.03,
    "rank": 6,
    "projW": 12.7,
    "projL": 4.3,
-   "playoff": 99.5,
-   "div": 36,
-   "divRound": 60.2,
-   "conf": 33,
-   "sb": 11.7,
-   "title": 5.7,
-   "sosRemRank": 6,
-   "sosRank": 18,
+   "playoff": 99.3,
+   "div": 41.9,
+   "divRound": 57.9,
+   "conf": 31.1,
+   "sb": 11.3,
+   "title": 5.4,
+   "sosRemRank": 8,
+   "sosRank": 13,
    "ingameWp": 63.2,
-   "epaOff": 1.67,
-   "epaDef": 1.41,
-   "epaSt": 0.84,
+   "epaOff": 1.79,
+   "epaDef": 1.42,
+   "epaSt": 0.83,
    "effOff": 56.8,
    "effDef": 62.1,
    "effSt": 57.2,
    "eff": null
   },
-  "CIN": {
-   "fpi": 3.48,
+  "DET": {
+   "fpi": 3.37,
    "rank": 7,
-   "projW": 11.9,
-   "projL": 5.1,
-   "playoff": 98.9,
-   "div": 74.1,
-   "divRound": 64.6,
-   "conf": 29,
-   "sb": 12.4,
-   "title": 4.6,
-   "sosRemRank": 29,
+   "projW": 12.7,
+   "projL": 4.3,
+   "playoff": 99.1,
+   "div": 46.6,
+   "divRound": 54.6,
+   "conf": 28.2,
+   "sb": 9.2,
+   "title": 4,
+   "sosRemRank": 6,
    "sosRank": 31,
-   "ingameWp": 59.5,
-   "epaOff": 4.34,
-   "epaDef": -1,
-   "epaSt": 0.15,
-   "effOff": 63.4,
-   "effDef": 57.3,
-   "effSt": 56,
+   "ingameWp": 62.6,
+   "epaOff": 3.66,
+   "epaDef": -0.92,
+   "epaSt": 0.63,
+   "effOff": 68,
+   "effDef": 49.2,
+   "effSt": 64.5,
    "eff": null
   },
-  "DET": {
-   "fpi": 3.26,
+  "JAX": {
+   "fpi": 2.86,
    "rank": 8,
-   "projW": 12.2,
-   "projL": 4.8,
-   "playoff": 95.4,
-   "div": 26.1,
-   "divRound": 53.8,
-   "conf": 23.5,
-   "sb": 7.8,
-   "title": 3.2,
-   "sosRemRank": 5,
+   "projW": 12.1,
+   "projL": 4.9,
+   "playoff": 100,
+   "div": 100,
+   "divRound": 79.8,
+   "conf": 45.8,
+   "sb": 24.5,
+   "title": 11.3,
+   "sosRemRank": 27,
+   "sosRank": 26,
+   "ingameWp": 63.8,
+   "epaOff": -1.6,
+   "epaDef": 3.9,
+   "epaSt": 0.55,
+   "effOff": 49.5,
+   "effDef": 76.4,
+   "effSt": 53.3,
+   "eff": null
+  },
+  "CIN": {
+   "fpi": 2.58,
+   "rank": 9,
+   "projW": 11.2,
+   "projL": 5.8,
+   "playoff": 98.5,
+   "div": 77.9,
+   "divRound": 50.7,
+   "conf": 18.6,
+   "sb": 7,
+   "title": 2.3,
+   "sosRemRank": 30,
    "sosRank": 32,
-   "ingameWp": 62.5,
-   "epaOff": 3.63,
-   "epaDef": -0.94,
-   "epaSt": 0.57,
-   "effOff": 69,
-   "effDef": 47.8,
-   "effSt": 66.2,
+   "ingameWp": 56.5,
+   "epaOff": 4.1,
+   "epaDef": -1.67,
+   "epaSt": 0.15,
+   "effOff": 61.4,
+   "effDef": 51.8,
+   "effSt": 55.7,
+   "eff": null
+  },
+  "GB": {
+   "fpi": 2.13,
+   "rank": 10,
+   "projW": 9.5,
+   "projL": 7.5,
+   "playoff": 15.8,
+   "div": 0,
+   "divRound": 6.7,
+   "conf": 1.7,
+   "sb": 0.6,
+   "title": 0.3,
+   "sosRemRank": 4,
+   "sosRank": 12,
+   "ingameWp": 58.4,
+   "epaOff": 1.95,
+   "epaDef": 0.46,
+   "epaSt": -0.28,
+   "effOff": 55.1,
+   "effDef": 55.9,
+   "effSt": 44.1,
    "eff": null
   },
   "MIN": {
    "fpi": 2.12,
-   "rank": 9,
-   "projW": 12.4,
-   "projL": 4.6,
-   "playoff": 99.5,
-   "div": 37.9,
-   "divRound": 52.4,
-   "conf": 23.2,
-   "sb": 7,
-   "title": 2.9,
-   "sosRemRank": 14,
-   "sosRank": 10,
-   "ingameWp": 56.2,
-   "epaOff": -2.74,
-   "epaDef": 3.79,
-   "epaSt": 1.08,
-   "effOff": 31.2,
-   "effDef": 74.2,
-   "effSt": 73.4,
+   "rank": 11,
+   "projW": 11.9,
+   "projL": 5.1,
+   "playoff": 98.8,
+   "div": 11.5,
+   "divRound": 52,
+   "conf": 19.1,
+   "sb": 5.5,
+   "title": 2.4,
+   "sosRemRank": 20,
+   "sosRank": 5,
+   "ingameWp": 54.8,
+   "epaOff": -2.82,
+   "epaDef": 3.88,
+   "epaSt": 1.06,
+   "effOff": 31.6,
+   "effDef": 72.6,
+   "effSt": 71.9,
    "eff": null
   },
   "DEN": {
-   "fpi": 2.1,
-   "rank": 10,
-   "projW": 12.6,
-   "projL": 4.4,
-   "playoff": 99.9,
-   "div": 66.1,
-   "divRound": 64.3,
-   "conf": 29.4,
-   "sb": 11.2,
-   "title": 4,
-   "sosRemRank": 13,
-   "sosRank": 8,
-   "ingameWp": 52.1,
-   "epaOff": 0.03,
-   "epaDef": 1.8,
-   "epaSt": 0.27,
-   "effOff": 44.7,
-   "effDef": 58.9,
-   "effSt": 53.5,
+   "fpi": 1.94,
+   "rank": 12,
+   "projW": 12.8,
+   "projL": 4.2,
+   "playoff": 100,
+   "div": 73.7,
+   "divRound": 69.4,
+   "conf": 31.3,
+   "sb": 11.6,
+   "title": 3.6,
+   "sosRemRank": 12,
+   "sosRank": 11,
+   "ingameWp": 51.6,
+   "epaOff": 0.24,
+   "epaDef": 1.39,
+   "epaSt": 0.32,
+   "effOff": 46.4,
+   "effDef": 56.9,
+   "effSt": 54.6,
    "eff": null
   },
   "HOU": {
-   "fpi": 1.98,
-   "rank": 11,
-   "projW": 7.7,
-   "projL": 9.2,
-   "playoff": 2.1,
-   "div": 0.5,
-   "divRound": 0.9,
-   "conf": 0.3,
-   "sb": 0.1,
-   "title": 0,
-   "sosRemRank": 19,
-   "sosRank": 25,
-   "ingameWp": 54.1,
-   "epaOff": 0.76,
-   "epaDef": 1.22,
-   "epaSt": 0,
-   "effOff": 56,
-   "effDef": 51.6,
-   "effSt": 54.2,
-   "eff": null
-  },
-  "GB": {
-   "fpi": 1.55,
-   "rank": 12,
-   "projW": 9.3,
-   "projL": 7.7,
-   "playoff": 15.6,
-   "div": 0,
-   "divRound": 6.7,
-   "conf": 1.7,
-   "sb": 0.7,
-   "title": 0.3,
-   "sosRemRank": 9,
-   "sosRank": 12,
-   "ingameWp": 57.6,
-   "epaOff": 1.69,
-   "epaDef": 0.22,
-   "epaSt": -0.36,
-   "effOff": 52.5,
-   "effDef": 55.2,
-   "effSt": 41.1,
-   "eff": null
-  },
-  "TB": {
-   "fpi": 1.06,
+   "fpi": 1.22,
    "rank": 13,
-   "projW": 7.6,
-   "projL": 9.4,
-   "playoff": 11.8,
-   "div": 11.7,
-   "divRound": 5.4,
-   "conf": 2.2,
-   "sb": 0.4,
-   "title": 0.2,
-   "sosRemRank": 30,
-   "sosRank": 21,
-   "ingameWp": 47.6,
-   "epaOff": -0.91,
-   "epaDef": 1.27,
-   "epaSt": 0.69,
-   "effOff": 35.1,
-   "effDef": 66.2,
-   "effSt": 40,
-   "eff": null
-  },
-  "DAL": {
-   "fpi": 1.02,
-   "rank": 14,
-   "projW": 7,
-   "projL": 9.9,
-   "playoff": 3.2,
-   "div": 3.2,
-   "divRound": 1.6,
-   "conf": 0.6,
-   "sb": 0.3,
-   "title": 0.1,
-   "sosRemRank": 4,
-   "sosRank": 24,
-   "ingameWp": 50.7,
-   "epaOff": 4.38,
-   "epaDef": -3.6,
-   "epaSt": 0.24,
-   "effOff": 68.7,
-   "effDef": 31.1,
-   "effSt": 39.4,
-   "eff": null
-  },
-  "PIT": {
-   "fpi": -0.02,
-   "rank": 15,
-   "projW": 10.5,
-   "projL": 6.5,
-   "playoff": 89.6,
-   "div": 19.8,
-   "divRound": 16.4,
-   "conf": 2.5,
-   "sb": 0.4,
-   "title": 0.1,
-   "sosRemRank": 24,
-   "sosRank": 23,
-   "ingameWp": 47.9,
-   "epaOff": -0.81,
-   "epaDef": 0.55,
-   "epaSt": 0.24,
-   "effOff": 36.5,
-   "effDef": 64.6,
-   "effSt": 59.5,
-   "eff": null
-  },
-  "JAX": {
-   "fpi": -0.5,
-   "rank": 16,
-   "projW": 11.4,
-   "projL": 5.6,
-   "playoff": 99.7,
-   "div": 99.5,
-   "divRound": 69.2,
-   "conf": 36.5,
-   "sb": 18.2,
-   "title": 8,
-   "sosRemRank": 18,
-   "sosRank": 28,
-   "ingameWp": 63,
-   "epaOff": -4.39,
-   "epaDef": 3.35,
-   "epaSt": 0.55,
-   "effOff": 53.4,
-   "effDef": 73,
-   "effSt": 56,
-   "eff": null
-  },
-  "CAR": {
-   "fpi": -0.83,
-   "rank": 17,
-   "projW": 8.9,
-   "projL": 8.1,
-   "playoff": 88.3,
-   "div": 88.3,
-   "divRound": 35.6,
-   "conf": 13,
-   "sb": 2.8,
-   "title": 0.8,
-   "sosRemRank": 15,
-   "sosRank": 26,
-   "ingameWp": 50.9,
-   "epaOff": 0.77,
-   "epaDef": -1.66,
-   "epaSt": 0.06,
-   "effOff": 58.9,
-   "effDef": 44.5,
-   "effSt": 54.3,
-   "eff": null
-  },
-  "WSH": {
-   "fpi": -2.26,
-   "rank": 18,
-   "projW": 7.7,
-   "projL": 8.3,
-   "playoff": 26.5,
-   "div": 26.4,
-   "divRound": 9.7,
-   "conf": 3,
-   "sb": 0.6,
-   "title": 0.1,
-   "sosRemRank": 17,
-   "sosRank": 14,
-   "ingameWp": 44.3,
-   "epaOff": -0.94,
-   "epaDef": -1,
-   "epaSt": -0.32,
-   "effOff": 44.5,
-   "effDef": 53.8,
-   "effSt": 48.2,
-   "eff": null
-  },
-  "IND": {
-   "fpi": -2.47,
-   "rank": 19,
-   "projW": 5.7,
-   "projL": 11.3,
+   "projW": 6.9,
+   "projL": 10,
    "playoff": 0,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 16,
-   "sosRank": 17,
-   "ingameWp": 46.7,
-   "epaOff": -2.55,
-   "epaDef": -0.32,
-   "epaSt": 0.4,
-   "effOff": 33.4,
-   "effDef": 48.2,
-   "effSt": 58.9,
+   "sosRemRank": 29,
+   "sosRank": 18,
+   "ingameWp": 52,
+   "epaOff": -0.07,
+   "epaDef": 1.27,
+   "epaSt": 0.02,
+   "effOff": 50.3,
+   "effDef": 54.9,
+   "effSt": 55.6,
    "eff": null
   },
-  "NYG": {
-   "fpi": -2.61,
-   "rank": 20,
-   "projW": 8.9,
-   "projL": 7.1,
-   "playoff": 70.6,
-   "div": 70.4,
-   "divRound": 22.9,
-   "conf": 6.8,
-   "sb": 1.1,
-   "title": 0.3,
-   "sosRemRank": 21,
-   "sosRank": 16,
-   "ingameWp": 49,
-   "epaOff": -1.91,
-   "epaDef": -0.93,
-   "epaSt": 0.23,
-   "effOff": 46.2,
-   "effDef": 47.2,
-   "effSt": 48,
-   "eff": null
-  },
-  "BAL": {
-   "fpi": -3.41,
-   "rank": 21,
-   "projW": 5.6,
-   "projL": 11.4,
-   "playoff": 0.1,
+  "DAL": {
+   "fpi": 1.03,
+   "rank": 14,
+   "projW": 6.7,
+   "projL": 10.3,
+   "playoff": 0,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
+   "sosRemRank": 10,
+   "sosRank": 17,
+   "ingameWp": 50,
+   "epaOff": 4.82,
+   "epaDef": -3.92,
+   "epaSt": 0.13,
+   "effOff": 69,
+   "effDef": 29.5,
+   "effSt": 38.4,
+   "eff": null
+  },
+  "TB": {
+   "fpi": 0.34,
+   "rank": 15,
+   "projW": 6.8,
+   "projL": 10.2,
+   "playoff": 0,
+   "div": 0,
+   "divRound": 0,
+   "conf": 0,
+   "sb": 0,
+   "title": 0,
+   "sosRemRank": 22,
+   "sosRank": 22,
+   "ingameWp": 47.7,
+   "epaOff": -1.37,
+   "epaDef": 1.19,
+   "epaSt": 0.52,
+   "effOff": 32.8,
+   "effDef": 65,
+   "effSt": 42.3,
+   "eff": null
+  },
+  "CAR": {
+   "fpi": 0.22,
+   "rank": 16,
+   "projW": 9.7,
+   "projL": 7.3,
+   "playoff": 100,
+   "div": 100,
+   "divRound": 45.2,
+   "conf": 17.1,
+   "sb": 4.3,
+   "title": 1.4,
+   "sosRemRank": 21,
+   "sosRank": 19,
+   "ingameWp": 53.1,
+   "epaOff": 1.6,
+   "epaDef": -1.46,
+   "epaSt": 0.09,
+   "effOff": 63.4,
+   "effDef": 46.2,
+   "effSt": 54.1,
+   "eff": null
+  },
+  "PIT": {
+   "fpi": -1.5,
+   "rank": 17,
+   "projW": 9.6,
+   "projL": 6.4,
+   "playoff": 93.4,
+   "div": 14.9,
+   "divRound": 14.6,
+   "conf": 2.2,
+   "sb": 0.4,
+   "title": 0.1,
    "sosRemRank": 25,
-   "sosRank": 27,
-   "ingameWp": 52.8,
-   "epaOff": -2.44,
-   "epaDef": -0.61,
+   "sosRank": 24,
+   "ingameWp": 48.4,
+   "epaOff": -2.56,
+   "epaDef": 0.81,
+   "epaSt": 0.26,
+   "effOff": 34.5,
+   "effDef": 67.4,
+   "effSt": 57.2,
+   "eff": null
+  },
+  "NYG": {
+   "fpi": -1.81,
+   "rank": 18,
+   "projW": 9.3,
+   "projL": 6.7,
+   "playoff": 96.4,
+   "div": 96.4,
+   "divRound": 35.2,
+   "conf": 10.8,
+   "sb": 2,
+   "title": 0.5,
+   "sosRemRank": 16,
+   "sosRank": 23,
+   "ingameWp": 48.9,
+   "epaOff": -1,
+   "epaDef": -1.08,
+   "epaSt": 0.26,
+   "effOff": 49.2,
+   "effDef": 47.8,
+   "effSt": 48,
+   "eff": null
+  },
+  "WSH": {
+   "fpi": -2.65,
+   "rank": 19,
+   "projW": 6.9,
+   "projL": 9.1,
+   "playoff": 3.6,
+   "div": 3.6,
+   "divRound": 1.1,
+   "conf": 0.3,
+   "sb": 0,
+   "title": 0,
+   "sosRemRank": 7,
+   "sosRank": 21,
+   "ingameWp": 45.6,
+   "epaOff": -1.35,
+   "epaDef": -1.04,
+   "epaSt": -0.26,
+   "effOff": 43.6,
+   "effDef": 54.9,
+   "effSt": 47.3,
+   "eff": null
+  },
+  "IND": {
+   "fpi": -2.98,
+   "rank": 20,
+   "projW": 5,
+   "projL": 12,
+   "playoff": 0,
+   "div": 0,
+   "divRound": 0,
+   "conf": 0,
+   "sb": 0,
+   "title": 0,
+   "sosRemRank": 9,
+   "sosRank": 25,
+   "ingameWp": 44.7,
+   "epaOff": -2.89,
+   "epaDef": -0.57,
+   "epaSt": 0.48,
+   "effOff": 33.7,
+   "effDef": 48.4,
+   "effSt": 60.1,
+   "eff": null
+  },
+  "BAL": {
+   "fpi": -3.48,
+   "rank": 21,
+   "projW": 5.3,
+   "projL": 10.7,
+   "playoff": 0,
+   "div": 0,
+   "divRound": 0,
+   "conf": 0,
+   "sb": 0,
+   "title": 0,
+   "sosRemRank": 23,
+   "sosRank": 28,
+   "ingameWp": 52.2,
+   "epaOff": -2.83,
+   "epaDef": -0.28,
    "epaSt": -0.36,
-   "effOff": 44.1,
-   "effDef": 45.5,
-   "effSt": 43.6,
+   "effOff": 40.4,
+   "effDef": 49.2,
+   "effSt": 45.5,
+   "eff": null
+  },
+  "NE": {
+   "fpi": -3.52,
+   "rank": 22,
+   "projW": 8.7,
+   "projL": 8.3,
+   "playoff": 55,
+   "div": 0,
+   "divRound": 15.8,
+   "conf": 4.3,
+   "sb": 1.2,
+   "title": 0.3,
+   "sosRemRank": 19,
+   "sosRank": 6,
+   "ingameWp": 52.4,
+   "epaOff": -4.49,
+   "epaDef": 0.79,
+   "epaSt": 0.18,
+   "effOff": 47.7,
+   "effDef": 55.2,
+   "effSt": 58.8,
    "eff": null
   },
   "LAC": {
-   "fpi": -3.45,
-   "rank": 22,
+   "fpi": -3.56,
+   "rank": 23,
    "projW": 3.1,
    "projL": 13.9,
    "playoff": 0,
@@ -29085,132 +29119,110 @@
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 10,
+   "sosRemRank": 15,
    "sosRank": 2,
    "ingameWp": 36.3,
-   "epaOff": -3.57,
-   "epaDef": 0.06,
-   "epaSt": 0.06,
+   "epaOff": -3.58,
+   "epaDef": -0.02,
+   "epaSt": 0.04,
    "effOff": 23.5,
    "effDef": 44.1,
    "effSt": 39.6,
    "eff": null
   },
-  "NE": {
-   "fpi": -3.61,
-   "rank": 23,
-   "projW": 8.8,
-   "projL": 8.2,
-   "playoff": 51.4,
-   "div": 0,
-   "divRound": 15.2,
-   "conf": 3.9,
-   "sb": 1.2,
-   "title": 0.3,
-   "sosRemRank": 20,
-   "sosRank": 5,
-   "ingameWp": 52.4,
-   "epaOff": -4.6,
-   "epaDef": 0.81,
-   "epaSt": 0.18,
-   "effOff": 47.7,
-   "effDef": 55.2,
-   "effSt": 58.8,
-   "eff": null
-  },
   "NYJ": {
-   "fpi": -4.42,
+   "fpi": -3.76,
    "rank": 24,
-   "projW": 5.5,
-   "projL": 11.5,
-   "playoff": 0,
+   "projW": 6,
+   "projL": 11,
+   "playoff": 0.1,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 12,
-   "sosRank": 22,
-   "ingameWp": 47.7,
-   "epaOff": -2.77,
-   "epaDef": -2.24,
-   "epaSt": 0.59,
-   "effOff": 42.7,
-   "effDef": 43.1,
-   "effSt": 52.6,
+   "sosRemRank": 5,
+   "sosRank": 27,
+   "ingameWp": 50.5,
+   "epaOff": -2.6,
+   "epaDef": -1.81,
+   "epaSt": 0.65,
+   "effOff": 43.1,
+   "effDef": 47.4,
+   "effSt": 55.5,
    "eff": null
   },
   "CLE": {
-   "fpi": -4.79,
+   "fpi": -4.41,
    "rank": 25,
-   "projW": 9.4,
-   "projL": 7.6,
-   "playoff": 58.4,
-   "div": 6.1,
-   "divRound": 10.9,
-   "conf": 1.6,
-   "sb": 0.3,
-   "title": 0.1,
-   "sosRemRank": 11,
+   "projW": 9.1,
+   "projL": 7.8,
+   "playoff": 53.2,
+   "div": 7.2,
+   "divRound": 10.3,
+   "conf": 1.5,
+   "sb": 0.2,
+   "title": 0,
+   "sosRemRank": 17,
    "sosRank": 30,
-   "ingameWp": 47.4,
-   "epaOff": -4.68,
-   "epaDef": 0.17,
-   "epaSt": -0.28,
-   "effOff": 42,
-   "effDef": 62.7,
-   "effSt": 48.2,
+   "ingameWp": 47.8,
+   "epaOff": -3.82,
+   "epaDef": -0.22,
+   "epaSt": -0.36,
+   "effOff": 42.1,
+   "effDef": 59.1,
+   "effSt": 48.4,
    "eff": null
   },
   "NO": {
-   "fpi": -5.56,
+   "fpi": -5.13,
    "rank": 26,
-   "projW": 4.8,
-   "projL": 12.1,
+   "projW": 5.7,
+   "projL": 11.3,
    "playoff": 0,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 31,
-   "sosRank": 19,
-   "ingameWp": 35.1,
-   "epaOff": -3.69,
-   "epaDef": -1.4,
-   "epaSt": -0.47,
-   "effOff": 40.9,
-   "effDef": 42.5,
-   "effSt": 35.5,
+   "sosRemRank": 32,
+   "sosRank": 15,
+   "ingameWp": 36.3,
+   "epaOff": -3.78,
+   "epaDef": -0.95,
+   "epaSt": -0.4,
+   "effOff": 41.5,
+   "effDef": 46.7,
+   "effSt": 35.2,
    "eff": null
   },
   "TEN": {
-   "fpi": -5.94,
+   "fpi": -5.6,
    "rank": 27,
-   "projW": 3.5,
-   "projL": 13.5,
+   "projW": 4.1,
+   "projL": 12.8,
    "playoff": 0,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 28,
-   "sosRank": 13,
-   "ingameWp": 33.7,
-   "epaOff": -2.37,
-   "epaDef": -2.98,
-   "epaSt": -0.6,
-   "effOff": 38.3,
-   "effDef": 32.1,
-   "effSt": 36.9,
+   "sosRemRank": 24,
+   "sosRank": 16,
+   "ingameWp": 37.1,
+   "epaOff": -2.13,
+   "epaDef": -2.8,
+   "epaSt": -0.67,
+   "effOff": 39.1,
+   "effDef": 33.9,
+   "effSt": 36.1,
    "eff": null
   },
   "PHI": {
-   "fpi": -7.67,
+   "fpi": -6.5,
    "rank": 28,
-   "projW": 4.5,
-   "projL": 12.5,
+   "projW": 4.6,
+   "projL": 12.4,
    "playoff": 0,
    "div": 0,
    "divRound": 0,
@@ -29218,102 +29230,102 @@
    "sb": 0,
    "title": 0,
    "sosRemRank": 1,
-   "sosRank": 15,
+   "sosRank": 14,
    "ingameWp": 46.2,
-   "epaOff": -6.84,
-   "epaDef": -0.63,
+   "epaOff": -5.67,
+   "epaDef": -0.64,
    "epaSt": -0.19,
    "effOff": 32.2,
    "effDef": 43,
    "effSt": 53.5,
    "eff": null
   },
-  "ATL": {
-   "fpi": -8.35,
+  "MIA": {
+   "fpi": -7.3,
    "rank": 29,
-   "projW": 4.1,
-   "projL": 12.9,
+   "projW": 1.8,
+   "projL": 15.1,
    "playoff": 0,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 27,
-   "sosRank": 4,
-   "ingameWp": 36.8,
-   "epaOff": -6.87,
-   "epaDef": -0.98,
-   "epaSt": -0.5,
-   "effOff": 28.7,
-   "effDef": 43,
-   "effSt": 48.2,
+   "sosRemRank": 11,
+   "sosRank": 3,
+   "ingameWp": 30.3,
+   "epaOff": -4,
+   "epaDef": -1.74,
+   "epaSt": -1.56,
+   "effOff": 29.6,
+   "effDef": 40.4,
+   "effSt": 25.1,
    "eff": null
   },
   "LV": {
-   "fpi": -8.51,
+   "fpi": -7.39,
    "rank": 30,
-   "projW": 6.2,
-   "projL": 10.8,
-   "playoff": 0.1,
+   "projW": 6.1,
+   "projL": 10.9,
+   "playoff": 0,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 23,
-   "sosRank": 6,
-   "ingameWp": 39.2,
-   "epaOff": -6.54,
-   "epaDef": -2.22,
+   "sosRemRank": 28,
+   "sosRank": 7,
+   "ingameWp": 40.4,
+   "epaOff": -5.32,
+   "epaDef": -2.31,
    "epaSt": 0.25,
-   "effOff": 42.8,
-   "effDef": 36.2,
-   "effSt": 60.5,
+   "effOff": 44.9,
+   "effDef": 35.9,
+   "effSt": 58.1,
+   "eff": null
+  },
+  "ATL": {
+   "fpi": -8.06,
+   "rank": 31,
+   "projW": 4.9,
+   "projL": 12.1,
+   "playoff": 0,
+   "div": 0,
+   "divRound": 0,
+   "conf": 0,
+   "sb": 0,
+   "title": 0,
+   "sosRemRank": 18,
+   "sosRank": 4,
+   "ingameWp": 36.8,
+   "epaOff": -6.72,
+   "epaDef": -0.75,
+   "epaSt": -0.58,
+   "effOff": 29.2,
+   "effDef": 44.9,
+   "effSt": 49.6,
    "eff": null
   },
   "ARI": {
-   "fpi": -9.02,
-   "rank": 31,
-   "projW": 5.2,
-   "projL": 11.8,
-   "playoff": 0,
-   "div": 0,
-   "divRound": 0,
-   "conf": 0,
-   "sb": 0,
-   "title": 0,
-   "sosRemRank": 22,
-   "sosRank": 1,
-   "ingameWp": 33.8,
-   "epaOff": -5.86,
-   "epaDef": -3.03,
-   "epaSt": -0.13,
-   "effOff": 34.7,
-   "effDef": 36.2,
-   "effSt": 33.4,
-   "eff": null
-  },
-  "MIA": {
-   "fpi": -9.39,
+   "fpi": -10.61,
    "rank": 32,
-   "projW": 1.8,
-   "projL": 15.2,
+   "projW": 4.7,
+   "projL": 12.3,
    "playoff": 0,
    "div": 0,
    "divRound": 0,
    "conf": 0,
    "sb": 0,
    "title": 0,
-   "sosRemRank": 7,
-   "sosRank": 3,
-   "ingameWp": 30.2,
-   "epaOff": -6.32,
-   "epaDef": -1.61,
-   "epaSt": -1.45,
-   "effOff": 29.6,
-   "effDef": 42.6,
-   "effSt": 25.7,
+   "sosRemRank": 14,
+   "sosRank": 1,
+   "ingameWp": 32.4,
+   "epaOff": -7.25,
+   "epaDef": -3.13,
+   "epaSt": -0.23,
+   "effOff": 31.8,
+   "effDef": 37,
+   "effSt": 31.1,
    "eff": null
   }
  },
@@ -31312,165 +31324,165 @@
   },
   {
    "wk": 15,
-   "at": "2026-12-21T05:27:35.071Z",
+   "at": "2026-12-21T15:00:10.914Z",
    "t": {
     "SF": [
-     8.69,
+     8.67,
      100,
-     39
+     38.9
     ],
     "BUF": [
-     5.68,
+     5.75,
      100,
-     17.2
+     17.4
     ],
     "KC": [
-     5.49,
+     5.41,
      99.9,
-     8.4
+     8.1
     ],
     "SEA": [
-     5.16,
-     67.8,
-     3.6
+     5.09,
+     62.1,
+     2.9
     ],
     "LAR": [
-     4.31,
-     21.8,
+     4.38,
+     24.9,
      1.2
     ],
     "CHI": [
-     3.93,
-     99.5,
-     5.7
-    ],
-    "CIN": [
-     3.48,
-     98.9,
-     4.6
+     4.03,
+     99.3,
+     5.4
     ],
     "DET": [
-     3.26,
-     95.4,
-     3.2
+     3.37,
+     99.1,
+     4
+    ],
+    "JAX": [
+     2.86,
+     100,
+     11.3
+    ],
+    "CIN": [
+     2.58,
+     98.5,
+     2.3
+    ],
+    "GB": [
+     2.13,
+     15.8,
+     0.3
     ],
     "MIN": [
      2.12,
-     99.5,
-     2.9
+     98.8,
+     2.4
     ],
     "DEN": [
-     2.1,
-     99.9,
-     4
+     1.94,
+     100,
+     3.6
     ],
     "HOU": [
-     1.98,
-     2.1,
-     0
-    ],
-    "GB": [
-     1.55,
-     15.6,
-     0.3
-    ],
-    "TB": [
-     1.06,
-     11.8,
-     0.2
-    ],
-    "DAL": [
-     1.02,
-     3.2,
-     0.1
-    ],
-    "PIT": [
-     -0.02,
-     89.6,
-     0.1
-    ],
-    "JAX": [
-     -0.5,
-     99.7,
-     8
-    ],
-    "CAR": [
-     -0.83,
-     88.3,
-     0.8
-    ],
-    "WSH": [
-     -2.26,
-     26.5,
-     0.1
-    ],
-    "IND": [
-     -2.47,
+     1.22,
      0,
      0
     ],
-    "NYG": [
-     -2.61,
-     70.6,
-     0.3
-    ],
-    "BAL": [
-     -3.41,
-     0.1,
+    "DAL": [
+     1.03,
+     0,
      0
     ],
-    "LAC": [
-     -3.45,
+    "TB": [
+     0.34,
+     0,
+     0
+    ],
+    "CAR": [
+     0.22,
+     100,
+     1.4
+    ],
+    "PIT": [
+     -1.5,
+     93.4,
+     0.1
+    ],
+    "NYG": [
+     -1.81,
+     96.4,
+     0.5
+    ],
+    "WSH": [
+     -2.65,
+     3.6,
+     0
+    ],
+    "IND": [
+     -2.98,
+     0,
+     0
+    ],
+    "BAL": [
+     -3.48,
      0,
      0
     ],
     "NE": [
-     -3.61,
-     51.4,
+     -3.52,
+     55,
      0.3
     ],
-    "NYJ": [
-     -4.42,
+    "LAC": [
+     -3.56,
      0,
      0
     ],
+    "NYJ": [
+     -3.76,
+     0.1,
+     0
+    ],
     "CLE": [
-     -4.79,
-     58.4,
-     0.1
+     -4.41,
+     53.2,
+     0
     ],
     "NO": [
-     -5.56,
+     -5.13,
      0,
      0
     ],
     "TEN": [
-     -5.94,
+     -5.6,
      0,
      0
     ],
     "PHI": [
-     -7.67,
-     0,
-     0
-    ],
-    "ATL": [
-     -8.35,
-     0,
-     0
-    ],
-    "LV": [
-     -8.51,
-     0.1,
-     0
-    ],
-    "ARI": [
-     -9.02,
+     -6.5,
      0,
      0
     ],
     "MIA": [
-     -9.39,
+     -7.3,
+     0,
+     0
+    ],
+    "LV": [
+     -7.39,
+     0,
+     0
+    ],
+    "ATL": [
+     -8.06,
+     0,
+     0
+    ],
+    "ARI": [
+     -10.61,
      0,
      0
     ]
