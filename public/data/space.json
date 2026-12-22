@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22T19:16:06.434Z",
- "llAt": "2026-12-22T19:16:06.434Z",
+ "updated": "2026-12-22T23:50:47.336Z",
+ "llAt": "2026-12-22T23:50:47.336Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -152,35 +152,6 @@
  "starship": {
   "upcoming": [
    {
-    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-    "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-    "mission": "Starlink Group 31-3 (Starship Flight 16)",
-    "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-    "rocket": "Starship",
-    "provider": "SpaceX",
-    "net": "2026-12-21T21:13:57Z",
-    "windowEnd": "2026-12-21T22:15:00Z",
-    "precision": "Second",
-    "tbc": false,
-    "status": "Deployed",
-    "statusName": "Payload Deployed",
-    "crewed": false,
-    "starship": true,
-    "artemis": false,
-    "orbit": "LEO",
-    "pad": "Orbital Launch Pad 2",
-    "location": "SpaceX Starbase, TX, USA",
-    "loc": [
-     -97.15799,
-     25.99677
-    ],
-    "webcast": false,
-    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
-    "patch": null,
-    "crew": null,
-    "past": false
-   },
-   {
     "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
     "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
     "mission": "Starlink Group 30-1 (Starship Flight 17)",
@@ -266,6 +237,35 @@
     "patch": null,
     "crew": null,
     "past": false
+   },
+   {
+    "id": "17b75859-1630-481b-9985-6eef21dcc9a8",
+    "name": "Starship | Starlab",
+    "mission": "Starlab",
+    "description": "Private space station developed by a joint venture between Voyager Space and Airbus.",
+    "rocket": "Starship",
+    "provider": "SpaceX",
+    "net": "2029-12-31T00:00:00Z",
+    "windowEnd": "2029-12-31T00:00:00Z",
+    "precision": "Year",
+    "tbc": true,
+    "status": "TBD",
+    "statusName": "To Be Determined",
+    "crewed": true,
+    "starship": true,
+    "artemis": false,
+    "orbit": "LEO",
+    "pad": "Launch Complex 39A Starship Pad",
+    "location": "Kennedy Space Center, FL, USA",
+    "loc": [
+     -80.60428186,
+     28.60822681
+    ],
+    "webcast": false,
+    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_on_the_image_thumbnail_20250111100521.jpeg",
+    "patch": null,
+    "crew": null,
+    "past": false
    }
   ],
   "previous": [
@@ -280,8 +280,8 @@
     "windowEnd": "2026-12-21T22:15:00Z",
     "precision": "Second",
     "tbc": false,
-    "status": "Deployed",
-    "statusName": "Payload Deployed",
+    "status": "Success",
+    "statusName": "Launch Successful",
     "crewed": false,
     "starship": true,
     "artemis": false,
@@ -1136,7 +1136,25 @@
    "date": "2026-12-22T19:46:06Z",
    "description": "SpaceX is attempting to catch Starship Ship 43 after reentry from orbit, at Starbase Texas.",
    "location": "Starbase Texas",
-   "webcast": true
+   "webcast": false
+  },
+  {
+   "id": 1585,
+   "name": "US EVA-102",
+   "type": "EVA",
+   "date": "2026-12-24T12:00:00Z",
+   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
+   "location": "International Space Station",
+   "webcast": false
+  },
+  {
+   "id": 1586,
+   "name": "US EVA-103",
+   "type": "EVA",
+   "date": "2026-12-26T00:00:00Z",
+   "description": "Two astronauts will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
+   "location": "International Space Station",
+   "webcast": false
   },
   {
    "id": 365,
@@ -1192,7 +1210,25 @@
    "date": "2026-12-22T19:46:06Z",
    "description": "SpaceX is attempting to catch Starship Ship 43 after reentry from orbit, at Starbase Texas.",
    "location": "Starbase Texas",
-   "webcast": true
+   "webcast": false
+  },
+  {
+   "id": 1585,
+   "name": "US EVA-102",
+   "type": "EVA",
+   "date": "2026-12-24T12:00:00Z",
+   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
+   "location": "International Space Station",
+   "webcast": false
+  },
+  {
+   "id": 1586,
+   "name": "US EVA-103",
+   "type": "EVA",
+   "date": "2026-12-26T00:00:00Z",
+   "description": "Two astronauts will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
+   "location": "International Space Station",
+   "webcast": false
   },
   {
    "id": "agenda:2uk1ce3damgmu5epo7q9sppvma@google.com",
@@ -1532,7 +1568,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-22T11:29:42.345Z",
+  "at": "2026-12-22T23:50:41.329Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1567,7 +1603,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P515DT3H28M9S",
+     "inSpace": "P516DT3H40M5S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1579,7 +1615,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P159DT23H43M15S",
+     "inSpace": "P160DT23H55M1S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1591,7 +1627,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P80DT23H20M23S",
+     "inSpace": "P81DT23H32M22S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1603,7 +1639,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P80DT23H20M52S",
+     "inSpace": "P81DT23H32M38S",
      "evaTime": "P0D"
     },
     {
@@ -1615,7 +1651,7 @@
      "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P80DT23H21M36S",
+     "inSpace": "P81DT23H33M12S",
      "evaTime": "P0D"
     },
     {
@@ -1627,7 +1663,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P317DT9H43M53S",
+     "inSpace": "P318DT9H55M49S",
      "evaTime": "P0D"
     },
     {
@@ -1639,7 +1675,7 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P251DT12H21M59S",
+     "inSpace": "P252DT12H34M20S",
      "evaTime": "P0D"
     }
    ]
@@ -1694,6 +1730,12 @@
     "since": null
    },
    {
+    "name": "Zvezda nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
     "name": "Zvezda aft",
     "vehicle": "Progress MS-34",
     "mission": "Progress MS-34 (95P)",
@@ -1701,6 +1743,12 @@
    },
    {
     "name": "Pirs nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Zvezda zenith",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1718,31 +1766,19 @@
     "since": "2026-09-19T13:44:20Z"
    },
    {
+    "name": "Nauka nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
     "name": "Zarya nadir",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Zvezda nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Harmony nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Zvezda zenith",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Nauka nadir",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -3543,6 +3579,24 @@
  },
  "news": [
   {
+   "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+   "source": "NASA · Artemis",
+   "time": "2026-12-22T22:28:49.000Z",
+   "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
+  },
+  {
+   "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+   "source": "NASA · News releases",
+   "time": "2026-12-22T21:57:06.000Z",
+   "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
+  },
+  {
+   "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+   "source": "NASA · News releases",
+   "time": "2026-12-22T20:29:55.000Z",
+   "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/"
+  },
+  {
    "title": "NASA Troubleshooting Space Station Thermal System Issue",
    "source": "NASA · Space Station blog",
    "time": "2026-12-22T00:40:13.000Z",
@@ -3559,12 +3613,6 @@
    "source": "NASA · Artemis",
    "time": "2026-12-21T21:27:20.000Z",
    "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/"
-  },
-  {
-   "title": "NASA Looks Ahead to Moon Base Mission Control",
-   "source": "NASA · News releases",
-   "time": "2026-12-21T21:05:16.000Z",
-   "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/"
   },
   {
    "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
@@ -3651,12 +3699,6 @@
    "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/"
   },
   {
-   "title": "NASA Volunteers Tracked Artemis II, Could Help Future Missions",
-   "source": "NASA · Artemis",
-   "time": "2026-12-04T15:01:22.000Z",
-   "url": "https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/"
-  },
-  {
    "title": "NASA Shares Artemis Acceleration Plans for Moon Missions",
    "source": "NASA · Artemis blog",
    "time": "2026-10-23T20:15:28.000Z",
@@ -3685,12 +3727,6 @@
    "source": "NASA · Commercial Crew blog",
    "time": "2026-10-08T14:21:19.000Z",
    "url": "https://www.nasa.gov/blogs/commercialcrew/2026/10/08/nasas-spacex-crew-12-prepares-for-deorbit-burn/"
-  },
-  {
-   "title": "NASA Releases Artemis II Lunar Science Data, Images",
-   "source": "NASA · Artemis blog",
-   "time": "2026-10-07T16:12:54.000Z",
-   "url": "https://www.nasa.gov/blogs/missions/2026/10/07/nasa-releases-artemis-ii-lunar-science-data-images/"
   }
  ],
  "corps": {
@@ -4612,7 +4648,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-22T19:16:06.433Z",
+  "at": "2026-12-22T23:50:47.335Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
