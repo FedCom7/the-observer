@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T22:36:59.365Z",
- "llAt": "2026-12-21T22:36:59.365Z",
+ "updated": "2026-12-22T03:54:03.764Z",
+ "llAt": "2026-12-22T03:54:03.764Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -158,7 +158,7 @@
     "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
     "rocket": "Starship",
     "provider": "SpaceX",
-    "net": "2026-12-21T21:13:56Z",
+    "net": "2026-12-21T21:13:57Z",
     "windowEnd": "2026-12-21T22:15:00Z",
     "precision": "Second",
     "tbc": false,
@@ -276,7 +276,7 @@
     "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
     "rocket": "Starship",
     "provider": "SpaceX",
-    "net": "2026-12-21T21:13:56Z",
+    "net": "2026-12-21T21:13:57Z",
     "windowEnd": "2026-12-21T22:15:00Z",
     "precision": "Second",
     "tbc": false,
@@ -2436,20 +2436,20 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-21T15:01:29.033Z",
+  "at": "2026-12-22T03:53:57.233Z",
   "stats": {
-   "total": 758,
+   "total": 759,
    "successes": 743,
    "failures": 15,
    "streak": 243,
-   "landings": 702,
-   "landingAttempts": 731,
-   "landingStreak": 12,
+   "landings": 703,
+   "landingAttempts": 732,
+   "landingStreak": 13,
    "dragonReturns": 65,
-   "pending": 134
+   "pending": 133
   },
   "year": 2026,
-  "yearCount": 139,
+  "yearCount": 140,
   "byMonth": [
    {
     "Starlink": 9,
@@ -2532,11 +2532,34 @@
     "Starlink": 0,
     "Customer": 7,
     "Dragon": 0,
-    "Starship": 0,
+    "Starship": 1,
     "failed": 0
    }
   ],
   "recent": [
+   {
+    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+    "name": "Starlink Group 31-3 (Starship Flight 16)",
+    "rocket": "Starship",
+    "net": "2026-12-21T21:13:57Z",
+    "status": "Deployed",
+    "tbc": false,
+    "pad": "Orbital Launch Pad 2",
+    "location": "SpaceX Starbase, TX, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Starship",
+    "webcast": true,
+    "boosters": [
+     {
+      "serial": "Booster 23",
+      "flight": 1,
+      "turnaround": null,
+      "result": "landed",
+      "where": "OLM-B"
+     }
+    ]
+   },
    {
     "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
     "name": "Amazon Leo (LF-04)",
@@ -3217,29 +3240,6 @@
       "where": "OCISLY"
      }
     ]
-   },
-   {
-    "id": "17c71937-dd80-406f-bb47-0c9ee9a24276",
-    "name": "USSF-259",
-    "rocket": "Falcon 9",
-    "net": "2026-09-17T01:07:56Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1097",
-      "flight": 13,
-      "turnaround": "P28DT21H6M49S",
-      "result": "landed",
-      "where": "OCISLY"
-     }
-    ]
    }
   ],
   "upcoming": [
@@ -3247,15 +3247,15 @@
     "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
     "name": "Starlink Group 31-3 (Starship Flight 16)",
     "rocket": "Starship",
-    "net": "2026-12-21T21:01:35Z",
-    "status": "Go",
+    "net": "2026-12-21T21:13:57Z",
+    "status": "Deployed",
     "tbc": false,
     "pad": "Orbital Launch Pad 2",
     "location": "SpaceX Starbase, TX, USA",
     "orbit": "LEO",
     "type": "Communications",
     "kind": "Starship",
-    "webcast": false
+    "webcast": true
    },
    {
     "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
@@ -3543,6 +3543,12 @@
  },
  "news": [
   {
+   "title": "NASA Troubleshooting Space Station Thermal System Issue",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-22T00:40:13.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/"
+  },
+  {
    "title": "NASA Awards Contracts to Expand Moon Base Development",
    "source": "NASA · Artemis",
    "time": "2026-12-21T22:06:50.000Z",
@@ -3613,12 +3619,6 @@
    "source": "NASA · Space Station blog",
    "time": "2026-12-16T19:46:19.000Z",
    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/16/x-ray-telescope-ends-operations-crew-works-science-and-spacesuits/"
-  },
-  {
-   "title": "Cosmic Particle Detector, Spacesuits Keep Station Crew Focused",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-15T20:53:43.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/15/cosmic-particle-detector-spacesuits-keep-station-crew-focused/"
   },
   {
    "title": "ULA Team Begins Early Atlas V Preps for NASA’s Boeing Starliner-1",
@@ -4612,7 +4612,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-21T22:36:59.364Z",
+  "at": "2026-12-22T03:54:03.763Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
