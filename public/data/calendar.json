@@ -1,39 +1,11 @@
 {
- "updated": "2026-12-23T05:54:14.772Z",
+ "updated": "2026-12-23T13:39:06.162Z",
  "status": {
   "wikipedia": "3 events",
-  "tennis": "8 events",
+  "tennis": "Error: 401 https://api.wtatennis.com/tennis/tournaments/?page=0&pageSize=200&exc",
   "electionRules": "4 events"
  },
  "events": [
-  {
-   "id": "wta:2027:AUSTRALIAN OPEN",
-   "passion": "tennis",
-   "title": "Australian Open · day 1",
-   "start": "2027-01-17T00:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "Melbourne Park",
-   "loc": [
-    144.98,
-    -37.82
-   ],
-   "source": "WTA tournament calendar"
-  },
-  {
-   "id": "wta:2027:AUSTRALIAN OPEN:final",
-   "passion": "tennis",
-   "title": "Australian Open · men's final",
-   "start": "2027-01-31T08:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "Melbourne Park",
-   "loc": [
-    144.98,
-    -37.82
-   ],
-   "source": "WTA tournament calendar"
-  },
   {
    "id": "wiki:Super Bowl LXI",
    "passion": "nfl",
@@ -43,48 +15,6 @@
    "approxTime": true,
    "link": "https://en.wikipedia.org/wiki/Super_Bowl_LXI",
    "source": "Wikipedia"
-  },
-  {
-   "id": "wta:2027:ROLAND GARROS",
-   "passion": "tennis",
-   "title": "Roland Garros · day 1",
-   "start": "2027-05-23T09:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "Stade Roland Garros, Paris",
-   "loc": [
-    2.25,
-    48.85
-   ],
-   "source": "WTA tournament calendar"
-  },
-  {
-   "id": "wta:2027:ROLAND GARROS:final",
-   "passion": "tennis",
-   "title": "Roland Garros · men's final",
-   "start": "2027-06-06T13:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "Stade Roland Garros, Paris",
-   "loc": [
-    2.25,
-    48.85
-   ],
-   "source": "WTA tournament calendar"
-  },
-  {
-   "id": "wta:2027:WIMBLEDON",
-   "passion": "tennis",
-   "title": "Wimbledon · day 1",
-   "start": "2027-06-28T10:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "All England Club, London",
-   "loc": [
-    -0.21,
-    51.43
-   ],
-   "source": "WTA tournament calendar"
   },
   {
    "id": "wiki:2027 America's Cup",
@@ -100,48 +30,6 @@
    ],
    "link": "https://en.wikipedia.org/wiki/2027_America's_Cup",
    "source": "Wikipedia"
-  },
-  {
-   "id": "wta:2027:WIMBLEDON:final",
-   "passion": "tennis",
-   "title": "Wimbledon · men's final",
-   "start": "2027-07-11T14:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "All England Club, London",
-   "loc": [
-    -0.21,
-    51.43
-   ],
-   "source": "WTA tournament calendar"
-  },
-  {
-   "id": "wta:2027:US OPEN",
-   "passion": "tennis",
-   "title": "US Open · day 1",
-   "start": "2027-08-29T15:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "Flushing Meadows, New York",
-   "loc": [
-    -73.85,
-    40.75
-   ],
-   "source": "WTA tournament calendar"
-  },
-  {
-   "id": "wta:2027:US OPEN:final",
-   "passion": "tennis",
-   "title": "US Open · men's final",
-   "start": "2027-09-12T19:00:00.000Z",
-   "weight": 3,
-   "approxTime": true,
-   "place": "Flushing Meadows, New York",
-   "loc": [
-    -73.85,
-    40.75
-   ],
-   "source": "WTA tournament calendar"
   },
   {
    "id": "rule:election:2028",

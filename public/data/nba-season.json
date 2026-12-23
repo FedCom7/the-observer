@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:53:35.772Z",
+ "updated": "2026-12-23T13:38:34.990Z",
  "season": 2027,
  "week": 10,
  "teams": [
@@ -9521,6 +9521,27 @@
     35,
     23
    ]
+  },
+  {
+   "id": "401910171",
+   "date": "2026-12-23T03:30Z",
+   "type": 2,
+   "h": "GS",
+   "a": "DAL",
+   "hs": 118,
+   "as": 128,
+   "hl": [
+    32,
+    26,
+    32,
+    28
+   ],
+   "al": [
+    34,
+    32,
+    37,
+    25
+   ]
   }
  ],
  "power": {
@@ -11620,43 +11641,43 @@
    ]
   },
   "DAL": {
-   "g": 27,
-   "w": 16,
+   "g": 28,
+   "w": 17,
    "l": 11,
-   "ortg": 112.6,
-   "drtg": 110.6,
-   "net": 2.1,
-   "pace": 101,
+   "ortg": 113.3,
+   "drtg": 110.9,
+   "net": 2.3,
+   "pace": 100.9,
    "off": {
-    "efg": 0.539,
+    "efg": 0.542,
     "tov": 0.15,
-    "orb": 0.295,
-    "ftr": 0.217,
-    "tpRate": 0.409,
-    "tpPct": 0.336,
-    "astRate": 0.648,
-    "paint": 50.5,
-    "fb": 17.7,
-    "ts": 0.578
+    "orb": 0.299,
+    "ftr": 0.216,
+    "tpRate": 0.411,
+    "tpPct": 0.34,
+    "astRate": 0.65,
+    "paint": 50.7,
+    "fb": 17.6,
+    "ts": 0.581
    },
    "def": {
     "efg": 0.539,
-    "tov": 0.162,
-    "orb": 0.294,
-    "ftr": 0.196,
-    "tpRate": 0.446,
-    "tpPct": 0.349,
-    "stl": 9.8,
-    "blk": 5.5,
-    "paint": 45.3,
-    "fb": 12.9
+    "tov": 0.16,
+    "orb": 0.297,
+    "ftr": 0.193,
+    "tpRate": 0.444,
+    "tpPct": 0.35,
+    "stl": 9.7,
+    "blk": 5.7,
+    "paint": 45.7,
+    "fb": 12.7
    },
-   "reb": 0.502,
+   "reb": 0.504,
    "quarters": [
     0.5,
-    -2,
-    0.8,
-    2.7
+    -1.7,
+    1,
+    2.5
    ],
    "otGames": [
     0,
@@ -11675,68 +11696,68 @@
     "net": 7.5
    },
    "away": {
-    "net": -4.7
+    "net": -3.6
    },
    "b2b": {
     "g": 6,
     "net": -2.5
    },
    "rested": {
-    "g": 21,
-    "net": 3.4
+    "g": 22,
+    "net": 3.7
    },
    "shots": {
     "above3": {
-     "freq": 0.303,
-     "pct": 0.323,
-     "att": 724
+     "freq": 0.305,
+     "pct": 0.328,
+     "att": 755
     },
     "paint": {
-     "freq": 0.148,
+     "freq": 0.151,
      "pct": 0.466,
-     "att": 354
+     "att": 373
     },
     "mid": {
-     "freq": 0.096,
-     "pct": 0.399,
-     "att": 228
+     "freq": 0.094,
+     "pct": 0.392,
+     "att": 232
     },
     "rim": {
-     "freq": 0.344,
-     "pct": 0.649,
-     "att": 821
+     "freq": 0.341,
+     "pct": 0.655,
+     "att": 844
     },
     "corner3": {
      "freq": 0.109,
-     "pct": 0.354,
-     "att": 260
+     "pct": 0.356,
+     "att": 270
     }
    },
    "oppShots": {
     "paint": {
-     "freq": 0.144,
-     "pct": 0.475,
-     "att": 341
+     "freq": 0.15,
+     "pct": 0.47,
+     "att": 372
     },
     "mid": {
-     "freq": 0.069,
-     "pct": 0.433,
-     "att": 164
+     "freq": 0.068,
+     "pct": 0.438,
+     "att": 169
     },
     "rim": {
-     "freq": 0.339,
-     "pct": 0.61,
-     "att": 805
+     "freq": 0.335,
+     "pct": 0.608,
+     "att": 830
     },
     "above3": {
      "freq": 0.307,
-     "pct": 0.346,
-     "att": 729
+     "pct": 0.348,
+     "att": 759
     },
     "corner3": {
-     "freq": 0.141,
+     "freq": 0.139,
      "pct": 0.346,
-     "att": 335
+     "att": 344
     }
    },
    "log": [
@@ -12009,6 +12030,16 @@
      "opp_pts": 107,
      "ortg": 125.4,
      "drtg": 104.8
+    },
+    {
+     "id": "401910171",
+     "date": "2026-12-23T03:30Z",
+     "opp": "9",
+     "home": false,
+     "pts": 128,
+     "opp_pts": 118,
+     "ortg": 130.8,
+     "drtg": 120.6
     }
    ]
   },
@@ -12819,43 +12850,43 @@
    ]
   },
   "GS": {
-   "g": 28,
+   "g": 29,
    "w": 15,
-   "l": 13,
-   "ortg": 111.6,
-   "drtg": 111.6,
-   "net": 0,
-   "pace": 101,
+   "l": 14,
+   "ortg": 111.9,
+   "drtg": 112.3,
+   "net": -0.3,
+   "pace": 100.9,
    "off": {
-    "efg": 0.545,
-    "tov": 0.168,
-    "orb": 0.296,
-    "ftr": 0.217,
-    "tpRate": 0.479,
-    "tpPct": 0.363,
-    "astRate": 0.712,
-    "paint": 44,
-    "fb": 11.2,
-    "ts": 0.583
+    "efg": 0.544,
+    "tov": 0.165,
+    "orb": 0.298,
+    "ftr": 0.213,
+    "tpRate": 0.475,
+    "tpPct": 0.364,
+    "astRate": 0.715,
+    "paint": 44.4,
+    "fb": 11.1,
+    "ts": 0.582
    },
    "def": {
-    "efg": 0.544,
+    "efg": 0.548,
     "tov": 0.155,
-    "orb": 0.275,
-    "ftr": 0.205,
-    "tpRate": 0.441,
-    "tpPct": 0.352,
-    "stl": 8,
+    "orb": 0.28,
+    "ftr": 0.204,
+    "tpRate": 0.442,
+    "tpPct": 0.355,
+    "stl": 8.1,
     "blk": 5.1,
-    "paint": 47.1,
+    "paint": 47.5,
     "fb": 15.5
    },
-   "reb": 0.51,
+   "reb": 0.508,
    "quarters": [
-    -4,
-    1.9,
-    -0.1,
-    1.9
+    -3.9,
+    1.6,
+    -0.3,
+    2
    ],
    "otGames": [
     16,
@@ -12871,7 +12902,7 @@
     "l": 3
    },
    "home": {
-    "net": 12.4
+    "net": 10.7
    },
    "away": {
     "net": -9.2
@@ -12881,61 +12912,61 @@
     "net": -11.2
    },
    "rested": {
-    "g": 25,
-    "net": 1.3
+    "g": 26,
+    "net": 0.9
    },
    "shots": {
     "mid": {
      "freq": 0.057,
-     "pct": 0.388,
-     "att": 139
+     "pct": 0.396,
+     "att": 144
     },
     "above3": {
-     "freq": 0.349,
-     "pct": 0.353,
-     "att": 852
+     "freq": 0.347,
+     "pct": 0.355,
+     "att": 882
     },
     "corner3": {
-     "freq": 0.133,
-     "pct": 0.372,
-     "att": 325
+     "freq": 0.131,
+     "pct": 0.371,
+     "att": 334
     },
     "rim": {
-     "freq": 0.328,
-     "pct": 0.606,
-     "att": 802
+     "freq": 0.325,
+     "pct": 0.605,
+     "att": 827
     },
     "paint": {
-     "freq": 0.133,
-     "pct": 0.46,
-     "att": 324
+     "freq": 0.14,
+     "pct": 0.456,
+     "att": 355
     }
    },
    "oppShots": {
     "rim": {
-     "freq": 0.317,
-     "pct": 0.623,
-     "att": 780
+     "freq": 0.315,
+     "pct": 0.63,
+     "att": 803
     },
     "above3": {
-     "freq": 0.318,
-     "pct": 0.348,
-     "att": 782
+     "freq": 0.319,
+     "pct": 0.352,
+     "att": 813
     },
     "paint": {
-     "freq": 0.163,
-     "pct": 0.5,
-     "att": 402
+     "freq": 0.165,
+     "pct": 0.499,
+     "att": 421
     },
     "corner3": {
-     "freq": 0.125,
-     "pct": 0.352,
-     "att": 307
+     "freq": 0.124,
+     "pct": 0.353,
+     "att": 317
     },
     "mid": {
-     "freq": 0.077,
-     "pct": 0.407,
-     "att": 189
+     "freq": 0.076,
+     "pct": 0.399,
+     "att": 193
     }
    },
    "log": [
@@ -13218,6 +13249,16 @@
      "opp_pts": 101,
      "ortg": 114.6,
      "drtg": 99.8
+    },
+    {
+     "id": "401910171",
+     "date": "2026-12-23T03:30Z",
+     "opp": "6",
+     "home": true,
+     "pts": 118,
+     "opp_pts": 128,
+     "ortg": 120.6,
+     "drtg": 130.8
     }
    ]
   },
@@ -22139,6 +22180,32 @@
    "usg": 30
   },
   {
+   "id": "5041939",
+   "name": "Cooper Flagg",
+   "pos": "F",
+   "team": "DAL",
+   "g": 27,
+   "gs": 27,
+   "min": 945,
+   "pts": 721,
+   "reb": 186,
+   "oreb": 39,
+   "ast": 207,
+   "stl": 57,
+   "blk": 27,
+   "tov": 95,
+   "pf": 65,
+   "pm": 129,
+   "fgm": 242,
+   "fga": 495,
+   "tpm": 42,
+   "tpa": 137,
+   "ftm": 195,
+   "fta": 222,
+   "ts": 0.608,
+   "usg": 30.8
+  },
+  {
    "id": "3934672",
    "name": "Jalen Brunson",
    "pos": "G",
@@ -22163,32 +22230,6 @@
    "fta": 173,
    "ts": 0.534,
    "usg": 32.1
-  },
-  {
-   "id": "5041939",
-   "name": "Cooper Flagg",
-   "pos": "F",
-   "team": "DAL",
-   "g": 26,
-   "gs": 26,
-   "min": 908,
-   "pts": 692,
-   "reb": 178,
-   "oreb": 36,
-   "ast": 200,
-   "stl": 56,
-   "blk": 25,
-   "tov": 91,
-   "pf": 63,
-   "pm": 120,
-   "fgm": 233,
-   "fga": 478,
-   "tpm": 39,
-   "tpa": 130,
-   "ftm": 187,
-   "fta": 213,
-   "ts": 0.605,
-   "usg": 30.9
   },
   {
    "id": "5142620",
@@ -22763,6 +22804,32 @@
    "usg": 21.7
   },
   {
+   "id": "5175737",
+   "name": "Yaxel Lendeborg",
+   "pos": "F",
+   "team": "GS",
+   "g": 29,
+   "gs": 29,
+   "min": 925,
+   "pts": 540,
+   "reb": 206,
+   "oreb": 72,
+   "ast": 119,
+   "stl": 27,
+   "blk": 23,
+   "tov": 85,
+   "pf": 79,
+   "pm": -139,
+   "fgm": 195,
+   "fga": 424,
+   "tpm": 50,
+   "tpa": 147,
+   "ftm": 100,
+   "fta": 135,
+   "ts": 0.559,
+   "usg": 25.9
+  },
+  {
    "id": "3992",
    "name": "James Harden",
    "pos": "G",
@@ -22839,32 +22906,6 @@
    "fta": 97,
    "ts": 0.585,
    "usg": 27.6
-  },
-  {
-   "id": "5175737",
-   "name": "Yaxel Lendeborg",
-   "pos": "F",
-   "team": "GS",
-   "g": 28,
-   "gs": 28,
-   "min": 892,
-   "pts": 527,
-   "reb": 202,
-   "oreb": 71,
-   "ast": 113,
-   "stl": 26,
-   "blk": 22,
-   "tov": 85,
-   "pf": 77,
-   "pm": -130,
-   "fgm": 189,
-   "fga": 405,
-   "tpm": 49,
-   "tpa": 144,
-   "ftm": 100,
-   "fta": 135,
-   "ts": 0.567,
-   "usg": 26
   },
   {
    "id": "5174563",
@@ -23150,7 +23191,7 @@
    "ftm": 111,
    "fta": 115,
    "ts": 0.737,
-   "usg": 32.4
+   "usg": 32.3
   },
   {
    "id": "5144091",
@@ -23177,6 +23218,32 @@
    "fta": 109,
    "ts": 0.487,
    "usg": 24.4
+  },
+  {
+   "id": "4709138",
+   "name": "Brandin Podziemski",
+   "pos": "G",
+   "team": "GS",
+   "g": 27,
+   "gs": 27,
+   "min": 895,
+   "pts": 460,
+   "reb": 131,
+   "oreb": 27,
+   "ast": 111,
+   "stl": 28,
+   "blk": 9,
+   "tov": 51,
+   "pf": 55,
+   "pm": 31,
+   "fgm": 158,
+   "fga": 324,
+   "tpm": 77,
+   "tpa": 186,
+   "ftm": 67,
+   "fta": 95,
+   "ts": 0.629,
+   "usg": 19.6
   },
   {
    "id": "4251",
@@ -23463,32 +23530,6 @@
    "fta": 72,
    "ts": 0.604,
    "usg": 18.5
-  },
-  {
-   "id": "4709138",
-   "name": "Brandin Podziemski",
-   "pos": "G",
-   "team": "GS",
-   "g": 26,
-   "gs": 26,
-   "min": 862,
-   "pts": 431,
-   "reb": 127,
-   "oreb": 27,
-   "ast": 100,
-   "stl": 27,
-   "blk": 9,
-   "tov": 51,
-   "pf": 54,
-   "pm": 36,
-   "fgm": 149,
-   "fga": 310,
-   "tpm": 70,
-   "tpa": 177,
-   "ftm": 63,
-   "fta": 90,
-   "ts": 0.616,
-   "usg": 19.6
   },
   {
    "id": "4900671",
@@ -25363,6 +25404,32 @@
    "usg": 21.2
   },
   {
+   "id": "4278049",
+   "name": "Daniel Gafford",
+   "pos": "F",
+   "team": "DAL",
+   "g": 28,
+   "gs": 28,
+   "min": 680,
+   "pts": 293,
+   "reb": 177,
+   "oreb": 66,
+   "ast": 58,
+   "stl": 27,
+   "blk": 42,
+   "tov": 39,
+   "pf": 72,
+   "pm": 52,
+   "fgm": 118,
+   "fga": 171,
+   "tpm": 10,
+   "tpa": 12,
+   "ftm": 47,
+   "fta": 76,
+   "ts": 0.717,
+   "usg": 15.1
+  },
+  {
    "id": "3138196",
    "name": "Cameron Johnson",
    "pos": "F",
@@ -25649,32 +25716,6 @@
    "usg": 15.1
   },
   {
-   "id": "4278049",
-   "name": "Daniel Gafford",
-   "pos": "F",
-   "team": "DAL",
-   "g": 27,
-   "gs": 27,
-   "min": 647,
-   "pts": 280,
-   "reb": 164,
-   "oreb": 63,
-   "ast": 52,
-   "stl": 26,
-   "blk": 41,
-   "tov": 36,
-   "pf": 70,
-   "pm": 44,
-   "fgm": 113,
-   "fga": 165,
-   "tpm": 9,
-   "tpa": 11,
-   "ftm": 45,
-   "fta": 73,
-   "ts": 0.71,
-   "usg": 15.2
-  },
-  {
    "id": "4601025",
    "name": "Pelle Larsson",
    "pos": "G",
@@ -25777,6 +25818,32 @@
    "fta": 23,
    "ts": 0.549,
    "usg": 18.3
+  },
+  {
+   "id": "5211175",
+   "name": "Zaccharie Risacher",
+   "pos": "F",
+   "team": "DAL",
+   "g": 28,
+   "gs": 12,
+   "min": 683,
+   "pts": 270,
+   "reb": 122,
+   "oreb": 42,
+   "ast": 33,
+   "stl": 30,
+   "blk": 24,
+   "tov": 24,
+   "pf": 63,
+   "pm": -5,
+   "fgm": 110,
+   "fga": 224,
+   "tpm": 29,
+   "tpa": 96,
+   "ftm": 21,
+   "fta": 32,
+   "ts": 0.567,
+   "usg": 16.2
   },
   {
    "id": "5174983",
@@ -25961,6 +26028,32 @@
    "usg": 13.3
   },
   {
+   "id": "4397886",
+   "name": "Charles Bassey",
+   "pos": "C",
+   "team": "GS",
+   "g": 27,
+   "gs": 14,
+   "min": 504,
+   "pts": 259,
+   "reb": 187,
+   "oreb": 60,
+   "ast": 33,
+   "stl": 11,
+   "blk": 22,
+   "tov": 36,
+   "pf": 66,
+   "pm": -34,
+   "fgm": 110,
+   "fga": 171,
+   "tpm": 0,
+   "tpa": 3,
+   "ftm": 39,
+   "fta": 54,
+   "ts": 0.665,
+   "usg": 19.3
+  },
+  {
    "id": "5093267",
    "name": "Collin Murray-Boyles",
    "pos": "F",
@@ -26089,6 +26182,32 @@
    "fta": 104,
    "ts": 0.534,
    "usg": 21.5
+  },
+  {
+   "id": "4278594",
+   "name": "Naji Marshall",
+   "pos": "F",
+   "team": "DAL",
+   "g": 25,
+   "gs": 2,
+   "min": 564,
+   "pts": 254,
+   "reb": 61,
+   "oreb": 20,
+   "ast": 71,
+   "stl": 39,
+   "blk": 2,
+   "tov": 39,
+   "pf": 42,
+   "pm": -47,
+   "fgm": 94,
+   "fga": 207,
+   "tpm": 23,
+   "tpa": 77,
+   "ftm": 43,
+   "fta": 56,
+   "ts": 0.548,
+   "usg": 20.3
   },
   {
    "id": "4278562",
@@ -26221,32 +26340,6 @@
    "usg": 13.5
   },
   {
-   "id": "4278594",
-   "name": "Naji Marshall",
-   "pos": "F",
-   "team": "DAL",
-   "g": 24,
-   "gs": 2,
-   "min": 552,
-   "pts": 251,
-   "reb": 61,
-   "oreb": 20,
-   "ast": 70,
-   "stl": 38,
-   "blk": 2,
-   "tov": 37,
-   "pf": 41,
-   "pm": -46,
-   "fgm": 93,
-   "fga": 206,
-   "tpm": 22,
-   "tpa": 76,
-   "ftm": 43,
-   "fta": 56,
-   "ts": 0.544,
-   "usg": 20.5
-  },
-  {
    "id": "5241364",
    "name": "Bennett Stirtz",
    "pos": "G",
@@ -26271,32 +26364,6 @@
    "fta": 24,
    "ts": 0.632,
    "usg": 15.2
-  },
-  {
-   "id": "5211175",
-   "name": "Zaccharie Risacher",
-   "pos": "F",
-   "team": "DAL",
-   "g": 27,
-   "gs": 11,
-   "min": 654,
-   "pts": 250,
-   "reb": 120,
-   "oreb": 41,
-   "ast": 31,
-   "stl": 29,
-   "blk": 21,
-   "tov": 24,
-   "pf": 61,
-   "pm": -11,
-   "fgm": 102,
-   "fga": 210,
-   "tpm": 27,
-   "tpa": 91,
-   "ftm": 19,
-   "fta": 30,
-   "ts": 0.56,
-   "usg": 16
   },
   {
    "id": "4431679",
@@ -26349,32 +26416,6 @@
    "fta": 47,
    "ts": 0.598,
    "usg": 20.8
-  },
-  {
-   "id": "4397886",
-   "name": "Charles Bassey",
-   "pos": "C",
-   "team": "GS",
-   "g": 26,
-   "gs": 13,
-   "min": 474,
-   "pts": 246,
-   "reb": 174,
-   "oreb": 55,
-   "ast": 31,
-   "stl": 11,
-   "blk": 21,
-   "tov": 35,
-   "pf": 65,
-   "pm": -21,
-   "fgm": 105,
-   "fga": 162,
-   "tpm": 0,
-   "tpa": 3,
-   "ftm": 36,
-   "fta": 50,
-   "ts": 0.668,
-   "usg": 19.5
   },
   {
    "id": "4433249",
@@ -26533,6 +26574,32 @@
    "usg": 19.8
   },
   {
+   "id": "4397040",
+   "name": "Brandon Williams",
+   "pos": "G",
+   "team": "GS",
+   "g": 22,
+   "gs": 1,
+   "min": 351,
+   "pts": 235,
+   "reb": 44,
+   "oreb": 12,
+   "ast": 46,
+   "stl": 15,
+   "blk": 8,
+   "tov": 29,
+   "pf": 32,
+   "pm": -23,
+   "fgm": 77,
+   "fga": 183,
+   "tpm": 15,
+   "tpa": 58,
+   "ftm": 66,
+   "fta": 79,
+   "ts": 0.54,
+   "usg": 29.7
+  },
+  {
    "id": "4278580",
    "name": "Sandro Mamukelashvili",
    "pos": "F",
@@ -26583,32 +26650,6 @@
    "fta": 55,
    "ts": 0.563,
    "usg": 14.7
-  },
-  {
-   "id": "4397040",
-   "name": "Brandon Williams",
-   "pos": "G",
-   "team": "GS",
-   "g": 21,
-   "gs": 1,
-   "min": 335,
-   "pts": 231,
-   "reb": 43,
-   "oreb": 12,
-   "ast": 43,
-   "stl": 12,
-   "blk": 8,
-   "tov": 27,
-   "pf": 31,
-   "pm": -20,
-   "fgm": 75,
-   "fga": 174,
-   "tpm": 15,
-   "tpa": 54,
-   "ftm": 66,
-   "fta": 79,
-   "ts": 0.553,
-   "usg": 29.7
   },
   {
    "id": "4432822",
@@ -26765,6 +26806,32 @@
    "fta": 59,
    "ts": 0.662,
    "usg": 15.1
+  },
+  {
+   "id": "4997536",
+   "name": "Gui Santos",
+   "pos": "F",
+   "team": "GS",
+   "g": 26,
+   "gs": 15,
+   "min": 539,
+   "pts": 224,
+   "reb": 96,
+   "oreb": 32,
+   "ast": 55,
+   "stl": 15,
+   "blk": 7,
+   "tov": 32,
+   "pf": 42,
+   "pm": 36,
+   "fgm": 74,
+   "fga": 161,
+   "tpm": 25,
+   "tpa": 72,
+   "ftm": 51,
+   "fta": 69,
+   "ts": 0.585,
+   "usg": 17.5
   },
   {
    "id": "5107157",
@@ -27105,32 +27172,6 @@
    "usg": 18
   },
   {
-   "id": "4997536",
-   "name": "Gui Santos",
-   "pos": "F",
-   "team": "GS",
-   "g": 25,
-   "gs": 14,
-   "min": 512,
-   "pts": 206,
-   "reb": 93,
-   "oreb": 30,
-   "ast": 52,
-   "stl": 14,
-   "blk": 7,
-   "tov": 30,
-   "pf": 42,
-   "pm": 32,
-   "fgm": 68,
-   "fga": 150,
-   "tpm": 21,
-   "tpa": 66,
-   "ftm": 49,
-   "fta": 67,
-   "ts": 0.574,
-   "usg": 17.3
-  },
-  {
    "id": "2490149",
    "name": "CJ McCollum",
    "pos": "G",
@@ -27235,6 +27276,32 @@
    "usg": 22.1
   },
   {
+   "id": "4896372",
+   "name": "Walter Clayton Jr.",
+   "pos": "G",
+   "team": "DAL",
+   "g": 27,
+   "gs": 0,
+   "min": 449,
+   "pts": 200,
+   "reb": 56,
+   "oreb": 9,
+   "ast": 79,
+   "stl": 14,
+   "blk": 4,
+   "tov": 39,
+   "pf": 39,
+   "pm": 18,
+   "fgm": 66,
+   "fga": 150,
+   "tpm": 35,
+   "tpa": 90,
+   "ftm": 33,
+   "fta": 39,
+   "ts": 0.598,
+   "usg": 19.4
+  },
+  {
    "id": "4592691",
    "name": "Jake LaRavia",
    "pos": "F",
@@ -27259,32 +27326,6 @@
    "fta": 33,
    "ts": 0.574,
    "usg": 11.3
-  },
-  {
-   "id": "4896372",
-   "name": "Walter Clayton Jr.",
-   "pos": "G",
-   "team": "DAL",
-   "g": 26,
-   "gs": 0,
-   "min": 432,
-   "pts": 197,
-   "reb": 55,
-   "oreb": 8,
-   "ast": 74,
-   "stl": 14,
-   "blk": 4,
-   "tov": 37,
-   "pf": 39,
-   "pm": 12,
-   "fgm": 65,
-   "fga": 145,
-   "tpm": 34,
-   "tpa": 86,
-   "ftm": 33,
-   "fta": 39,
-   "ts": 0.607,
-   "usg": 19.5
   },
   {
    "id": "4397475",
@@ -27415,6 +27456,32 @@
    "fta": 12,
    "ts": 0.594,
    "usg": 19.6
+  },
+  {
+   "id": "4873153",
+   "name": "Morez Johnson Jr.",
+   "pos": "F",
+   "team": "DAL",
+   "g": 27,
+   "gs": 4,
+   "min": 518,
+   "pts": 192,
+   "reb": 141,
+   "oreb": 55,
+   "ast": 43,
+   "stl": 18,
+   "blk": 10,
+   "tov": 30,
+   "pf": 73,
+   "pm": 45,
+   "fgm": 77,
+   "fga": 170,
+   "tpm": 5,
+   "tpa": 28,
+   "ftm": 33,
+   "fta": 45,
+   "ts": 0.506,
+   "usg": 18
   },
   {
    "id": "4592829",
@@ -27597,6 +27664,32 @@
    "fta": 37,
    "ts": 0.547,
    "usg": 12
+  },
+  {
+   "id": "2990969",
+   "name": "Georges Niang",
+   "pos": "F",
+   "team": "GS",
+   "g": 29,
+   "gs": 2,
+   "min": 520,
+   "pts": 183,
+   "reb": 72,
+   "oreb": 21,
+   "ast": 42,
+   "stl": 12,
+   "blk": 3,
+   "tov": 31,
+   "pf": 45,
+   "pm": 43,
+   "fgm": 71,
+   "fga": 189,
+   "tpm": 32,
+   "tpa": 116,
+   "ftm": 9,
+   "fta": 14,
+   "ts": 0.469,
+   "usg": 18.3
   },
   {
    "id": "2995706",
@@ -27807,32 +27900,6 @@
    "usg": 15.7
   },
   {
-   "id": "4873153",
-   "name": "Morez Johnson Jr.",
-   "pos": "F",
-   "team": "DAL",
-   "g": 26,
-   "gs": 3,
-   "min": 487,
-   "pts": 176,
-   "reb": 128,
-   "oreb": 50,
-   "ast": 41,
-   "stl": 18,
-   "blk": 9,
-   "tov": 30,
-   "pf": 71,
-   "pm": 36,
-   "fgm": 70,
-   "fga": 160,
-   "tpm": 5,
-   "tpa": 28,
-   "ftm": 31,
-   "fta": 41,
-   "ts": 0.494,
-   "usg": 18.1
-  },
-  {
    "id": "4702352",
    "name": "Kobe Sanders",
    "pos": "G",
@@ -27883,32 +27950,6 @@
    "fta": 15,
    "ts": 0.591,
    "usg": 10.2
-  },
-  {
-   "id": "2990969",
-   "name": "Georges Niang",
-   "pos": "F",
-   "team": "GS",
-   "g": 28,
-   "gs": 2,
-   "min": 505,
-   "pts": 172,
-   "reb": 70,
-   "oreb": 19,
-   "ast": 39,
-   "stl": 11,
-   "blk": 3,
-   "tov": 28,
-   "pf": 44,
-   "pm": 45,
-   "fgm": 66,
-   "fga": 177,
-   "tpm": 31,
-   "tpa": 109,
-   "ftm": 9,
-   "fta": 14,
-   "ts": 0.47,
-   "usg": 17.7
   },
   {
    "id": "4683771",
@@ -28145,6 +28186,32 @@
    "usg": 13.2
   },
   {
+   "id": "4897262",
+   "name": "Will Richard",
+   "pos": "G",
+   "team": "GS",
+   "g": 26,
+   "gs": 4,
+   "min": 476,
+   "pts": 162,
+   "reb": 62,
+   "oreb": 33,
+   "ast": 28,
+   "stl": 19,
+   "blk": 6,
+   "tov": 18,
+   "pf": 44,
+   "pm": -57,
+   "fgm": 59,
+   "fga": 124,
+   "tpm": 25,
+   "tpa": 68,
+   "ftm": 19,
+   "fta": 23,
+   "ts": 0.604,
+   "usg": 13.5
+  },
+  {
    "id": "4278067",
    "name": "Nic Claxton",
    "pos": "C",
@@ -28169,6 +28236,32 @@
    "fta": 42,
    "ts": 0.663,
    "usg": 14
+  },
+  {
+   "id": "4432582",
+   "name": "Max Christie",
+   "pos": "G",
+   "team": "DAL",
+   "g": 25,
+   "gs": 8,
+   "min": 416,
+   "pts": 161,
+   "reb": 57,
+   "oreb": 5,
+   "ast": 22,
+   "stl": 9,
+   "blk": 9,
+   "tov": 21,
+   "pf": 32,
+   "pm": -10,
+   "fgm": 56,
+   "fga": 133,
+   "tpm": 36,
+   "tpa": 98,
+   "ftm": 13,
+   "fta": 14,
+   "ts": 0.578,
+   "usg": 16.3
   },
   {
    "id": "4396993",
@@ -28379,32 +28472,6 @@
    "usg": 12
   },
   {
-   "id": "4897262",
-   "name": "Will Richard",
-   "pos": "G",
-   "team": "GS",
-   "g": 25,
-   "gs": 4,
-   "min": 451,
-   "pts": 147,
-   "reb": 60,
-   "oreb": 31,
-   "ast": 27,
-   "stl": 18,
-   "blk": 6,
-   "tov": 17,
-   "pf": 41,
-   "pm": -46,
-   "fgm": 54,
-   "fga": 115,
-   "tpm": 24,
-   "tpa": 65,
-   "ftm": 15,
-   "fta": 18,
-   "ts": 0.598,
-   "usg": 13.1
-  },
-  {
    "id": "5061568",
    "name": "Carter Bryant",
    "pos": "F",
@@ -28429,6 +28496,32 @@
    "fta": 15,
    "ts": 0.538,
    "usg": 12.8
+  },
+  {
+   "id": "3138160",
+   "name": "Caleb Martin",
+   "pos": "F",
+   "team": "DAL",
+   "g": 21,
+   "gs": 18,
+   "min": 488,
+   "pts": 145,
+   "reb": 69,
+   "oreb": 19,
+   "ast": 60,
+   "stl": 25,
+   "blk": 5,
+   "tov": 16,
+   "pf": 38,
+   "pm": 33,
+   "fgm": 55,
+   "fga": 122,
+   "tpm": 28,
+   "tpa": 68,
+   "ftm": 7,
+   "fta": 8,
+   "ts": 0.578,
+   "usg": 12.3
   },
   {
    "id": "4431687",
@@ -28561,30 +28654,56 @@
    "usg": 15.2
   },
   {
-   "id": "4432582",
-   "name": "Max Christie",
-   "pos": "G",
+   "id": "4593125",
+   "name": "Santi Aldama",
+   "pos": "F",
    "team": "DAL",
-   "g": 24,
-   "gs": 8,
-   "min": 386,
+   "g": 19,
+   "gs": 1,
+   "min": 316,
    "pts": 139,
-   "reb": 55,
-   "oreb": 4,
-   "ast": 19,
-   "stl": 9,
-   "blk": 9,
-   "tov": 20,
-   "pf": 30,
-   "pm": -11,
-   "fgm": 48,
-   "fga": 119,
-   "tpm": 30,
-   "tpa": 87,
-   "ftm": 13,
-   "fta": 14,
-   "ts": 0.555,
-   "usg": 15.9
+   "reb": 67,
+   "oreb": 24,
+   "ast": 26,
+   "stl": 10,
+   "blk": 5,
+   "tov": 18,
+   "pf": 27,
+   "pm": 58,
+   "fgm": 52,
+   "fga": 105,
+   "tpm": 17,
+   "tpa": 50,
+   "ftm": 18,
+   "fta": 24,
+   "ts": 0.601,
+   "usg": 17.9
+  },
+  {
+   "id": "3134903",
+   "name": "Gary Payton II",
+   "pos": "G",
+   "team": "GS",
+   "g": 26,
+   "gs": 0,
+   "min": 379,
+   "pts": 137,
+   "reb": 62,
+   "oreb": 23,
+   "ast": 27,
+   "stl": 22,
+   "blk": 4,
+   "tov": 22,
+   "pf": 39,
+   "pm": 14,
+   "fgm": 60,
+   "fga": 123,
+   "tpm": 11,
+   "tpa": 49,
+   "ftm": 6,
+   "fta": 6,
+   "ts": 0.545,
+   "usg": 16.4
   },
   {
    "id": "4576060",
@@ -28689,58 +28808,6 @@
    "fta": 40,
    "ts": 0.463,
    "usg": 18.9
-  },
-  {
-   "id": "3134903",
-   "name": "Gary Payton II",
-   "pos": "G",
-   "team": "GS",
-   "g": 25,
-   "gs": 0,
-   "min": 366,
-   "pts": 133,
-   "reb": 59,
-   "oreb": 21,
-   "ast": 26,
-   "stl": 20,
-   "blk": 4,
-   "tov": 22,
-   "pf": 36,
-   "pm": 23,
-   "fgm": 58,
-   "fga": 115,
-   "tpm": 11,
-   "tpa": 45,
-   "ftm": 6,
-   "fta": 6,
-   "ts": 0.565,
-   "usg": 16.1
-  },
-  {
-   "id": "4593125",
-   "name": "Santi Aldama",
-   "pos": "F",
-   "team": "DAL",
-   "g": 18,
-   "gs": 1,
-   "min": 297,
-   "pts": 133,
-   "reb": 64,
-   "oreb": 23,
-   "ast": 23,
-   "stl": 9,
-   "blk": 4,
-   "tov": 18,
-   "pf": 26,
-   "pm": 57,
-   "fgm": 50,
-   "fga": 99,
-   "tpm": 17,
-   "tpa": 46,
-   "ftm": 16,
-   "fta": 20,
-   "ts": 0.617,
-   "usg": 17.9
   },
   {
    "id": "4594268",
@@ -28949,32 +29016,6 @@
    "fta": 25,
    "ts": 0.546,
    "usg": 15.9
-  },
-  {
-   "id": "3138160",
-   "name": "Caleb Martin",
-   "pos": "F",
-   "team": "DAL",
-   "g": 20,
-   "gs": 17,
-   "min": 462,
-   "pts": 129,
-   "reb": 68,
-   "oreb": 19,
-   "ast": 56,
-   "stl": 24,
-   "blk": 4,
-   "tov": 14,
-   "pf": 38,
-   "pm": 21,
-   "fgm": 49,
-   "fga": 108,
-   "tpm": 24,
-   "tpa": 60,
-   "ftm": 7,
-   "fta": 8,
-   "ts": 0.578,
-   "usg": 11.5
   },
   {
    "id": "4351852",
@@ -29471,6 +29512,32 @@
    "usg": 18.3
   },
   {
+   "id": "4433149",
+   "name": "LJ Cryer",
+   "pos": "G",
+   "team": "GS",
+   "g": 18,
+   "gs": 2,
+   "min": 193,
+   "pts": 112,
+   "reb": 12,
+   "oreb": 4,
+   "ast": 26,
+   "stl": 1,
+   "blk": 0,
+   "tov": 5,
+   "pf": 17,
+   "pm": -19,
+   "fgm": 38,
+   "fga": 95,
+   "tpm": 27,
+   "tpa": 68,
+   "ftm": 9,
+   "fta": 10,
+   "ts": 0.563,
+   "usg": 22.8
+  },
+  {
    "id": "4997538",
    "name": "Karlo Matkovic",
    "pos": "F",
@@ -29599,32 +29666,6 @@
    "fta": 36,
    "ts": 0.443,
    "usg": 13.5
-  },
-  {
-   "id": "4433149",
-   "name": "LJ Cryer",
-   "pos": "G",
-   "team": "GS",
-   "g": 17,
-   "gs": 2,
-   "min": 178,
-   "pts": 107,
-   "reb": 10,
-   "oreb": 3,
-   "ast": 25,
-   "stl": 1,
-   "blk": 0,
-   "tov": 4,
-   "pf": 15,
-   "pm": -18,
-   "fgm": 36,
-   "fga": 90,
-   "tpm": 26,
-   "tpa": 65,
-   "ftm": 9,
-   "fta": 10,
-   "ts": 0.567,
-   "usg": 23.3
   },
   {
    "id": "5061589",
@@ -30849,6 +30890,32 @@
    "usg": 13.5
   },
   {
+   "id": "4703396",
+   "name": "Graham Ike",
+   "pos": "F",
+   "team": "GS",
+   "g": 17,
+   "gs": 2,
+   "min": 151,
+   "pts": 63,
+   "reb": 35,
+   "oreb": 17,
+   "ast": 20,
+   "stl": 7,
+   "blk": 6,
+   "tov": 9,
+   "pf": 28,
+   "pm": 21,
+   "fgm": 22,
+   "fga": 49,
+   "tpm": 5,
+   "tpa": 12,
+   "ftm": 14,
+   "fta": 18,
+   "ts": 0.553,
+   "usg": 18.4
+  },
+  {
    "id": "4431772",
    "name": "Myron Gardner",
    "pos": "F",
@@ -30977,32 +31044,6 @@
    "fta": 9,
    "ts": 0.492,
    "usg": 17.3
-  },
-  {
-   "id": "4703396",
-   "name": "Graham Ike",
-   "pos": "F",
-   "team": "GS",
-   "g": 16,
-   "gs": 2,
-   "min": 133,
-   "pts": 59,
-   "reb": 33,
-   "oreb": 16,
-   "ast": 16,
-   "stl": 5,
-   "blk": 6,
-   "tov": 9,
-   "pf": 25,
-   "pm": 18,
-   "fgm": 20,
-   "fga": 46,
-   "tpm": 5,
-   "tpa": 12,
-   "ftm": 14,
-   "fta": 18,
-   "ts": 0.547,
-   "usg": 20
   },
   {
    "id": "5105637",
@@ -32881,18 +32922,18 @@
    "name": "Moussa Cisse",
    "pos": "C",
    "team": "DAL",
-   "g": 16,
+   "g": 17,
    "gs": 0,
-   "min": 77,
+   "min": 82,
    "pts": 20,
-   "reb": 24,
-   "oreb": 11,
+   "reb": 29,
+   "oreb": 12,
    "ast": 2,
    "stl": 1,
-   "blk": 3,
-   "tov": 2,
+   "blk": 4,
+   "tov": 4,
    "pf": 7,
-   "pm": 19,
+   "pm": 18,
    "fgm": 7,
    "fga": 15,
    "tpm": 0,
@@ -32900,7 +32941,7 @@
    "ftm": 6,
    "fta": 10,
    "ts": 0.515,
-   "usg": 11.8
+   "usg": 12.1
   },
   {
    "id": "4578893",
@@ -32979,6 +33020,32 @@
    "fta": 0,
    "ts": 0.475,
    "usg": 20
+  },
+  {
+   "id": "4897449",
+   "name": "Malevy Leons",
+   "pos": "F",
+   "team": "GS",
+   "g": 15,
+   "gs": 1,
+   "min": 90,
+   "pts": 19,
+   "reb": 17,
+   "oreb": 3,
+   "ast": 4,
+   "stl": 5,
+   "blk": 6,
+   "tov": 1,
+   "pf": 11,
+   "pm": 29,
+   "fgm": 6,
+   "fga": 20,
+   "tpm": 2,
+   "tpa": 6,
+   "ftm": 5,
+   "fta": 6,
+   "ts": 0.42,
+   "usg": 11.1
   },
   {
    "id": "2993874",
@@ -33161,32 +33228,6 @@
    "fta": 2,
    "ts": 0.86,
    "usg": 23.9
-  },
-  {
-   "id": "4897449",
-   "name": "Malevy Leons",
-   "pos": "F",
-   "team": "GS",
-   "g": 14,
-   "gs": 0,
-   "min": 76,
-   "pts": 17,
-   "reb": 14,
-   "oreb": 1,
-   "ast": 4,
-   "stl": 5,
-   "blk": 4,
-   "tov": 1,
-   "pf": 9,
-   "pm": 33,
-   "fgm": 5,
-   "fga": 19,
-   "tpm": 2,
-   "tpa": 6,
-   "ftm": 5,
-   "fta": 6,
-   "ts": 0.393,
-   "usg": 12.6
   },
   {
    "id": "3907823",
@@ -34985,9 +35026,9 @@
  ],
  "bpi": {
   "SA": {
-   "bpi": 8.7,
+   "bpi": 8.8,
    "rank": 1,
-   "off": 3,
+   "off": 3.1,
    "def": 5.7,
    "projW": 61.6,
    "projL": 20.4,
@@ -34995,439 +35036,420 @@
    "top6": 100,
    "playIn": 0,
    "seed1": 0.8,
-   "semis": 86.9,
-   "confFinal": 64.6,
-   "finals": 46.8,
-   "title": 31.5,
+   "semis": 86.8,
+   "confFinal": 64.7,
+   "finals": 46.3,
+   "title": 30.7,
    "sosRem": 28,
    "sos": 1,
    "lottery": 0.4
   },
   "BOS": {
-   "bpi": 7.7,
+   "bpi": 7.8,
    "rank": 2,
-   "off": 3.2,
-   "def": 4.5,
+   "off": 3.1,
+   "def": 4.7,
    "projW": 58.6,
    "projL": 23.4,
    "playoffs": 100,
    "top6": 100,
    "playIn": 0,
    "seed1": 0.9,
-   "semis": 83.3,
-   "confFinal": 66.4,
-   "finals": 48.1,
-   "title": 26.3,
+   "semis": 83.2,
+   "confFinal": 66.5,
+   "finals": 47.8,
+   "title": 25.2,
    "sosRem": 13,
-   "sos": 9,
+   "sos": 10,
    "lottery": 0
   },
   "HOU": {
-   "bpi": 6.5,
+   "bpi": 6.6,
    "rank": 3,
-   "off": 4.8,
+   "off": 4.9,
    "def": 1.7,
-   "projW": 56.3,
-   "projL": 25.7,
-   "playoffs": 100,
-   "top6": 99.6,
-   "playIn": 0.4,
+   "projW": 56.2,
+   "projL": 25.8,
+   "playoffs": 99.9,
+   "top6": 99.5,
+   "playIn": 0.5,
    "seed1": 0.1,
-   "semis": 73.3,
-   "confFinal": 40.9,
-   "finals": 18,
-   "title": 9.8,
-   "sosRem": 18,
+   "semis": 74,
+   "confFinal": 40.4,
+   "finals": 17.6,
+   "title": 9.5,
+   "sosRem": 16,
    "sos": 11,
-   "lottery": 17.1
+   "lottery": 17
   },
   "DET": {
-   "bpi": 5.8,
+   "bpi": 6.2,
    "rank": 4,
-   "off": 1.4,
-   "def": 4.4,
-   "projW": 52,
-   "projL": 30,
+   "off": 2,
+   "def": 4.2,
+   "projW": 52.8,
+   "projL": 29.2,
    "playoffs": 99.9,
-   "top6": 98.9,
-   "playIn": 1.2,
+   "top6": 99.2,
+   "playIn": 0.8,
    "seed1": 0.1,
-   "semis": 74.8,
-   "confFinal": 50.1,
-   "finals": 25.7,
-   "title": 10,
+   "semis": 76.7,
+   "confFinal": 53.6,
+   "finals": 27.5,
+   "title": 11.9,
    "sosRem": 4,
    "sos": 20,
    "lottery": 0
   },
   "MIN": {
-   "bpi": 5.4,
+   "bpi": 5.6,
    "rank": 5,
-   "off": 1.4,
-   "def": 4,
-   "projW": 54.2,
-   "projL": 27.8,
+   "off": 1.5,
+   "def": 4.1,
+   "projW": 54.3,
+   "projL": 27.7,
    "playoffs": 99.7,
-   "top6": 98.3,
-   "playIn": 1.7,
+   "top6": 98.8,
+   "playIn": 1.2,
    "seed1": 0,
-   "semis": 73.2,
-   "confFinal": 38.1,
-   "finals": 17.9,
-   "title": 9.4,
+   "semis": 74.6,
+   "confFinal": 39,
+   "finals": 18.8,
+   "title": 10,
    "sosRem": 26,
    "sos": 7,
    "lottery": 0
   },
   "LAL": {
-   "bpi": 4.6,
+   "bpi": 4.7,
    "rank": 6,
    "off": 3.6,
-   "def": 1,
-   "projW": 55.5,
-   "projL": 26.5,
-   "playoffs": 99.9,
-   "top6": 99.2,
-   "playIn": 0.8,
+   "def": 1.1,
+   "projW": 55.4,
+   "projL": 26.6,
+   "playoffs": 99.8,
+   "top6": 99.1,
+   "playIn": 0.9,
    "seed1": 0.1,
    "semis": 62.5,
-   "confFinal": 24.1,
-   "finals": 7.5,
-   "title": 3,
+   "confFinal": 23.7,
+   "finals": 8,
+   "title": 3.1,
    "sosRem": 22,
-   "sos": 5,
+   "sos": 4,
    "lottery": 0
   },
   "NY": {
-   "bpi": 3.9,
+   "bpi": 4.1,
    "rank": 7,
-   "off": 1.3,
-   "def": 2.6,
-   "projW": 46.8,
-   "projL": 35.2,
-   "playoffs": 95.4,
-   "top6": 80.4,
-   "playIn": 19.5,
+   "off": 1.4,
+   "def": 2.7,
+   "projW": 46.9,
+   "projL": 35.1,
+   "playoffs": 95.5,
+   "top6": 80.8,
+   "playIn": 19.1,
    "seed1": 0,
-   "semis": 52.6,
-   "confFinal": 21.4,
+   "semis": 52.9,
+   "confFinal": 20.6,
    "finals": 8,
-   "title": 2.1,
+   "title": 2.4,
    "sosRem": 12,
    "sos": 12,
    "lottery": 0
   },
   "OKC": {
-   "bpi": 2.9,
+   "bpi": 2.8,
    "rank": 8,
-   "off": 0.9,
-   "def": 2.1,
-   "projW": 47.6,
-   "projL": 34.4,
-   "playoffs": 85.9,
-   "top6": 57.6,
-   "playIn": 40.3,
+   "off": 1.2,
+   "def": 1.6,
+   "projW": 46.6,
+   "projL": 35.4,
+   "playoffs": 80.3,
+   "top6": 48.8,
+   "playIn": 47.9,
    "seed1": 0,
-   "semis": 34.5,
-   "confFinal": 13,
-   "finals": 4.7,
-   "title": 2.1,
+   "semis": 30.2,
+   "confFinal": 11.6,
+   "finals": 4,
+   "title": 1.7,
    "sosRem": 24,
-   "sos": 4,
-   "lottery": 9.5
+   "sos": 5,
+   "lottery": 9.8
   },
   "MIA": {
-   "bpi": 2.5,
+   "bpi": 2.6,
    "rank": 9,
-   "off": 2.3,
-   "def": 0.1,
-   "projW": 49.8,
-   "projL": 32.2,
-   "playoffs": 98.9,
-   "top6": 95.4,
-   "playIn": 4.6,
+   "off": 2.4,
+   "def": 0.3,
+   "projW": 50,
+   "projL": 32,
+   "playoffs": 99.2,
+   "top6": 96.4,
+   "playIn": 3.6,
    "seed1": 0,
-   "semis": 49.1,
-   "confFinal": 16.1,
-   "finals": 4.4,
+   "semis": 50.7,
+   "confFinal": 15.7,
+   "finals": 4.3,
    "title": 1,
    "sosRem": 11,
    "sos": 3,
    "lottery": 0.1
   },
   "ATL": {
-   "bpi": 1.9,
+   "bpi": 2,
    "rank": 10,
-   "off": -0.8,
+   "off": -0.7,
    "def": 2.7,
-   "projW": 47.2,
-   "projL": 34.8,
-   "playoffs": 95.5,
-   "top6": 84.9,
-   "playIn": 14.9,
+   "projW": 47.1,
+   "projL": 34.9,
+   "playoffs": 95.7,
+   "top6": 84.5,
+   "playIn": 15.5,
    "seed1": 0,
-   "semis": 39.2,
-   "confFinal": 10.8,
-   "finals": 2.7,
+   "semis": 38,
+   "confFinal": 10.4,
+   "finals": 2.5,
    "title": 0.5,
    "sosRem": 2,
    "sos": 22,
    "lottery": 0
   },
   "POR": {
-   "bpi": 1.4,
+   "bpi": 1.6,
    "rank": 11,
-   "off": -0.6,
+   "off": -0.5,
    "def": 2.1,
-   "projW": 45.5,
-   "projL": 36.5,
-   "playoffs": 66.7,
-   "top6": 33,
-   "playIn": 61.9,
+   "projW": 45.4,
+   "projL": 36.6,
+   "playoffs": 67,
+   "top6": 35.2,
+   "playIn": 58.9,
    "seed1": 0,
-   "semis": 15,
+   "semis": 16,
    "confFinal": 4,
    "finals": 0.9,
    "title": 0.3,
    "sosRem": 25,
-   "sos": 18,
+   "sos": 17,
    "lottery": 2.8
   },
   "DEN": {
-   "bpi": 1.4,
+   "bpi": 1.5,
    "rank": 12,
    "off": 2.7,
-   "def": -1.3,
+   "def": -1.2,
    "projW": 44.5,
    "projL": 37.5,
-   "playoffs": 55.6,
-   "top6": 23.6,
-   "playIn": 67.2,
+   "playoffs": 55.3,
+   "top6": 24.6,
+   "playIn": 65.3,
    "seed1": 0,
-   "semis": 10.3,
-   "confFinal": 2.2,
-   "finals": 0.4,
+   "semis": 10.1,
+   "confFinal": 2.3,
+   "finals": 0.5,
    "title": 0.1,
    "sosRem": 9,
-   "sos": 10,
+   "sos": 9,
    "lottery": 3.7
   },
   "CLE": {
-   "bpi": 1.1,
+   "bpi": 1.3,
    "rank": 13,
-   "off": 2.7,
-   "def": -1.6,
-   "projW": 40.5,
-   "projL": 41.5,
-   "playoffs": 50.9,
-   "top6": 16,
-   "playIn": 77.8,
+   "off": 2.8,
+   "def": -1.4,
+   "projW": 40.7,
+   "projL": 41.3,
+   "playoffs": 53.9,
+   "top6": 16.7,
+   "playIn": 77.1,
    "seed1": 0,
-   "semis": 11.6,
+   "semis": 12.7,
    "confFinal": 3.3,
-   "finals": 1,
+   "finals": 0.9,
    "title": 0.2,
    "sosRem": 5,
-   "sos": 21,
-   "lottery": 0
-  },
-  "TOR": {
-   "bpi": 0.1,
-   "rank": 14,
-   "off": 0.5,
-   "def": -0.4,
-   "projW": 39.2,
-   "projL": 42.8,
-   "playoffs": 45.6,
-   "top6": 9,
-   "playIn": 77.7,
-   "seed1": 0,
-   "semis": 16.4,
-   "confFinal": 7.8,
-   "finals": 3.2,
-   "title": 0.9,
-   "sosRem": 10,
-   "sos": 26,
+   "sos": 23,
    "lottery": 0
   },
   "DAL": {
-   "bpi": 0.1,
-   "rank": 15,
-   "off": -0.4,
+   "bpi": 0.8,
+   "rank": 14,
+   "off": 0.4,
    "def": 0.5,
-   "projW": 43.3,
-   "projL": 38.7,
-   "playoffs": 42.7,
-   "top6": 16,
-   "playIn": 68.1,
+   "projW": 44.2,
+   "projL": 37.8,
+   "playoffs": 52.1,
+   "top6": 24.2,
+   "playIn": 64.8,
    "seed1": 0,
-   "semis": 6,
-   "confFinal": 0.9,
-   "finals": 0.2,
-   "title": 0,
-   "sosRem": 17,
-   "sos": 24,
-   "lottery": 4.7
-  },
-  "MEM": {
-   "bpi": 0,
-   "rank": 16,
-   "off": -0.1,
-   "def": 0.1,
-   "projW": 44.6,
-   "projL": 37.4,
-   "playoffs": 56.7,
-   "top6": 25.9,
-   "playIn": 64.7,
-   "seed1": 0,
-   "semis": 9.1,
+   "semis": 8,
    "confFinal": 1.6,
    "finals": 0.2,
    "title": 0,
+   "sosRem": 19,
+   "sos": 21,
+   "lottery": 3.9
+  },
+  "MEM": {
+   "bpi": 0.2,
+   "rank": 15,
+   "off": 0.1,
+   "def": 0.1,
+   "projW": 44.7,
+   "projL": 37.3,
+   "playoffs": 56.7,
+   "top6": 27.7,
+   "playIn": 62.6,
+   "seed1": 0,
+   "semis": 9.6,
+   "confFinal": 1.9,
+   "finals": 0.3,
+   "title": 0.1,
    "sosRem": 29,
    "sos": 2,
-   "lottery": 7.4
+   "lottery": 7.2
   },
   "PHI": {
    "bpi": 0,
-   "rank": 17,
+   "rank": 16,
    "off": 0,
    "def": 0,
-   "projW": 45,
-   "projL": 37,
-   "playoffs": 88.9,
-   "top6": 63.6,
-   "playIn": 36,
+   "projW": 44.9,
+   "projL": 37.1,
+   "playoffs": 88.7,
+   "top6": 62.7,
+   "playIn": 36.7,
    "seed1": 0,
-   "semis": 37.3,
-   "confFinal": 12.9,
-   "finals": 4,
-   "title": 0.8,
+   "semis": 36.6,
+   "confFinal": 12.2,
+   "finals": 3.7,
+   "title": 0.9,
    "sosRem": 21,
-   "sos": 13,
-   "lottery": 0.9
+   "sos": 14,
+   "lottery": 1
+  },
+  "PHX": {
+   "bpi": -0.2,
+   "rank": 17,
+   "off": 0.8,
+   "def": -1,
+   "projW": 40.3,
+   "projL": 41.7,
+   "playoffs": 15.3,
+   "top6": 3.2,
+   "playIn": 41.9,
+   "seed1": 0,
+   "semis": 1.6,
+   "confFinal": 0.2,
+   "finals": 0,
+   "title": 0,
+   "sosRem": 17,
+   "sos": 19,
+   "lottery": 0
   },
   "GS": {
    "bpi": -0.3,
    "rank": 18,
-   "off": -0.1,
-   "def": -0.3,
-   "projW": 46.5,
-   "projL": 35.5,
-   "playoffs": 79.2,
-   "top6": 44.2,
-   "playIn": 52.4,
+   "off": 0.3,
+   "def": -0.6,
+   "projW": 45.9,
+   "projL": 36.1,
+   "playoffs": 73.9,
+   "top6": 38.9,
+   "playIn": 55.9,
    "seed1": 0,
-   "semis": 27.7,
-   "confFinal": 10.4,
-   "finals": 3.5,
-   "title": 1.3,
-   "sosRem": 16,
+   "semis": 26.8,
+   "confFinal": 10.5,
+   "finals": 3.6,
+   "title": 1.2,
+   "sosRem": 18,
    "sos": 16,
-   "lottery": 2
-  },
-  "PHX": {
-   "bpi": -0.5,
-   "rank": 19,
-   "off": 0.7,
-   "def": -1.2,
-   "projW": 40.1,
-   "projL": 41.9,
-   "playoffs": 13.8,
-   "top6": 2.7,
-   "playIn": 42.4,
-   "seed1": 0,
-   "semis": 1.6,
-   "confFinal": 0.3,
-   "finals": 0.1,
-   "title": 0,
-   "sosRem": 19,
-   "sos": 19,
-   "lottery": 0
+   "lottery": 2.5
   },
   "ORL": {
-   "bpi": -1,
-   "rank": 20,
-   "off": -1.8,
-   "def": 0.7,
+   "bpi": -0.9,
+   "rank": 19,
+   "off": -1.7,
+   "def": 0.8,
    "projW": 43,
    "projL": 39,
-   "playoffs": 74,
-   "top6": 40.7,
-   "playIn": 57,
+   "playoffs": 74.5,
+   "top6": 42,
+   "playIn": 55.8,
    "seed1": 0,
-   "semis": 22.2,
-   "confFinal": 6,
-   "finals": 1.4,
-   "title": 0.2,
+   "semis": 22.1,
+   "confFinal": 5.9,
+   "finals": 1.3,
+   "title": 0.3,
    "sosRem": 15,
-   "sos": 14,
-   "lottery": 2.1
+   "sos": 13,
+   "lottery": 2
   },
-  "WSH": {
-   "bpi": -2.2,
-   "rank": 21,
-   "off": 0,
-   "def": -2.1,
-   "projW": 29.4,
-   "projL": 52.6,
-   "playoffs": 0.2,
-   "top6": 0,
-   "playIn": 2.8,
+  "TOR": {
+   "bpi": -1.9,
+   "rank": 20,
+   "off": -1.2,
+   "def": -0.7,
+   "projW": 38.6,
+   "projL": 43.4,
+   "playoffs": 41.3,
+   "top6": 6.4,
+   "playIn": 76.8,
    "seed1": 0,
-   "semis": 0,
-   "confFinal": 0,
-   "finals": 0,
-   "title": 0,
-   "sosRem": 6,
-   "sos": 27,
+   "semis": 14,
+   "confFinal": 7.3,
+   "finals": 2.9,
+   "title": 0.8,
+   "sosRem": 10,
+   "sos": 26,
    "lottery": 0
   },
   "IND": {
    "bpi": -2.3,
-   "rank": 22,
-   "off": -1.6,
+   "rank": 21,
+   "off": -1.5,
    "def": -0.7,
-   "projW": 39.9,
-   "projL": 42.1,
-   "playoffs": 46.8,
+   "projW": 39.8,
+   "projL": 42.2,
+   "playoffs": 46.3,
    "top6": 11,
-   "playIn": 79,
+   "playIn": 78.8,
    "seed1": 0,
-   "semis": 13.3,
-   "confFinal": 5.2,
-   "finals": 1.6,
-   "title": 0.3,
+   "semis": 12.9,
+   "confFinal": 4.5,
+   "finals": 1.2,
+   "title": 0.2,
    "sosRem": 14,
    "sos": 15,
    "lottery": 4.5
   },
   "CHA": {
-   "bpi": -3.2,
-   "rank": 23,
-   "off": -2.3,
+   "bpi": -3.1,
+   "rank": 22,
+   "off": -2.2,
    "def": -0.9,
-   "projW": 32,
-   "projL": 50,
-   "playoffs": 1.6,
-   "top6": 0,
-   "playIn": 11.4,
+   "projW": 31.9,
+   "projL": 50.1,
+   "playoffs": 2,
+   "top6": 0.1,
+   "playIn": 11.7,
    "seed1": 0,
-   "semis": 0.1,
-   "confFinal": 0,
+   "semis": 0.2,
+   "confFinal": 0.1,
    "finals": 0,
    "title": 0,
    "sosRem": 27,
    "sos": 8,
-   "lottery": 9.2
+   "lottery": 9.1
   },
   "UTAH": {
    "bpi": -3.2,
-   "rank": 24,
+   "rank": 23,
    "off": -1.3,
    "def": -2,
-   "projW": 28.8,
-   "projL": 53.2,
+   "projW": 28.5,
+   "projL": 53.5,
    "playoffs": 0,
    "top6": 0,
    "playIn": 0.1,
@@ -35441,15 +35463,15 @@
    "lottery": 0
   },
   "CHI": {
-   "bpi": -3.6,
-   "rank": 25,
-   "off": -1.2,
-   "def": -2.4,
-   "projW": 33,
-   "projL": 49,
-   "playoffs": 2.3,
-   "top6": 0.1,
-   "playIn": 17.1,
+   "bpi": -3.3,
+   "rank": 24,
+   "off": -1.1,
+   "def": -2.2,
+   "projW": 33.2,
+   "projL": 48.8,
+   "playoffs": 2.5,
+   "top6": 0.2,
+   "playIn": 18.3,
    "seed1": 0,
    "semis": 0.1,
    "confFinal": 0,
@@ -35459,49 +35481,49 @@
    "sos": 29,
    "lottery": 9
   },
+  "WSH": {
+   "bpi": -4.3,
+   "rank": 25,
+   "off": -1.8,
+   "def": -2.5,
+   "projW": 30.2,
+   "projL": 51.8,
+   "playoffs": 0.5,
+   "top6": 0,
+   "playIn": 4.4,
+   "seed1": 0,
+   "semis": 0,
+   "confFinal": 0,
+   "finals": 0,
+   "title": 0,
+   "sosRem": 6,
+   "sos": 27,
+   "lottery": 0
+  },
   "BKN": {
-   "bpi": -5.2,
+   "bpi": -5,
    "rank": 26,
-   "off": -2.1,
-   "def": -3.1,
-   "projW": 28.3,
-   "projL": 53.7,
+   "off": -2,
+   "def": -3,
+   "projW": 28.4,
+   "projL": 53.6,
    "playoffs": 0.1,
    "top6": 0,
-   "playIn": 1.2,
+   "playIn": 1.6,
    "seed1": 0,
    "semis": 0,
    "confFinal": 0,
    "finals": 0,
    "title": 0,
    "sosRem": 20,
-   "sos": 17,
+   "sos": 18,
    "lottery": 0.4
   },
-  "LAC": {
-   "bpi": -6.3,
-   "rank": 27,
-   "off": -3.7,
-   "def": -2.6,
-   "projW": 22.2,
-   "projL": 59.8,
-   "playoffs": 0,
-   "top6": 0,
-   "playIn": 0,
-   "seed1": 0,
-   "semis": 0,
-   "confFinal": 0,
-   "finals": 0,
-   "title": 0,
-   "sosRem": 8,
-   "sos": 25,
-   "lottery": 4.9
-  },
   "NO": {
-   "bpi": -6.3,
-   "rank": 28,
-   "off": -3.1,
-   "def": -3.2,
+   "bpi": -6.2,
+   "rank": 27,
+   "off": -3.2,
+   "def": -3,
    "projW": 22.3,
    "projL": 59.7,
    "playoffs": 0,
@@ -35516,13 +35538,32 @@
    "sos": 6,
    "lottery": 14.8
   },
+  "LAC": {
+   "bpi": -6.2,
+   "rank": 28,
+   "off": -3.7,
+   "def": -2.5,
+   "projW": 22.1,
+   "projL": 59.9,
+   "playoffs": 0,
+   "top6": 0,
+   "playIn": 0,
+   "seed1": 0,
+   "semis": 0,
+   "confFinal": 0,
+   "finals": 0,
+   "title": 0,
+   "sosRem": 8,
+   "sos": 25,
+   "lottery": 5.4
+  },
   "MIL": {
-   "bpi": -9.3,
+   "bpi": -9.2,
    "rank": 29,
-   "off": -3.9,
+   "off": -3.8,
    "def": -5.3,
-   "projW": 17.7,
-   "projL": 64.3,
+   "projW": 17.5,
+   "projL": 64.5,
    "playoffs": 0,
    "top6": 0,
    "playIn": 0,
@@ -35536,12 +35577,12 @@
    "lottery": 0
   },
   "SAC": {
-   "bpi": -10.7,
+   "bpi": -10.6,
    "rank": 30,
    "off": -5.5,
    "def": -5.1,
-   "projW": 14.5,
-   "projL": 67.5,
+   "projW": 14.4,
+   "projL": 67.6,
    "playoffs": 0,
    "top6": 0,
    "playIn": 0,
@@ -35551,8 +35592,8 @@
    "finals": 0,
    "title": 0,
    "sosRem": 23,
-   "sos": 23,
-   "lottery": 6.5
+   "sos": 24,
+   "lottery": 6.4
   }
  },
  "bpiHistory": [
@@ -36962,121 +37003,116 @@
   },
   {
    "wk": 10,
-   "at": "2026-12-23T05:53:35.772Z",
+   "at": "2026-12-23T13:38:34.990Z",
    "t": {
     "SA": [
-     8.7,
+     8.8,
      100,
-     31.5
+     30.7
     ],
     "BOS": [
-     7.7,
+     7.8,
      100,
-     26.3
+     25.2
     ],
     "HOU": [
-     6.5,
-     100,
-     9.8
+     6.6,
+     99.9,
+     9.5
     ],
     "DET": [
-     5.8,
+     6.2,
      99.9,
-     10
+     11.9
     ],
     "MIN": [
-     5.4,
+     5.6,
      99.7,
-     9.4
+     10
     ],
     "LAL": [
-     4.6,
-     99.9,
-     3
+     4.7,
+     99.8,
+     3.1
     ],
     "NY": [
-     3.9,
-     95.4,
-     2.1
+     4.1,
+     95.5,
+     2.4
     ],
     "OKC": [
-     2.9,
-     85.9,
-     2.1
+     2.8,
+     80.3,
+     1.7
     ],
     "MIA": [
-     2.5,
-     98.9,
+     2.6,
+     99.2,
      1
     ],
     "ATL": [
-     1.9,
-     95.5,
+     2,
+     95.7,
      0.5
     ],
     "POR": [
-     1.4,
-     66.7,
+     1.6,
+     67,
      0.3
     ],
     "DEN": [
-     1.4,
-     55.6,
+     1.5,
+     55.3,
      0.1
     ],
     "CLE": [
-     1.1,
-     50.9,
+     1.3,
+     53.9,
      0.2
     ],
-    "TOR": [
-     0.1,
-     45.6,
-     0.9
-    ],
     "DAL": [
-     0.1,
-     42.7,
+     0.8,
+     52.1,
      0
     ],
     "MEM": [
-     0,
+     0.2,
      56.7,
-     0
+     0.1
     ],
     "PHI": [
      0,
-     88.9,
-     0.8
+     88.7,
+     0.9
+    ],
+    "PHX": [
+     -0.2,
+     15.3,
+     0
     ],
     "GS": [
      -0.3,
-     79.2,
-     1.3
-    ],
-    "PHX": [
-     -0.5,
-     13.8,
-     0
+     73.9,
+     1.2
     ],
     "ORL": [
-     -1,
-     74,
-     0.2
+     -0.9,
+     74.5,
+     0.3
     ],
-    "WSH": [
-     -2.2,
-     0.2,
-     0
+    "TOR": [
+     -1.9,
+     41.3,
+     0.8
     ],
     "IND": [
      -2.3,
-     46.8,
-     0.3
+     46.3,
+     0.2
     ],
     "CHA": [
-     -3.2,
-     1.6,
+     -3.1,
+     2,
      0
     ],
     "UTAH": [
@@ -37085,32 +37121,37 @@
      0
     ],
     "CHI": [
-     -3.6,
-     2.3,
+     -3.3,
+     2.5,
+     0
+    ],
+    "WSH": [
+     -4.3,
+     0.5,
      0
     ],
     "BKN": [
-     -5.2,
+     -5,
      0.1,
      0
     ],
-    "LAC": [
-     -6.3,
+    "NO": [
+     -6.2,
      0,
      0
     ],
-    "NO": [
-     -6.3,
+    "LAC": [
+     -6.2,
      0,
      0
     ],
     "MIL": [
-     -9.3,
+     -9.2,
      0,
      0
     ],
     "SAC": [
-     -10.7,
+     -10.6,
      0,
      0
     ]
@@ -37146,16 +37187,16 @@
      "ask": 9
     },
     {
-     "name": "Oklahoma City",
+     "name": "Houston",
      "p": 6.5,
      "bid": 6,
      "ask": 7
     },
     {
-     "name": "Houston",
-     "p": 5.5,
-     "bid": 5,
-     "ask": 6
+     "name": "Oklahoma City",
+     "p": 6.5,
+     "bid": 6,
+     "ask": 7
     },
     {
      "name": "Los Angeles L",
@@ -37213,96 +37254,476 @@
     }
    ]
   },
-  "KXNBAMVP": {
-   "label": "Most Valuable Player",
+  "KXNBAROY": {
+   "label": "Rookie of the Year",
    "rows": [
     {
-     "name": "Victor Wembanyama",
-     "p": 68.5,
-     "bid": 68,
-     "ask": 69
+     "name": "Darius Acuff Jr.",
+     "p": 45.5,
+     "bid": 45,
+     "ask": 46
     },
     {
-     "name": "Luka Doncic",
-     "p": 25.5,
-     "bid": 24,
-     "ask": 27
+     "name": "Cameron Boozer",
+     "p": 19.5,
+     "bid": 19,
+     "ask": 20
     },
     {
-     "name": "Giannis Antetokounmpo",
+     "name": "Yaxel Lendeborg",
+     "p": 16.5,
+     "bid": 16,
+     "ask": 17
+    },
+    {
+     "name": "AJ Dybantsa",
+     "p": 10,
+     "bid": 9,
+     "ask": 11
+    },
+    {
+     "name": "Mikel Brown Jr.",
      "p": 3.5,
      "bid": 3,
      "ask": 4
     },
     {
-     "name": "Jayson Tatum",
-     "p": 2.5,
-     "bid": 2,
-     "ask": 3
+     "name": "Aday Mara",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
     },
     {
-     "name": "Cooper Flagg",
+     "name": "Darryn Peterson",
      "p": 1.5,
      "bid": 1,
      "ask": 2
     },
     {
-     "name": "Derrick White",
+     "name": "Caleb Wilson",
+     "p": 1.5,
+     "bid": 1,
+     "ask": 2
+    },
+    {
+     "name": "Tie/Co-Winners",
      "p": 1,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "Austin Reaves",
+     "name": "Meleek Thomas",
      "p": 1,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "Paul George",
+     "name": "Ryan Conwell",
      "p": 1,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "Jimmy Butler",
+     "name": "Keaton Wagler",
      "p": 1,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "Devin Booker",
+     "name": "Kingston Flemings",
      "p": 1,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "Tyler Herro",
+     "name": "Morez Johnson Jr.",
      "p": 1,
      "bid": 0,
      "ask": 1
+    },
+    {
+     "name": "Nate Ament",
+     "p": 1,
+     "bid": 0,
+     "ask": 1
+    }
+   ]
+  },
+  "KXNBACOY": {
+   "label": "Coach of the Year",
+   "rows": [
+    {
+     "name": "Tuomas Iisalo",
+     "p": 26.5,
+     "bid": 25,
+     "ask": 28
+    },
+    {
+     "name": "Erik Spoelstra",
+     "p": 13.5,
+     "bid": 13,
+     "ask": 14
+    },
+    {
+     "name": "Ime Udoka",
+     "p": 10.5,
+     "bid": 10,
+     "ask": 11
+    },
+    {
+     "name": "Chris Finch",
+     "p": 10.5,
+     "bid": 10,
+     "ask": 11
+    },
+    {
+     "name": "JJ Redick",
+     "p": 9.5,
+     "bid": 9,
+     "ask": 10
+    },
+    {
+     "name": "Micah Nori",
+     "p": 5.5,
+     "bid": 5,
+     "ask": 6
+    },
+    {
+     "name": "Mitch Johnson",
+     "p": 3.5,
+     "bid": 3,
+     "ask": 4
+    },
+    {
+     "name": "J.B. Bickerstaff",
+     "p": 3,
+     "bid": 2,
+     "ask": 4
+    },
+    {
+     "name": "Charles Lee",
+     "p": 3,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Dusty May",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Joe Mazzulla",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Mike Brown",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Jamahl Mosley",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Kenny Atkinson",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Brian Keefe",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    }
+   ]
+  },
+  "KXNBAMIMP": {
+   "label": "Most Improved Player",
+   "rows": [
+    {
+     "name": "Davion Mitchell",
+     "p": 39.5,
+     "bid": 39,
+     "ask": 40
+    },
+    {
+     "name": "Scottie Barnes",
+     "p": 17.5,
+     "bid": 17,
+     "ask": 18
+    },
+    {
+     "name": "Cedric Coward",
+     "p": 11.5,
+     "bid": 11,
+     "ask": 12
+    },
+    {
+     "name": "Keegan Murray",
+     "p": 11,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Aaron Wiggins",
+     "p": 10,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Coby White",
+     "p": 10,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Egor Dëmin",
+     "p": 8,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Cooper Flagg",
+     "p": 6.5,
+     "bid": 5,
+     "ask": 8
+    },
+    {
+     "name": "Jaden McDaniels",
+     "p": 6.5,
+     "bid": 5,
+     "ask": 8
+    },
+    {
+     "name": "Jared McCain",
+     "p": 5.5,
+     "bid": 5,
+     "ask": 6
+    },
+    {
+     "name": "Daniss Jenkins",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Dylan Harper",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Ousmane Dieng",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Jalen Johnson",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Zach Edey",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    }
+   ]
+  },
+  "KXNBACLUTCH": {
+   "label": "Clutch Player of the Year",
+   "rows": [
+    {
+     "name": "Luka Dončić",
+     "p": 26,
+     "bid": 24,
+     "ask": 28
+    },
+    {
+     "name": "Cooper Flagg",
+     "p": 17,
+     "bid": 15,
+     "ask": 19
+    },
+    {
+     "name": "Damian Lillard",
+     "p": 16,
+     "bid": 0,
+     "ask": 5
+    },
+    {
+     "name": "Jayson Tatum",
+     "p": 14.5,
+     "bid": 12,
+     "ask": 17
+    },
+    {
+     "name": "Cade Cunningham",
+     "p": 10,
+     "bid": 0,
+     "ask": 5
     },
     {
      "name": "Tyrese Maxey",
-     "p": 1,
+     "p": 8.5,
+     "bid": 7,
+     "ask": 10
+    },
+    {
+     "name": "Jamal Murray",
+     "p": 8,
+     "bid": 0,
+     "ask": 7
+    },
+    {
+     "name": "Jalen Brunson",
+     "p": 5.5,
+     "bid": 3,
+     "ask": 8
+    },
+    {
+     "name": "Austin Reaves",
+     "p": 5,
+     "bid": 0,
+     "ask": 5
+    },
+    {
+     "name": "Kevin Durant",
+     "p": 5,
+     "bid": 0,
+     "ask": 5
+    },
+    {
+     "name": "Franz Wagner",
+     "p": 5,
+     "bid": 0,
+     "ask": 5
+    },
+    {
+     "name": "Scottie Barnes",
+     "p": 3.5,
+     "bid": 1,
+     "ask": 6
+    },
+    {
+     "name": "Victor Wembanyama",
+     "p": 3.5,
+     "bid": 1,
+     "ask": 6
+    },
+    {
+     "name": "Nickeil Alexander-Walker",
+     "p": 3,
+     "bid": 1,
+     "ask": 5
+    },
+    {
+     "name": "Ty Jerome",
+     "p": 3,
+     "bid": 1,
+     "ask": 5
+    }
+   ]
+  },
+  "KXNBASIXTH": {
+   "label": "Sixth Man of the Year",
+   "rows": [
+    {
+     "name": "Jrue Holiday",
+     "p": 35,
+     "bid": 34,
+     "ask": 36
+    },
+    {
+     "name": "Payton Pritchard",
+     "p": 18.5,
+     "bid": 18,
+     "ask": 19
+    },
+    {
+     "name": "Cam Spencer",
+     "p": 11.5,
+     "bid": 11,
+     "ask": 12
+    },
+    {
+     "name": "Quentin Grimes",
+     "p": 6,
+     "bid": 0,
+     "ask": 3
+    },
+    {
+     "name": "Bones Hyland",
+     "p": 5,
+     "bid": 4,
+     "ask": 6
+    },
+    {
+     "name": "Ayo Dosunmu",
+     "p": 4,
+     "bid": 3,
+     "ask": 5
+    },
+    {
+     "name": "Hugo González",
+     "p": 3,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "Jaren Jackson Jr.",
-     "p": 1,
+     "name": "Scoot Henderson",
+     "p": 3,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "Nikola Jokić",
-     "p": 1,
+     "name": "Landry Shamet",
+     "p": 2.5,
+     "bid": 2,
+     "ask": 3
+    },
+    {
+     "name": "Grayson Allen",
+     "p": 2,
      "bid": 0,
      "ask": 1
     },
     {
-     "name": "VJ Edgecombe",
-     "p": 1,
+     "name": "CJ McCollum",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Pelle Larsson",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Bennedict Mathurin",
+     "p": 2,
+     "bid": 0,
+     "ask": 1
+    },
+    {
+     "name": "Terrence Shannon Jr.",
+     "p": 2,
+     "bid": 0,
+     "ask": 2
+    },
+    {
+     "name": "Anfernee Simons",
+     "p": 2,
      "bid": 0,
      "ask": 1
     }
@@ -38152,24 +38573,72 @@
      "Boston": 11.5,
      "Minnesota": 8.5,
      "Philadelphia": 8.5,
+     "Houston": 6.5,
      "Oklahoma City": 6.5,
-     "Houston": 5.5,
      "Los Angeles L": 5.5,
      "New York": 5.5,
      "Miami": 4.5,
      "Detroit": 3.5
     },
-    "KXNBAMVP": {
-     "Victor Wembanyama": 68.5,
-     "Luka Doncic": 25.5,
-     "Giannis Antetokounmpo": 3.5,
-     "Jayson Tatum": 2.5,
-     "Cooper Flagg": 1.5,
-     "Derrick White": 1,
-     "Austin Reaves": 1,
-     "Paul George": 1,
-     "Jimmy Butler": 1,
-     "Devin Booker": 1
+    "KXNBAROY": {
+     "Darius Acuff Jr.": 45.5,
+     "Cameron Boozer": 19.5,
+     "Yaxel Lendeborg": 16.5,
+     "AJ Dybantsa": 10,
+     "Mikel Brown Jr.": 3.5,
+     "Aday Mara": 2,
+     "Darryn Peterson": 1.5,
+     "Caleb Wilson": 1.5,
+     "Tie/Co-Winners": 1,
+     "Meleek Thomas": 1
+    },
+    "KXNBACOY": {
+     "Tuomas Iisalo": 26.5,
+     "Erik Spoelstra": 13.5,
+     "Ime Udoka": 10.5,
+     "Chris Finch": 10.5,
+     "JJ Redick": 9.5,
+     "Micah Nori": 5.5,
+     "Mitch Johnson": 3.5,
+     "J.B. Bickerstaff": 3,
+     "Charles Lee": 3,
+     "Dusty May": 2.5
+    },
+    "KXNBAMIMP": {
+     "Davion Mitchell": 39.5,
+     "Scottie Barnes": 17.5,
+     "Cedric Coward": 11.5,
+     "Keegan Murray": 11,
+     "Aaron Wiggins": 10,
+     "Coby White": 10,
+     "Egor Dëmin": 8,
+     "Cooper Flagg": 6.5,
+     "Jaden McDaniels": 6.5,
+     "Jared McCain": 5.5
+    },
+    "KXNBACLUTCH": {
+     "Luka Dončić": 26,
+     "Cooper Flagg": 17,
+     "Damian Lillard": 16,
+     "Jayson Tatum": 14.5,
+     "Cade Cunningham": 10,
+     "Tyrese Maxey": 8.5,
+     "Jamal Murray": 8,
+     "Jalen Brunson": 5.5,
+     "Austin Reaves": 5,
+     "Kevin Durant": 5
+    },
+    "KXNBASIXTH": {
+     "Jrue Holiday": 35,
+     "Payton Pritchard": 18.5,
+     "Cam Spencer": 11.5,
+     "Quentin Grimes": 6,
+     "Bones Hyland": 5,
+     "Ayo Dosunmu": 4,
+     "Hugo González": 3,
+     "Scoot Henderson": 3,
+     "Landry Shamet": 2.5,
+     "Grayson Allen": 2
     }
    }
   }
