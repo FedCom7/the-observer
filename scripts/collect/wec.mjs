@@ -160,12 +160,19 @@ async function standings(year) {
 
 // ---------- Assemble ----------
 export async function collectWec() {
-  const year = new Date().getUTCFullYear();
+  const thisYearN = new Date().getUTCFullYear();
+  let prev = null;
+  try { prev = JSON.parse(await readFile(new URL('../../public/data/wec.json', import.meta.url), 'utf8')); } catch { /* first run */ }
   const slugs = await raceSlugs();
   const races = [];
-  for (const slug of slugs.filter(s => Number(s.slice(-4)) >= year)) {
+  for (const slug of slugs.filter(s => Number(s.slice(-4)) >= thisYearN)) {
     try { races.push(await raceSchedule(slug)); } catch { /* keep going */ }
   }
+  // The season stays the last one raced until the first weekend of the new year's championship
+  const opener = Math.min(...races.filter(r => r.year === thisYearN).map(r => Date.parse(r.sessions[0]?.start ?? r.start ?? '')).filter(Number.isFinite));
+  const year = Number.isFinite(opener) && opener > now + 2 * DAY && prev?.season === thisYearN - 1 ? prev.season : thisYearN;
+  // fiawec.com drops a season's pages once it publishes the next calendar: keep the races already read
+  races.push(...(prev?.races ?? []).filter(p => p.year === year && !races.some(r => r.slug === p.slug)));
   races.sort((a, b) => Date.parse(a.start ?? a.sessions[0]?.start ?? '2100') - Date.parse(b.start ?? b.sessions[0]?.start ?? '2100'));
 
   // Results: this season's events that have started (final race result for past ones, every session for this weekend)
@@ -189,7 +196,7 @@ export async function collectWec() {
   if (!Object.values(results).some(r => r.sessions.length)) {
     try {
       const ws = JSON.parse(await readFile(new URL('../../public/data/wec-season.json', import.meta.url), 'utf8'));
-      for (const rd of ws.rounds ?? []) {
+      for (const rd of ws.year === year ? ws.rounds ?? [] : []) {
         const s = rd.sessions.find(x => /^race$/i.test(x.name));
         if (!s) continue;
         const x = JSON.parse(await readFile(new URL(`../../public/data/wec-sessions/${ws.year}/${s.id}.json`, import.meta.url), 'utf8'));
@@ -198,5 +205,5 @@ export async function collectWec() {
       }
     } catch { /* no fallback yet */ }
   }
-  return { updated: new Date().toISOString(), season: year, races, results, standings: await standings(year).catch(() => null) };
+  return { updated: new Date().toISOString(), season: year, races, results, standings: await standings(year).catch(() => prev?.season === year ? prev.standings : null) };
 }

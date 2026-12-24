@@ -340,7 +340,8 @@ export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
           <p className="dek">Days on this flight, and each person's career totals in space and on spacewalks.</p>
           <div className="sp-people">
             {exp.crew.map(c => {
-              const career = isoDays(c.inSpace);
+              // The career total was read with the station's page: add the days since, everyone here is still in orbit
+              const read = isoDays(c.inSpace), career = read == null ? null : read + Math.max(0, now - Date.parse(space.iss?.at ?? '') || 0) / DAY;
               const eva = isoDays(c.evaTime);
               return (
                 <div key={c.name} className="sp-person">

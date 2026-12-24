@@ -14,10 +14,10 @@ const KEY_SPORTS = {
   Winter: ['Alpine skiing', 'Biathlon', 'Cross-country skiing', 'Speed skating', 'Short-track speed skating', 'Luge', 'Bobsleigh', 'Figure skating', 'Snowboarding', 'Freestyle skiing', 'Ski jumping', 'Ice hockey', 'Curling'],
 };
 
-const unwiki = s => (s ?? '').replace(/<ref[\s\S]*?(?:<\/ref>|\/>)/g, '').replace(/<!--[\s\S]*?-->/g, '')
+const unwiki = s => (s ?? '').replace(/\{\{sortname\|(?=\[\[)([^{}]*)(?:\}\}|$)/g, '$1').replace(/<ref[\s\S]*?(?:<\/ref>|\/>)/g, '').replace(/<!--[\s\S]*?-->/g, '')
   .replace(/\{\{sortname\|([^|}]+)\|([^|}]+)[^}]*\}\}/g, '$1 $2').replace(/\{\{(?:flagIOC2?|flagIOCteam)\|([A-Z]{3})[^}]*\}\}/g, '$1')
   .replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, '$1').replace(/\{\{dts\|([^}]*)\}\}/g, (_, d) => d.split('|').join(' '))
-  .replace(/\{\{[^{}]*\}\}/g, '').replace(/<br\s*\/?>/g, ', ').replace(/<[^>]+>/g, '').replace(/''+|&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/^[,\s]+|[,\s]+$/g, '').trim();
+  .replace(/\{\{[^{}]*\}\}/g, '').replace(/\{\{[^{}]*(?:\}\}|$)/g, '').replace(/<br\s*\/?>/g, ', ').replace(/<[^>]+>/g, '').replace(/''+|&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/^[,\s]+|[,\s]+$/g, '').trim();
 
 /** Rows of the first wikitable after `from`, each as its list of raw cells. */
 function tableRows(w, from) {

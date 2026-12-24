@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-11T05:43:47.586Z",
+ "updated": "2026-12-24T15:09:21.880Z",
  "pats": {
-  "at": "2026-12-11T04:43:47.339Z",
+  "at": "2026-12-24T15:09:21.880Z",
   "team": "NE",
   "sport": "nfl",
   "season": 2026,
@@ -27,10 +27,83 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2022
+    },
+    "depthPos": "G",
+    "season": {
+     "games": 1
+    },
+    "snaps": [
+     {
+      "wk": 2,
+      "off": 0,
+      "def": 0,
+      "st": 0.2
+     },
+     {
+      "wk": 3,
+      "off": 0.19,
+      "def": 0,
+      "st": 0.13
+     },
+     {
+      "wk": 4,
+      "off": 1,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 5,
+      "off": 1,
+      "def": 0,
+      "st": 0.24
+     },
+     {
+      "wk": 6,
+      "off": 0.79,
+      "def": 0,
+      "st": 0.15
+     },
+     {
+      "wk": 8,
+      "off": 0.57,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 9,
+      "off": 0.49,
+      "def": 0,
+      "st": 0.06
+     },
+     {
+      "wk": 12,
+      "off": 0.86,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 13,
+      "off": 0.08,
+      "def": 0,
+      "st": 0.23
+     },
+     {
+      "wk": 14,
+      "off": 0.08,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 15,
+      "off": 0.04,
+      "def": 0,
+      "st": 0.19
+     }
+    ]
    },
    {
     "espn": "4565293",
@@ -51,15 +124,35 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4565293.png",
     "status": "Active",
-    "injury": {
-     "status": "Out",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
+    "draft": {
+     "pick": 220,
+     "club": "NE",
+     "year": 2025
+    },
+    "depthPos": "T",
     "season": null,
-    "snaps": []
+    "snaps": [
+     {
+      "wk": 9,
+      "off": 0.19,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 10,
+      "off": 0.1,
+      "def": 0,
+      "st": 0.07
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.19
+     }
+    ]
    },
    {
     "espn": "4685298",
@@ -82,10 +175,101 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
+    "draft": {
+     "pick": 4,
+     "club": "NE",
+     "year": 2025
+    },
+    "depthPos": "T",
+    "season": {
+     "games": 4
+    },
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 1,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 2,
+      "off": 1,
+      "def": 0,
+      "st": 0.2
+     },
+     {
+      "wk": 3,
+      "off": 1,
+      "def": 0,
+      "st": 0.13
+     },
+     {
+      "wk": 4,
+      "off": 1,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 5,
+      "off": 0.37,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 6,
+      "off": 1,
+      "def": 0,
+      "st": 0.04
+     },
+     {
+      "wk": 7,
+      "off": 1,
+      "def": 0,
+      "st": 0.14
+     },
+     {
+      "wk": 8,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 9,
+      "off": 0.71,
+      "def": 0,
+      "st": 0.03
+     },
+     {
+      "wk": 10,
+      "off": 0.9,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 12,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 13,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 1,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 15,
+      "off": 1,
+      "def": 0,
+      "st": 0.19
+     }
+    ]
    },
    {
     "espn": "4695193",
@@ -115,7 +299,7 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 9,
+     "games": 10,
      "completions": 1,
      "attempts": 1,
      "passing_yards": 16,
@@ -125,14 +309,14 @@
      "rushing_yards": 2,
      "rushing_epa": -0.291,
      "receptions": 20,
-     "targets": 26,
+     "targets": 27,
      "receiving_yards": 200,
      "receiving_tds": 2,
-     "receiving_epa": 5.282,
+     "receiving_epa": 3.129,
      "receiving_yards_after_catch": 39,
-     "target_share": 0.078,
-     "air_yards_share": 0.065,
-     "wopr": 0.162,
+     "target_share": 0.067,
+     "air_yards_share": 0.061,
+     "wopr": 0.144,
      "def_tackles_solo": 1,
      "fantasy_points_ppr": 50.84
     },
@@ -202,6 +386,18 @@
       "off": 0.31,
       "def": 0,
       "st": 0.19
+     },
+     {
+      "wk": 14,
+      "off": 0.29,
+      "def": 0,
+      "st": 0.08
+     },
+     {
+      "wk": 15,
+      "off": 0.18,
+      "def": 0,
+      "st": 0.19
      }
     ]
    },
@@ -224,15 +420,29 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4431526.png",
     "status": "Active",
-    "injury": {
-     "status": "Out",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
+    "draft": {
+     "pick": 196,
+     "club": "NE",
+     "year": 2026
+    },
+    "depthPos": "T",
     "season": null,
-    "snaps": []
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 0,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 8,
+      "off": 0,
+      "def": 0,
+      "st": 0.19
+     }
+    ]
    },
    {
     "espn": "4240391",
@@ -253,7 +463,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4240391.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": null,
@@ -262,19 +475,19 @@
     },
     "depthPos": "QB",
     "season": {
-     "games": 5,
-     "completions": 52,
-     "attempts": 79,
-     "passing_yards": 585,
-     "passing_tds": 5,
-     "passing_interceptions": 2,
-     "sacks_suffered": 12,
-     "passing_epa": -6.217,
-     "passing_cpoe": 0.745,
-     "carries": 13,
-     "rushing_yards": 64,
-     "rushing_epa": 1.097,
-     "fantasy_points_ppr": 45.8
+     "games": 7,
+     "completions": 91,
+     "attempts": 148,
+     "passing_yards": 1003,
+     "passing_tds": 7,
+     "passing_interceptions": 4,
+     "sacks_suffered": 19,
+     "passing_epa": -8.232,
+     "passing_cpoe": -2.971,
+     "carries": 18,
+     "rushing_yards": 69,
+     "rushing_epa": -3.423,
+     "fantasy_points_ppr": 65.02
     },
     "snaps": [
      {
@@ -303,6 +516,18 @@
      },
      {
       "wk": 13,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
       "off": 1,
       "def": 0,
       "st": 0
@@ -337,17 +562,18 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 7,
-     "receptions": 15,
-     "targets": 26,
-     "receiving_yards": 290,
+     "games": 9,
+     "receptions": 22,
+     "targets": 36,
+     "receiving_yards": 371,
      "receiving_tds": 3,
-     "receiving_epa": 8.685,
-     "receiving_yards_after_catch": 55,
-     "target_share": 0.078,
-     "air_yards_share": 0.143,
-     "wopr": 0.217,
-     "fantasy_points_ppr": 62
+     "receiving_epa": 10.197,
+     "receiving_yards_after_catch": 93,
+     "target_share": 0.09,
+     "air_yards_share": 0.152,
+     "wopr": 0.241,
+     "def_tackles_solo": 1,
+     "fantasy_points_ppr": 77.1
     },
     "snaps": [
      {
@@ -391,6 +617,18 @@
       "off": 0.27,
       "def": 0,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0.74,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0.61,
+      "def": 0,
+      "st": 0
      }
     ]
    },
@@ -413,7 +651,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4427095.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 210,
@@ -422,21 +663,21 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 12,
+     "games": 14,
      "carries": 1,
      "rushing_yards": 2,
      "rushing_epa": -0.392,
-     "receptions": 39,
-     "targets": 59,
-     "receiving_yards": 532,
+     "receptions": 44,
+     "targets": 65,
+     "receiving_yards": 608,
      "receiving_tds": 4,
-     "receiving_epa": 20.165,
-     "receiving_yards_after_catch": 210,
-     "target_share": 0.176,
-     "air_yards_share": 0.194,
-     "wopr": 0.4,
+     "receiving_epa": 25.864,
+     "receiving_yards_after_catch": 255,
+     "target_share": 0.162,
+     "air_yards_share": 0.181,
+     "wopr": 0.369,
      "def_tackles_solo": 1,
-     "fantasy_points_ppr": 114.4
+     "fantasy_points_ppr": 127
     },
     "snaps": [
      {
@@ -510,6 +751,18 @@
       "off": 0.56,
       "def": 0,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0.42,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0.5,
+      "def": 0,
+      "st": 0
      }
     ]
    },
@@ -532,7 +785,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4039505.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Doubtful",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": null,
@@ -541,15 +797,16 @@
     },
     "depthPos": "FB",
     "season": {
-     "games": 2,
+     "games": 4,
      "receptions": 2,
      "targets": 3,
      "receiving_yards": 10,
      "receiving_epa": 0.228,
      "receiving_yards_after_catch": 10,
-     "target_share": 0.009,
-     "wopr": 0.013,
-     "def_tackles_solo": 2,
+     "target_share": 0.007,
+     "wopr": 0.011,
+     "def_tackles_solo": 3,
+     "def_tackle_assists": 1,
      "fantasy_points_ppr": 3
     },
     "snaps": [
@@ -594,6 +851,18 @@
       "off": 0.36,
       "def": 0,
       "st": 0.54
+     },
+     {
+      "wk": 14,
+      "off": 0.19,
+      "def": 0,
+      "st": 0.56
+     },
+     {
+      "wk": 15,
+      "off": 0.2,
+      "def": 0,
+      "st": 0.41
      }
     ]
    },
@@ -625,18 +894,18 @@
     },
     "depthPos": "TE",
     "season": {
-     "games": 12,
-     "receptions": 41,
-     "targets": 47,
-     "receiving_yards": 454,
-     "receiving_tds": 3,
-     "receiving_epa": 26.853,
-     "receiving_yards_after_catch": 233,
-     "target_share": 0.14,
-     "air_yards_share": 0.096,
-     "wopr": 0.278,
+     "games": 14,
+     "receptions": 49,
+     "targets": 59,
+     "receiving_yards": 537,
+     "receiving_tds": 4,
+     "receiving_epa": 32.998,
+     "receiving_yards_after_catch": 261,
+     "target_share": 0.147,
+     "air_yards_share": 0.101,
+     "wopr": 0.291,
      "def_tackles_solo": 3,
-     "fantasy_points_ppr": 104.4
+     "fantasy_points_ppr": 126.7
     },
     "snaps": [
      {
@@ -710,6 +979,18 @@
       "off": 0.66,
       "def": 0,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0.76,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0.68,
+      "def": 0,
+      "st": 0
      }
     ]
    },
@@ -741,17 +1022,20 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 8,
-     "receptions": 31,
-     "targets": 40,
-     "receiving_yards": 367,
+     "games": 10,
+     "carries": 1,
+     "rushing_yards": -1,
+     "rushing_epa": -0.549,
+     "receptions": 38,
+     "targets": 56,
+     "receiving_yards": 414,
      "receiving_tds": 2,
-     "receiving_epa": 10.675,
-     "receiving_yards_after_catch": 69,
-     "target_share": 0.119,
-     "air_yards_share": 0.159,
-     "wopr": 0.29,
-     "fantasy_points_ppr": 79.7
+     "receiving_epa": 7.655,
+     "receiving_yards_after_catch": 76,
+     "target_share": 0.139,
+     "air_yards_share": 0.172,
+     "wopr": 0.33,
+     "fantasy_points_ppr": 91.3
     },
     "snaps": [
      {
@@ -801,6 +1085,18 @@
       "off": 0.69,
       "def": 0,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0.9,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0.91,
+      "def": 0,
+      "st": 0
      }
     ]
    },
@@ -832,22 +1128,22 @@
     },
     "depthPos": "RB",
     "season": {
-     "games": 12,
-     "carries": 73,
-     "rushing_yards": 313,
+     "games": 14,
+     "carries": 83,
+     "rushing_yards": 346,
      "rushing_tds": 1,
-     "rushing_epa": -7.738,
+     "rushing_epa": -8.936,
      "receptions": 2,
      "targets": 2,
      "receiving_yards": 16,
      "receiving_epa": 1.231,
      "receiving_yards_after_catch": 24,
-     "target_share": 0.006,
-     "air_yards_share": -0.003,
-     "wopr": 0.007,
+     "target_share": 0.005,
+     "air_yards_share": -0.002,
+     "wopr": 0.006,
      "def_tackles_solo": 1,
      "def_tackle_assists": 1,
-     "fantasy_points_ppr": 38.9
+     "fantasy_points_ppr": 42.2
     },
     "snaps": [
      {
@@ -921,6 +1217,18 @@
       "off": 0.17,
       "def": 0,
       "st": 0.19
+     },
+     {
+      "wk": 14,
+      "off": 0.1,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 15,
+      "off": 0.09,
+      "def": 0,
+      "st": 0.11
      }
     ]
    },
@@ -952,22 +1260,22 @@
     },
     "depthPos": "RB",
     "season": {
-     "games": 6,
-     "carries": 6,
-     "rushing_yards": 16,
-     "rushing_epa": -0.746,
+     "games": 8,
+     "carries": 9,
+     "rushing_yards": 24,
+     "rushing_epa": -1.604,
      "receptions": 4,
      "targets": 6,
      "receiving_yards": 24,
      "receiving_tds": 1,
      "receiving_epa": 0.814,
      "receiving_yards_after_catch": 24,
-     "target_share": 0.018,
+     "target_share": 0.015,
      "air_yards_share": 0.006,
-     "wopr": 0.031,
+     "wopr": 0.026,
      "def_tackles_solo": 4,
      "def_tackle_assists": 4,
-     "fantasy_points_ppr": 14
+     "fantasy_points_ppr": 14.8
     },
     "snaps": [
      {
@@ -1005,6 +1313,18 @@
       "off": 0,
       "def": 0,
       "st": 0.58
+     },
+     {
+      "wk": 14,
+      "off": 0.13,
+      "def": 0,
+      "st": 0.72
+     },
+     {
+      "wk": 15,
+      "off": 0.03,
+      "def": 0,
+      "st": 0.59
      }
     ]
    },
@@ -1036,8 +1356,8 @@
     },
     "depthPos": "TE",
     "season": {
-     "games": 6,
-     "def_tackles_solo": 3,
+     "games": 7,
+     "def_tackles_solo": 4,
      "def_tackle_assists": 2
     },
     "snaps": [
@@ -1112,37 +1432,20 @@
       "off": 0.05,
       "def": 0,
       "st": 0.85
+     },
+     {
+      "wk": 14,
+      "off": 0.03,
+      "def": 0,
+      "st": 0.84
+     },
+     {
+      "wk": 15,
+      "off": 0.03,
+      "def": 0,
+      "st": 0.78
      }
     ]
-   },
-   {
-    "espn": "4921438",
-    "name": "Caleb Lomu",
-    "short": "C. Lomu",
-    "jersey": "74",
-    "group": "offense",
-    "pos": "OT",
-    "posName": "Offensive Tackle",
-    "unit": "OFF",
-    "age": 21,
-    "ht": "6' 6\"",
-    "wt": "313 lbs",
-    "exp": 0,
-    "college": "Utah",
-    "from": "Gilbert, AZ",
-    "state": "AZ",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4921438.png",
-    "status": "Active",
-    "injury": {
-     "status": "Questionable",
-     "detail": null
-    },
-    "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
    },
    {
     "espn": "4431452",
@@ -1316,12 +1619,107 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/16771.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
+    "draft": {
+     "pick": 66,
+     "club": "WAS",
+     "year": 2014
+    },
+    "depthPos": "T",
+    "season": {
+     "games": 6,
+     "def_tackles_solo": 1
+    },
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 2,
+      "off": 0.93,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 3,
+      "off": 0.68,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 4,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 5,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 6,
+      "off": 0.13,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 7,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 8,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 9,
+      "off": 0.81,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 10,
+      "off": 0.76,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 12,
+      "off": 0.91,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 13,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0.97,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     }
+    ]
    },
    {
     "espn": "3055886",
@@ -1332,7 +1730,7 @@
     "pos": "OT",
     "posName": "Offensive Tackle",
     "unit": "OFF",
-    "age": 31,
+    "age": 32,
     "ht": "6' 7\"",
     "wt": "332 lbs",
     "exp": 9,
@@ -1344,10 +1742,78 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
+    "draft": {
+     "pick": 206,
+     "club": "PHI",
+     "year": 2018
+    },
+    "depthPos": "G",
+    "season": {
+     "games": 2,
+     "def_tackles_solo": 1
+    },
+    "snaps": [
+     {
+      "wk": 5,
+      "off": 0,
+      "def": 0,
+      "st": 0.24
+     },
+     {
+      "wk": 6,
+      "off": 0.68,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 7,
+      "off": 1,
+      "def": 0,
+      "st": 0.14
+     },
+     {
+      "wk": 8,
+      "off": 1,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 9,
+      "off": 1,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 10,
+      "off": 1,
+      "def": 0,
+      "st": 0.07
+     },
+     {
+      "wk": 12,
+      "off": 0.23,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 13,
+      "off": 0.92,
+      "def": 0,
+      "st": 0.23
+     },
+     {
+      "wk": 14,
+      "off": 0.98,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 15,
+      "off": 1,
+      "def": 0,
+      "st": 0.19
+     }
+    ]
    },
    {
     "espn": "4831959",
@@ -1377,17 +1843,17 @@
     },
     "depthPos": "TE",
     "season": {
-     "games": 11,
-     "receptions": 22,
-     "targets": 33,
-     "receiving_yards": 361,
-     "receiving_tds": 3,
-     "receiving_epa": 8.267,
-     "receiving_yards_after_catch": 177,
-     "target_share": 0.099,
-     "air_yards_share": 0.082,
-     "wopr": 0.205,
-     "fantasy_points_ppr": 76.1
+     "games": 12,
+     "receptions": 25,
+     "targets": 40,
+     "receiving_yards": 436,
+     "receiving_tds": 4,
+     "receiving_epa": 13.418,
+     "receiving_yards_after_catch": 227,
+     "target_share": 0.1,
+     "air_yards_share": 0.085,
+     "wopr": 0.209,
+     "fantasy_points_ppr": 92.6
     },
     "snaps": [
      {
@@ -1455,6 +1921,18 @@
       "off": 0.61,
       "def": 0,
       "st": 0.04
+     },
+     {
+      "wk": 14,
+      "off": 0.53,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0.61,
+      "def": 0,
+      "st": 0
      }
     ]
    },
@@ -1464,12 +1942,12 @@
     "short": "W. Rouse",
     "jersey": "72",
     "group": "offense",
-    "pos": "OL",
-    "posName": "Offensive Lineman",
+    "pos": "OT",
+    "posName": "Offensive Tackle",
     "unit": "OFF",
     "age": 25,
     "ht": "6' 6\"",
-    "wt": "330 lbs",
+    "wt": "314 lbs",
     "exp": 3,
     "college": "Oklahoma",
     "from": "Silver Spring, MD",
@@ -1479,10 +1957,77 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
+    "draft": {
+     "pick": 177,
+     "club": "MIN",
+     "year": 2024
+    },
+    "depthPos": "G",
+    "season": {
+     "games": 1
+    },
+    "snaps": [
+     {
+      "wk": 3,
+      "off": 0.65,
+      "def": 0,
+      "st": 0.13
+     },
+     {
+      "wk": 4,
+      "off": 0,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 5,
+      "off": 0,
+      "def": 0,
+      "st": 0.24
+     },
+     {
+      "wk": 6,
+      "off": 0.21,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 7,
+      "off": 1,
+      "def": 0,
+      "st": 0.14
+     },
+     {
+      "wk": 8,
+      "off": 0.43,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 9,
+      "off": 0.51,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 13,
+      "off": 0,
+      "def": 0,
+      "st": 0.23
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.19
+     }
+    ]
    },
    {
     "espn": "4916597",
@@ -1505,10 +2050,21 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2022
+    },
+    "depthPos": "T",
     "season": null,
-    "snaps": []
+    "snaps": [
+     {
+      "wk": 10,
+      "off": 0.1,
+      "def": 0,
+      "st": 0.07
+     }
+    ]
    },
    {
     "espn": "4569173",
@@ -1529,7 +2085,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4569173.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 120,
@@ -1538,21 +2097,21 @@
     },
     "depthPos": "RB",
     "season": {
-     "games": 12,
-     "carries": 143,
-     "rushing_yards": 604,
+     "games": 14,
+     "carries": 179,
+     "rushing_yards": 719,
      "rushing_tds": 5,
-     "rushing_epa": 2.915,
-     "receptions": 35,
-     "targets": 42,
-     "receiving_yards": 314,
+     "rushing_epa": -2.085,
+     "receptions": 43,
+     "targets": 54,
+     "receiving_yards": 358,
      "receiving_tds": 3,
-     "receiving_epa": 3.52,
-     "receiving_yards_after_catch": 288,
-     "target_share": 0.125,
-     "air_yards_share": 0.003,
-     "wopr": 0.19,
-     "fantasy_points_ppr": 172.8
+     "receiving_epa": -0.885,
+     "receiving_yards_after_catch": 337,
+     "target_share": 0.134,
+     "air_yards_share": 0.006,
+     "wopr": 0.206,
+     "fantasy_points_ppr": 196.7
     },
     "snaps": [
      {
@@ -1626,6 +2185,18 @@
       "off": 0.84,
       "def": 0,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0.77,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0.89,
+      "def": 0,
+      "st": 0
      }
     ]
    },
@@ -1650,8 +2221,105 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
+    "draft": {
+     "pick": 14,
+     "club": "NYJ",
+     "year": 2021
+    },
+    "depthPos": "G",
+    "season": {
+     "games": 3
+    },
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 1,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 2,
+      "off": 1,
+      "def": 0,
+      "st": 0.2
+     },
+     {
+      "wk": 3,
+      "off": 1,
+      "def": 0,
+      "st": 0.13
+     },
+     {
+      "wk": 4,
+      "off": 1,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 5,
+      "off": 1,
+      "def": 0,
+      "st": 0.24
+     },
+     {
+      "wk": 6,
+      "off": 0.32,
+      "def": 0,
+      "st": 0.04
+     },
+     {
+      "wk": 12,
+      "off": 0.91,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 13,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 1,
+      "def": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
+    "espn": "4361100",
+    "name": "Jack Westover",
+    "short": "J. Westover",
+    "jersey": "37",
+    "group": "offense",
+    "pos": "TE",
+    "posName": "Tight End",
+    "unit": "OFF",
+    "age": 27,
+    "ht": "6' 3\"",
+    "wt": "252 lbs",
+    "exp": 2,
+    "college": "Washington",
+    "from": "Bellevue, WA",
+    "state": "WA",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4361100.png",
+    "status": "Active",
+    "injury": null,
+    "stats": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2024
+    },
+    "depthPos": "TE",
     "season": null,
     "snaps": []
    },
@@ -1674,10 +2342,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4613202.png",
     "status": "Active",
-    "injury": {
-     "status": "Out",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": {
      "pick": 69,
@@ -1686,17 +2351,20 @@
     },
     "depthPos": "WR",
     "season": {
-     "games": 12,
-     "receptions": 7,
-     "targets": 18,
-     "receiving_yards": 190,
+     "games": 13,
+     "carries": 1,
+     "rushing_yards": 11,
+     "rushing_epa": 0.58,
+     "receptions": 8,
+     "targets": 21,
+     "receiving_yards": 202,
      "receiving_tds": 2,
-     "receiving_epa": -3.266,
+     "receiving_epa": -2.574,
      "receiving_yards_after_catch": 32,
-     "target_share": 0.054,
-     "air_yards_share": 0.135,
-     "wopr": 0.175,
-     "fantasy_points_ppr": 38
+     "target_share": 0.052,
+     "air_yards_share": 0.13,
+     "wopr": 0.17,
+     "fantasy_points_ppr": 41.3
     },
     "snaps": [
      {
@@ -1770,6 +2438,12 @@
       "off": 0.41,
       "def": 0,
       "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0.24,
+      "def": 0,
+      "st": 0.19
      }
     ]
    },
@@ -1794,107 +2468,100 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
-   },
-   {
-    "espn": "4372030",
-    "name": "Christian Barmore",
-    "short": "C. Barmore",
-    "jersey": "90",
-    "group": "defense",
-    "pos": "DT",
-    "posName": "Defensive Tackle",
-    "unit": "DEF",
-    "age": 27,
-    "ht": "6' 5\"",
-    "wt": "315 lbs",
-    "exp": 6,
-    "college": "Alabama",
-    "from": "Philadelphia, PA",
-    "state": "PA",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4372030.png",
-    "status": "Active",
-    "injury": null,
-    "stats": null,
     "draft": {
-     "pick": 38,
+     "pick": 95,
      "club": "NE",
-     "year": 2021
+     "year": 2025
     },
-    "depthPos": "DT",
+    "depthPos": "C",
     "season": {
-     "games": 9,
-     "def_tackles_solo": 8,
-     "def_tackle_assists": 4,
-     "def_tackles_for_loss": 4,
-     "def_sacks": 4.5,
-     "def_qb_hits": 9,
-     "def_fumbles_forced": 1
+     "games": 5,
+     "def_tackles_solo": 3
     },
     "snaps": [
      {
       "wk": 1,
-      "off": 0,
-      "def": 0.6,
-      "st": 0.27
+      "off": 1,
+      "def": 0,
+      "st": 0
      },
      {
       "wk": 2,
-      "off": 0,
-      "def": 0.51,
-      "st": 0.16
+      "off": 1,
+      "def": 0,
+      "st": 0
      },
      {
       "wk": 3,
-      "off": 0,
-      "def": 0.45,
+      "off": 0.81,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 4,
+      "off": 1,
+      "def": 0,
       "st": 0
      },
      {
       "wk": 5,
-      "off": 0,
-      "def": 0.45,
+      "off": 1,
+      "def": 0,
       "st": 0
      },
      {
       "wk": 6,
-      "off": 0,
-      "def": 0.4,
-      "st": 0.19
+      "off": 1,
+      "def": 0,
+      "st": 0.15
      },
      {
       "wk": 7,
-      "off": 0,
-      "def": 0.51,
-      "st": 0.18
+      "off": 1,
+      "def": 0,
+      "st": 0
      },
      {
       "wk": 8,
-      "off": 0,
-      "def": 0.55,
-      "st": 0
+      "off": 1,
+      "def": 0,
+      "st": 0.19
      },
      {
       "wk": 9,
-      "off": 0,
-      "def": 0.39,
-      "st": 0
+      "off": 1,
+      "def": 0,
+      "st": 0.09
      },
      {
       "wk": 10,
-      "off": 0,
-      "def": 0.31,
-      "st": 0
+      "off": 0.9,
+      "def": 0,
+      "st": 0.07
      },
      {
       "wk": 12,
-      "off": 0,
-      "def": 0.34,
-      "st": 0
+      "off": 1,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 13,
+      "off": 1,
+      "def": 0,
+      "st": 0.23
+     },
+     {
+      "wk": 14,
+      "off": 1,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 15,
+      "off": 1,
+      "def": 0,
+      "st": 0.19
      }
     ]
    },
@@ -1926,9 +2593,9 @@
     },
     "depthPos": "FS",
     "season": {
-     "games": 8,
+     "games": 9,
      "def_tackles_solo": 4,
-     "def_tackle_assists": 7
+     "def_tackle_assists": 8
     },
     "snaps": [
      {
@@ -1990,6 +2657,18 @@
       "off": 0,
       "def": 0,
       "st": 0.77
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.8
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.03,
+      "st": 0.78
      }
     ]
    },
@@ -2021,12 +2700,12 @@
     },
     "depthPos": "FS",
     "season": {
-     "games": 12,
-     "def_tackles_solo": 31,
-     "def_tackle_assists": 33,
-     "def_qb_hits": 1,
+     "games": 14,
+     "def_tackles_solo": 39,
+     "def_tackle_assists": 37,
+     "def_qb_hits": 3,
      "def_interceptions": 2,
-     "def_pass_defended": 6
+     "def_pass_defended": 7
     },
     "snaps": [
      {
@@ -2100,6 +2779,18 @@
       "off": 0,
       "def": 1,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 1,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.98,
+      "st": 0
      }
     ]
    },
@@ -2122,10 +2813,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4688779.png",
     "status": "Active",
-    "injury": {
-     "status": "Out",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": {
      "pick": null,
@@ -2212,11 +2900,11 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 5,
-     "def_tackles_solo": 22,
-     "def_tackle_assists": 5,
+     "games": 7,
+     "def_tackles_solo": 27,
+     "def_tackle_assists": 7,
      "def_tackles_for_loss": 1,
-     "def_pass_defended": 2
+     "def_pass_defended": 3
     },
     "snaps": [
      {
@@ -2247,6 +2935,18 @@
       "wk": 9,
       "off": 0,
       "def": 0.53,
+      "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.9,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.97,
       "st": 0
      }
     ]
@@ -2279,12 +2979,12 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 11,
-     "def_tackles_solo": 13,
-     "def_tackle_assists": 15,
+     "games": 13,
+     "def_tackles_solo": 15,
+     "def_tackle_assists": 19,
      "def_tackles_for_loss": 3,
      "def_sacks": 1.5,
-     "def_qb_hits": 6,
+     "def_qb_hits": 7,
      "def_pass_defended": 1
     },
     "snaps": [
@@ -2359,6 +3059,18 @@
       "off": 0,
       "def": 0.56,
       "st": 0.38
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.47,
+      "st": 0.28
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.47,
+      "st": 0.22
      }
     ]
    },
@@ -2390,10 +3102,10 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 12,
-     "def_tackles_solo": 44,
-     "def_tackle_assists": 48,
-     "def_tackles_for_loss": 5,
+     "games": 14,
+     "def_tackles_solo": 53,
+     "def_tackle_assists": 56,
+     "def_tackles_for_loss": 7,
      "def_sacks": 1.5,
      "def_qb_hits": 6,
      "def_pass_defended": 3,
@@ -2471,6 +3183,18 @@
       "off": 0,
       "def": 1,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.97,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 1,
+      "st": 0
      }
     ]
    },
@@ -2502,8 +3226,8 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 7,
-     "def_tackles_solo": 5,
+     "games": 8,
+     "def_tackles_solo": 6,
      "def_tackle_assists": 7,
      "def_tackles_for_loss": 1,
      "def_sacks": 1,
@@ -2569,6 +3293,18 @@
       "off": 0,
       "def": 0.2,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.12,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.17,
+      "st": 0
      }
     ]
    },
@@ -2600,12 +3336,12 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 34,
-     "def_tackle_assists": 9,
+     "games": 12,
+     "def_tackles_solo": 40,
+     "def_tackle_assists": 11,
      "def_tackles_for_loss": 1,
-     "def_interceptions": 1,
-     "def_pass_defended": 8
+     "def_interceptions": 2,
+     "def_pass_defended": 9
     },
     "snaps": [
      {
@@ -2667,6 +3403,18 @@
       "off": 0,
       "def": 0.98,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 1,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.98,
+      "st": 0
      }
     ]
    },
@@ -2689,10 +3437,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4567171.png",
     "status": "Active",
-    "injury": {
-     "status": "Out",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": {
      "pick": null,
@@ -2710,6 +3455,12 @@
       "wk": 12,
       "off": 0,
       "def": 0.19,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.05,
       "st": 0
      }
     ]
@@ -2742,8 +3493,8 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 9,
+     "games": 12,
+     "def_tackles_solo": 10,
      "def_tackle_assists": 9,
      "def_tackles_for_loss": 2
     },
@@ -2813,6 +3564,18 @@
       "off": 0,
       "def": 0,
       "st": 0.62
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.72
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.59
      }
     ]
    },
@@ -2844,12 +3607,12 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 12,
-     "def_tackles_solo": 16,
-     "def_tackle_assists": 18,
-     "def_tackles_for_loss": 4,
-     "def_sacks": 3.5,
-     "def_qb_hits": 10,
+     "games": 14,
+     "def_tackles_solo": 21,
+     "def_tackle_assists": 20,
+     "def_tackles_for_loss": 6,
+     "def_sacks": 5.5,
+     "def_qb_hits": 14,
      "def_interceptions": 1,
      "def_pass_defended": 1
     },
@@ -2925,6 +3688,18 @@
       "off": 0,
       "def": 0.61,
       "st": 0.15
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.5,
+      "st": 0.16
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.61,
+      "st": 0.26
      }
     ]
    },
@@ -2956,9 +3731,9 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 10,
+     "games": 12,
      "def_tackles_solo": 6,
-     "def_tackle_assists": 5,
+     "def_tackle_assists": 7,
      "def_qb_hits": 1,
      "def_pass_defended": 1
     },
@@ -3028,6 +3803,18 @@
       "off": 0,
       "def": 0.43,
       "st": 0.15
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.38,
+      "st": 0.16
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.52,
+      "st": 0.22
      }
     ]
    },
@@ -3059,12 +3846,13 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 11,
-     "def_tackle_assists": 17,
+     "games": 12,
+     "def_tackles_solo": 14,
+     "def_tackle_assists": 21,
      "def_tackles_for_loss": 2,
      "def_sacks": 2.5,
-     "def_qb_hits": 7,
+     "def_qb_hits": 9,
+     "def_pass_defended": 1,
      "def_fumbles_forced": 1
     },
     "snaps": [
@@ -3133,6 +3921,18 @@
       "off": 0,
       "def": 0.72,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.65,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.68,
+      "st": 0
      }
     ]
    },
@@ -3155,10 +3955,7 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4241720.png",
     "status": "Active",
-    "injury": {
-     "status": "Questionable",
-     "detail": null
-    },
+    "injury": null,
     "stats": null,
     "draft": {
      "pick": 85,
@@ -3167,14 +3964,14 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 12,
-     "def_tackles_solo": 32,
-     "def_tackle_assists": 25,
+     "games": 14,
+     "def_tackles_solo": 34,
+     "def_tackle_assists": 29,
      "def_tackles_for_loss": 3,
      "def_sacks": 1,
      "def_qb_hits": 1,
      "def_interceptions": 2,
-     "def_pass_defended": 11
+     "def_pass_defended": 13
     },
     "snaps": [
      {
@@ -3248,6 +4045,18 @@
       "off": 0,
       "def": 0.89,
       "st": 0.08
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.51,
+      "st": 0.16
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.62,
+      "st": 0.11
      }
     ]
    },
@@ -3279,10 +4088,11 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 10,
-     "def_tackles_solo": 15,
+     "games": 11,
+     "def_tackles_solo": 16,
      "def_tackle_assists": 11,
-     "def_tackles_for_loss": 2
+     "def_tackles_for_loss": 2,
+     "def_pass_defended": 1
     },
     "snaps": [
      {
@@ -3356,6 +4166,18 @@
       "off": 0,
       "def": 0.08,
       "st": 0.77
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.8
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.03,
+      "st": 0.78
      }
     ]
    },
@@ -3387,9 +4209,9 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 9,
+     "games": 11,
      "def_tackles_solo": 6,
-     "def_tackle_assists": 8,
+     "def_tackle_assists": 10,
      "def_tackles_for_loss": 1,
      "def_qb_hits": 1
     },
@@ -3465,6 +4287,18 @@
       "off": 0,
       "def": 0,
       "st": 0.77
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.88
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.81
      }
     ]
    },
@@ -3496,11 +4330,11 @@
     },
     "depthPos": "OLB",
     "season": {
-     "games": 12,
-     "def_tackles_solo": 17,
-     "def_tackle_assists": 17,
+     "games": 14,
+     "def_tackles_solo": 22,
+     "def_tackle_assists": 22,
      "def_tackles_for_loss": 9,
-     "def_sacks": 8.5,
+     "def_sacks": 9.5,
      "def_qb_hits": 13,
      "def_pass_defended": 3,
      "def_fumbles_forced": 2
@@ -3577,6 +4411,18 @@
       "off": 0,
       "def": 0.77,
       "st": 0.23
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.85,
+      "st": 0.44
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.82,
+      "st": 0.41
      }
     ]
    },
@@ -3649,6 +4495,12 @@
       "off": 0,
       "def": 0.11,
       "st": 0.54
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.36
      }
     ]
    },
@@ -3680,11 +4532,12 @@
     },
     "depthPos": "SS",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 6,
+     "games": 10,
+     "def_tackles_solo": 10,
      "def_tackle_assists": 11,
-     "def_sacks": 0.5,
-     "def_qb_hits": 1,
+     "def_tackles_for_loss": 1,
+     "def_sacks": 1.5,
+     "def_qb_hits": 2,
      "def_pass_defended": 1
     },
     "snaps": [
@@ -3759,6 +4612,18 @@
       "off": 0,
       "def": 0.16,
       "st": 0.69
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.29,
+      "st": 0.6
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.2,
+      "st": 0.7
      }
     ]
    },
@@ -3790,9 +4655,9 @@
     },
     "depthPos": "FS",
     "season": {
-     "games": 4,
-     "def_tackles_solo": 4,
-     "def_tackle_assists": 2
+     "games": 6,
+     "def_tackles_solo": 5,
+     "def_tackle_assists": 6
     },
     "snaps": [
      {
@@ -3836,6 +4701,18 @@
       "off": 0,
       "def": 0.02,
       "st": 0.77
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.88
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.02,
+      "st": 0.81
      }
     ]
    },
@@ -3848,7 +4725,7 @@
     "pos": "LB",
     "posName": "Linebacker",
     "unit": "DEF",
-    "age": 30,
+    "age": 31,
     "ht": "6' 1\"",
     "wt": "234 lbs",
     "exp": 8,
@@ -3867,13 +4744,13 @@
     },
     "depthPos": "ILB",
     "season": {
-     "games": 12,
-     "def_tackles_solo": 33,
-     "def_tackle_assists": 41,
-     "def_tackles_for_loss": 2,
+     "games": 14,
+     "def_tackles_solo": 38,
+     "def_tackle_assists": 52,
+     "def_tackles_for_loss": 3,
      "def_sacks": 0.5,
-     "def_qb_hits": 4,
-     "def_pass_defended": 2,
+     "def_qb_hits": 5,
+     "def_pass_defended": 3,
      "def_fumbles_forced": 1
     },
     "snaps": [
@@ -3948,6 +4825,18 @@
       "off": 0,
       "def": 1,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 1,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 1,
+      "st": 0
      }
     ]
    },
@@ -3979,12 +4868,12 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 8,
-     "def_tackles_solo": 5,
-     "def_tackle_assists": 7,
+     "games": 10,
+     "def_tackles_solo": 6,
+     "def_tackle_assists": 8,
      "def_tackles_for_loss": 3,
      "def_sacks": 2,
-     "def_qb_hits": 3
+     "def_qb_hits": 4
     },
     "snaps": [
      {
@@ -4046,6 +4935,18 @@
       "off": 0,
       "def": 0.23,
       "st": 0.23
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.29,
+      "st": 0.12
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.26,
+      "st": 0.19
      }
     ]
    },
@@ -4114,10 +5015,10 @@
     },
     "depthPos": "DT",
     "season": {
-     "games": 12,
-     "def_tackles_solo": 15,
-     "def_tackle_assists": 12,
-     "def_tackles_for_loss": 5,
+     "games": 14,
+     "def_tackles_solo": 20,
+     "def_tackle_assists": 16,
+     "def_tackles_for_loss": 7,
      "def_sacks": 2,
      "def_qb_hits": 3
     },
@@ -4193,6 +5094,18 @@
       "off": 0,
       "def": 0.67,
       "st": 0.15
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.71,
+      "st": 0.16
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0.61,
+      "st": 0.22
      }
     ]
    },
@@ -4224,9 +5137,9 @@
     },
     "depthPos": "CB",
     "season": {
-     "games": 11,
+     "games": 12,
      "def_tackles_solo": 23,
-     "def_tackle_assists": 17,
+     "def_tackle_assists": 18,
      "def_tackles_for_loss": 1,
      "def_interceptions": 2,
      "def_pass_defended": 5
@@ -4297,6 +5210,18 @@
       "off": 0,
       "def": 0.66,
       "st": 0.5
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0.06,
+      "st": 0.48
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.52
      }
     ]
    },
@@ -4328,13 +5253,13 @@
     },
     "depthPos": "SS",
     "season": {
-     "games": 11,
-     "def_tackles_solo": 29,
-     "def_tackle_assists": 25,
+     "games": 13,
+     "def_tackles_solo": 36,
+     "def_tackle_assists": 27,
      "def_tackles_for_loss": 2,
      "def_qb_hits": 1,
-     "def_interceptions": 1,
-     "def_pass_defended": 4,
+     "def_interceptions": 2,
+     "def_pass_defended": 5,
      "def_fumbles_forced": 1
     },
     "snaps": [
@@ -4403,6 +5328,18 @@
       "off": 0,
       "def": 1,
       "st": 0
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 1,
+      "st": 0
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 1,
+      "st": 0
      }
     ]
    },
@@ -4427,10 +5364,102 @@
     "status": "Active",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
+    "draft": {
+     "pick": 251,
+     "club": "NE",
+     "year": 2025
+    },
+    "depthPos": "LS",
+    "season": {
+     "games": 1,
+     "def_tackle_assists": 1
+    },
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 0,
+      "def": 0,
+      "st": 0.32
+     },
+     {
+      "wk": 2,
+      "off": 0,
+      "def": 0,
+      "st": 0.36
+     },
+     {
+      "wk": 3,
+      "off": 0,
+      "def": 0,
+      "st": 0.22
+     },
+     {
+      "wk": 4,
+      "off": 0,
+      "def": 0,
+      "st": 0.27
+     },
+     {
+      "wk": 5,
+      "off": 0,
+      "def": 0,
+      "st": 0.31
+     },
+     {
+      "wk": 6,
+      "off": 0,
+      "def": 0,
+      "st": 0.27
+     },
+     {
+      "wk": 7,
+      "off": 0,
+      "def": 0,
+      "st": 0.29
+     },
+     {
+      "wk": 8,
+      "off": 0,
+      "def": 0,
+      "st": 0.31
+     },
+     {
+      "wk": 9,
+      "off": 0,
+      "def": 0,
+      "st": 0.24
+     },
+     {
+      "wk": 10,
+      "off": 0,
+      "def": 0,
+      "st": 0.36
+     },
+     {
+      "wk": 12,
+      "off": 0,
+      "def": 0,
+      "st": 0.38
+     },
+     {
+      "wk": 13,
+      "off": 0,
+      "def": 0,
+      "st": 0.31
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.4
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.3
+     }
+    ]
    },
    {
     "espn": "4569923",
@@ -4460,13 +5489,13 @@
     },
     "depthPos": "K",
     "season": {
-     "games": 12,
+     "games": 14,
      "def_tackles_solo": 2,
-     "fg_made": 15,
-     "fg_att": 18,
-     "fg_long": 54,
-     "pat_made": 31,
-     "pat_att": 32
+     "fg_made": 21,
+     "fg_att": 24,
+     "fg_long": 60,
+     "pat_made": 33,
+     "pat_att": 34
     },
     "snaps": [
      {
@@ -4540,6 +5569,18 @@
       "off": 0,
       "def": 0,
       "st": 0.5
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.28
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.41
      }
     ]
    },
@@ -4571,10 +5612,10 @@
     },
     "depthPos": "P",
     "season": {
-     "games": 12,
-     "pt_att": 45,
-     "pt_net_yards": 1899,
-     "pt_inside_20": 22
+     "games": 14,
+     "pt_att": 55,
+     "pt_net_yards": 2331,
+     "pt_inside_20": 26
     },
     "snaps": [
      {
@@ -4648,6 +5689,18 @@
       "off": 0,
       "def": 0,
       "st": 0.31
+     },
+     {
+      "wk": 14,
+      "off": 0,
+      "def": 0,
+      "st": 0.4
+     },
+     {
+      "wk": 15,
+      "off": 0,
+      "def": 0,
+      "st": 0.3
      }
     ]
    },
@@ -4688,9 +5741,9 @@
      "receiving_yards": 128,
      "receiving_epa": -4.291,
      "receiving_yards_after_catch": 37,
-     "target_share": 0.078,
-     "air_yards_share": 0.107,
-     "wopr": 0.191,
+     "target_share": 0.065,
+     "air_yards_share": 0.094,
+     "wopr": 0.163,
      "fantasy_points_ppr": 23.8
     },
     "snaps": [
@@ -4761,9 +5814,9 @@
      "receiving_yards": 45,
      "receiving_epa": -0.403,
      "receiving_yards_after_catch": 47,
-     "target_share": 0.021,
+     "target_share": 0.017,
      "air_yards_share": -0.002,
-     "wopr": 0.03,
+     "wopr": 0.025,
      "fantasy_points_ppr": 33.8
     },
     "snaps": [
@@ -4954,6 +6007,120 @@
     "snaps": []
    },
    {
+    "espn": "4921438",
+    "name": "Caleb Lomu",
+    "short": "C. Lomu",
+    "jersey": "74",
+    "group": "injuredReserveOrOut",
+    "pos": "OT",
+    "posName": "Offensive Tackle",
+    "unit": "OFF",
+    "age": 21,
+    "ht": "6' 6\"",
+    "wt": "313 lbs",
+    "exp": 0,
+    "college": "Utah",
+    "from": "Gilbert, AZ",
+    "state": "AZ",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4921438.png",
+    "status": "Day-To-Day",
+    "injury": {
+     "status": "Injured Reserve",
+     "detail": null
+    },
+    "stats": null,
+    "draft": {
+     "pick": 28,
+     "club": "NE",
+     "year": 2026
+    },
+    "depthPos": "T",
+    "season": {
+     "games": 1
+    },
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 0,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 2,
+      "off": 0.07,
+      "def": 0,
+      "st": 0.2
+     },
+     {
+      "wk": 3,
+      "off": 0.41,
+      "def": 0,
+      "st": 0.13
+     },
+     {
+      "wk": 4,
+      "off": 0.26,
+      "def": 0,
+      "st": 0.12
+     },
+     {
+      "wk": 5,
+      "off": 0.65,
+      "def": 0,
+      "st": 0.24
+     },
+     {
+      "wk": 6,
+      "off": 0.88,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 7,
+      "off": 0.02,
+      "def": 0,
+      "st": 0.14
+     },
+     {
+      "wk": 8,
+      "off": 0.08,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 9,
+      "off": 0.35,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 10,
+      "off": 0.25,
+      "def": 0,
+      "st": 0.07
+     },
+     {
+      "wk": 12,
+      "off": 0.14,
+      "def": 0,
+      "st": 0.19
+     },
+     {
+      "wk": 13,
+      "off": 0.08,
+      "def": 0,
+      "st": 0.23
+     },
+     {
+      "wk": 14,
+      "off": 0.1,
+      "def": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
     "espn": "4676889",
     "name": "Myles Montgomery",
     "short": "M. Montgomery",
@@ -4995,7 +6162,7 @@
     "pos": "G",
     "posName": "Guard",
     "unit": null,
-    "age": 28,
+    "age": 29,
     "ht": "6' 3\"",
     "wt": "350 lbs",
     "exp": 7,
@@ -5010,59 +6177,57 @@
      "detail": null
     },
     "stats": null,
-    "draft": null,
-    "depthPos": null,
-    "season": null,
-    "snaps": []
-   },
-   {
-    "espn": "4428232",
-    "name": "Dell Pettus",
-    "short": "D. Pettus",
-    "jersey": "24",
-    "group": "injuredReserveOrOut",
-    "pos": "S",
-    "posName": "Safety",
-    "unit": "DB",
-    "age": 25,
-    "ht": "5' 11\"",
-    "wt": "200 lbs",
-    "exp": 3,
-    "college": "Troy",
-    "from": "Harvest, AL",
-    "state": "AL",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4428232.png",
-    "status": "Day-To-Day",
-    "injury": {
-     "status": "Injured Reserve",
-     "detail": null
-    },
-    "stats": null,
     "draft": {
-     "pick": null,
-     "club": null,
-     "year": 2024
+     "pick": 182,
+     "club": "NE",
+     "year": 2020
     },
-    "depthPos": "FS",
-    "season": {
-     "games": 1,
-     "def_tackles_solo": 2
-    },
+    "depthPos": "G",
+    "season": null,
     "snaps": [
      {
       "wk": 1,
-      "off": 0,
-      "def": 0.4,
-      "st": 0.91
+      "off": 1,
+      "def": 0,
+      "st": 0.09
      },
      {
       "wk": 2,
-      "off": 0,
+      "off": 0.27,
       "def": 0,
-      "st": 0.32
+      "st": 0.04
      }
     ]
+   },
+   {
+    "espn": "4683450",
+    "name": "Tommy Akingbesote",
+    "short": "T. Akingbesote",
+    "jersey": "96",
+    "group": "practiceSquad",
+    "pos": "DT",
+    "posName": "Defensive Tackle",
+    "unit": "DEF",
+    "age": 23,
+    "ht": "6' 4\"",
+    "wt": "316 lbs",
+    "exp": 1,
+    "college": "Maryland",
+    "from": "Largo, MD",
+    "state": "MD",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4683450.png",
+    "status": "Practice Squad",
+    "injury": null,
+    "stats": null,
+    "draft": {
+     "pick": 247,
+     "club": "DAL",
+     "year": 2025
+    },
+    "depthPos": "DT",
+    "season": null,
+    "snaps": []
    },
    {
     "espn": "2574511",
@@ -5095,69 +6260,6 @@
     "snaps": []
    },
    {
-    "espn": "4683308",
-    "name": "Tanner Arkin",
-    "short": "T. Arkin",
-    "jersey": "84",
-    "group": "practiceSquad",
-    "pos": "TE",
-    "posName": "Tight End",
-    "unit": "OFF",
-    "age": 23,
-    "ht": "6' 4\"",
-    "wt": "262 lbs",
-    "exp": 0,
-    "college": "Illinois",
-    "from": "Fort Collins, CO",
-    "state": "CO",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4683308.png",
-    "status": "Practice Squad",
-    "injury": null,
-    "stats": null,
-    "draft": {
-     "pick": null,
-     "club": null,
-     "year": 2026
-    },
-    "depthPos": "TE",
-    "season": {
-     "games": 2
-    },
-    "snaps": [
-     {
-      "wk": 1,
-      "off": 0,
-      "def": 0,
-      "st": 0.18
-     },
-     {
-      "wk": 3,
-      "off": 0.24,
-      "def": 0,
-      "st": 0.39
-     },
-     {
-      "wk": 5,
-      "off": 0.2,
-      "def": 0,
-      "st": 0.1
-     },
-     {
-      "wk": 8,
-      "off": 0.27,
-      "def": 0,
-      "st": 0.27
-     },
-     {
-      "wk": 9,
-      "off": 0.22,
-      "def": 0,
-      "st": 0.55
-     }
-    ]
-   },
-   {
     "espn": "4573243",
     "name": "Chandler Brayboy",
     "short": "C. Brayboy",
@@ -5178,8 +6280,12 @@
     "status": "Practice Squad",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2025
+    },
+    "depthPos": "WR",
     "season": null,
     "snaps": []
    },
@@ -5192,7 +6298,7 @@
     "pos": "S",
     "posName": "Safety",
     "unit": "DB",
-    "age": 24,
+    "age": 25,
     "ht": "6' 0\"",
     "wt": "190 lbs",
     "exp": 1,
@@ -5353,6 +6459,36 @@
     "snaps": []
    },
    {
+    "espn": "5097854",
+    "name": "Lance Mason",
+    "short": "L. Mason",
+    "jersey": "84",
+    "group": "practiceSquad",
+    "pos": "TE",
+    "posName": "Tight End",
+    "unit": "OFF",
+    "age": 23,
+    "ht": "6' 3\"",
+    "wt": "243 lbs",
+    "exp": 0,
+    "college": "Wisconsin",
+    "from": "Rockwall, TX",
+    "state": "TX",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/5097854.png",
+    "status": "Practice Squad",
+    "injury": null,
+    "stats": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2026
+    },
+    "depthPos": "TE",
+    "season": null,
+    "snaps": []
+   },
+   {
     "espn": "4360063",
     "name": "Lorenz Metz",
     "short": "L. Metz",
@@ -5373,8 +6509,12 @@
     "status": "Practice Squad",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2023
+    },
+    "depthPos": "T",
     "season": null,
     "snaps": []
    },
@@ -5506,10 +6646,45 @@
     "status": "Practice Squad",
     "injury": null,
     "stats": null,
-    "draft": null,
-    "depthPos": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2012
+    },
+    "depthPos": "G",
     "season": null,
-    "snaps": []
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 0.03,
+      "def": 0,
+      "st": 0.09
+     },
+     {
+      "wk": 2,
+      "off": 0.73,
+      "def": 0,
+      "st": 0.2
+     },
+     {
+      "wk": 3,
+      "off": 0.35,
+      "def": 0,
+      "st": 0
+     },
+     {
+      "wk": 10,
+      "off": 1,
+      "def": 0,
+      "st": 0.07
+     },
+     {
+      "wk": 12,
+      "off": 0,
+      "def": 0,
+      "st": 0.19
+     }
+    ]
    },
    {
     "espn": "4036651",
@@ -5520,7 +6695,7 @@
     "pos": "CB",
     "posName": "Cornerback",
     "unit": "DB",
-    "age": 28,
+    "age": 29,
     "ht": "5' 11\"",
     "wt": "190 lbs",
     "exp": 7,
@@ -5589,7 +6764,6 @@
       "pos": "LDE",
       "name": "Left Defensive End",
       "players": [
-       "4372030",
        "16910",
        "4431598"
       ]
@@ -5667,8 +6841,7 @@
       "name": "Strong Safety",
       "players": [
        "4428930",
-       "4432758",
-       "4428232"
+       "4432758"
       ]
      },
      {
@@ -5687,8 +6860,7 @@
       "name": "Right Cornerback",
       "players": [
        "4686772",
-       "4688779",
-       "4606666"
+       "4688779"
       ]
      },
      {
@@ -5696,7 +6868,8 @@
       "pos": "NB",
       "name": "Nickel Back",
       "players": [
-       "4241720"
+       "4241720",
+       "4606666"
       ]
      }
     ]
@@ -5796,8 +6969,8 @@
       "name": "Left Tackle",
       "players": [
        "4685298",
-       "4921438",
-       "4431526"
+       "4431526",
+       "4921438"
       ]
      },
      {
@@ -5834,8 +7007,8 @@
       "name": "Right Tackle",
       "players": [
        "16771",
-       "4921438",
-       "4565293"
+       "4565293",
+       "4921438"
       ]
      },
      {
@@ -5876,7 +7049,8 @@
       "pos": "FB",
       "name": "Fullback",
       "players": [
-       "4039505"
+       "4039505",
+       "4361100"
       ]
      }
     ]
@@ -5884,7 +7058,7 @@
   ]
  },
  "texas": {
-  "at": "2026-12-10T19:35:37.353Z",
+  "at": "2026-12-24T15:09:21.880Z",
   "team": "TEX",
   "sport": "cfb",
   "season": 2026,
@@ -6039,19 +7213,19 @@
     "injury": null,
     "stats": null,
     "season": {
+     "receiving.REC": 5,
+     "receiving.YPR": 14.2,
      "receiving.LONG": 35,
-     "receiving.YPR": 17.3,
      "receiving.TD": 0,
-     "receiving.REC": 4,
-     "receiving.YDS": 69
+     "receiving.YDS": 71
     },
     "ppa": {
      "plays": null,
-     "avg": 1.814,
-     "total": 7.256,
-     "pass": 7.256,
+     "avg": 1.332,
+     "total": 6.66,
+     "pass": 6.66,
      "rush": 0,
-     "third": 1.711
+     "third": 0.942
     }
    },
    {
@@ -6077,24 +7251,29 @@
     "stats": null,
     "season": {
      "defensive.QB HUR": 0,
+     "rushing.YPC": 3,
+     "rushing.YDS": 3,
      "receiving.TD": 2,
-     "receiving.YDS": 310,
+     "rushing.CAR": 1,
      "defensive.SOLO": 1,
      "defensive.TFL": 0,
+     "rushing.LONG": 3,
      "defensive.PD": 0,
-     "receiving.YPR": 10,
      "defensive.TD": 0,
      "receiving.LONG": 32,
+     "rushing.TD": 0,
+     "receiving.YDS": 328,
+     "receiving.YPR": 9.6,
      "defensive.SACKS": 0,
-     "defensive.TOT": 1,
-     "receiving.REC": 31
+     "receiving.REC": 34,
+     "defensive.TOT": 1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.245,
-     "total": 10.28,
-     "pass": 10.28,
-     "rush": 0,
+     "avg": 0.207,
+     "total": 9.951,
+     "pass": 10.14,
+     "rush": -0.189,
      "third": 0.672
     }
    },
@@ -6184,33 +7363,33 @@
     "injury": null,
     "stats": null,
     "season": {
-     "receiving.YPR": 6.6,
-     "receiving.YDS": 186,
+     "rushing.YPC": 4.3,
+     "receiving.YPR": 6.5,
      "fumbles.REC": 0,
+     "fumbles.FUM": 2,
      "passing.YDS": 0,
-     "fumbles.LOST": 1,
-     "rushing.CAR": 141,
+     "fumbles.LOST": 2,
      "rushing.TD": 6,
-     "rushing.YDS": 614,
-     "rushing.YPC": 4.4,
      "passing.PCT": 0,
+     "rushing.YDS": 638,
+     "receiving.YDS": 196,
      "receiving.TD": 3,
      "passing.YPA": 0,
      "rushing.LONG": 47,
      "passing.INT": 0,
-     "receiving.REC": 28,
-     "fumbles.FUM": 1,
+     "receiving.REC": 30,
      "passing.COMPLETIONS": 0,
      "passing.ATT": 1,
      "receiving.LONG": 30,
+     "rushing.CAR": 147,
      "passing.TD": 0
     },
     "ppa": {
      "plays": null,
      "avg": 0.022,
-     "total": 3.819,
-     "pass": 5.789,
-     "rush": -1.97,
+     "total": 4,
+     "pass": 5.806,
+     "rush": -1.805,
      "third": 0.496
     }
    },
@@ -6332,26 +7511,26 @@
     "injury": null,
     "stats": null,
     "season": {
-     "receiving.YPR": 16,
+     "receiving.YPR": 15.6,
      "defensive.SACKS": 0,
-     "receiving.YDS": 464,
+     "receiving.REC": 30,
      "defensive.TFL": 0,
      "defensive.PD": 0,
      "defensive.QB HUR": 0,
      "receiving.LONG": 47,
      "defensive.SOLO": 1,
-     "receiving.REC": 29,
+     "receiving.YDS": 468,
      "defensive.TD": 0,
      "receiving.TD": 8,
      "defensive.TOT": 1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.478,
-     "total": 26.779,
-     "pass": 26.779,
+     "avg": 0.44,
+     "total": 25.958,
+     "pass": 25.958,
      "rush": 0,
-     "third": 0.967
+     "third": 0.884
     }
    },
    {
@@ -6426,22 +7605,22 @@
     "season": {
      "receiving.YDS": 43,
      "receiving.LONG": 24,
-     "rushing.TD": 2,
-     "rushing.CAR": 54,
+     "rushing.LONG": 49,
      "receiving.REC": 4,
-     "rushing.LONG": 30,
      "receiving.YPR": 10.8,
-     "rushing.YPC": 3.8,
-     "rushing.YDS": 204,
+     "rushing.YPC": 4.7,
+     "rushing.YDS": 347,
+     "rushing.TD": 3,
+     "rushing.CAR": 74,
      "receiving.TD": 1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.058,
-     "total": 3.344,
-     "pass": 4.519,
-     "rush": -1.175,
-     "third": 0.589
+     "avg": 0.109,
+     "total": 8.607,
+     "pass": 3.605,
+     "rush": 5.002,
+     "third": 0.603
     }
    },
    {
@@ -6610,26 +7789,29 @@
     "injury": null,
     "stats": null,
     "season": {
+     "fumbles.FUM": 1,
      "passing.INT": 0,
+     "fumbles.REC": 0,
+     "rushing.CAR": 4,
      "passing.TD": 0,
-     "rushing.CAR": 2,
-     "rushing.YPC": 1.5,
      "rushing.LONG": 6,
-     "passing.COMPLETIONS": 11,
-     "passing.YDS": 108,
+     "passing.ATT": 13,
+     "rushing.YPC": -0.5,
+     "passing.COMPLETIONS": 12,
      "rushing.TD": 0,
-     "passing.PCT": 0.917,
-     "passing.YPA": 9,
-     "passing.ATT": 12,
-     "rushing.YDS": 3
+     "passing.YDS": 110,
+     "passing.PCT": 0.923,
+     "rushing.YDS": -2,
+     "fumbles.LOST": 0,
+     "passing.YPA": 8.5
     },
     "ppa": {
      "plays": null,
-     "avg": 0.587,
-     "total": 8.219,
-     "pass": 8.937,
-     "rush": -0.718,
-     "third": 0.952
+     "avg": 0.19,
+     "total": 3.236,
+     "pass": 8.341,
+     "rush": -5.105,
+     "third": 0.73
     }
    },
    {
@@ -6691,29 +7873,29 @@
     "injury": null,
     "stats": null,
     "season": {
-     "passing.YDS": 2825,
+     "rushing.YDS": 207,
+     "passing.COMPLETIONS": 269,
+     "passing.YPA": 7.4,
      "fumbles.REC": 0,
-     "passing.PCT": 0.642,
      "passing.INT": 12,
-     "passing.COMPLETIONS": 247,
+     "passing.TD": 26,
+     "passing.ATT": 416,
      "rushing.LONG": 20,
-     "passing.ATT": 385,
-     "rushing.CAR": 108,
-     "passing.YPA": 7.3,
+     "passing.PCT": 0.647,
      "fumbles.FUM": 5,
+     "passing.YDS": 3073,
      "rushing.TD": 5,
-     "passing.TD": 23,
      "rushing.YPC": 1.9,
-     "rushing.YDS": 210,
+     "rushing.CAR": 111,
      "fumbles.LOST": 4
     },
     "ppa": {
      "plays": null,
-     "avg": 0.118,
-     "total": 57.759,
-     "pass": 63.093,
-     "rush": 10.25,
-     "third": 0.352
+     "avg": 0.144,
+     "total": 75.406,
+     "pass": 79.145,
+     "rush": 11.846,
+     "third": 0.367
     }
    },
    {
@@ -6738,22 +7920,22 @@
     "injury": null,
     "stats": null,
     "season": {
+     "receiving.REC": 8,
      "kickReturns.TD": 0,
      "kickReturns.YDS": 12,
      "kickReturns.LONG": 12,
      "receiving.TD": 0,
-     "receiving.REC": 6,
      "kickReturns.AVG": 12,
+     "receiving.YPR": 9.9,
      "receiving.LONG": 18,
-     "receiving.YPR": 10.8,
      "kickReturns.NO": 1,
-     "receiving.YDS": 65
+     "receiving.YDS": 79
     },
     "ppa": {
      "plays": null,
-     "avg": -0.15,
-     "total": -1.654,
-     "pass": -1.654,
+     "avg": 0.022,
+     "total": 0.287,
+     "pass": 0.287,
      "rush": 0,
      "third": 0.041
     }
@@ -6835,29 +8017,29 @@
     "injury": null,
     "stats": null,
     "season": {
+     "receiving.YDS": 747,
      "defensive.PD": 1,
      "defensive.SACKS": 0,
      "defensive.TFL": 0,
-     "receiving.YDS": 695,
      "defensive.TOT": 0,
+     "receiving.REC": 51,
      "fumbles.LOST": 1,
      "fumbles.REC": 0,
      "defensive.TD": 0,
-     "receiving.REC": 47,
      "receiving.LONG": 62,
      "defensive.QB HUR": 0,
-     "receiving.YPR": 14.8,
      "defensive.SOLO": 0,
      "receiving.TD": 2,
-     "fumbles.FUM": 2
+     "fumbles.FUM": 2,
+     "receiving.YPR": 14.6
     },
     "ppa": {
      "plays": null,
-     "avg": 0.524,
-     "total": 35.13,
-     "pass": 38.607,
+     "avg": 0.499,
+     "total": 36.902,
+     "pass": 40.379,
      "rush": -3.477,
-     "third": 1.025
+     "third": 1.118
     }
    },
    {
@@ -6906,22 +8088,22 @@
     "injury": null,
     "stats": null,
     "season": {
-     "puntReturns.NO": 21,
+     "kickReturns.AVG": 19.6,
      "rushing.YPC": 5,
+     "puntReturns.NO": 22,
      "defensive.SACKS": 0,
      "fumbles.REC": 0,
-     "puntReturns.YDS": 228,
      "defensive.SOLO": 2,
      "rushing.LONG": 6,
      "rushing.CAR": 2,
-     "puntReturns.AVG": 10.9,
-     "kickReturns.AVG": 18.9,
-     "fumbles.FUM": 2,
      "receiving.LONG": 2,
-     "kickReturns.NO": 10,
+     "fumbles.LOST": 2,
      "kickReturns.TD": 0,
      "receiving.YDS": 2,
      "kickReturns.LONG": 32,
+     "kickReturns.NO": 11,
+     "defensive.TOT": 3,
+     "kickReturns.YDS": 216,
      "puntReturns.LONG": 63,
      "rushing.TD": 0,
      "defensive.TD": 1,
@@ -6929,12 +8111,12 @@
      "rushing.YDS": 10,
      "defensive.TFL": 0,
      "receiving.REC": 1,
-     "kickReturns.YDS": 189,
+     "fumbles.FUM": 3,
+     "puntReturns.AVG": 10.8,
      "defensive.PD": 0,
-     "defensive.TOT": 2,
+     "puntReturns.YDS": 237,
      "puntReturns.TD": 1,
      "receiving.TD": 0,
-     "fumbles.LOST": 1,
      "receiving.YPR": 2
     },
     "ppa": {
@@ -7244,18 +8426,18 @@
     "injury": null,
     "stats": null,
     "season": {
-     "rushing.YDS": 48,
      "rushing.LONG": 11,
-     "rushing.CAR": 11,
+     "rushing.YDS": 53,
+     "rushing.CAR": 13,
      "rushing.TD": 1,
-     "rushing.YPC": 4.4
+     "rushing.YPC": 4.1
     },
     "ppa": {
      "plays": null,
-     "avg": 0.194,
-     "total": 2.13,
+     "avg": 0.102,
+     "total": 1.321,
      "pass": 0,
-     "rush": 2.13,
+     "rush": 1.321,
      "third": -0.498
     }
    },
@@ -7379,24 +8561,24 @@
     "injury": null,
     "stats": null,
     "season": {
-     "receiving.YDS": 26,
+     "rushing.YPC": 4.6,
      "receiving.LONG": 14,
-     "rushing.YDS": 226,
-     "rushing.TD": 2,
-     "rushing.CAR": 50,
+     "rushing.CAR": 53,
      "receiving.TD": 0,
-     "receiving.YPR": 8.7,
-     "receiving.REC": 3,
-     "rushing.YPC": 4.5,
+     "receiving.REC": 4,
+     "rushing.TD": 3,
+     "receiving.YDS": 31,
+     "rushing.YDS": 242,
+     "receiving.YPR": 7.8,
      "rushing.LONG": 19
     },
     "ppa": {
      "plays": null,
-     "avg": 0.092,
-     "total": 5.134,
-     "pass": 1.988,
-     "rush": 3.146,
-     "third": 0.605
+     "avg": 0.104,
+     "total": 6.347,
+     "pass": 1.19,
+     "rush": 5.158,
+     "third": 0.325
     }
    },
    {
@@ -7545,17 +8727,17 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.TFL": 14.5,
-     "defensive.TOT": 101,
+     "defensive.QB HUR": 13,
      "interceptions.YDS": 4,
+     "defensive.PD": 7,
      "interceptions.AVG": 1.3,
-     "defensive.PD": 6,
      "interceptions.INT": 3,
-     "defensive.SOLO": 50,
      "interceptions.TD": 0,
      "defensive.SACKS": 5,
-     "defensive.QB HUR": 12,
-     "defensive.TD": 0
+     "defensive.TOT": 106,
+     "defensive.TFL": 16,
+     "defensive.TD": 0,
+     "defensive.SOLO": 52
     },
     "ppa": null
    },
@@ -7665,7 +8847,7 @@
      "defensive.TD": 0,
      "defensive.SACKS": 1,
      "defensive.SOLO": 1,
-     "defensive.TOT": 2,
+     "defensive.TOT": 3,
      "defensive.TFL": 1,
      "defensive.PD": 0
     },
@@ -7750,15 +8932,15 @@
     "stats": null,
     "season": {
      "interceptions.AVG": 15,
+     "defensive.TOT": 80,
+     "defensive.SOLO": 37,
      "interceptions.TD": 0,
-     "defensive.SOLO": 36,
      "interceptions.YDS": 15,
      "defensive.TD": 0,
      "interceptions.INT": 1,
      "defensive.TFL": 6.5,
      "defensive.QB HUR": 4,
      "defensive.SACKS": 3,
-     "defensive.TOT": 75,
      "defensive.PD": 4
     },
     "ppa": null
@@ -7785,12 +8967,12 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.SOLO": 1,
      "defensive.TD": 0,
      "defensive.QB HUR": 0,
-     "defensive.TOT": 2,
+     "defensive.SOLO": 4,
+     "defensive.PD": 1,
+     "defensive.TOT": 6,
      "defensive.SACKS": 0,
-     "defensive.PD": 0,
      "defensive.TFL": 0
     },
     "ppa": null
@@ -7849,8 +9031,8 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.SOLO": 2,
-     "defensive.TOT": 4,
+     "defensive.TOT": 6,
+     "defensive.SOLO": 3,
      "defensive.TD": 0,
      "defensive.SACKS": 0,
      "defensive.PD": 0,
@@ -7964,10 +9146,10 @@
      "defensive.TFL": 2,
      "defensive.QB HUR": 2,
      "defensive.TD": 0,
-     "defensive.PD": 0,
      "defensive.SOLO": 13,
+     "defensive.PD": 1,
      "defensive.SACKS": 1,
-     "defensive.TOT": 28
+     "defensive.TOT": 29
     },
     "ppa": null
    },
@@ -8073,13 +9255,16 @@
     "injury": null,
     "stats": null,
     "season": {
+     "fumbles.FUM": 0,
      "defensive.TD": 0,
      "defensive.QB HUR": 2,
-     "defensive.SOLO": 20,
+     "fumbles.REC": 1,
+     "defensive.TOT": 46,
      "defensive.PD": 4,
+     "defensive.SOLO": 22,
      "defensive.SACKS": 2,
-     "defensive.TOT": 43,
-     "defensive.TFL": 4.5
+     "defensive.TFL": 4.5,
+     "fumbles.LOST": 0
     },
     "ppa": null
    },
@@ -8107,7 +9292,7 @@
     "season": {
      "defensive.SOLO": 9,
      "defensive.TFL": 1,
-     "defensive.TOT": 20,
+     "defensive.TOT": 22,
      "defensive.QB HUR": 1,
      "defensive.SACKS": 1,
      "defensive.PD": 4,
@@ -8226,19 +9411,19 @@
     "stats": null,
     "season": {
      "interceptions.AVG": 0,
-     "defensive.TOT": 50,
      "fumbles.FUM": 0,
      "interceptions.YDS": 0,
      "interceptions.TD": 0,
      "fumbles.REC": 2,
      "defensive.SACKS": 0,
      "interceptions.INT": 1,
-     "defensive.PD": 7,
      "defensive.TD": 1,
-     "defensive.SOLO": 31,
+     "defensive.SOLO": 33,
      "fumbles.LOST": 0,
      "defensive.QB HUR": 0,
-     "defensive.TFL": 0
+     "defensive.PD": 8,
+     "defensive.TFL": 0,
+     "defensive.TOT": 53
     },
     "ppa": null
    },
@@ -8289,15 +9474,15 @@
     "stats": null,
     "season": {
      "defensive.QB HUR": 1,
+     "defensive.TOT": 45,
      "fumbles.FUM": 0,
      "defensive.SACKS": 1,
-     "defensive.TOT": 43,
      "fumbles.REC": 1,
      "defensive.TFL": 2,
-     "defensive.SOLO": 32,
+     "defensive.SOLO": 33,
      "defensive.TD": 0,
-     "defensive.PD": 3,
-     "fumbles.LOST": 0
+     "fumbles.LOST": 0,
+     "defensive.PD": 4
     },
     "ppa": null
    },
@@ -8323,10 +9508,10 @@
     "injury": null,
     "stats": null,
     "season": {
-     "defensive.TOT": 8,
      "defensive.SACKS": 0.5,
      "defensive.TD": 0,
      "defensive.SOLO": 5,
+     "defensive.TOT": 9,
      "defensive.QB HUR": 0,
      "defensive.TFL": 0.5,
      "defensive.PD": 1
@@ -8356,17 +9541,17 @@
     "stats": null,
     "season": {
      "defensive.TD": 1,
+     "defensive.SOLO": 53,
      "fumbles.LOST": 0,
      "fumbles.REC": 1,
      "defensive.QB HUR": 1,
-     "defensive.TOT": 95,
      "fumbles.FUM": 0,
+     "defensive.TOT": 104,
      "defensive.SACKS": 0,
      "interceptions.INT": 5,
-     "defensive.PD": 4,
+     "defensive.PD": 5,
      "interceptions.AVG": 6.2,
      "interceptions.YDS": 31,
-     "defensive.SOLO": 48,
      "defensive.TFL": 4,
      "interceptions.TD": 1
     },
@@ -8400,11 +9585,11 @@
      "interceptions.INT": 1,
      "defensive.QB HUR": 0,
      "interceptions.AVG": 0,
+     "defensive.TOT": 3,
      "defensive.PD": 0,
-     "defensive.SOLO": 1,
+     "defensive.SOLO": 3,
      "interceptions.TD": 0,
-     "defensive.TD": 0,
-     "defensive.TOT": 1
+     "defensive.TD": 0
     },
     "ppa": null
    },
@@ -8494,13 +9679,13 @@
     "injury": null,
     "stats": null,
     "season": {
+     "defensive.PD": 4,
      "defensive.TFL": 3,
-     "defensive.PD": 2,
      "defensive.TD": 0,
-     "defensive.TOT": 48,
      "defensive.QB HUR": 0,
+     "defensive.SOLO": 35,
      "defensive.SACKS": 0,
-     "defensive.SOLO": 33
+     "defensive.TOT": 51
     },
     "ppa": null
    },
@@ -8675,10 +9860,10 @@
     "season": {
      "defensive.PD": 0,
      "defensive.TD": 0,
-     "defensive.TOT": 5,
      "defensive.QB HUR": 0,
      "defensive.TFL": 0,
      "defensive.SACKS": 0,
+     "defensive.TOT": 6,
      "defensive.SOLO": 4
     },
     "ppa": null
@@ -8707,11 +9892,11 @@
     "season": {
      "defensive.PD": 0,
      "defensive.TD": 0,
-     "defensive.SOLO": 14,
+     "defensive.TOT": 30,
+     "defensive.SOLO": 15,
      "defensive.QB HUR": 1,
      "defensive.SACKS": 1,
-     "defensive.TOT": 28,
-     "defensive.TFL": 2.5
+     "defensive.TFL": 3
     },
     "ppa": null
    },
@@ -8738,12 +9923,12 @@
     "stats": null,
     "season": {
      "defensive.PD": 0,
-     "defensive.SOLO": 6,
      "defensive.TD": 0,
      "defensive.SACKS": 1.5,
+     "defensive.TOT": 17,
      "defensive.QB HUR": 1,
-     "defensive.TFL": 2,
-     "defensive.TOT": 15
+     "defensive.TFL": 3,
+     "defensive.SOLO": 7
     },
     "ppa": null
    },
@@ -8842,10 +10027,10 @@
     "stats": null,
     "season": {
      "punting.LONG": 57,
-     "punting.YDS": 2265,
-     "punting.In 20": 14,
-     "punting.NO": 53,
+     "punting.NO": 55,
+     "punting.YDS": 2347,
      "punting.TB": 3,
+     "punting.In 20": 15,
      "punting.YPP": 42.7
     },
     "ppa": null
@@ -8944,18 +10129,18 @@
     "injury": null,
     "stats": null,
     "season": {
-     "kicking.XPA": 44,
+     "defensive.TOT": 3,
+     "kicking.FGA": 26,
+     "kicking.PCT": 0.962,
      "kicking.LONG": 54,
-     "kicking.PCT": 0.957,
      "defensive.TFL": 0,
-     "kicking.XPM": 44,
-     "defensive.SOLO": 1,
-     "kicking.FGM": 22,
-     "defensive.TOT": 2,
+     "kicking.XPM": 49,
+     "kicking.FGM": 25,
      "defensive.TD": 0,
+     "kicking.XPA": 49,
+     "defensive.SOLO": 2,
      "defensive.QB HUR": 0,
-     "kicking.PTS": 110,
-     "kicking.FGA": 23,
+     "kicking.PTS": 124,
      "defensive.SACKS": 0,
      "defensive.PD": 0
     },
@@ -8966,7 +10151,7 @@
   "cfbd": true
  },
  "dodgers": {
-  "at": "2026-12-11T04:43:47.339Z",
+  "at": "2026-12-24T15:09:21.880Z",
   "team": "LAD",
   "sport": "mlb",
   "season": 2026,
@@ -10287,7 +11472,7 @@
   ]
  },
  "milan": {
-  "at": "2026-12-11T04:43:47.339Z",
+  "at": "2026-12-24T15:09:21.880Z",
   "team": "MIL",
   "sport": "soccer",
   "season": 2026,
@@ -10357,16 +11542,16 @@
      "redCards": 0,
      "yellowCards": 0,
      "ownGoals": 0,
-     "appearances": 14,
+     "appearances": 16,
      "subIns": 0,
      "goalAssists": 0,
      "offsides": 0,
      "shotsOnTarget": 0,
      "totalShots": 0,
      "totalGoals": 0,
-     "saves": 42,
+     "saves": 51,
      "shotsFaced": 0,
-     "goalsConceded": 14
+     "goalsConceded": 16
     },
     "xg": null
    },
@@ -10535,7 +11720,7 @@
     "pos": "D",
     "posName": "Defender",
     "unit": null,
-    "age": 28,
+    "age": 29,
     "ht": "6' 1\"",
     "wt": "163 lbs",
     "exp": null,
@@ -10547,21 +11732,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 3,
-     "foulsSuffered": 3,
+     "foulsCommitted": 4,
+     "foulsSuffered": 4,
      "redCards": 0,
      "yellowCards": 0,
      "ownGoals": 0,
-     "appearances": 5,
-     "subIns": 2,
-     "goalAssists": 1,
+     "appearances": 7,
+     "subIns": 3,
+     "goalAssists": 2,
      "offsides": 0,
-     "shotsOnTarget": 0,
-     "totalShots": 3,
+     "shotsOnTarget": 1,
+     "totalShots": 4,
      "totalGoals": 0,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 1
+     "goalsConceded": 3
     },
     "xg": null
    },
@@ -10625,12 +11810,12 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 7,
-     "foulsSuffered": 12,
+     "foulsCommitted": 10,
+     "foulsSuffered": 14,
      "redCards": 0,
      "yellowCards": 3,
      "ownGoals": 0,
-     "appearances": 12,
+     "appearances": 14,
      "subIns": 2,
      "goalAssists": 1,
      "offsides": 1,
@@ -10639,7 +11824,7 @@
      "totalGoals": 0,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 12
+     "goalsConceded": 14
     },
     "xg": null
    },
@@ -10703,21 +11888,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 18,
-     "foulsSuffered": 7,
+     "foulsCommitted": 20,
+     "foulsSuffered": 10,
      "redCards": 0,
      "yellowCards": 3,
      "ownGoals": 0,
-     "appearances": 14,
+     "appearances": 16,
      "subIns": 1,
      "goalAssists": 0,
      "offsides": 0,
      "shotsOnTarget": 0,
-     "totalShots": 5,
+     "totalShots": 6,
      "totalGoals": 0,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 14
+     "goalsConceded": 16
     },
     "xg": null
    },
@@ -10743,11 +11928,11 @@
     "injury": null,
     "stats": {
      "foulsCommitted": 10,
-     "foulsSuffered": 13,
+     "foulsSuffered": 15,
      "redCards": 0,
      "yellowCards": 2,
      "ownGoals": 0,
-     "appearances": 11,
+     "appearances": 13,
      "subIns": 0,
      "goalAssists": 0,
      "offsides": 0,
@@ -10756,7 +11941,7 @@
      "totalGoals": 1,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 8
+     "goalsConceded": 9
     },
     "xg": null
    },
@@ -10781,13 +11966,13 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 5,
+     "foulsCommitted": 8,
      "foulsSuffered": 2,
      "redCards": 0,
      "yellowCards": 0,
      "ownGoals": 1,
-     "appearances": 8,
-     "subIns": 3,
+     "appearances": 10,
+     "subIns": 4,
      "goalAssists": 0,
      "offsides": 3,
      "shotsOnTarget": 0,
@@ -10795,7 +11980,7 @@
      "totalGoals": 0,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 5
+     "goalsConceded": 6
     },
     "xg": null
    },
@@ -10820,13 +12005,13 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 2,
+     "foulsCommitted": 3,
      "foulsSuffered": 2,
      "redCards": 0,
      "yellowCards": 1,
      "ownGoals": 0,
-     "appearances": 7,
-     "subIns": 1,
+     "appearances": 9,
+     "subIns": 3,
      "goalAssists": 0,
      "offsides": 0,
      "shotsOnTarget": 1,
@@ -10976,21 +12161,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 4,
+     "foulsCommitted": 6,
      "foulsSuffered": 8,
      "redCards": 0,
-     "yellowCards": 1,
+     "yellowCards": 2,
      "ownGoals": 0,
-     "appearances": 13,
+     "appearances": 15,
      "subIns": 3,
      "goalAssists": 2,
      "offsides": 0,
-     "shotsOnTarget": 0,
-     "totalShots": 3,
+     "shotsOnTarget": 2,
+     "totalShots": 6,
      "totalGoals": 0,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 11
+     "goalsConceded": 13
     },
     "xg": null
    },
@@ -11093,21 +12278,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 6,
-     "foulsSuffered": 8,
+     "foulsCommitted": 8,
+     "foulsSuffered": 9,
      "redCards": 0,
      "yellowCards": 2,
      "ownGoals": 0,
-     "appearances": 11,
+     "appearances": 13,
      "subIns": 2,
      "goalAssists": 1,
      "offsides": 2,
-     "shotsOnTarget": 8,
-     "totalShots": 18,
-     "totalGoals": 5,
+     "shotsOnTarget": 11,
+     "totalShots": 26,
+     "totalGoals": 7,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 7
+     "goalsConceded": 9
     },
     "xg": null
    },
@@ -11133,12 +12318,12 @@
     "injury": null,
     "stats": {
      "foulsCommitted": 8,
-     "foulsSuffered": 4,
+     "foulsSuffered": 5,
      "redCards": 0,
      "yellowCards": 0,
      "ownGoals": 0,
-     "appearances": 12,
-     "subIns": 8,
+     "appearances": 14,
+     "subIns": 10,
      "goalAssists": 0,
      "offsides": 0,
      "shotsOnTarget": 6,
@@ -11171,21 +12356,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 6,
-     "foulsSuffered": 19,
+     "foulsCommitted": 8,
+     "foulsSuffered": 20,
      "redCards": 0,
      "yellowCards": 0,
      "ownGoals": 0,
-     "appearances": 14,
+     "appearances": 16,
      "subIns": 3,
      "goalAssists": 0,
      "offsides": 0,
-     "shotsOnTarget": 0,
-     "totalShots": 4,
+     "shotsOnTarget": 1,
+     "totalShots": 6,
      "totalGoals": 0,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 10
+     "goalsConceded": 12
     },
     "xg": null
    },
@@ -11249,21 +12434,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 9,
-     "foulsSuffered": 14,
+     "foulsCommitted": 10,
+     "foulsSuffered": 16,
      "redCards": 0,
      "yellowCards": 2,
      "ownGoals": 0,
-     "appearances": 12,
-     "subIns": 7,
+     "appearances": 14,
+     "subIns": 8,
      "goalAssists": 0,
-     "offsides": 1,
+     "offsides": 3,
      "shotsOnTarget": 9,
-     "totalShots": 17,
+     "totalShots": 19,
      "totalGoals": 6,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 7
+     "goalsConceded": 8
     },
     "xg": null
    },
@@ -11483,21 +12668,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 26,
-     "foulsSuffered": 21,
+     "foulsCommitted": 29,
+     "foulsSuffered": 23,
      "redCards": 0,
-     "yellowCards": 2,
+     "yellowCards": 3,
      "ownGoals": 0,
-     "appearances": 14,
+     "appearances": 16,
      "subIns": 0,
      "goalAssists": 2,
      "offsides": 2,
      "shotsOnTarget": 12,
-     "totalShots": 33,
+     "totalShots": 39,
      "totalGoals": 3,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 14
+     "goalsConceded": 16
     },
     "xg": null
    },
@@ -11523,12 +12708,12 @@
     "injury": null,
     "stats": {
      "foulsCommitted": 2,
-     "foulsSuffered": 6,
+     "foulsSuffered": 8,
      "redCards": 0,
      "yellowCards": 0,
      "ownGoals": 0,
-     "appearances": 10,
-     "subIns": 7,
+     "appearances": 12,
+     "subIns": 8,
      "goalAssists": 0,
      "offsides": 0,
      "shotsOnTarget": 3,
@@ -11536,7 +12721,7 @@
      "totalGoals": 1,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 4
+     "goalsConceded": 5
     },
     "xg": null
    },
@@ -11561,21 +12746,21 @@
     "status": "Active",
     "injury": null,
     "stats": {
-     "foulsCommitted": 2,
-     "foulsSuffered": 9,
+     "foulsCommitted": 4,
+     "foulsSuffered": 10,
      "redCards": 0,
      "yellowCards": 2,
      "ownGoals": 0,
-     "appearances": 10,
+     "appearances": 12,
      "subIns": 2,
      "goalAssists": 4,
      "offsides": 1,
-     "shotsOnTarget": 8,
-     "totalShots": 18,
+     "shotsOnTarget": 12,
+     "totalShots": 25,
      "totalGoals": 4,
      "saves": 0,
      "shotsFaced": 0,
-     "goalsConceded": 6
+     "goalsConceded": 8
     },
     "xg": null
    },
@@ -11605,8 +12790,8 @@
      "redCards": 0,
      "yellowCards": 0,
      "ownGoals": 0,
-     "appearances": 5,
-     "subIns": 5,
+     "appearances": 6,
+     "subIns": 6,
      "goalAssists": 0,
      "offsides": 0,
      "shotsOnTarget": 0,

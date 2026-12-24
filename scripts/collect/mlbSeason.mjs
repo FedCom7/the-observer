@@ -3,10 +3,9 @@
 // defence and base running, situations), every player's WAR, recent transactions, the
 // award markets, and the World Series since 1903 (Wikipedia).
 import { readFile } from 'node:fs/promises';
-import { get, wikitext } from './lib.mjs';
+import { get, kalshi, wikitext } from './lib.mjs';
 
 const API = 'https://statsapi.mlb.com/api/v1';
-const KALSHI = 'https://api.elections.kalshi.com/trade-api/v2';
 const round = (v, d = 3) => (v == null || !Number.isFinite(+v) ? null : Math.round(+v * 10 ** d) / 10 ** d);
 const n = v => (v == null || v === '' || v === '-.--' || v === '.---' ? null : Number(v));
 const ip = v => { if (v == null) return null; const [w, f = '0'] = String(v).split('.'); return +w + +f / 3; };
@@ -52,13 +51,13 @@ async function schedule(season) {
 }
 
 async function kalshiAwards() {
-  const s = await get(`${KALSHI}/series?category=Sports&limit=3000`, { json: true });
+  const s = await kalshi(`/series?category=Sports&limit=3000`);
   const want = (s.series ?? []).filter(x => /^KXMLB/.test(x.ticker) && /(AL|NL|American|National).*(MVP|Cy Young|Rookie)|(MVP|Cy Young|Rookie).*(AL|NL|American|National)/i.test(x.title));
   const out = {};
   for (const x of want.slice(0, 8)) {
-    const ev = await get(`${KALSHI}/events?series_ticker=${x.ticker}&status=open&limit=3`, { json: true }).catch(() => null);
+    const ev = await kalshi(`/events?series_ticker=${x.ticker}&status=open&limit=3`).catch(() => null);
     const e = ev?.events?.[0]; if (!e) continue;
-    const m = await get(`${KALSHI}/markets?event_ticker=${e.event_ticker}&limit=100`, { json: true }).catch(() => null);
+    const m = await kalshi(`/markets?event_ticker=${e.event_ticker}&limit=100`).catch(() => null);
     const rows = (m?.markets ?? []).map(k => { const bid = 100 * Number(k.yes_bid_dollars ?? 0), ask = 100 * Number(k.yes_ask_dollars ?? 0), last = 100 * Number(k.last_price_dollars ?? 0); return { name: k.yes_sub_title, p: round(bid > 0 && ask > 0 ? (bid + ask) / 2 : last, 1) }; }).filter(r => r.name && r.p > 0).sort((a, b) => b.p - a.p).slice(0, 10);
     if (rows.length) out[x.ticker] = { label: x.title, rows };
   }

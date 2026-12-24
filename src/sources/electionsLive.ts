@@ -69,9 +69,9 @@ async function part<K extends keyof typeof PACE>(k: K, now: number, fn: () => Pr
   }
 }
 
-/** Everything counted so far. Outside the results window it returns null without any request. */
-export async function loadLive(now = Date.now()): Promise<LiveData | null> {
-  if ((now < RESULTS_WINDOW.from || now > RESULTS_WINDOW.to) && !liveForced()) return null;
+/** Everything counted so far. Outside the results window it returns null without any request, unless the elections page asks for the final results. */
+export async function loadLive(now = Date.now(), final = false): Promise<LiveData | null> {
+  if ((now < RESULTS_WINDOW.from || now > RESULTS_WINDOW.to) && !liveForced() && !final) return null;
   const day = replay2024() ? '2024-11-05' : '2026-11-03';
   // By race type: on election night civicAPI's text search times out or misses races ("US Senate" found 2 of 35)
   const senate = await part('senate', now, async () => (await search('US Senate', day, 0, 100, 'type')).filter(r => r.election_type === 'General' && r.province !== 'US').map(r => toLive(r, 'senate')));
@@ -93,7 +93,7 @@ export async function loadLive(now = Date.now()): Promise<LiveData | null> {
   });
   if (!senate && !house) throw new Error('civicAPI unavailable');
   const out: LiveData = { fetched: now, senate: senate ?? [], governor: governor ?? [], house: house ?? [], measures: measures ?? [], official: official ?? { senate: {}, house: {}, governor: {}, asOf: null, live: false } };
-  if (!replay2024()) recordNight(out);
+  if (!replay2024() && now <= RESULTS_WINDOW.to) recordNight(out);
   return out;
 }
 

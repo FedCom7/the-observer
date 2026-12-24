@@ -153,6 +153,10 @@ async function gurman() {
 const MONTH_ABBR = 'jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec';
 const ANNOUNCED = /\bapple\b.*\b(?:announces?|announced|confirms?|sets|invites|sends (?:out )?invit|unveils special)\b|\b(?:launch|event) announced\b/i;
 const NOT_YET = /rumou?r|report(?:ed|edly)?\b|expected|could|might|\bmay\b|what to expect|plans?\b|planned|\?|vs\.|recap|everything|live blog|how to watch/i;
+// "Apple announces/confirms …" is also said of stores, software and deals: the headline must be about an event
+const ABOUT_EVENT = /\b(?:events?|keynote|wwdc|invit\w*|launch|experience)\b/i;
+const OTHER_NEWS = /\bstores?\b|\bbeta\b|\bsupport\b|\bi(?:Pad)?OS \d/i;
+const eventHeadline = t => ANNOUNCED.test(t) && !NOT_YET.test(t) && ABOUT_EVENT.test(t) && !OTHER_NEWS.test(t);
 const TRUSTED = /9to5Mac|MacRumors|Bloomberg|CNBC|Reuters|The Verge|MacStories|Apple|Associated Press|AP News|TechCrunch|Engadget/i;
 const CITIES = [['Los Angeles', /\b(?:LA|Los Angeles)\b/], ['New York', /\b(?:NYC|New York)\b/], ['Cupertino', /Cupertino|Apple Park/], ['London', /London/]];
 
@@ -165,7 +169,7 @@ async function pressEvents(prev = []) {
   const items = (await Promise.all(['Apple announces event when:45d', 'Apple event invites date when:45d', 'Apple announces WWDC when:60d'].map(q => gnewsItems(q).catch(() => [])))).flat();
   const byDate = new Map();
   for (const i of items) {
-    if (!ANNOUNCED.test(i.title) || NOT_YET.test(i.title)) continue;
+    if (!eventHeadline(i.title)) continue;
     const m = i.title.match(new RegExp(`\\b(${MONTHS.split('|').join('|')}|${MONTH_ABBR})\\.?\\s+(\\d{1,2})\\b`, 'i'));
     if (!m) continue;
     const month = MONTHS.toLowerCase().split('|').findIndex(x => x.startsWith(m[1].toLowerCase().slice(0, 3))) + 1;
@@ -198,7 +202,7 @@ async function pressEvents(prev = []) {
     };
   }).filter(Boolean);
   // Keep what earlier runs found: headlines fall out of the search after a few weeks
-  return [...fresh, ...prev.filter(p => !fresh.some(f => f.date === p.date))].sort((a, b) => a.date.localeCompare(b.date));
+  return [...fresh, ...prev.filter(p => !fresh.some(f => f.date === p.date) && p.sources.some(s => eventHeadline(s.title)))].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 /** "October 28, 2026" / "June 8–12, 2026" -> "2026-10-28" (first day). */

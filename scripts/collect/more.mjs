@@ -42,6 +42,8 @@ function wikiTable(w, heading) {
 // ---------- MotoGP ----------
 const MGP = 'https://api.pulselive.motogp.com/motogp/v1';
 const RES = 'https://api.motogp.pulselive.com/motogp/v1/results';
+// The championship tables moved to v2 in December 2026 (v1 answers 410)
+const STANDINGS = 'https://api.motogp.pulselive.com/motogp/v2/results/world-standings';
 const CLASS = { MGP: 'MotoGP', MT2: 'Moto2', MT3: 'Moto3' };
 const SESSION = { FP1: 'Practice 1', FP2: 'Practice 2', PR: 'Practice', Q1: 'Q1', Q2: 'Q2', SPR: 'Sprint', WUP: 'Warm Up', RAC: 'Race' };
 const titleCase = s => s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\bOf\b/g, 'of').replace(/\bThe\b/g, 'the').replace(/\bAnd\b/g, 'and');
@@ -78,8 +80,8 @@ async function motogp(prev) {
   const standings = async name => {
     const id = catId(name);
     if (!season || !id) return [];
-    const j = await get(`${RES}/standings?seasonUuid=${season.id}&categoryUuid=${id}`, { json: true });
-    return (j.classification ?? []).map(c => ({ pos: c.position, name: c.rider?.full_name ?? '', number: c.rider?.number ?? null, nation: c.rider?.country?.iso ?? '', team: c.team?.name ?? '', constructor: c.constructor?.name ?? '', points: c.points ?? 0, wins: c.race_wins ?? 0, podiums: c.podiums ?? 0, sprintWins: c.sprint_wins ?? 0 }));
+    const j = await get(`${STANDINGS}?season=${season.id}&category=${id}&type=rider`, { json: true });
+    return (j.classification?.rider ?? []).map(c => ({ pos: c.position, name: c.rider?.full_name ?? '', number: c.rider?.number ?? null, nation: c.rider?.country?.iso ?? '', team: c.team_name ?? '', constructor: c.constructor?.name ?? '', points: c.points ?? 0, wins: c.race_wins ?? 0, podiums: c.podiums ?? 0, sprintWins: c.sprint_wins ?? 0 }));
   };
   const [riders, moto2, moto3] = await Promise.all([standings('MotoGP'), standings('Moto2').catch(() => []), standings('Moto3').catch(() => [])]);
   return { season: Y, rounds, riders, moto2: moto2.slice(0, 5), moto3: moto3.slice(0, 5) };

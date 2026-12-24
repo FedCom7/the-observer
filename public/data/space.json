@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-11T05:44:54.773Z",
- "llAt": "2026-12-11T05:44:54.773Z",
- "llBlockedUntil": null,
+ "updated": "2026-12-24T15:37:02.757Z",
+ "llAt": "2026-12-24T15:11:38.920Z",
+ "llBlockedUntil": "2026-12-24T15:57:02.650Z",
  "crewed": [
   {
    "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
@@ -152,44 +152,15 @@
  "starship": {
   "upcoming": [
    {
-    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-    "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-    "mission": "Starlink Group 31-3 (Starship Flight 16)",
-    "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
-    "rocket": "Starship",
-    "provider": "SpaceX",
-    "net": "2026-12-31T00:00:00Z",
-    "windowEnd": "2026-12-31T00:00:00Z",
-    "precision": "Month",
-    "tbc": true,
-    "status": "TBD",
-    "statusName": "To Be Determined",
-    "crewed": false,
-    "starship": true,
-    "artemis": false,
-    "orbit": "LEO",
-    "pad": "Orbital Launch Pad 2",
-    "location": "SpaceX Starbase, TX, USA",
-    "loc": [
-     -97.15799,
-     25.99677
-    ],
-    "webcast": false,
-    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
-    "patch": null,
-    "crew": null,
-    "past": false
-   },
-   {
     "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
     "name": "Starship | Starlink Group 30-1 (Starship Flight 17)",
     "mission": "Starlink Group 30-1 (Starship Flight 17)",
     "description": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
     "rocket": "Starship",
     "provider": "SpaceX",
-    "net": "2027-03-31T00:00:00Z",
-    "windowEnd": "2027-03-31T00:00:00Z",
-    "precision": "Quarter 1",
+    "net": "2027-01-31T00:00:00Z",
+    "windowEnd": "2027-01-31T00:00:00Z",
+    "precision": "Month",
     "tbc": true,
     "status": "TBD",
     "statusName": "To Be Determined",
@@ -266,9 +237,67 @@
     "patch": null,
     "crew": null,
     "past": false
+   },
+   {
+    "id": "17b75859-1630-481b-9985-6eef21dcc9a8",
+    "name": "Starship | Starlab",
+    "mission": "Starlab",
+    "description": "Private space station developed by a joint venture between Voyager Space and Airbus.",
+    "rocket": "Starship",
+    "provider": "SpaceX",
+    "net": "2029-12-31T00:00:00Z",
+    "windowEnd": "2029-12-31T00:00:00Z",
+    "precision": "Year",
+    "tbc": true,
+    "status": "TBD",
+    "statusName": "To Be Determined",
+    "crewed": true,
+    "starship": true,
+    "artemis": false,
+    "orbit": "LEO",
+    "pad": "Launch Complex 39A Starship Pad",
+    "location": "Kennedy Space Center, FL, USA",
+    "loc": [
+     -80.60428186,
+     28.60822681
+    ],
+    "webcast": false,
+    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_on_the_image_thumbnail_20250111100521.jpeg",
+    "patch": null,
+    "crew": null,
+    "past": false
    }
   ],
   "previous": [
+   {
+    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+    "name": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+    "mission": "Starlink Group 31-3 (Starship Flight 16)",
+    "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
+    "rocket": "Starship",
+    "provider": "SpaceX",
+    "net": "2026-12-21T21:13:57Z",
+    "windowEnd": "2026-12-21T22:15:00Z",
+    "precision": "Second",
+    "tbc": false,
+    "status": "Success",
+    "statusName": "Launch Successful",
+    "crewed": false,
+    "starship": true,
+    "artemis": false,
+    "orbit": "LEO",
+    "pad": "Orbital Launch Pad 2",
+    "location": "SpaceX Starbase, TX, USA",
+    "loc": [
+     -97.15799,
+     25.99677
+    ],
+    "webcast": false,
+    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_thumbnail_20261118092531.jpeg",
+    "patch": null,
+    "crew": null,
+    "past": true
+   },
    {
     "id": "0f867f0c-5422-4d44-93b8-d7faaae7019b",
     "name": "Starship | Starlink Group 31-2 (Starship Flight 15)",
@@ -584,35 +613,6 @@
     ],
     "webcast": false,
     "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/superheavy_appr_image_thumbnail_20241013171532.jpeg",
-    "patch": null,
-    "crew": null,
-    "past": true
-   },
-   {
-    "id": "2b1b756f-7207-4781-a874-aed61b38463d",
-    "name": "Starship | Integrated Flight Test 4",
-    "mission": "Integrated Flight Test 4",
-    "description": "Fourth test flight of the two-stage Starship launch vehicle.",
-    "rocket": "Starship",
-    "provider": "SpaceX",
-    "net": "2024-06-06T12:50:00Z",
-    "windowEnd": "2024-06-06T14:00:00Z",
-    "precision": "Minute",
-    "tbc": false,
-    "status": "Success",
-    "statusName": "Launch Successful",
-    "crewed": false,
-    "starship": true,
-    "artemis": false,
-    "orbit": "Sub",
-    "pad": "Orbital Launch Pad 1",
-    "location": "SpaceX Starbase, TX, USA",
-    "loc": [
-     -97.154423,
-     25.9962
-    ],
-    "webcast": false,
-    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_liftof_image_thumbnail_20240621051605.jpeg",
     "patch": null,
     "crew": null,
     "past": true
@@ -1130,10 +1130,28 @@
  ],
  "llEvents": [
   {
+   "id": 1585,
+   "name": "US EVA-102",
+   "type": "EVA",
+   "date": "2026-12-24T12:00:00Z",
+   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
+   "location": "International Space Station",
+   "webcast": true
+  },
+  {
+   "id": 1586,
+   "name": "US EVA-103",
+   "type": "EVA",
+   "date": "2026-12-26T00:00:00Z",
+   "description": "Two astronauts will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
+   "location": "International Space Station",
+   "webcast": false
+  },
+  {
    "id": 365,
    "name": "Boeing Starliner-1 Docking",
    "type": "Docking",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-01-31T00:00:00Z",
    "description": "The Starliner-1 spacecraft will dock autonomously to the International Space Station, carrying four astronauts to the International Space Station.",
    "location": "International Space Station",
    "webcast": false
@@ -1142,7 +1160,7 @@
    "id": 415,
    "name": "Boeing Starliner-1 Landing",
    "type": "Spacecraft Landing",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-03-31T00:00:00Z",
    "description": "Following its deorbit burn, the Boeing CST-100 Starliner will reenter the Earth's atmosphere and land at the White Sands Missile Range using its parachutes.",
    "location": "White Sands Missile Range",
    "webcast": false
@@ -1151,7 +1169,7 @@
    "id": 414,
    "name": "Boeing Starliner-1 Undocking",
    "type": "Spacecraft Undocking",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-03-31T00:00:00Z",
    "description": "The Boeing CST-100 Starliner will undock from the International Space Station and conduct a deorbit burn as part of its first operational mission.\r\n\r\nFollowing the deorbit burn the capsule will renter the Earth's atmosphere and land at the 'White Sands Missile Range' using its parachutes.",
    "location": "International Space Station",
    "webcast": false
@@ -1160,7 +1178,7 @@
    "id": 362,
    "name": "SNC-1 Dream Chaser Berthing",
    "type": "Spacecraft Berthing",
-   "date": "2026-12-31T00:00:00Z",
+   "date": "2027-12-31T00:00:00Z",
    "description": "NASA TV will livestream the rendezvous and capture of Sierra Nevada Corporation's Dream Chaser cargo craft to the International Space Station.",
    "location": "International Space Station",
    "webcast": false
@@ -1169,7 +1187,7 @@
    "id": 364,
    "name": "SNC-1 Dream Chaser Landing",
    "type": "Spacecraft Landing",
-   "date": "2026-12-31T02:00:00Z",
+   "date": "2027-12-31T02:00:00Z",
    "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will land autonomously at the Launch and Landing Facility of Kennedy Space Center.",
    "location": "Kennedy Space Center, FL, USA",
    "webcast": false
@@ -1177,29 +1195,62 @@
  ],
  "events": [
   {
-   "id": 362,
-   "name": "SNC-1 Dream Chaser Berthing",
-   "type": "Spacecraft Berthing",
-   "date": "2026-12-31T00:00:00Z",
-   "description": "NASA TV will livestream the rendezvous and capture of Sierra Nevada Corporation's Dream Chaser cargo craft to the International Space Station.",
+   "id": 1585,
+   "name": "US EVA-102",
+   "type": "EVA",
+   "date": "2026-12-24T12:00:00Z",
+   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
+   "location": "International Space Station",
+   "webcast": true
+  },
+  {
+   "id": 1586,
+   "name": "US EVA-103",
+   "type": "EVA",
+   "date": "2026-12-26T00:00:00Z",
+   "description": "Two astronauts will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
    "location": "International Space Station",
    "webcast": false
   },
   {
-   "id": 364,
-   "name": "SNC-1 Dream Chaser Landing",
-   "type": "Spacecraft Landing",
-   "date": "2026-12-31T02:00:00Z",
-   "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will land autonomously at the Launch and Landing Facility of Kennedy Space Center.",
-   "location": "Kennedy Space Center, FL, USA",
-   "webcast": false
+   "id": "agenda:4nb24gvdphmaqqmtna9p4tdot6@google.com",
+   "name": "NASA Live: di SLS Artemis III verso il pad 39B al KSC",
+   "type": "NASA broadcast",
+   "date": "2026-12-28T11:00:00.000Z",
+   "description": "https://www.youtube.com/live/PhI1EBqEcmc?is=aeQ-s0xSD92TE-Hk",
+   "location": "",
+   "webcast": true,
+   "allDay": false,
+   "source": "AstronauticAgenda"
   },
   {
-   "id": "agenda:2uk1ce3damgmu5epo7q9sppvma@google.com",
-   "name": "NASA Live: Prime immagini dal Nancy Grace Roman Space Telescope",
+   "id": "agenda:1c28joa8fkvpbo64m8mha67el7@google.com",
+   "name": "US spacewalk #104",
+   "type": "EVA",
+   "date": "2026-12-29T11:00:00.000Z",
+   "description": "?, ?\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
+   "location": "ISS",
+   "webcast": false,
+   "allDay": true,
+   "source": "AstronauticAgenda"
+  },
+  {
+   "id": "agenda:4bs4hacmtpaamnvm19h73tbcp0@google.com",
+   "name": "NASA Live: rifornimento di test di SLS Artemis III",
    "type": "NASA broadcast",
-   "date": "2027-01-07T20:30:00.000Z",
-   "description": "Live:<br><a href=\"https://www.youtube.com/live/sdqmf-ZuWJ4?is=s9zmYTygJiu4-rYl\">https://www.youtube.com/live/sdqmf-ZuWJ4?is=s9zmYTygJiu4-rYl</a>",
+   "date": "2027-01-06T12:00:00.000Z",
+   "description": "",
+   "location": "",
+   "webcast": true,
+   "allDay": false,
+   "source": "AstronauticAgenda"
+  },
+  {
+   "id": "agenda:6fs8ibmfbcjcbn4ccu68rvt1vo@google.com",
+   "name": "NASA Live: conferenza sul test di rifornimento di SLS Artemis III",
+   "type": "NASA broadcast",
+   "date": "2027-01-07T18:00:00.000Z",
+   "description": "",
    "location": "",
    "webcast": true,
    "allDay": false,
@@ -1209,7 +1260,7 @@
    "id": "agenda:0v6jfobtr98i77c4krt5m8ei04@google.com",
    "name": "Docking · Starliner-1",
    "type": "Docking",
-   "date": "2027-01-15T11:00:00.000Z",
+   "date": "2027-01-20T11:00:00.000Z",
    "description": "",
    "location": "ISS",
    "webcast": false,
@@ -1237,6 +1288,24 @@
    "webcast": false,
    "allDay": true,
    "source": "AstronauticAgenda"
+  },
+  {
+   "id": 415,
+   "name": "Boeing Starliner-1 Landing",
+   "type": "Spacecraft Landing",
+   "date": "2027-03-31T00:00:00Z",
+   "description": "Following its deorbit burn, the Boeing CST-100 Starliner will reenter the Earth's atmosphere and land at the White Sands Missile Range using its parachutes.",
+   "location": "White Sands Missile Range",
+   "webcast": false
+  },
+  {
+   "id": 414,
+   "name": "Boeing Starliner-1 Undocking",
+   "type": "Spacecraft Undocking",
+   "date": "2027-03-31T00:00:00Z",
+   "description": "The Boeing CST-100 Starliner will undock from the International Space Station and conduct a deorbit burn as part of its first operational mission.\r\n\r\nFollowing the deorbit burn the capsule will renter the Earth's atmosphere and land at the 'White Sands Missile Range' using its parachutes.",
+   "location": "International Space Station",
+   "webcast": false
   },
   {
    "id": "agenda:5repea0no7f7u0bvopn9fqid81@google.com",
@@ -1292,6 +1361,24 @@
    "webcast": false,
    "allDay": true,
    "source": "AstronauticAgenda"
+  },
+  {
+   "id": 362,
+   "name": "SNC-1 Dream Chaser Berthing",
+   "type": "Spacecraft Berthing",
+   "date": "2027-12-31T00:00:00Z",
+   "description": "NASA TV will livestream the rendezvous and capture of Sierra Nevada Corporation's Dream Chaser cargo craft to the International Space Station.",
+   "location": "International Space Station",
+   "webcast": false
+  },
+  {
+   "id": 364,
+   "name": "SNC-1 Dream Chaser Landing",
+   "type": "Spacecraft Landing",
+   "date": "2027-12-31T02:00:00Z",
+   "description": "The Sierra Nevada Corporation SNC-1 Dream Chaser will land autonomously at the Launch and Landing Facility of Kennedy Space Center.",
+   "location": "Kennedy Space Center, FL, USA",
+   "webcast": false
   }
  ],
  "people": [
@@ -1300,7 +1387,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P240DT12H49M1S",
+   "timeInSpace": "P254DT12H24M37S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190244.jpeg"
   },
   {
@@ -1308,7 +1395,7 @@
    "agency": "CSA",
    "nationality": "Canadian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P69DT23H47M13S",
+   "timeInSpace": "P83DT23H22M39S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185947.jpeg"
   },
   {
@@ -1316,7 +1403,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P306DT10H10M42S",
+   "timeInSpace": "P320DT9H46M6S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185904.jpeg"
   },
   {
@@ -1324,7 +1411,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P504DT3H54M58S",
+   "timeInSpace": "P518DT3H30M22S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185922.jpeg"
   },
   {
@@ -1332,7 +1419,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P295DT1H22M12S",
+   "timeInSpace": "P309DT57M29S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185459.jpeg"
   },
   {
@@ -1340,7 +1427,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P69DT23H47M40S",
+   "timeInSpace": "P83DT23H22M52S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190723.jpeg"
   },
   {
@@ -1348,7 +1435,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P149DT10M3S",
+   "timeInSpace": "P162DT23H45M16S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190559.jpeg"
   },
   {
@@ -1356,7 +1443,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-05-24T15:08:36Z",
-   "timeInSpace": "P353DT22H30M19S",
+   "timeInSpace": "P367DT22H5M25S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185258.jpeg"
   },
   {
@@ -1364,23 +1451,15 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P69DT23H48M42S",
+   "timeInSpace": "P83DT23H23M27S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/sergey_teteryat_image_thumbnail_20260424073411.jpeg"
-  },
-  {
-   "name": "Laika",
-   "agency": "CCCP",
-   "nationality": "Russian",
-   "lastFlight": "1957-11-03T02:30:00Z",
-   "timeInSpace": "P25239DT12H28M50S",
-   "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/laika_image_thumbnail_20261102201325.jpeg"
   },
   {
    "name": "Wu Yi",
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P15DT14H39M59S",
+   "timeInSpace": "P29DT14H14M42S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/wu_yi_official__image_thumbnail_20261124223451.jpeg"
   }
  ],
@@ -1496,7 +1575,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-11T01:43:56.011Z",
+  "at": "2026-12-13T15:56:04.695Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1531,7 +1610,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P504DT3H54M58S",
+     "inSpace": "P507DT3H25M18S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1543,7 +1622,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P149DT10M3S",
+     "inSpace": "P151DT23H40M12S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1555,7 +1634,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P69DT23H47M13S",
+     "inSpace": "P72DT23H17M34S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1567,7 +1646,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P69DT23H47M40S",
+     "inSpace": "P72DT23H17M48S",
      "evaTime": "P0D"
     },
     {
@@ -1579,7 +1658,7 @@
      "age": 37,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P69DT23H48M42S",
+     "inSpace": "P72DT23H18M22S",
      "evaTime": "P0D"
     },
     {
@@ -1591,7 +1670,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P306DT10H10M42S",
+     "inSpace": "P309DT9H41M2S",
      "evaTime": "P0D"
     },
     {
@@ -1603,71 +1682,17 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P240DT12H49M1S",
+     "inSpace": "P243DT12H19M32S",
      "evaTime": "P0D"
     }
    ]
   },
   "ports": [
    {
-    "name": "Harmony forward",
-    "vehicle": "Crew Dragon Grace",
-    "mission": "Crew-13",
-    "since": "2026-10-01T23:05:00Z"
-   },
-   {
-    "name": "Zarya nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Harmony nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Harmony zenith",
     "vehicle": null,
     "mission": null,
     "since": null
-   },
-   {
-    "name": "Zvezda nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Unity nadir",
-    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
-    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
-    "since": "2026-12-01T07:54:00Z"
-   },
-   {
-    "name": "Zvezda zenith",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Nauka nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Zvezda aft",
-    "vehicle": "Progress MS-34",
-    "mission": "Progress MS-34 (95P)",
-    "since": "2026-04-28T00:00:48Z"
-   },
-   {
-    "name": "Poisk zenith",
-    "vehicle": "Progress MS-35",
-    "mission": "Progress MS-35 (96P)",
-    "since": "2026-09-19T13:44:20Z"
    },
    {
     "name": "Node 2 forward",
@@ -1700,13 +1725,67 @@
     "since": null
    },
    {
+    "name": "Unity nadir",
+    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
+    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+    "since": "2026-12-01T07:54:00Z"
+   },
+   {
     "name": "Destiny forward",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
+    "name": "Zvezda nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Zvezda aft",
+    "vehicle": "Progress MS-34",
+    "mission": "Progress MS-34 (95P)",
+    "since": "2026-04-28T00:00:48Z"
+   },
+   {
     "name": "Pirs nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Zvezda zenith",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Harmony forward",
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "since": "2026-10-01T23:05:00Z"
+   },
+   {
+    "name": "Poisk zenith",
+    "vehicle": "Progress MS-35",
+    "mission": "Progress MS-35 (96P)",
+    "since": "2026-09-19T13:44:20Z"
+   },
+   {
+    "name": "Nauka nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Zarya nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Harmony nadir",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -2400,20 +2479,20 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-11T05:44:54.683Z",
+  "at": "2026-12-24T15:10:49.910Z",
   "stats": {
-   "total": 754,
-   "successes": 739,
+   "total": 759,
+   "successes": 744,
    "failures": 15,
-   "streak": 239,
-   "landings": 698,
-   "landingAttempts": 727,
-   "landingStreak": 8,
-   "dragonReturns": 65,
-   "pending": 136
+   "streak": 244,
+   "landings": 703,
+   "landingAttempts": 732,
+   "landingStreak": 13,
+   "dragonReturns": 66,
+   "pending": 133
   },
   "year": 2026,
-  "yearCount": 135,
+  "yearCount": 140,
   "byMonth": [
    {
     "Starlink": 9,
@@ -2494,13 +2573,128 @@
    },
    {
     "Starlink": 0,
-    "Customer": 3,
+    "Customer": 7,
     "Dragon": 0,
-    "Starship": 0,
+    "Starship": 1,
     "failed": 0
    }
   ],
   "recent": [
+   {
+    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+    "name": "Starlink Group 31-3 (Starship Flight 16)",
+    "rocket": "Starship",
+    "net": "2026-12-21T21:13:57Z",
+    "status": "Success",
+    "tbc": false,
+    "pad": "Orbital Launch Pad 2",
+    "location": "SpaceX Starbase, TX, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Starship",
+    "webcast": false,
+    "boosters": [
+     {
+      "serial": "Booster 23",
+      "flight": 1,
+      "turnaround": null,
+      "result": "landed",
+      "where": "OLM-B"
+     }
+    ]
+   },
+   {
+    "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+    "name": "Amazon Leo (LF-04)",
+    "rocket": "Falcon 9",
+    "net": "2026-12-19T11:18:00Z",
+    "status": "Success",
+    "tbc": false,
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Customer",
+    "webcast": false,
+    "boosters": [
+     {
+      "serial": "B1080",
+      "flight": 30,
+      "turnaround": "P96DT16H29M",
+      "result": "landed",
+      "where": "ASOG"
+     }
+    ]
+   },
+   {
+    "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+    "name": "USSF-491",
+    "rocket": "Falcon 9",
+    "net": "2026-12-17T06:19:16Z",
+    "status": "Success",
+    "tbc": false,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "LEO",
+    "type": "Government/Top Secret",
+    "kind": "Customer",
+    "webcast": false,
+    "boosters": [
+     {
+      "serial": "B1093",
+      "flight": 19,
+      "turnaround": "P47DT2H14M42S",
+      "result": "landed",
+      "where": "OCISLY"
+     }
+    ]
+   },
+   {
+    "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
+    "name": "USSF-321",
+    "rocket": "Falcon 9",
+    "net": "2026-12-14T02:10:58Z",
+    "status": "Success",
+    "tbc": false,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "PO",
+    "type": "Government/Top Secret",
+    "kind": "Customer",
+    "webcast": false,
+    "boosters": [
+     {
+      "serial": "B1103",
+      "flight": 8,
+      "turnaround": "P31DT21H34M28S",
+      "result": "landed",
+      "where": "OCISLY"
+     }
+    ]
+   },
+   {
+    "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
+    "name": "NROL-53",
+    "rocket": "Falcon 9",
+    "net": "2026-12-11T14:00:00Z",
+    "status": "Success",
+    "tbc": false,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "N/A",
+    "type": "Government/Top Secret",
+    "kind": "Customer",
+    "webcast": false,
+    "boosters": [
+     {
+      "serial": "B1097",
+      "flight": 15,
+      "turnaround": "P19DT1H36M4S",
+      "result": "landed",
+      "where": "LZ-4"
+     }
+    ]
+   },
    {
     "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
     "name": "OneWeb 21",
@@ -3089,157 +3283,56 @@
       "where": "OCISLY"
      }
     ]
-   },
-   {
-    "id": "17c71937-dd80-406f-bb47-0c9ee9a24276",
-    "name": "USSF-259",
-    "rocket": "Falcon 9",
-    "net": "2026-09-17T01:07:56Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1097",
-      "flight": 13,
-      "turnaround": "P28DT21H6M49S",
-      "result": "landed",
-      "where": "OCISLY"
-     }
-    ]
-   },
-   {
-    "id": "ad358a4d-c541-409b-9366-9c2f2da4aeb9",
-    "name": "O3b mPower 11-13",
-    "rocket": "Falcon 9",
-    "net": "2026-09-13T18:49:00Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 40",
-    "location": "Cape Canaveral SFS, FL, USA",
-    "orbit": "MEO",
-    "type": "Communications",
-    "kind": "Customer",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1080",
-      "flight": 29,
-      "turnaround": "P61DT9H38M48S",
-      "result": "landed",
-      "where": "ASOG"
-     }
-    ]
-   },
-   {
-    "id": "3e0456da-14b1-4ac3-b59e-35fefb1d1530",
-    "name": "USSF-153",
-    "rocket": "Falcon 9",
-    "net": "2026-09-10T15:42:30Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "LEO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1081",
-      "flight": 27,
-      "turnaround": "P40DT12H33M47S",
-      "result": "landed",
-      "where": "OCISLY"
-     }
-    ]
-   },
-   {
-    "id": "153ef8ef-b12b-43f4-a4bf-05b225c0cd37",
-    "name": "Starlink Group 15-24",
-    "rocket": "Falcon 9",
-    "net": "2026-09-06T14:26:54Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Starlink",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1088",
-      "flight": 19,
-      "turnaround": "P21DT12H36M9S",
-      "result": "landed",
-      "where": "OCISLY"
-     }
-    ]
-   },
-   {
-    "id": "63181269-b125-4c36-951c-c9bd9bbc4b55",
-    "name": "Starlink Group 15-23",
-    "rocket": "Falcon 9",
-    "net": "2026-09-02T08:42:12Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Starlink",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1063",
-      "flight": 35,
-      "turnaround": "P28DT15H37M9S",
-      "result": "landed",
-      "where": "OCISLY"
-     }
-    ]
    }
   ],
   "upcoming": [
    {
-    "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
-    "name": "NROL-53",
+    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+    "name": "Starlink Group 15-21",
     "rocket": "Falcon 9",
-    "net": "2026-12-11T14:00:00Z",
+    "net": "2026-12-26T19:18:00Z",
     "status": "Go",
     "tbc": false,
     "pad": "Space Launch Complex 4E",
     "location": "Vandenberg SFB, CA, USA",
-    "orbit": "N/A",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Starlink",
+    "webcast": false
+   },
+   {
+    "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+    "name": "USSF-494",
+    "rocket": "Falcon 9",
+    "net": "2026-12-28T01:48:00Z",
+    "status": "Go",
+    "tbc": false,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "LEO",
     "type": "Government/Top Secret",
     "kind": "Customer",
     "webcast": false
    },
    {
-    "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-    "name": "USSF-321",
+    "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+    "name": "Starlink Group 15-19",
     "rocket": "Falcon 9",
-    "net": "2026-12-14T00:11:00Z",
+    "net": "2026-12-30T18:21:00Z",
     "status": "Go",
     "tbc": false,
     "pad": "Space Launch Complex 4E",
     "location": "Vandenberg SFB, CA, USA",
-    "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Starlink",
     "webcast": false
    },
    {
-    "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-    "name": "USSF-xxx (\"R-8\")",
+    "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
+    "name": "NROL-195",
     "rocket": "Falcon 9",
-    "net": "2026-12-17T02:21:00Z",
+    "net": "2027-01-03T08:50:00Z",
     "status": "TBC",
     "tbc": true,
     "pad": "Space Launch Complex 4E",
@@ -3250,52 +3343,10 @@
     "webcast": false
    },
    {
-    "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-    "name": "Amazon Leo (LF-04)",
+    "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+    "name": "Amazon Leo (LF-05)",
     "rocket": "Falcon 9",
-    "net": "2026-12-19T08:53:00Z",
-    "status": "Go",
-    "tbc": false,
-    "pad": "Space Launch Complex 40",
-    "location": "Cape Canaveral SFS, FL, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
-    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-    "name": "Starlink Group 15-21",
-    "rocket": "Falcon 9",
-    "net": "2026-12-19T16:35:00Z",
-    "status": "Go",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Starlink",
-    "webcast": false
-   },
-   {
-    "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-    "name": "Starlink Group 15-19",
-    "rocket": "Falcon 9",
-    "net": "2026-12-22T20:16:00Z",
-    "status": "Go",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Starlink",
-    "webcast": false
-   },
-   {
-    "id": "e61d353c-db55-4a57-8184-0fab187231e6",
-    "name": "Globalstar 2-R Mission 2 (x 9)",
-    "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
+    "net": "2027-01-31T00:00:00Z",
     "status": "TBD",
     "tbc": true,
     "pad": "Space Launch Complex 40",
@@ -3306,38 +3357,94 @@
     "webcast": false
    },
    {
-    "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
-    "name": "NROL-195",
+    "id": "602dd99f-c8da-43cb-b984-424ce57a50de",
+    "name": "Amazon Leo (LF-06)",
     "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
+    "net": "2027-01-31T00:00:00Z",
     "status": "TBD",
     "tbc": true,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
     "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "de3d5d91-f115-4a86-b923-203a91a08735",
+    "name": "Axiom Space Mission 5",
+    "rocket": "Falcon 9",
+    "net": "2027-01-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "LEO",
+    "type": "Tourism",
+    "kind": "Dragon",
+    "webcast": false
+   },
+   {
+    "id": "542a51bb-2351-48b9-98c5-9db130fb4c29",
+    "name": "SDA Tranche 2 Transport Layer C",
+    "rocket": "Falcon 9",
+    "net": "2027-01-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Unknown Pad",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "PO",
     "type": "Government/Top Secret",
     "kind": "Customer",
     "webcast": false
    },
    {
-    "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-    "name": "Starlink Group 31-3 (Starship Flight 16)",
-    "rocket": "Starship",
-    "net": "2026-12-31T00:00:00Z",
+    "id": "5276b922-e440-466b-9b19-5851a2d67e75",
+    "name": "SDA Tranche 2 Transport Layer F",
+    "rocket": "Falcon 9",
+    "net": "2027-01-31T00:00:00Z",
     "status": "TBD",
     "tbc": true,
-    "pad": "Orbital Launch Pad 2",
-    "location": "SpaceX Starbase, TX, USA",
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "PO",
+    "type": "Government/Top Secret",
+    "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
+    "name": "Griffin Mission One",
+    "rocket": "Falcon Heavy",
+    "net": "2027-01-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Launch Complex 39A",
+    "location": "Kennedy Space Center, FL, USA",
+    "orbit": "LO",
+    "type": "Lunar Exploration",
+    "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+    "name": "Starlink Group 30-1 (Starship Flight 17)",
+    "rocket": "Starship",
+    "net": "2027-01-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Launch Complex 39A Starship Pad",
+    "location": "Kennedy Space Center, FL, USA",
     "orbit": "LEO",
     "type": "Communications",
     "kind": "Starship",
     "webcast": false
    },
    {
-    "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
-    "name": "SDA Tranche 1 Tracking Layer A",
+    "id": "3624047e-9891-420b-820f-7db4a7570383",
+    "name": "SDA Tranche 2 Transport Layer G",
     "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
+    "net": "2027-02-28T00:00:00Z",
     "status": "TBD",
     "tbc": true,
     "pad": "Space Launch Complex 4E",
@@ -3348,73 +3455,45 @@
     "webcast": false
    },
    {
-    "id": "dca8749f-1552-485a-8061-f1ad79055b8d",
-    "name": "SDA Tranche 1 Tracking Layer C",
+    "id": "8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2",
+    "name": "SICRAL 3A",
     "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
-    "status": "TBD",
-    "tbc": true,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
-    "id": "a9ee8337-127d-4f17-9e3a-a07999f80099",
-    "name": "SDA Tranche 1 Tracking Layer D",
-    "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
-    "status": "TBD",
-    "tbc": true,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
-    "id": "4541ce85-0e38-42ac-a9a0-20474bb5f2cd",
-    "name": "SDA Tranche 1 Transport Layer D",
-    "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
-    "status": "TBD",
-    "tbc": true,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
-    "id": "c5783e2b-d458-4b99-9936-4043c236190b",
-    "name": "SDA Tranche 1 Transport Layer F",
-    "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
-    "status": "TBD",
-    "tbc": true,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "PO",
-    "type": "Government/Top Secret",
-    "kind": "Customer",
-    "webcast": false
-   },
-   {
-    "id": "4c78e865-8f03-4f47-a081-b507da270d19",
-    "name": "USSF-31",
-    "rocket": "Falcon 9",
-    "net": "2026-12-31T00:00:00Z",
+    "net": "2027-02-28T00:00:00Z",
     "status": "TBD",
     "tbc": true,
     "pad": "Unknown Pad",
     "location": "Cape Canaveral SFS, FL, USA",
-    "orbit": "Direct-GEO",
-    "type": "Government/Top Secret",
+    "orbit": "GTO",
+    "type": "Communications",
     "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
+    "name": "Transporter 19 (Dedicated SSO Rideshare)",
+    "rocket": "Falcon 9",
+    "net": "2027-02-28T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "SSO",
+    "type": "Dedicated Rideshare",
+    "kind": "Customer",
+    "webcast": false
+   },
+   {
+    "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
+    "name": "Crew-14",
+    "rocket": "Falcon 9",
+    "net": "2027-03-31T00:00:00Z",
+    "status": "TBD",
+    "tbc": true,
+    "pad": "Space Launch Complex 40",
+    "location": "Cape Canaveral SFS, FL, USA",
+    "orbit": "LEO",
+    "type": "Human Exploration",
+    "kind": "Dragon",
     "webcast": false
    }
   ],
@@ -3449,9 +3528,9 @@
    },
    {
     "serial": "B1080",
-    "flights": 29,
-    "last": "2026-09-13T18:49:00Z",
-    "lastMission": "O3b mPower 11-13",
+    "flights": 30,
+    "last": "2026-12-19T11:18:00Z",
+    "lastMission": "Amazon Leo (LF-04)",
     "status": "landed"
    },
    {
@@ -3484,9 +3563,9 @@
    },
    {
     "serial": "B1093",
-    "flights": 18,
-    "last": "2026-10-31T04:04:34Z",
-    "lastMission": "Starlink Group 15-18",
+    "flights": 19,
+    "last": "2026-12-17T06:19:16Z",
+    "lastMission": "USSF-491",
     "status": "landed"
    },
    {
@@ -3498,31 +3577,121 @@
    },
    {
     "serial": "B1097",
-    "flights": 14,
-    "last": "2026-11-22T12:23:56Z",
-    "lastMission": "NROL-136",
+    "flights": 15,
+    "last": "2026-12-11T14:00:00Z",
+    "lastMission": "NROL-53",
     "status": "landed"
    }
   ]
  },
  "news": [
   {
-   "title": "Heart, Breath, and Exercise Studies Pack Crew Research Schedule on Station",
+   "title": "Spacewalkers Exit Station to Replace Faulty Pump with Spare",
    "source": "NASA · Space Station blog",
-   "time": "2026-12-10T19:02:24.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/10/heart-breath-and-exercise-studies-pack-crew-research-schedule-on-station/"
+   "time": "2026-12-24T12:25:40.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-exit-station-to-replace-faulty-pump-with-spare/"
   },
   {
-   "title": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
+   "title": "Spacewalkers Prepare to Fix Thermal Issue, Replace Pump Module",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-24T11:00:56.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-prepare-to-fix-thermal-issue-replace-pump-module/"
+  },
+  {
+   "title": "NASA Advances Artemis III Rocket Test Preparations, Spacecraft Build",
+   "source": "NASA · Artemis blog",
+   "time": "2026-12-23T19:20:32.000Z",
+   "url": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/"
+  },
+  {
+   "title": "Expedition 75 Crew Prepares for Christmas Eve Spacewalk",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-23T17:35:11.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/"
+  },
+  {
+   "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
    "source": "NASA · News releases",
-   "time": "2026-12-10T16:30:00.000Z",
-   "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/"
+   "time": "2026-12-23T17:00:09.000Z",
+   "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/"
   },
   {
-   "title": "Space Health, Cancer Treatments, Lunar Construction Top Research Schedule",
+   "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+   "source": "NASA · Artemis",
+   "time": "2026-12-22T22:28:49.000Z",
+   "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
+  },
+  {
+   "title": "NASA Troubleshooting Space Station Thermal System Issue",
    "source": "NASA · Space Station blog",
-   "time": "2026-12-09T20:34:54.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/09/space-health-cancer-treatments-lunar-construction-top-research-schedule/"
+   "time": "2026-12-22T00:40:13.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/"
+  },
+  {
+   "title": "NASA Awards Contracts to Expand Moon Base Development",
+   "source": "NASA · Artemis",
+   "time": "2026-12-21T22:06:50.000Z",
+   "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/"
+  },
+  {
+   "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+   "source": "NASA · Artemis",
+   "time": "2026-12-21T21:27:20.000Z",
+   "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/"
+  },
+  {
+   "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+   "source": "NASA · Artemis",
+   "time": "2026-12-21T19:56:24.000Z",
+   "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/"
+  },
+  {
+   "title": "Crew Redocks Dragon Spacecraft to Different Station Port",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-21T12:11:53.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-redocks-dragon-spacecraft-to-different-station-port/"
+  },
+  {
+   "title": "Dragon Spacecraft Undocks from Station to Switch Ports",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-21T11:23:01.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/dragon-spacecraft-undocks-from-station-to-switch-ports/"
+  },
+  {
+   "title": "Crew Boards Dragon for Station Port Relocation",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-21T11:03:11.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-boards-dragon-for-station-port-relocation/"
+  },
+  {
+   "title": "Biotech, Spacesuits, and Dragon Preps Wrap Up Workweek",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-18T19:15:39.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/18/biotech-spacesuits-and-dragon-preps-wrap-up-workweek/"
+  },
+  {
+   "title": "NASA, Boeing Programs Evaluate Starliner Readiness During Review for Starliner-1",
+   "source": "NASA · Commercial Crew blog",
+   "time": "2026-12-17T17:23:51.000Z",
+   "url": "https://www.nasa.gov/blogs/commercialcrew/2026/12/17/nasa-boeing-programs-evaluate-starliner-readiness-during-review-for-starliner-1/"
+  },
+  {
+   "title": "NASA Updates Exploration Architecture to Align with Space Policy",
+   "source": "NASA · Artemis",
+   "time": "2026-12-17T16:52:46.000Z",
+   "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/"
+  },
+  {
+   "title": "ULA Team Begins Early Atlas V Preps for NASA’s Boeing Starliner-1",
+   "source": "NASA · Commercial Crew blog",
+   "time": "2026-12-14T20:16:19.000Z",
+   "url": "https://www.nasa.gov/blogs/commercialcrew/2026/12/14/ula-team-begins-early-atlas-v-preps-for-nasas-boeing-starliner-1/"
+  },
+  {
+   "title": "NASA, Northrop Grumman Work Toward Extra Kick for Artemis",
+   "source": "NASA · Artemis blog",
+   "time": "2026-12-12T15:02:31.000Z",
+   "url": "https://www.nasa.gov/blogs/missions/2026/12/12/nasa-northrop-grumman-work-toward-extra-kick-for-artemis/"
   },
   {
    "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
@@ -3537,76 +3706,10 @@
    "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/"
   },
   {
-   "title": "Wound Healing and Lunar Construction Studies Top Research Schedule",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-08T20:41:30.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/08/wound-healing-and-lunar-construction-studies-top-research-schedule/"
-  },
-  {
-   "title": "Crew Uses Microgravity to Improve Wound and Muscle Treatments",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-07T19:26:19.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/07/crew-uses-microgravity-to-improve-wound-and-muscle-treatments/"
-  },
-  {
-   "title": "Stem and Muscle Cell Observations on Station Advancing Human Health",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-04T19:56:41.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/04/stem-and-muscle-cell-observations-on-station-advancing-human-health/"
-  },
-  {
    "title": "Artemis III Crew Inspects Orion",
    "source": "NASA · Artemis",
    "time": "2026-12-04T17:19:39.000Z",
    "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/"
-  },
-  {
-   "title": "NASA Volunteers Tracked Artemis II, Could Help Future Missions",
-   "source": "NASA · Artemis",
-   "time": "2026-12-04T15:01:22.000Z",
-   "url": "https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/"
-  },
-  {
-   "title": "Crew Studies Medicine for New Muscle and Cancer Treatments, Insights",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-03T19:00:01.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/03/crew-studies-medicine-for-new-muscle-and-cancer-treatments-insights/"
-  },
-  {
-   "title": "I Am Artemis: Patricia Ortiz",
-   "source": "NASA · Artemis",
-   "time": "2026-12-03T17:00:00.000Z",
-   "url": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/"
-  },
-  {
-   "title": "Tons of New Science and Supplies Unpacked and Activated Aboard Station",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-02T20:39:32.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/02/tons-of-new-science-and-supplies-unpacked-and-activated-aboard-station/"
-  },
-  {
-   "title": "Cygnus XL Installed on Station for Cargo Operations",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-01T10:51:23.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-installed-on-station-for-cargo-operations/"
-  },
-  {
-   "title": "Artemis III Astronaut Andre Douglas Visits VAB",
-   "source": "NASA · Artemis",
-   "time": "2026-11-27T15:01:00.000Z",
-   "url": "https://www.nasa.gov/image-article/artemis-iii-astronaut-andre-douglas-visits-vab/"
-  },
-  {
-   "title": "I Am Artemis: Katie Spicer",
-   "source": "NASA · Artemis",
-   "time": "2026-11-12T20:10:02.000Z",
-   "url": "https://www.nasa.gov/missions/artemis/i-am-artemis-katie-spicer/"
-  },
-  {
-   "title": "Astronauts Across Generations Share the Stage",
-   "source": "NASA · Artemis",
-   "time": "2026-11-09T16:56:29.000Z",
-   "url": "https://www.nasa.gov/image-article/astronauts-across-generations-share-the-stage/"
   },
   {
    "title": "NASA Shares Artemis Acceleration Plans for Moon Missions",
@@ -3631,34 +3734,10 @@
    "source": "NASA · Commercial Crew blog",
    "time": "2026-10-08T14:56:24.000Z",
    "url": "https://www.nasa.gov/blogs/commercialcrew/2026/10/08/nasas-spacex-crew-12-spacex-dragon-completes-deorbit-burn/"
-  },
-  {
-   "title": "NASA’s SpaceX Crew-12 Prepares for Deorbit Burn",
-   "source": "NASA · Commercial Crew blog",
-   "time": "2026-10-08T14:21:19.000Z",
-   "url": "https://www.nasa.gov/blogs/commercialcrew/2026/10/08/nasas-spacex-crew-12-prepares-for-deorbit-burn/"
-  },
-  {
-   "title": "NASA Releases Artemis II Lunar Science Data, Images",
-   "source": "NASA · Artemis blog",
-   "time": "2026-10-07T16:12:54.000Z",
-   "url": "https://www.nasa.gov/blogs/missions/2026/10/07/nasa-releases-artemis-ii-lunar-science-data-images/"
-  },
-  {
-   "title": "NASA’s SpaceX Crew-12 Closes Dragon Hatch, Preps for Departure",
-   "source": "NASA · Commercial Crew blog",
-   "time": "2026-10-07T10:21:00.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/10/07/nasas-spacex-crew-12-closes-dragon-hatch-preps-for-departure/"
-  },
-  {
-   "title": "NASA’s SpaceX Crew-12 Saying Farewell, Closing Dragon Hatch Soon",
-   "source": "NASA · Commercial Crew blog",
-   "time": "2026-10-07T10:01:13.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/10/07/nasas-spacex-crew-12-saying-farewell-closing-dragon-hatch-soon/"
   }
  ],
  "corps": {
-  "at": "2026-12-11T01:44:05.448Z",
+  "at": "2026-12-24T15:11:01.692Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4063,7 +4142,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-11T01:44:10.604Z",
+  "at": "2026-12-24T15:11:30.717Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4424,6 +4503,16 @@
   ],
   "log": [
    {
+    "title": "NASA Advances Artemis III Rocket Test Preparations, Spacecraft Build",
+    "url": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
+    "time": "2026-12-23T19:20:32.000Z"
+   },
+   {
+    "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+    "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+    "time": "2026-12-22T22:28:49.000Z"
+   },
+   {
     "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
     "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
     "time": "2026-12-09T19:47:42.000Z"
@@ -4562,100 +4651,12 @@
     "title": "NASA to Announce Artemis III Crew, Provide Mission Progress Update",
     "url": "https://www.nasa.gov/news-release/nasa-to-announce-artemis-iii-crew-provide-mission-progress-update/",
     "time": "2026-05-26T21:33:04.000Z"
-   },
-   {
-    "title": "NASA Outlines Preliminary Artemis III Mission Plans",
-    "url": "https://www.nasa.gov/missions/artemis/artemis-3/nasa-outlines-preliminary-artemis-iii-mission-plans/",
-    "time": "2026-05-13T15:33:56.000Z"
-   },
-   {
-    "title": "Artemis III Moon Rocket Core Stage on the Move",
-    "url": "https://www.nasa.gov/image-article/artemis-iii-moon-rocket-core-stage-on-the-move/",
-    "time": "2026-04-30T17:39:07.000Z"
    }
   ]
  },
  "agenda": {
-  "at": "2026-12-11T04:44:47.568Z",
+  "at": "2026-12-24T15:11:38.904Z",
   "items": [
-   {
-    "id": "agenda:3epnga8cddu2th97u03kg3bp92@google.com",
-    "kind": "broadcast",
-    "name": "AstronautiCAST Live: Telecronaca informale del lancio di Flight 15",
-    "vehicle": null,
-    "station": null,
-    "eva": null,
-    "crewed": null,
-    "date": "2026-11-13T22:15:00.000Z",
-    "allDay": false,
-    "description": "Live:<br><a href=\"https://www.youtube.com/watch?v=9XM0lpVlvo0\">https://www.youtube.com/watch?v=9XM0lpVlvo0</a>",
-    "location": ""
-   },
-   {
-    "id": "agenda:7aoqqpifd47vicej04jifp260c@google.com",
-    "kind": "broadcast",
-    "name": "AstronautiCAST Live: Telecronaca informale della cattura di Ship 42",
-    "vehicle": null,
-    "station": null,
-    "eva": null,
-    "crewed": null,
-    "date": "2026-11-14T20:20:00.000Z",
-    "allDay": false,
-    "description": "Live:",
-    "location": ""
-   },
-   {
-    "id": "agenda:024anvjqtjv6ecucsqivb172ld@google.com",
-    "kind": "broadcast",
-    "name": "NASA Live: Discussione sullo status di Voyager 1 e 2",
-    "vehicle": null,
-    "station": null,
-    "eva": null,
-    "crewed": null,
-    "date": "2026-11-19T17:00:00.000Z",
-    "allDay": false,
-    "description": "Live:<br><a href=\"https://www.youtube.com/watch?v=oPgE-ECuJEs\">https://www.youtube.com/watch?v=oPgE-ECuJEs</a>",
-    "location": ""
-   },
-   {
-    "id": "agenda:1tbngo8rd627j8d5jand5sp51j@google.com",
-    "kind": "undock",
-    "name": "Undocking · Dragon SpX-35",
-    "vehicle": "Dragon SpX-35",
-    "station": "ISS",
-    "eva": null,
-    "crewed": false,
-    "date": "2026-11-20T17:05:00.000Z",
-    "allDay": false,
-    "description": "",
-    "location": "Harmony PMA-3/IDA-Z"
-   },
-   {
-    "id": "agenda:7s0c2ak8nqg45r78i52h2enamh@google.com",
-    "kind": "deep",
-    "name": "BepiColombo: cattura di MPO e Mio dalla gravità di Mercurio",
-    "vehicle": null,
-    "station": null,
-    "eva": null,
-    "crewed": null,
-    "date": "2026-11-21T18:24:00.000Z",
-    "allDay": false,
-    "description": "I due orbiter MPO (Mercury Planetary Orbiter) e Mio (Mercury Magnetospheric Orbiter), ancora agganciati fra loro, vengono catturati dalla gravità di Mercurio. L'orbita è di 674 x 178.000 km di altitudine.",
-    "location": ""
-   },
-   {
-    "id": "agenda:3hv3v7ihsnpiqn1geim1045jn0@google.com",
-    "kind": "landing",
-    "name": "Splashdown · Dragon SpX-35",
-    "vehicle": "Dragon SpX-35",
-    "station": "ISS",
-    "eva": null,
-    "crewed": false,
-    "date": "2026-11-21T22:03:00.000Z",
-    "allDay": false,
-    "description": "",
-    "location": "Harmony PMA-3/IDA-Z"
-   },
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
     "kind": "dock",
@@ -4742,9 +4743,48 @@
     "station": null,
     "eva": null,
     "crewed": null,
-    "date": "2026-12-16T11:00:00.000Z",
-    "allDay": true,
+    "date": "2026-12-16T21:40:00.000Z",
+    "allDay": false,
     "description": "Il Mercury Planetary Orbiter (MPO) rilascia lo scudo solare del Mercury Magnetspheric Orbiter (Mio) ed inizia le manovre per entrare nella sua orbita finale, che raggiungerà a marzo 2027.",
+    "location": ""
+   },
+   {
+    "id": "agenda:4jh1q9mli125ot94kn0cqcm5kh@google.com",
+    "kind": "broadcast",
+    "name": "AstronautiCAST Speciale: Flight 16",
+    "vehicle": null,
+    "station": null,
+    "eva": null,
+    "crewed": null,
+    "date": "2026-12-20T20:30:00.000Z",
+    "allDay": false,
+    "description": "",
+    "location": ""
+   },
+   {
+    "id": "agenda:6ok78ov1rmqvhjgsc3kpo98qr1@google.com",
+    "kind": "broadcast",
+    "name": "NASA Live: Conversazione informale con la leadership di NASA e Gene Kranz sul futuro della Moon Base e del programma Artemis",
+    "vehicle": null,
+    "station": null,
+    "eva": null,
+    "crewed": null,
+    "date": "2026-12-21T15:30:00.000Z",
+    "allDay": false,
+    "description": "Live:<br><a href=\"https://www.youtube.com/watch?v=CkgYbtpew7E&amp;pp=ygUHbmFzYSB0dg%3D%3D\">https://www.youtube.com/watch?v=CkgYbtpew7E&amp;pp=ygUHbmFzYSB0dg%3D%3D</a>",
+    "location": ""
+   },
+   {
+    "id": "agenda:74smap1m71hjeb9gckojcb9k60p32b9p64q66b9h60o62d316dh30oj470@google.com",
+    "kind": "landing",
+    "name": "Reentry · Ship 43",
+    "vehicle": "Ship 43",
+    "station": null,
+    "eva": null,
+    "crewed": false,
+    "date": "2026-12-22T19:43:00.000Z",
+    "allDay": false,
+    "description": "",
     "location": ""
    },
    {
@@ -4757,6 +4797,84 @@
     "crewed": null,
     "date": "2026-12-24T11:00:00.000Z",
     "allDay": true,
+    "description": "",
+    "location": ""
+   },
+   {
+    "id": "agenda:79dn2kt3o7et21qj6c7v5ctmo7@google.com",
+    "kind": "eva",
+    "name": "US spacewalk #102",
+    "vehicle": null,
+    "station": "ISS",
+    "eva": 102,
+    "crewed": null,
+    "date": "2026-12-24T12:30:00.000Z",
+    "allDay": false,
+    "description": "Menon, Kutryk\n\n- Preparazione alla sostituzione della pompa difettosa del sistema di raffreddamento: rimozione dei collegamenti idraulici e cavi elettrici.\n\n\nLive:\nhttps://www.youtube.com/watch?v=0ZozwjqRTt4",
+    "location": "Quest"
+   },
+   {
+    "id": "agenda:6goig0hiltkcstj2uekpc34ejj@google.com",
+    "kind": "eva",
+    "name": "US spacewalk #103",
+    "vehicle": null,
+    "station": "ISS",
+    "eva": 103,
+    "crewed": null,
+    "date": "2026-12-26T11:00:00.000Z",
+    "allDay": true,
+    "description": "?, ?\n\n- Rimozione della pompa difettosa del sistema di raffreddamento e stoccaggio temporaneo.\n- Installazione della pompa di ricambio\n\n\nLive:",
+    "location": "Quest"
+   },
+   {
+    "id": "agenda:4nb24gvdphmaqqmtna9p4tdot6@google.com",
+    "kind": "broadcast",
+    "name": "NASA Live: di SLS Artemis III verso il pad 39B al KSC",
+    "vehicle": null,
+    "station": null,
+    "eva": null,
+    "crewed": null,
+    "date": "2026-12-28T11:00:00.000Z",
+    "allDay": false,
+    "description": "https://www.youtube.com/live/PhI1EBqEcmc?is=aeQ-s0xSD92TE-Hk",
+    "location": ""
+   },
+   {
+    "id": "agenda:1c28joa8fkvpbo64m8mha67el7@google.com",
+    "kind": "eva",
+    "name": "US spacewalk #104",
+    "vehicle": null,
+    "station": "ISS",
+    "eva": 104,
+    "crewed": null,
+    "date": "2026-12-29T11:00:00.000Z",
+    "allDay": true,
+    "description": "?, ?\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
+    "location": "Quest"
+   },
+   {
+    "id": "agenda:4bs4hacmtpaamnvm19h73tbcp0@google.com",
+    "kind": "broadcast",
+    "name": "NASA Live: rifornimento di test di SLS Artemis III",
+    "vehicle": null,
+    "station": null,
+    "eva": null,
+    "crewed": null,
+    "date": "2027-01-06T12:00:00.000Z",
+    "allDay": false,
+    "description": "",
+    "location": ""
+   },
+   {
+    "id": "agenda:6fs8ibmfbcjcbn4ccu68rvt1vo@google.com",
+    "kind": "broadcast",
+    "name": "NASA Live: conferenza sul test di rifornimento di SLS Artemis III",
+    "vehicle": null,
+    "station": null,
+    "eva": null,
+    "crewed": null,
+    "date": "2027-01-07T18:00:00.000Z",
+    "allDay": false,
     "description": "",
     "location": ""
    },
@@ -4781,7 +4899,7 @@
     "station": "ISS",
     "eva": null,
     "crewed": false,
-    "date": "2027-01-15T11:00:00.000Z",
+    "date": "2027-01-20T11:00:00.000Z",
     "allDay": true,
     "description": "",
     "location": "Harmony"

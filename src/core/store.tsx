@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { cfbRankings, espnNews, liveSummary, nflDivision, scoreboard, soccerTable, teamSchedule } from '../sources/espn';
+import { cfbRankings, espnNews, fullSeason, liveSummary, nflDivision, scoreboard, soccerTable, teamSchedule } from '../sources/espn';
 import { f1Data, type F1Data } from '../sources/f1';
 import { cfbData, type CfbData } from '../sources/cfb';
 import { fashionEvents, loadFashion, type FashionData } from '../sources/fashion';
@@ -88,6 +88,17 @@ const primetime = (e: ObsEvent) => {
   return etHour >= 19;
 };
 
+const FOLLOWED = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers']);
+
+/** One game from two sources: the league's version gives the details, but a followed team's game stays that team's. */
+function mergeGame(prev: ObsEvent, e: ObsEvent): ObsEvent {
+  const team = FOLLOWED.has(prev.passion) ? prev : FOLLOWED.has(e.passion) ? e : null;
+  if (!team || prev.passion === e.passion) return { ...prev, ...e };
+  const other = team === prev ? e : prev;
+  const side = (k: 'home' | 'away') => (other[k] ? { ...other[k]!, mine: team[k]?.mine } : team[k]);
+  return { ...team, ...other, passion: team.passion, home: side('home'), away: side('away') };
+}
+
 const SOURCES: Source[] = [
   { key: 'calendar', every: 10 * MIN, run: async () => ({ events: await collectedCalendar() }) },
   { key: 'feeds', every: 10 * MIN, run: async () => ({ news: await collectedNews() }) },
@@ -96,10 +107,10 @@ const SOURCES: Source[] = [
   { key: 'live', every: MIN, run: async () => { const l = await loadLive(); return l ? { live: l } : {}; } },
   { key: 'milan', every: 30 * MIN, run: async () => ({ events: (await teamSchedule('milan', 'soccer', 'all', MILAN)).map(e => ({ ...e, weight: 3 })) }) },
   { key: 'seriea', every: 30 * MIN, run: async () => ({ standings: { seriea: await soccerTable('milan', 'ita.1', MILAN, 'Serie A') } }) },
-  { key: 'pats', every: 30 * MIN, run: async () => ({ events: (await teamSchedule('pats', 'football', 'nfl', PATRIOTS)).map(e => ({ ...e, weight: 3 })) }) },
+  { key: 'pats', every: 30 * MIN, run: async () => ({ events: (await fullSeason('pats', 'football', 'nfl', PATRIOTS)).map(e => ({ ...e, weight: 3 })) }) },
   { key: 'afceast', every: 30 * MIN, run: async () => ({ standings: { afceast: await nflDivision('pats', ['NE', 'BUF', 'MIA', 'NYJ'], 'NE', 'AFC East') } }) },
   { key: 'nfl', every: 10 * MIN, run: async () => ({ events: (await scoreboard('nfl', 'football', 'nfl')).filter(e => primetime(e) || e.state === 'in').map(e => ({ ...e, weight: 2 })) }) },
-  { key: 'texas', every: 30 * MIN, run: async () => ({ events: (await teamSchedule('texas', 'football', 'college-football', TEXAS)).map(e => ({ ...e, weight: 3 })) }) },
+  { key: 'texas', every: 30 * MIN, run: async () => ({ events: (await fullSeason('texas', 'football', 'college-football', TEXAS)).map(e => ({ ...e, weight: 3 })) }) },
   { key: 'ap', every: HOUR, run: async () => ({ standings: { ap: await cfbRankings('cfb', TEXAS) } }) },
   { key: 'spacedata', every: 10 * MIN, run: async () => { const d = await loadSpace(); return { space: d, events: spaceEvents(d), orbit: orbitOf(d), news: nasaNews(d) }; } },
   { key: 'teams', every: 15 * MIN, run: async () => ({ teams: await loadTeams() }) },
@@ -120,12 +131,7 @@ const SOURCES: Source[] = [
   // MLB and NBA: the regular season stays on their pages (they read the scoreboard themselves);
   // the calendar gets the postseason games and the control room the state of the league.
   { key: 'mlbdata', every: 10 * MIN, run: async () => { const m = await mlbData(); return { mlb: m, events: m.postseasonEvents, standings: { mlb: mlbStanding(m) } }; } },
-  { key: 'dodgers', every: 30 * MIN, run: async () => {
-      // The default schedule is the postseason once it starts: add the regular season for the season map
-      const [reg, post] = await Promise.all([teamSchedule('dodgers', 'baseball', 'mlb', DODGERS, '?seasontype=2'), teamSchedule('dodgers', 'baseball', 'mlb', DODGERS)]);
-      return { events: [...reg, ...post].map(e => ({ ...e, weight: 3 as const })) };
-    },
-  },
+  { key: 'dodgers', every: 30 * MIN, run: async () => ({ events: (await fullSeason('dodgers', 'baseball', 'mlb', DODGERS)).map(e => ({ ...e, weight: 3 })) }) },
   { key: 'nbadata', every: 10 * MIN, run: async () => { const n = await nbaData(); return { nba: n, events: n.events, standings: { nba: nbaStanding(n) } }; } },
   {
     key: 'f1', every: 60e3, run: async () => {
@@ -231,7 +237,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       p.events?.forEach(e => {
         const prev = events.get(e.id);
         // The same game can arrive from a team schedule and a scoreboard: keep the richer one.
-        events.set(e.id, prev ? { ...prev, ...e, weight: Math.max(prev.weight ?? 1, e.weight ?? 1) as 1 | 2 | 3 } : e);
+        events.set(e.id, prev ? { ...mergeGame(prev, e), weight: Math.max(prev.weight ?? 1, e.weight ?? 1) as 1 | 2 | 3 } : e);
       });
       Object.assign(standings, p.standings);
       if (p.news) news.push(...p.news);

@@ -10,7 +10,7 @@ import { Score } from '../components/common';
 import { Chips } from '../components/tabs';
 import { CountyChoropleth, UsMap, marginFill, norm, type StateCell } from '../components/UsMap';
 import {
-  CLOSINGS, GOV_HELD, GOV_NOT_UP, HOUSE_MAJORITY, HOUSE_SEATS, SENATE_HELD, STATE_NAME, fmtMargin, pct, pollsClose, ratingOf, scoreOf,
+  CLOSINGS, GOV_HELD, GOV_NOT_UP, HOUSE_MAJORITY, HOUSE_SEATS, RESULTS_WINDOW, SENATE_HELD, STATE_NAME, fmtMargin, pct, pollsClose, ratingOf, scoreOf,
   type ElectionData, type ModelRace,
 } from '../core/elections';
 import { getJSON } from '../core/fetcher';
@@ -593,7 +593,9 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
   const byClose = new Map<number, ModelRace[]>();
   for (const m of model) { const t = pollsClose(m.st); if (t) byClose.set(t, [...(byClose.get(t) ?? []), m]); }
   const closeTimes = [...byClose.keys()].sort((a, b) => a - b);
-  const calls = [...log.calls].filter(c => kind === 'all' || c.office === kind).sort((a, b) => b.t - a.t);
+  // A browser that was closed on the night has no log: after the count, list the winners without the hour of the call
+  const final: NightLog['calls'] = log.calls.length || !live || now < RESULTS_WINDOW.to ? [] : [...live.senate, ...live.governor, ...live.house].filter(r => r.winner).map(r => ({ t: 0, id: r.id, office: r.office, st: r.st, district: r.district, winner: r.winner!, name: r.winnerName ?? '' }));
+  const calls = [...(final.length ? final : log.calls)].filter(c => kind === 'all' || c.office === kind).sort((a, b) => b.t - a.t);
   const heldOf = (c: NightLog['calls'][number]) => c.office === 'senate' ? SENATE_HELD[c.st] : c.office === 'governor' ? GOV_HELD[c.st] : null;
   const watch = model.map(m => ({ m, r: liveOf(m) })).filter(x => x.r && !x.r.winner && x.r.reporting > 0).sort((a, b) => Math.abs(demLead(a.r!) ?? 0) - Math.abs(demLead(b.r!) ?? 0)).slice(0, 12);
   return (
@@ -619,20 +621,20 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
         </div>
         <div className="ocard">
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-            <h2 style={{ marginRight: 'auto' }}>Latest calls</h2>
+            <h2 style={{ marginRight: 'auto' }}>{final.length ? 'Winners' : 'Latest calls'}</h2>
             <Chips label="Calls" value={kind} set={setKind} items={[{ k: 'all', label: 'All' }, { k: 'senate', label: 'Senate' }, { k: 'governor', label: 'Governors' }, { k: 'house', label: 'House' }]} />
           </div>
           {calls.length ? (
             <div className="olist" style={{ maxHeight: 560, overflowY: 'auto' }}>
-              {calls.slice(0, 120).map(c => { const h = heldOf(c), flip = h && side(c.winner) !== h; return (
+              {calls.slice(0, final.length ? undefined : 120).map(c => { const h = heldOf(c), flip = h && side(c.winner) !== h; return (
                 <div key={c.id} className="r" style={{ gridTemplateColumns: '54px 1fr auto', cursor: 'pointer' }} onClick={() => goState(c.st, c.id)}>
-                  <time>{hhmm(c.t)}<small>{dayShort(c.t).split(' ')[0]}</small></time>
+                  <time>{c.t ? <>{hhmm(c.t)}<small>{dayShort(c.t).split(' ')[0]}</small></> : c.st}</time>
                   <div><b><Score>{c.name}</Score></b><small>{STATE_NAME[c.st]} {c.office === 'house' ? `House ${c.district || 'at-large'}` : OFFICE_NAME[c.office]}</small></div>
                   <span className="x" style={{ color: colorOf(c.winner), fontWeight: 600 }}><Score>{flip ? 'FLIP ' : ''}{c.winner}</Score></span>
                 </div>); })}
             </div>
           ) : <p className="dek">No race called yet. The first polls close at {hhmm(Date.parse('2026-11-03T18:00:00-05:00'))} Rome time in Indiana and Kentucky; calls come once a race is clear, safe seats right at poll closing.</p>}
-          <Src>Calls from civicAPI, timed by this app when it first saw them (it has to be open: calls made while it was closed get the time it next opened)</Src>
+          <Src>{final.length ? 'Winners from civicAPI; this browser was not open on the night, so the hour of each call is not known' : 'Calls from civicAPI, timed by this app when it first saw them (it has to be open: calls made while it was closed get the time it next opened)'}</Src>
         </div>
       </section>
 
@@ -643,7 +645,7 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
             <Chips label="Chamber" value={chamber} set={setChamber} items={[{ k: 's', label: 'Senate' }, { k: 'h', label: 'House' }, { k: 'g', label: 'Governors' }]} />
           </div>
           {log.seats.length > 1 ? <SeatSteps pts={log.seats.map(p => ({ t: p.t, d: p[chamber][0] + (chamber === 's' ? (e.model?.chambers.senate.notUp?.D ?? 34) : chamber === 'g' ? 6 : 0), r: p[chamber][1] + (chamber === 's' ? (e.model?.chambers.senate.notUp?.R ?? 31) : chamber === 'g' ? 8 : 0) }))} majority={chamber === 's' ? 51 : chamber === 'h' ? HOUSE_MAJORITY : 26} />
-            : <p className="dek">The chart fills in as the calls arrive.</p>}
+            : <p className="dek">{now < RESULTS_WINDOW.to ? 'The chart fills in as the calls arrive.' : 'This browser was not open on election night, so it has no record of the calls hour by hour.'}</p>}
           <Src>{chamber === 'h' ? 'Called House seats' : 'Seats in hand, counting those not up this year'} · noted by this app every minute</Src>
         </div>
         <div className="ocard">

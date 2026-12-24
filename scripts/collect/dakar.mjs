@@ -14,7 +14,7 @@ const CATEGORY = { M: 'Bikes', A: 'Cars', K: 'Classic', T: 'Trucks', Q: 'Quads',
  * time zone of the previous stop).
  */
 const PLACES = {
-  'Loulé': [-8.02, 37.14, 'Portugal', 'Europe/Lisbon'], 'Bouârfa': [-1.96, 32.53, 'Morocco', 'Africa/Casablanca'],
+  'Portimão': [-8.54, 37.14, 'Portugal', 'Europe/Lisbon'], 'Loulé': [-8.02, 37.14, 'Portugal', 'Europe/Lisbon'], 'Bouârfa': [-1.96, 32.53, 'Morocco', 'Africa/Casablanca'],
   'Zagora': [-5.84, 30.33, 'Morocco', 'Africa/Casablanca'], 'Agadir': [-9.6, 30.42, 'Morocco', 'Africa/Casablanca'],
   'Smara': [-11.67, 26.74, 'W. Sahara', 'Africa/Casablanca'],
   // The 2027 marathon refuge, where the official route map draws it
@@ -28,7 +28,7 @@ const PLACES = {
 };
 
 /** The organiser's capitals drop some accents */
-const SPELLING = { Loule: 'Loulé' };
+const SPELLING = { Loule: 'Loulé', Portimao: 'Portimão' };
 const titleCase = s => s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 const text = html => decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' | ')).replace(/\s+/g, ' ').replace(/(\s*\|\s*)+/g, ' | ');
 
@@ -135,9 +135,10 @@ async function rankings(prev) {
 export async function collectDakar() {
   let prev = null;
   try { prev = JSON.parse(await readFile(new URL('../../public/data/dakar.json', import.meta.url), 'utf8')); } catch { /* first run */ }
-  const [stages, ranks] = await Promise.all([route().catch(() => []), rankings(prev?.rankings).catch(() => prev?.rankings ?? null)]);
+  const [stages, ranks] = await Promise.all([route().catch(() => []), rankings(prev?.rankings).catch(() => null)]);
+  // Before a new edition starts the organiser's page has no ranking: the last edition's stays
   const edition = stages[0] ? new Date(stages[0].date).getUTCFullYear() : null;
   // The host countries in route order (for the map and the page's summary)
   const countries = [...new Set(stages.flatMap(s => [PLACES[s.from]?.[2], PLACES[s.to]?.[2]]).filter(Boolean))];
-  return { updated: new Date().toISOString(), edition, countries, stages, rankings: ranks };
+  return { updated: new Date().toISOString(), edition, countries, stages, rankings: ranks ?? prev?.rankings ?? null };
 }

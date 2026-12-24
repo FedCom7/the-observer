@@ -1,6 +1,7 @@
 // Fashion weeks of the Big 4 (New York, London, Milan, Paris): dates and show schedules from
 // the organisers (CFDA, British Fashion Council, Camera Nazionale della Moda Italiana, FHCM),
 // plus the collections WWD Runway reviewed (with the matching Vogue Runway page).
+import { readFile } from 'node:fs/promises';
 import { decode, get, zoned } from './lib.mjs';
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -214,6 +215,8 @@ async function wwdCollections() {
 // ---------------------------------------------------------------------------------------------
 
 export async function collectFashion() {
+  let prev = null;
+  try { prev = JSON.parse(await readFile(new URL('../../public/data/fashion.json', import.meta.url), 'utf8')); } catch { /* first run */ }
   const today = new Date().toISOString().slice(0, 10);
   const settle = async (label, fn, fallback) => { try { return await fn(); } catch (err) { status[label] = String(err.message).slice(0, 80); return fallback; } };
   const status = {};
@@ -225,7 +228,11 @@ export async function collectFashion() {
   // Past editions are known only through their calendars: build their weeks from the shows
   const shows = [];
   const parisPages = [['https://www.fhcm.paris/en/paris-fashion-week/calendar', 'women'], ['https://www.fhcm.paris/en/haute-couture-week/calendar', 'couture']];
-  for (const [url, kind] of parisPages) shows.push(...(await settle(`FHCM ${kind} calendar`, () => parisShows(url), [])).map(s => ({ ...s, kind })));
+  for (const [url, kind] of parisPages) {
+    // The Paris Fashion Week page carries menswear in January and June, womenswear in March and September
+    const inMen = d => paris.some(w => w.kind === 'men' && d >= w.start && d <= w.end) && !paris.some(w => w.kind === 'women' && d >= w.start && d <= w.end);
+    shows.push(...(await settle(`FHCM ${kind} calendar`, () => parisShows(url), [])).map(s => ({ ...s, kind: kind === 'women' && inMen(s.start.slice(0, 10)) ? 'men' : kind })));
+  }
   shows.push(...(await settle('BFC calendar', londonShows, [])).map(s => ({ ...s, kind: 'women' })));
 
   let weeks = [...paris, ...milan, ...london, ...ny];
@@ -270,11 +277,16 @@ export async function collectFashion() {
   }
   const keep = shows.filter(s => s.week).map(({ kind, ...s }, i) => ({ id: `${s.week}:${i}`, ...s }));
   const horizon = Date.now() - 400 * 864e5;
+  // The organisers replace a finished week's calendar with the next one: keep the weeks and shows already read
+  const gone = (prev?.weeks ?? []).filter(w => !w.tbc && w.end < today && !weeks.some(x => x.city === w.city && x.kind === w.kind && x.start <= w.end && x.end >= w.start));
+  weeks = [...gone, ...weeks].sort((a, b) => a.start.localeCompare(b.start));
+  const have = new Set(keep.map(s => s.week)), past = new Set(weeks.filter(w => w.end < today).map(w => w.id));
+  keep.push(...(prev?.shows ?? []).filter(s => past.has(s.week) && !have.has(s.week)));
   return {
     updated: new Date().toISOString(),
     status,
     weeks: weeks.filter(w => Date.parse(w.end) > horizon),
-    shows: keep,
+    shows: keep.filter(s => weeks.some(w => w.id === s.week && Date.parse(w.end) > horizon)),
     collections,
   };
 }

@@ -30,16 +30,18 @@ export function WecPage() {
   const manuf = st?.hypercarManufacturers ?? [];
   const lastRound = Object.keys(wec.results).map(Number).sort((a, b) => b - a).find(k => wec.results[k].sessions.length);
   const latest = lastRound ? latestSession(wec.results[lastRound].sessions) : null;
-  const latestRace = lastRound ? season[lastRound - 1] : null;
+  // Over the winter fiawec.com lists only the next season: the rounds raced are known from their results
+  const latestRace = lastRound ? season[lastRound - 1] ?? { name: wec.results[lastRound].event } : null;
+  const rounds = season.length || (st?.rounds.length ?? 0);
   const roundsLeft = season.filter(r => raceStart(r) > now).length;
   const leMans = wec.races.find(r => /24 Hours of Le Mans/.test(r.name) && raceStart(r) > now);
   const lastLeMans = season.find(r => /24 Hours of Le Mans/.test(r.name));
-  const leMansWinner = lastLeMans ? winners(wec.results[String(roundOf(wec, lastLeMans))]?.sessions) : null;
+  const leMansWinner = winners((lastLeMans ? wec.results[String(roundOf(wec, lastLeMans))] : Object.values(wec.results).find(r => /24 Hours of Le Mans/.test(r.event)))?.sessions);
   const myNews = news.filter(n => n.passion === 'wec').slice(0, 8);
 
   return (
     <>
-      <Hero id="wec" dek={`${next ? `${weekend ? 'This weekend' : 'Next'}: ${next.name}, round ${roundOf(wec, next)} of ${season.length}. ` : ''}${manuf[0] ? `${manuf[0].name} leads the Hypercar manufacturers by ${(manuf[0].points ?? 0) - (manuf[1]?.points ?? 0)} points` : ''}${leader ? `; ${shortNames(leader.names)} lead the drivers.` : '.'}`} />
+      <Hero id="wec" dek={`${next ? `${weekend ? 'This weekend' : 'Next'}: ${next.name}, round ${roundOf(wec, next)} of ${wec.races.filter(r => r.year === next.year).length}${next.year !== wec.season ? ` of the ${next.year} season` : ''}. ` : ''}${manuf[0] ? `${manuf[0].name} ${next && next.year !== wec.season ? `won the ${wec.season} Hypercar manufacturers' title` : 'leads the Hypercar manufacturers'} by ${(manuf[0].points ?? 0) - (manuf[1]?.points ?? 0)} points` : ''}${leader ? `; ${shortNames(leader.names)} ${next && next.year !== wec.season ? 'are the drivers\' champions' : 'lead the drivers'}.` : '.'}`} />
       <ScreenTabs tabs={WEC_TABS} tab={tab} set={setTab} label="WEC screens" />
       {tab !== 'now' ? (tab === 'how' ? <HowScreen /> : !wecSeason ? <section className="ocard"><p className="dek">Loading the season…</p></section>
         : tab === 'season' ? <><SeasonScreen d={wecSeason} /><WecPast /></>
@@ -102,7 +104,7 @@ export function WecPage() {
       {st && st.hypercarDrivers.length > 0 && (
         <section className="ocard">
           <h2>The Hypercar title fight</h2>
-          <p className="dek">Points of each crew after {lastRound ?? 0} of {season.length} rounds, and how they finished at every race. Gold, silver and bronze for podiums.</p>
+          <p className="dek">Points of each crew after {lastRound ?? 0} of {rounds} rounds, and how they finished at every race. Gold, silver and bronze for podiums.</p>
           <PointsBars rows={st.hypercarDrivers.slice(0, 10).map(c => ({ name: shortNames(c.names), value: c.points ?? 0, sub: c.team }))} color={ocol('wec')} labelWidth={230} />
           <ResultsGrid rounds={st.rounds} rows={st.hypercarDrivers.slice(0, 12).map(c => ({ label: shortNames(c.names), results: c.results, points: c.points }))} />
           <div className="osrc"><a href={st.url} target="_blank" rel="noreferrer">Standings: Wikipedia</a>, updated after each race</div>

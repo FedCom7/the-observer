@@ -3,11 +3,10 @@
 // quarters, clutch, rest), player totals, ESPN's Basketball Power Index with its weekly
 // history, Kalshi markets for the title and the awards, and the history of the Finals.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
-import { get, wikitext } from './lib.mjs';
+import { get, kalshi, wikitext } from './lib.mjs';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
 const CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba';
-const KALSHI = 'https://api.elections.kalshi.com/trade-api/v2';
 const DATA = new URL('../../public/data/', import.meta.url);
 const round = (v, d = 3) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10 ** d) / 10 ** d);
 const split = s => (s ?? '0-0').split('-').map(Number);
@@ -217,7 +216,7 @@ async function markets(season) {
   const yy = String(season).slice(2);
   const out = {};
   await Promise.all(AWARDS.map(async ([series, label]) => {
-    const j = await get(`${KALSHI}/markets?event_ticker=${series}-${yy}&limit=200`, { json: true }).catch(() => null);
+    const j = await kalshi(`/markets?event_ticker=${series}-${yy}&limit=200`).catch(() => null);
     // The middle of bid and ask when both are quoted (a stale last trade can be far off), else the last trade
     const ms = (j?.markets ?? []).map(m => { const bid = 100 * Number(m.yes_bid_dollars ?? 0), ask = 100 * Number(m.yes_ask_dollars ?? 0), last = 100 * Number(m.last_price_dollars ?? (m.last_price ?? 0) / 100); return { name: m.yes_sub_title, p: round(bid > 0 && ask > 0 ? (bid + ask) / 2 : last, 1), bid: round(bid, 1), ask: round(ask, 1) }; })
       .filter(m => m.name && m.p > 0).sort((a, b) => b.p - a.p);
@@ -289,7 +288,8 @@ export async function collectNbaSeason() {
   const week = Math.max(1, Math.ceil((now - Date.parse(gs.find(g => g.type === 2)?.date ?? new Date(now).toISOString())) / (7 * 86400e3)));
   const bpiHistory = (prev?.bpiHistory ?? []).filter(h => h.wk !== week);
   if (Object.keys(b).length) bpiHistory.push({ wk: week, at: new Date(now).toISOString(), t: Object.fromEntries(Object.entries(b).map(([k, x]) => [k, [x.bpi, x.playoffs, x.title]])) });
-  const mk = await markets(season).catch(() => prev?.markets ?? {});
+  // A market that does not answer keeps its last prices
+  const mk = { ...(prev?.season === season ? prev.markets : {}), ...await markets(season).catch(() => ({})) };
   const marketHistory = (prev?.marketHistory ?? []).filter(h => h.wk !== week);
   if (Object.keys(mk).length) marketHistory.push({ wk: week, t: Object.fromEntries(Object.entries(mk).map(([k, v]) => [k, Object.fromEntries(v.rows.slice(0, 10).map(r => [r.name, r.p]))])) });
 

@@ -25,7 +25,8 @@ async function elo() {
     const byYear = {};
     for (const x of series) byYear[x.date.slice(0, 4)] = x.r;
     history[code] = { name: file, years: Object.entries(byYear).map(([y, r]) => [+y, r]) };
-    if (code === 'IT') for (const c of rows.slice(-40)) italy.push({ date: `${c[0]}-${c[1]}-${c[2]}`, home: c[3], away: c[4], hs: +c[5], as: +c[6], type: c[7], venue: c[8] || null, change: num(c[9]), after: +(c[3] === 'IT' ? c[10] : c[11]), opp: N[c[3] === 'IT' ? c[4] : c[3]] ?? (c[3] === 'IT' ? c[4] : c[3]) });
+    // The points exchanged are written for the first team listed: turn them round when Italy is the second
+    if (code === 'IT') for (const c of rows.slice(-40)) italy.push({ date: `${c[0]}-${c[1]}-${c[2]}`, home: c[3], away: c[4], hs: +c[5], as: +c[6], type: c[7], venue: c[8] || null, change: c[3] === 'IT' ? num(c[9]) : -num(c[9]), after: +(c[3] === 'IT' ? c[10] : c[11]), opp: N[c[3] === 'IT' ? c[4] : c[3]] ?? (c[3] === 'IT' ? c[4] : c[3]) });
   }
   return { table, history, italy: italy.reverse() };
 }

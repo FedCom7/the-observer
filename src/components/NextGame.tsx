@@ -10,7 +10,8 @@ export function Crest({ side, size = 56 }: { side: Side; size?: number }) {
   return (
     <>
       <img className="ng-crest lg-light" src={side.logo} alt={side.name} style={box} loading="lazy" />
-      <img className="ng-crest lg-dark" src={side.logoDark ?? side.logo} alt={side.name} style={box} loading="lazy" />
+      <img className="ng-crest lg-dark" src={side.logoDark ?? side.logo} alt={side.name} style={box} loading="lazy"
+        onError={ev => { if (ev.currentTarget.src !== side.logo) ev.currentTarget.src = side.logo!; }} />
     </>
   );
 }

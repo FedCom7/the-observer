@@ -104,6 +104,7 @@ async function seasonCalendar() {
     if (!m || !year) continue;
     const text = (m[3] || lines[i + 1] || '').trim();
     if (/^\d/.test(m[2]) && /[-–]\s*\d/.test(l.split('—')[0])) continue; // multi-day festivals (Palm Springs, Sundance…)
+    if (/Museum|Australian Academy|AACTA/i.test(text)) continue; // the Academy Museum's gala and Australia's academy are not the Oscars
     const id = CAL_MAP.find(([re]) => re.test(text))?.[1];
     if (!id) continue;
     if (/for TV|Sports|Children|Short Form|Rising Star|Innovation|Documentary Motion|Tea Party|Lunch(?!eon)/i.test(text) && !/Luncheon/.test(text)) continue;

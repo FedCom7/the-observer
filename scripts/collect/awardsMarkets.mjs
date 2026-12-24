@@ -1,10 +1,9 @@
 // Prediction markets on the Oscars, read from their public APIs (no key):
 // Polymarket (winner and nomination markets for almost every category) and Kalshi
 // (winner markets for the six main categories, nominations for Best Picture).
-import { get } from './lib.mjs';
+import { get, kalshi } from './lib.mjs';
 import { oscarCat } from './awardsParse.mjs';
 
-const KALSHI = 'https://api.elections.kalshi.com/trade-api/v2';
 const KALSHI_SERIES = { KXOSCARPIC: ['picture', 'winner'], KXOSCARDIR: ['director', 'winner'], KXOSCARACTO: ['actor', 'winner'], KXOSCARACTR: ['actress', 'winner'], KXOSCARSUPACTO: ['supActor', 'winner'], KXOSCARSUPACTR: ['supActress', 'winner'], KXOSCARNOMPIC: ['picture', 'nom'] };
 
 /** { cat: { winner?: [{ name, p }], nom?: [...] } } */
@@ -28,11 +27,11 @@ async function polymarket(C) {
   return out;
 }
 
-async function kalshi() {
+async function kalshiOdds() {
   const out = {};
   for (const [series, [cat, kind]] of Object.entries(KALSHI_SERIES)) {
     try {
-      const j = await get(`${KALSHI}/markets?series_ticker=${series}&status=open&limit=200`, { json: true });
+      const j = await kalshi(`/markets?series_ticker=${series}&status=open&limit=200`);
       const rows = (j.markets ?? []).map(x => ({ name: (x.custom_strike?.Nominee ?? x.yes_sub_title ?? '').trim(), p: Number(x.last_price_dollars ?? x.last_price / 100) }))
         .filter(r => r.name && Number.isFinite(r.p) && r.p >= 0.005).sort((a, b) => b.p - a.p).slice(0, 15);
       if (rows.length) (out[cat] ??= {})[kind] = rows;
@@ -44,7 +43,7 @@ async function kalshi() {
 export async function markets(C, prev) {
   // Markets move slowly outside the big nights: once an hour is enough
   if (prev?.updated && Date.now() - Date.parse(prev.updated) < 55 * 60e3 && !process.env.FORCE_MARKETS) return prev;
-  const [pm, ks] = await Promise.allSettled([polymarket(C), kalshi()]);
+  const [pm, ks] = await Promise.allSettled([polymarket(C), kalshiOdds()]);
   const out = { updated: new Date().toISOString(), polymarket: pm.status === 'fulfilled' ? pm.value : prev?.polymarket ?? {}, kalshi: ks.status === 'fulfilled' ? ks.value : prev?.kalshi ?? {}, history: prev?.history ?? {} };
   // One reading a day per category (winner markets), for the race charts
   const today = new Date().toISOString().slice(0, 10);

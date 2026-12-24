@@ -11,7 +11,7 @@ const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 
 const unwiki = s => (s ?? '').replace(/<ref[\s\S]*?(?:<\/ref>|\/>)/g, '').replace(/<!--[\s\S]*?-->/g, '')
   .replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, '$1').replace(/\{\{(?:fb|flag|flagcountry)\|([A-Z]{3})[^}]*\}\}/g, '$1')
-  .replace(/\{\{[^{}]*\}\}/g, '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/''+|&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/\{\{[^{}]*\}\}/g, '').replace(/\{\{[^{}]*$/, '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/''+|&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---------- Last World Cup (ESPN) ----------
 const ROUND = { 'group-stage': 'Group stage', 'round-of-32': 'Round of 32', 'round-of-16': 'Round of 16', quarterfinals: 'Quarter-finals', semifinals: 'Semi-finals', '3rd-place-match': 'Third place', final: 'Final' };

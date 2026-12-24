@@ -5,11 +5,10 @@
 // CollegeFootballData allows 1,000 calls a month on the free key: its data is refreshed at
 // most every 12 hours (about 7 calls), and not at all when fewer than 100 calls are left.
 import { readFile } from 'node:fs/promises';
-import { get } from './lib.mjs';
+import { get, kalshi } from './lib.mjs';
 
 const CFBD = 'https://api.collegefootballdata.com';
 const CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football';
-const KALSHI = 'https://api.elections.kalshi.com/trade-api/v2';
 const HOUR = 3600e3;
 const round = (v, d = 3) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10 ** d) / 10 ** d);
 const seasonOf = now => { const d = new Date(now); return d.getUTCMonth() >= 1 ? d.getUTCFullYear() : d.getUTCFullYear() - 1; };
@@ -47,10 +46,10 @@ async function espnFpi(season) {
 
 /** A Kalshi event's prices, found by series (the open event of the season). */
 async function market(series) {
-  const ev = await get(`${KALSHI}/events?series_ticker=${series}&status=open&limit=5`, { json: true }).catch(() => null);
+  const ev = await kalshi(`/events?series_ticker=${series}&status=open&limit=5`).catch(() => null);
   const e = ev?.events?.[0];
   if (!e) return null;
-  const j = await get(`${KALSHI}/markets?event_ticker=${e.event_ticker}&limit=200`, { json: true });
+  const j = await kalshi(`/markets?event_ticker=${e.event_ticker}&limit=200`);
   const rows = (j.markets ?? []).map(m => { const bid = 100 * Number(m.yes_bid_dollars ?? 0), ask = 100 * Number(m.yes_ask_dollars ?? 0), last = 100 * Number(m.last_price_dollars ?? 0); return { name: m.yes_sub_title, p: round(bid > 0 && ask > 0 ? (bid + ask) / 2 : last, 1) }; }).filter(r => r.name && r.p > 0).sort((a, b) => b.p - a.p).slice(0, 15);
   return rows.length ? { title: e.title, rows } : null;
 }

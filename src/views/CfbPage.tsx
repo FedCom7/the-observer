@@ -16,7 +16,9 @@ export function CfbPage() {
   const [tab, setTab] = useTab(CFB_TABS);
   const season = useCfbSeason(tab !== 'now');
   if (!cfb) return <Hero id="cfb" dek="Loading college football…" />;
-  const matchups = events.filter(e => e.passion === 'cfb' && e.sub === 'Top 25 matchup' && e.start > now - 4 * 3600e3);
+  const ranked = new Set(cfb.ap.map(r => r.id));
+  const matchups = events.filter(e => (e.passion === 'cfb' || e.passion === 'texas') && e.start > now - 4 * 3600e3 && e.start < now + 9 * DAY
+    && (e.sub === 'Top 25 matchup' || (!!e.home?.id && !!e.away?.id && ranked.has(e.home.id) && ranked.has(e.away.id))));
   const cfpGames = cfb.post.filter(g => g.cfp);
   const bowls = cfb.post.filter(g => !g.cfp);
   const texas = cfb.ap.find(r => r.id === TEXAS);
@@ -33,7 +35,7 @@ export function CfbPage() {
 
   return (
     <>
-      <Hero id="cfb" dek={`Week ${cfb.week ?? ''} of the ${cfb.season} season. ${cfb.cfp ? 'The playoff committee has released its rankings.' : 'The first playoff committee rankings arrive in November.'} The 12-team playoff starts ${cfb.firstGame ? dayLong(cfb.firstGame) : 'in December'}.`} />
+      <Hero id="cfb" dek={cfb.bowlTime ? `Bowl season ${cfb.season}. ${nextCfp ? `Next in the 12-team playoff: ${nextCfp.cfp}${nextCfp.cfp === 'First Round' ? '' : `, ${nextCfp.bowl}`}, ${dayLong(nextCfp.start)}.` : 'The playoff is over.'}` : `Week ${cfb.week ?? ''} of the ${cfb.season} season. ${cfb.cfp ? 'The playoff committee has released its rankings.' : 'The first playoff committee rankings arrive in November.'} The 12-team playoff starts ${cfb.firstGame ? dayLong(cfb.firstGame) : 'in December'}.`} />
       <ScreenTabs tabs={CFB_TABS} tab={tab} set={setTab} label="College football screens" />
       {tab !== 'now' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
         : tab === 'season' ? <SeasonScreen d={season} />
@@ -112,7 +114,7 @@ export function CfbPage() {
 
       <section className="ocard">
         <div className="lab">Playoff calendar · Rome time</div>
-        <div className="olist">{events.filter(e => e.passion === 'cfb' && e.sub?.startsWith('College Football Playoff')).map(e => <Row key={e.id} e={e} right={e.state === 'post' ? 'Final' : `in ${countdown(e.start - now)}`} />)}</div>
+        <div className="olist">{events.filter(e => (e.passion === 'cfb' || e.passion === 'texas') && e.sub?.startsWith('College Football Playoff')).map(e => <Row key={e.id} e={e} right={e.state === 'post' ? 'Final' : `in ${countdown(e.start - now)}`} />)}</div>
       </section>
       </>}
     </>

@@ -19,7 +19,7 @@ async function winners() {
     const cells = raw.split('\n').filter(l => /^\|(?!-|\})/.test(l)).map(l => l.slice(1).replace(/^\s*(?:rowspan|colspan)="?\d+"?\s*\|/, ''));
     if (cells.length < 5 || /cancel/i.test(raw)) { if (/cancel/i.test(raw)) out.push({ year: +y[1], cancelled: true }); continue; }
     out.push({
-      year: +y[1], route: cells[0].replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, '$1').replace(/<[^>]+>/g, '').trim(),
+      year: +y[1], route: cells[0].replace(/\{\{nowrap\|([^{}]*)\}\}/g, '$1').replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, '$1').replace(/<[^>]+>/g, '').trim(),
       car: { name: link(cells[1]), nation: flag(cells[1]), make: make(cells[2]) },
       bike: { name: link(cells[3]), nation: flag(cells[3]), make: make(cells[4]) },
       truck: cells[5] && !/Not held/i.test(cells[5]) ? { name: link(cells[5]), nation: flag(cells[5]), make: make(cells[6]) } : null,

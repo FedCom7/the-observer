@@ -58,7 +58,7 @@ function NowScreen({ d, now }: { d: AppleData; now: number }) {
   const board = d.releases.filter(r => [r.preorder, r.available].some(x => x && Date.parse(x) > now - 21 * DAY) || (!r.available && Date.parse(r.published) > now - 30 * DAY))
     .sort((a, b) => nextStep(a, now) - nextStep(b, now));
   const earnings = d.stock?.nextEarnings ? Date.parse(d.stock.nextEarnings) : null;
-  const eps = d.stock?.nextEarningsNote?.match(/consensus EPS forecast for the quarter is (\$[\d.]+)/)?.[1];
+  const eps = d.stock?.nextEarningsNote?.match(/consensus EPS forecast for the quarter is (\$\d+(?:\.\d+)?)/)?.[1];
   return (
     <>
       <section className="s-top">

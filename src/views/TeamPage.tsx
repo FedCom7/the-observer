@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { TrendLine, useWidth, type TrendPoint } from '../components/charts';
 import { Score } from '../components/common';
+import { placeLabels } from '../components/power';
 import { NextGame } from '../components/NextGame';
 import { SeasonMap } from '../components/SeasonMap';
 import { Hero, Row, ocol } from '../components/sheet';
@@ -69,7 +70,7 @@ export function TeamPage({ id }: { id: TeamId }) {
             <div className="kpis">
               <div className="kpi"><Score as="b">{soccer ? `${c.pos ?? '–'}${ord(c.pos)}` : c.record}</Score><span>{soccer ? 'Serie A' : c.standing}</span></div>
               <div className="kpi"><Score as="b">{soccer ? c.pts : id === 'texas' ? (ap ? `#${ap}` : 'NR') : c.seed ? `#${c.seed}` : '–'}</Score><span>{soccer ? 'Points' : id === 'texas' ? 'AP rank' : 'Playoff seed'}</span></div>
-              <div className="kpi"><Score as="b"><span style={{ fontSize: '0.8em', whiteSpace: 'nowrap' }}>{c.pf ?? '–'}–{c.pa ?? '–'}</span></Score><span>{unit[0].toUpperCase() + unit.slice(1)} for–against</span></div>
+              <div className="kpi"><Score as="b"><span style={{ fontSize: '0.8em', whiteSpace: 'nowrap' }}>{c.pf == null ? '–' : `${c.pf}–${c.pa}`}</span></Score><span>{unit[0].toUpperCase() + unit.slice(1)} for–against</span></div>
             </div>
           )}
           <FormStrip games={past.slice(0, 10).reverse()} />
@@ -89,7 +90,7 @@ export function TeamPage({ id }: { id: TeamId }) {
       <section className="ocard">
         <h2>The season on the map</h2>
         <p className="dek">Every game of the season, home and away. Filled dots are played, hollow ones are still to come, the pulsing one is next.</p>
-        <SeasonMap games={mine.filter(e => e.home && e.away)} next={next} home={HOME[id]} color={ocol(id)} />
+        <SeasonMap games={mine.filter(e => e.home && e.away && (id !== 'dodgers' || !next || new Date(e.start).getFullYear() === new Date(next.start).getFullYear()))} next={next} home={HOME[id]} color={ocol(id)} />
       </section>
 
       <section className="ocard">
@@ -221,6 +222,7 @@ function AttackDefense({ t, id }: { t: TeamData; id: TeamId }) {
   const x = (v: number) => l + ((v - x0) / (x1 - x0)) * (W - l - r);
   const y = (v: number) => top + ((v - y0) / (y1 - y0)) * (H - top - b); // fewer conceded = higher
   const ticks = (a: number, z: number) => { const s = (z - a) > 10 ? 5 : (z - a) > 4 ? 1 : 0.5; const out = []; for (let v = Math.ceil(a / s) * s; v <= z; v += s) out.push(+v.toFixed(2)); return out; };
+  const spot = placeLabels(pts.map(p => ({ id: p.id, label: p.name, x: p.x, y: p.y, color: p.kind === 'me' ? 'me' : undefined })), x, y, { left: l, right: W, top, bottom: H - b }, [], () => 0, true);
   return (
     <div ref={ref} className="ochart" style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Scored and conceded per game">
@@ -231,7 +233,7 @@ function AttackDefense({ t, id }: { t: TeamData; id: TeamId }) {
         {pts.map(p => (
           <g key={p.id} onPointerEnter={() => setHover(p.id)} onPointerLeave={() => setHover(null)}>
             <circle cx={x(p.x)} cy={y(p.y)} r={p.kind === 'me' ? 8 : 6} fill={p.kind === 'me' ? ocol(id) : p.kind === 'historic' ? 'var(--o-other)' : 'var(--o-card)'} stroke={p.kind === 'current' ? 'var(--o-ink2)' : 'var(--o-card)'} strokeWidth={2} />
-            <text x={x(p.x) + 10} y={y(p.y) + 4} style={{ fontSize: 11.5, fill: p.kind === 'me' ? 'var(--o-ink)' : 'var(--o-ink2)', fontWeight: p.kind === 'me' ? 700 : 400 }}>{p.name}</text>
+            {(spot.has(p.id) || hover === p.id) && <text x={spot.get(p.id)?.x ?? x(p.x) + 10} y={spot.get(p.id)?.y ?? y(p.y) + 4} style={{ fontSize: 11.5, fill: p.kind === 'me' ? 'var(--o-ink)' : 'var(--o-ink2)', fontWeight: p.kind === 'me' ? 700 : 400 }}>{p.name}</text>}
           </g>
         ))}
       </svg>
@@ -401,7 +403,7 @@ function DodgersSeason() {
         <section className="ocard">
           <h2>The {mlb.season} regular season, game by game</h2>
           <p className="dek">Wins minus losses after each regular-season game. Hover for the result.</p>
-          <TrendLine points={trend} color={ocol('dodgers')} unit="games over .500" />
+          <TrendLine points={trend} color={ocol('dodgers')} unit="over .500" />
           <div className="osrc">Source: ESPN</div>
         </section>
       )}

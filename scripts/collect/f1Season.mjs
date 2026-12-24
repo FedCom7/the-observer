@@ -80,6 +80,9 @@ export const CIRCUITS = {
   'Yas Marina Circuit': { id: 'yas_marina', name: 'Yas Marina', type: 'mixed', km: 5.281, corners: 16 },
 };
 
+/** OpenF1 kept the country of the race the Malaysian Grand Prix replaced in 2026. */
+const COUNTRY_FIX = { 'Kuala Lumpur': 'Malaysia' };
+
 /** One session, compact. */
 async function readSession(s) {
   const k = s.session_key, racing = s.session_type === 'Race';
@@ -271,7 +274,7 @@ export async function collectF1Season() {
   for (const s of list) (byMeeting[s.meeting_key] ??= []).push(s);
   const meetings = Object.entries(byMeeting).filter(([, ss]) => ss.some(s => s.session_name === 'Race')).map(([k, ss]) => {
     const race = ss.find(s => s.session_name === 'Race');
-    return { key: +k, circuit: race.circuit_short_name, country: race.country_name, location: race.location, start: ss.map(s => s.date_start).sort()[0], race: race.date_start, cancelled: !!race.is_cancelled, sprint: ss.some(s => s.session_name === 'Sprint'),
+    return { key: +k, circuit: race.circuit_short_name, country: COUNTRY_FIX[race.circuit_short_name] ?? race.country_name, location: race.location, start: ss.map(s => s.date_start).sort()[0], race: race.date_start, cancelled: !!race.is_cancelled, sprint: ss.some(s => s.session_name === 'Sprint'),
       sessions: ss.sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start)).map(s => ({ key: s.session_key, name: s.session_name, start: s.date_start, done: done.some(x => x.key === s.session_key) })) };
   }).sort((a, b) => a.race.localeCompare(b.race));
   let r = 0;

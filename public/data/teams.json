@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:43:47.650Z",
+ "updated": "2026-12-24T15:28:42.024Z",
  "milan": {
   "key": "milan",
   "name": "AC Milan",
@@ -14,96 +14,29 @@
    "abbr": "MIL",
    "color": "#e4002b",
    "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-   "standing": "4th in Italian Serie A",
-   "record": "10-3-1",
+   "standing": "3rd in Italian Serie A",
+   "record": "10-5-1",
    "rank": null,
-   "gp": 14,
+   "gp": 16,
    "w": 10,
-   "d": 3,
+   "d": 5,
    "l": 1,
-   "pf": 30,
-   "pa": 14,
-   "pts": 33,
-   "pos": 4,
+   "pf": 32,
+   "pa": 16,
+   "pts": 35,
+   "pos": 3,
    "seed": null
   },
   "stats": null,
   "competitions": [
    {
-    "name": "UEFA Europa League",
-    "phase": "League Phase",
-    "w": 3,
-    "d": 0,
-    "l": 3,
-    "gf": 11,
-    "ga": 9,
-    "games": [
-     {
-      "date": "2026-09-16T19:00Z",
-      "opp": "Benfica",
-      "home": true,
-      "us": 0,
-      "them": 2
-     },
-     {
-      "date": "2026-10-15T16:45Z",
-      "opp": "RB Salzburg",
-      "home": false,
-      "us": 4,
-      "them": 0
-     },
-     {
-      "date": "2026-10-22T19:00Z",
-      "opp": "AFC Bournemouth",
-      "home": false,
-      "us": 0,
-      "them": 3
-     },
-     {
-      "date": "2026-11-05T17:45Z",
-      "opp": "Ferencvaros",
-      "home": true,
-      "us": 0,
-      "them": 2
-     },
-     {
-      "date": "2026-11-26T17:45Z",
-      "opp": "Olympiacos",
-      "home": false,
-      "us": 4,
-      "them": 2
-     },
-     {
-      "date": "2026-12-10T20:00Z",
-      "opp": "Sunderland",
-      "home": true,
-      "us": 3,
-      "them": 0
-     },
-     {
-      "date": "2027-01-21T20:00Z",
-      "opp": "Levski Sofia",
-      "home": false,
-      "us": null,
-      "them": null
-     },
-     {
-      "date": "2027-01-28T20:00Z",
-      "opp": "Ararat-Armenia",
-      "home": true,
-      "us": null,
-      "them": null
-     }
-    ]
-   },
-   {
     "name": "Italian Serie A",
     "phase": "2026-27 Italian Serie A",
     "w": 10,
-    "d": 3,
+    "d": 5,
     "l": 1,
-    "gf": 30,
-    "ga": 14,
+    "gf": 32,
+    "ga": 16,
     "games": [
      {
       "date": "2026-08-23T18:45Z",
@@ -207,15 +140,15 @@
       "date": "2026-12-13T19:45Z",
       "opp": "Napoli",
       "home": false,
-      "us": null,
-      "them": null
+      "us": 1,
+      "them": 1
      },
      {
       "date": "2026-12-19T17:00Z",
       "opp": "Como",
       "home": true,
-      "us": null,
-      "them": null
+      "us": 1,
+      "them": 1
      },
      {
       "date": "2027-01-02T19:45Z",
@@ -239,14 +172,14 @@
       "them": null
      },
      {
-      "date": "2027-01-17T20:00Z",
+      "date": "2027-01-17T17:00Z",
       "opp": "Torino",
       "home": true,
       "us": null,
       "them": null
      },
      {
-      "date": "2027-01-24T20:00Z",
+      "date": "2027-01-24T17:00Z",
       "opp": "Frosinone",
       "home": false,
       "us": null,
@@ -374,6 +307,73 @@
     ]
    },
    {
+    "name": "UEFA Europa League",
+    "phase": "League Phase",
+    "w": 3,
+    "d": 0,
+    "l": 3,
+    "gf": 11,
+    "ga": 9,
+    "games": [
+     {
+      "date": "2026-09-16T19:00Z",
+      "opp": "Benfica",
+      "home": true,
+      "us": 0,
+      "them": 2
+     },
+     {
+      "date": "2026-10-15T16:45Z",
+      "opp": "RB Salzburg",
+      "home": false,
+      "us": 4,
+      "them": 0
+     },
+     {
+      "date": "2026-10-22T19:00Z",
+      "opp": "AFC Bournemouth",
+      "home": false,
+      "us": 0,
+      "them": 3
+     },
+     {
+      "date": "2026-11-05T17:45Z",
+      "opp": "Ferencvaros",
+      "home": true,
+      "us": 0,
+      "them": 2
+     },
+     {
+      "date": "2026-11-26T17:45Z",
+      "opp": "Olympiacos",
+      "home": false,
+      "us": 4,
+      "them": 2
+     },
+     {
+      "date": "2026-12-10T20:00Z",
+      "opp": "Sunderland",
+      "home": true,
+      "us": 3,
+      "them": 0
+     },
+     {
+      "date": "2027-01-21T20:00Z",
+      "opp": "Levski Sofia",
+      "home": false,
+      "us": null,
+      "them": null
+     },
+     {
+      "date": "2027-01-28T20:00Z",
+      "opp": "Ararat-Armenia",
+      "home": true,
+      "us": null,
+      "them": null
+     }
+    ]
+   },
+   {
     "name": "Coppa Italia",
     "phase": "Round of 16",
     "w": 0,
@@ -392,7 +392,7 @@
     ]
    }
   ],
-  "historyAt": "2026-12-11T00:13:33.147Z",
+  "historyAt": "2026-12-24T15:10:30.320Z",
   "history": [
    {
     "season": "1899–1900",
@@ -3301,7 +3301,7 @@
     ]
    },
    {
-    "type": "Continental",
+    "type": "International",
     "competition": "Latin Cup",
     "titles": 2,
     "seasons": [
@@ -12761,6 +12761,26 @@
    ],
    "2026": [
     {
+     "date": "2026-12-19",
+     "opp": "2572",
+     "oppName": "Como",
+     "home": true,
+     "us": 1,
+     "them": 1,
+     "result": "D",
+     "type": "2026-27 Italian Serie A"
+    },
+    {
+     "date": "2026-12-13",
+     "opp": "114",
+     "oppName": "Napoli",
+     "home": false,
+     "us": 1,
+     "them": 1,
+     "result": "D",
+     "type": "2026-27 Italian Serie A"
+    },
+    {
      "date": "2026-12-06",
      "opp": "115",
      "oppName": "Parma",
@@ -13106,10 +13126,10 @@
    {
     "season": 2026,
     "w": 10,
-    "d": 3,
+    "d": 5,
     "l": 1,
-    "pf": 30,
-    "pa": 14
+    "pf": 32,
+    "pa": 16
    }
   ],
   "rivals": [
@@ -13125,17 +13145,17 @@
      "abbr": "INT",
      "color": "#00239c",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-     "standing": "3rd in Italian Serie A",
-     "record": "10-3-1",
+     "standing": "2nd in Italian Serie A",
+     "record": "11-4-1",
      "rank": null,
-     "gp": 14,
-     "w": 10,
-     "d": 3,
+     "gp": 16,
+     "w": 11,
+     "d": 4,
      "l": 1,
-     "pf": 40,
-     "pa": 21,
-     "pts": 33,
-     "pos": 3,
+     "pf": 48,
+     "pa": 25,
+     "pts": 37,
+     "pos": 2,
      "seed": null
     },
     "stats": null,
@@ -13279,17 +13299,17 @@
      "abbr": "JUV",
      "color": "#000000",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
-     "standing": "7th in Italian Serie A",
-     "record": "7-3-4",
+     "standing": "6th in Italian Serie A",
+     "record": "8-3-5",
      "rank": null,
-     "gp": 14,
-     "w": 7,
+     "gp": 16,
+     "w": 8,
      "d": 3,
-     "l": 4,
-     "pf": 23,
-     "pa": 15,
-     "pts": 24,
-     "pos": 7,
+     "l": 5,
+     "pf": 27,
+     "pa": 17,
+     "pts": 27,
+     "pos": 6,
      "seed": null
     },
     "stats": null,
@@ -13433,17 +13453,17 @@
      "abbr": "NAP",
      "color": "#0677d2",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-     "standing": "9th in Italian Serie A",
-     "record": "5-4-5",
+     "standing": "10th in Italian Serie A",
+     "record": "5-6-5",
      "rank": null,
-     "gp": 14,
+     "gp": 16,
      "w": 5,
-     "d": 4,
+     "d": 6,
      "l": 5,
-     "pf": 19,
-     "pa": 15,
-     "pts": 19,
-     "pos": 9,
+     "pf": 22,
+     "pa": 18,
+     "pts": 21,
+     "pos": 10,
      "seed": null
     },
     "stats": null,
@@ -13451,12 +13471,23 @@
     "page": null,
     "since2001": {
      "w": 10,
-     "d": 12,
+     "d": 13,
      "l": 16,
-     "gf": 48,
-     "ga": 55
+     "gf": 49,
+     "ga": 56
     },
     "recent": [
+     {
+      "date": "2026-12-13",
+      "opp": "114",
+      "oppName": "Napoli",
+      "home": false,
+      "us": 1,
+      "them": 1,
+      "result": "D",
+      "type": "2026-27 Italian Serie A",
+      "season": 2026
+     },
      {
       "date": "2026-04-06",
       "opp": "114",
@@ -13555,17 +13586,6 @@
       "result": "W",
       "type": "2021-22 Italian Serie A",
       "season": 2021
-     },
-     {
-      "date": "2021-12-19",
-      "opp": "114",
-      "oppName": "Napoli",
-      "home": true,
-      "us": 0,
-      "them": 1,
-      "result": "L",
-      "type": "2021-22 Italian Serie A",
-      "season": 2021
      }
     ]
    },
@@ -13581,17 +13601,17 @@
      "abbr": "ROMA",
      "color": "#990a2c",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-     "standing": "2nd in Italian Serie A",
-     "record": "10-3-1",
+     "standing": "4th in Italian Serie A",
+     "record": "10-3-3",
      "rank": null,
-     "gp": 14,
+     "gp": 16,
      "w": 10,
      "d": 3,
-     "l": 1,
-     "pf": 40,
-     "pa": 12,
+     "l": 3,
+     "pf": 41,
+     "pa": 17,
      "pts": 33,
-     "pos": 2,
+     "pos": 4,
      "seed": null
     },
     "stats": null,
@@ -13730,15 +13750,15 @@
      "color": "#74bde7",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
      "standing": "1st in Italian Serie A",
-     "record": "11-3-0",
+     "record": "13-3-0",
      "rank": null,
-     "gp": 14,
-     "w": 11,
+     "gp": 16,
+     "w": 13,
      "d": 3,
      "l": 0,
-     "pf": 32,
-     "pa": 12,
-     "pts": 36,
+     "pf": 40,
+     "pa": 15,
+     "pts": 42,
      "pos": 1,
      "seed": null
     },
@@ -13878,15 +13898,15 @@
      "color": "#4169E1",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
      "standing": "5th in Italian Serie A",
-     "record": "9-2-3",
+     "record": "10-3-3",
      "rank": null,
-     "gp": 14,
-     "w": 9,
-     "d": 2,
+     "gp": 16,
+     "w": 10,
+     "d": 3,
      "l": 3,
-     "pf": 23,
-     "pa": 12,
-     "pts": 29,
+     "pf": 26,
+     "pa": 14,
+     "pts": 33,
      "pos": 5,
      "seed": null
     },
@@ -13895,12 +13915,23 @@
     "page": null,
     "since2001": {
      "w": 5,
-     "d": 1,
+     "d": 2,
      "l": 0,
-     "gf": 12,
-     "ga": 5
+     "gf": 13,
+     "ga": 6
     },
     "recent": [
+     {
+      "date": "2026-12-19",
+      "opp": "2572",
+      "oppName": "Como",
+      "home": true,
+      "us": 1,
+      "them": 1,
+      "result": "D",
+      "type": "2026-27 Italian Serie A",
+      "season": 2026
+     },
      {
       "date": "2026-02-18",
       "opp": "2572",
@@ -13981,17 +14012,17 @@
      "abbr": "FRO",
      "color": "#FACF08",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
-     "standing": "6th in Italian Serie A",
-     "record": "7-3-4",
+     "standing": "7th in Italian Serie A",
+     "record": "8-3-5",
      "rank": null,
-     "gp": 14,
-     "w": 7,
+     "gp": 16,
+     "w": 8,
      "d": 3,
-     "l": 4,
-     "pf": 32,
-     "pa": 24,
-     "pts": 24,
-     "pos": 6,
+     "l": 5,
+     "pf": 37,
+     "pa": 32,
+     "pts": 27,
+     "pos": 7,
      "seed": null
     },
     "stats": null,
@@ -14101,29 +14132,29 @@
    "color": "#002a5c",
    "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png",
    "standing": "2nd in AFC East",
-   "record": "7-6",
+   "record": "8-6",
    "rank": null,
-   "gp": 13,
-   "w": 7,
+   "gp": 14,
+   "w": 8,
    "d": 0,
    "l": 6,
-   "pf": 291,
-   "pa": 286,
+   "pf": 314,
+   "pa": 306,
    "pts": null,
    "pos": null,
-   "seed": 8
+   "seed": 7
   },
   "stats": {
-   "ppg": 23.5,
-   "ypg": 363.5,
-   "passYpg": 227.66667,
-   "rushYpg": 119.3,
-   "third": 38.889,
+   "ppg": 22.429,
+   "ypg": 353.643,
+   "passYpg": 220.71428,
+   "rushYpg": 114.4,
+   "third": 39.773,
    "toDiff": -7,
-   "sacks": 29
+   "sacks": 33
   },
   "competitions": null,
-  "historyAt": "2026-12-11T00:13:39.853Z",
+  "historyAt": "2026-12-24T15:10:41.230Z",
   "history": [
    {
     "season": "1960",
@@ -19711,6 +19742,16 @@
      "them": 10,
      "result": "L",
      "type": "Regular Season"
+    },
+    {
+     "date": "2026-12-22",
+     "opp": "12",
+     "oppName": "Kansas City Chiefs",
+     "home": false,
+     "us": 23,
+     "them": 20,
+     "result": "W",
+     "type": "Regular Season"
     }
    ]
   },
@@ -19917,11 +19958,11 @@
    },
    {
     "season": 2026,
-    "w": 7,
+    "w": 8,
     "d": 0,
     "l": 6,
-    "pf": 291,
-    "pa": 286
+    "pf": 314,
+    "pa": 306
    }
   ],
   "rivals": [
@@ -19938,26 +19979,26 @@
      "color": "#00338d",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
      "standing": "1st in AFC East",
-     "record": "10-2",
+     "record": "12-2",
      "rank": null,
-     "gp": 12,
-     "w": 10,
+     "gp": 14,
+     "w": 12,
      "d": 0,
      "l": 2,
-     "pf": 350,
-     "pa": 244,
+     "pf": 424,
+     "pa": 309,
      "pts": null,
      "pos": null,
      "seed": 1
     },
     "stats": {
-     "ppg": 29.167,
-     "ypg": 385.5,
-     "passYpg": 224.75,
-     "rushYpg": 147.6,
-     "third": 43.919,
-     "toDiff": -4,
-     "sacks": 30
+     "ppg": 30.286,
+     "ypg": 391.857,
+     "passYpg": 230.57143,
+     "rushYpg": 148.5,
+     "third": 45.562,
+     "toDiff": -7,
+     "sacks": 35
     },
     "allTime": {
      "wins": 82,
@@ -20100,26 +20141,26 @@
      "color": "#008e97",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
      "standing": "4th in AFC East",
-     "record": "1-11",
+     "record": "1-13",
      "rank": null,
-     "gp": 12,
+     "gp": 14,
      "w": 1,
      "d": 0,
-     "l": 11,
-     "pf": 179,
-     "pa": 314,
+     "l": 13,
+     "pf": 209,
+     "pa": 371,
      "pts": null,
      "pos": null,
      "seed": 16
     },
     "stats": {
-     "ppg": 14.917,
-     "ypg": 284.417,
-     "passYpg": 160.75,
-     "rushYpg": 103.8,
-     "third": 32.886,
-     "toDiff": -2,
-     "sacks": 19
+     "ppg": 14.929,
+     "ypg": 286.857,
+     "passYpg": 165.5,
+     "rushYpg": 101.7,
+     "third": 32.203,
+     "toDiff": -1,
+     "sacks": 22
     },
     "allTime": {
      "wins": 58,
@@ -20262,26 +20303,26 @@
      "color": "#115740",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
      "standing": "3rd in AFC East",
-     "record": "4-8",
+     "record": "5-9",
      "rank": null,
-     "gp": 12,
-     "w": 4,
+     "gp": 14,
+     "w": 5,
      "d": 0,
-     "l": 8,
-     "pf": 244,
-     "pa": 290,
+     "l": 9,
+     "pf": 301,
+     "pa": 328,
      "pts": null,
      "pos": null,
      "seed": 11
     },
     "stats": {
-     "ppg": 20.333,
-     "ypg": 339.833,
-     "passYpg": 209.58333,
-     "rushYpg": 108,
-     "third": 36.424,
-     "toDiff": 4,
-     "sacks": 34
+     "ppg": 21.5,
+     "ypg": 343.429,
+     "passYpg": 212.35715,
+     "rushYpg": 110.9,
+     "third": 35.028,
+     "toDiff": 5,
+     "sacks": 39
     },
     "allTime": {
      "wins": 78,
@@ -20424,26 +20465,26 @@
      "color": "#003b75",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
      "standing": "13th in American Football Conference",
-     "record": "3-9",
+     "record": "4-10",
      "rank": null,
-     "gp": 12,
-     "w": 3,
+     "gp": 14,
+     "w": 4,
      "d": 0,
-     "l": 9,
-     "pf": 241,
-     "pa": 331,
+     "l": 10,
+     "pf": 282,
+     "pa": 351,
      "pts": null,
      "pos": null,
      "seed": 13
     },
     "stats": {
-     "ppg": 20.083,
-     "ypg": 301.25,
-     "passYpg": 166.16667,
-     "rushYpg": 119.6,
-     "third": 33.766,
+     "ppg": 20.143,
+     "ypg": 305.786,
+     "passYpg": 166.14285,
+     "rushYpg": 124.7,
+     "third": 35.135,
      "toDiff": -12,
-     "sacks": 27
+     "sacks": 35
     },
     "allTime": {
      "wins": 53,
@@ -20586,26 +20627,26 @@
      "color": "#aa0000",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
      "standing": "1st in NFC West",
-     "record": "11-1",
+     "record": "13-1",
      "rank": null,
-     "gp": 12,
-     "w": 11,
+     "gp": 14,
+     "w": 13,
      "d": 0,
      "l": 1,
-     "pf": 369,
-     "pa": 246,
+     "pf": 427,
+     "pa": 279,
      "pts": null,
      "pos": null,
      "seed": 1
     },
     "stats": {
-     "ppg": 30.75,
-     "ypg": 399,
-     "passYpg": 255.75,
-     "rushYpg": 135.5,
-     "third": 51.493,
-     "toDiff": 7,
-     "sacks": 27
+     "ppg": 30.5,
+     "ypg": 400.429,
+     "passYpg": 256.5,
+     "rushYpg": 135.7,
+     "third": 50.943,
+     "toDiff": 9,
+     "sacks": 35
     },
     "allTime": null,
     "page": null,
@@ -20698,26 +20739,26 @@
      "color": "#0b1c3a",
      "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
      "standing": "2nd in National Football Conference",
-     "record": "10-2",
+     "record": "11-3",
      "rank": null,
-     "gp": 12,
-     "w": 10,
+     "gp": 14,
+     "w": 11,
      "d": 0,
-     "l": 2,
-     "pf": 328,
-     "pa": 241,
+     "l": 3,
+     "pf": 385,
+     "pa": 298,
      "pts": null,
      "pos": null,
      "seed": 2
     },
     "stats": {
-     "ppg": 27.333,
-     "ypg": 394,
-     "passYpg": 239.5,
-     "rushYpg": 138.2,
-     "third": 43.86,
+     "ppg": 27.5,
+     "ypg": 398.071,
+     "passYpg": 245.28572,
+     "rushYpg": 135,
+     "third": 44.271,
      "toDiff": 0,
-     "sacks": 35
+     "sacks": 40
     },
     "allTime": null,
     "page": null,
@@ -20820,38 +20861,38 @@
     ]
    },
    {
-    "id": "16",
-    "name": "Vikings",
+    "id": "8",
+    "name": "Lions",
     "label": null,
     "kind": "current",
     "card": {
-     "id": "16",
-     "name": "Minnesota Vikings",
-     "short": "Vikings",
-     "abbr": "MIN",
-     "color": "#4f2683",
-     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+     "id": "8",
+     "name": "Detroit Lions",
+     "short": "Lions",
+     "abbr": "DET",
+     "color": "#0076b6",
+     "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png",
      "standing": "5th in National Football Conference",
-     "record": "10-3",
+     "record": "11-3",
      "rank": null,
-     "gp": 13,
-     "w": 10,
+     "gp": 14,
+     "w": 11,
      "d": 0,
      "l": 3,
-     "pf": 254,
-     "pa": 201,
+     "pf": 401,
+     "pa": 319,
      "pts": null,
      "pos": null,
      "seed": 5
     },
     "stats": {
-     "ppg": 20.333,
-     "ypg": 313.833,
-     "passYpg": 189.16667,
-     "rushYpg": 107.5,
-     "third": 37.654,
-     "toDiff": 8,
-     "sacks": 44
+     "ppg": 28.643,
+     "ypg": 404.429,
+     "passYpg": 256.42856,
+     "rushYpg": 135.3,
+     "third": 39.881,
+     "toDiff": 6,
+     "sacks": 52
     },
     "allTime": null,
     "page": null,
@@ -20859,83 +20900,83 @@
      "w": 5,
      "d": 0,
      "l": 2,
-     "gf": 172,
-     "ga": 102
+     "gf": 176,
+     "ga": 127
     },
     "recent": [
      {
-      "date": "2026-12-11",
-      "opp": "16",
-      "oppName": "Minnesota Vikings",
-      "home": true,
-      "us": 9,
-      "them": 10,
+      "date": "2026-11-15",
+      "opp": "8",
+      "oppName": "Detroit Lions",
+      "home": false,
+      "us": 10,
+      "them": 35,
       "result": "L",
       "type": "Regular Season",
       "season": 2026
      },
      {
-      "date": "2022-11-25",
-      "opp": "16",
-      "oppName": "Minnesota Vikings",
-      "home": false,
-      "us": 26,
-      "them": 33,
-      "result": "L",
+      "date": "2022-10-09",
+      "opp": "8",
+      "oppName": "Detroit Lions",
+      "home": true,
+      "us": 29,
+      "them": 0,
+      "result": "W",
       "type": "Regular Season",
       "season": 2022
      },
      {
-      "date": "2018-12-02",
-      "opp": "16",
-      "oppName": "Minnesota Vikings",
-      "home": true,
-      "us": 24,
-      "them": 10,
-      "result": "W",
+      "date": "2018-09-24",
+      "opp": "8",
+      "oppName": "Detroit Lions",
+      "home": false,
+      "us": 10,
+      "them": 26,
+      "result": "L",
       "type": "Regular Season",
       "season": 2018
      },
      {
-      "date": "2014-09-14",
-      "opp": "16",
-      "oppName": "Minnesota Vikings",
-      "home": false,
-      "us": 30,
-      "them": 7,
+      "date": "2014-11-23",
+      "opp": "8",
+      "oppName": "Detroit Lions",
+      "home": true,
+      "us": 34,
+      "them": 9,
       "result": "W",
       "type": "Regular Season",
       "season": 2014
      },
      {
-      "date": "2010-10-31",
-      "opp": "16",
-      "oppName": "Minnesota Vikings",
-      "home": true,
-      "us": 28,
-      "them": 18,
+      "date": "2010-11-25",
+      "opp": "8",
+      "oppName": "Detroit Lions",
+      "home": false,
+      "us": 45,
+      "them": 24,
       "result": "W",
       "type": "Regular Season",
       "season": 2010
      },
      {
-      "date": "2006-10-31",
-      "opp": "16",
-      "oppName": "Minnesota Vikings",
-      "home": false,
-      "us": 31,
-      "them": 7,
+      "date": "2006-12-03",
+      "opp": "8",
+      "oppName": "Detroit Lions",
+      "home": true,
+      "us": 28,
+      "them": 21,
       "result": "W",
       "type": "Regular Season",
       "season": 2006
      },
      {
-      "date": "2002-11-24",
-      "opp": "16",
-      "oppName": "Minnesota Vikings",
-      "home": true,
-      "us": 24,
-      "them": 17,
+      "date": "2002-11-28",
+      "opp": "8",
+      "oppName": "Detroit Lions",
+      "home": false,
+      "us": 20,
+      "them": 12,
       "result": "W",
       "type": "Regular Season",
       "season": 2002
@@ -20972,16 +21013,16 @@
    "seed": 2
   },
   "stats": {
-   "ppg": 29.231,
-   "ypg": 348.2,
-   "passYpg": 225.38461,
-   "rushYpg": 122.8,
-   "third": 40.43716,
-   "toDiff": 1,
-   "sacks": 36
+   "ppg": 30.286,
+   "ypg": 355.8,
+   "passYpg": 227.14285,
+   "rushYpg": 128.6,
+   "third": 40,
+   "toDiff": 0,
+   "sacks": 37
   },
   "competitions": null,
-  "historyAt": "2026-12-11T00:13:46.446Z",
+  "historyAt": "2026-12-24T15:10:47.641Z",
   "history": [
    {
     "season": "1893",
@@ -23243,6 +23284,23 @@
     "apRank": 12,
     "champion": false,
     "conferenceChampion": false
+   },
+   {
+    "season": "2026",
+    "start": 2026,
+    "coach": "Steve Sarkisian",
+    "conference": "Southeastern Conference",
+    "w": 11,
+    "l": 3,
+    "t": 0,
+    "confW": 7,
+    "confL": 2,
+    "confStanding": "T–2nd",
+    "bowl": "CFP First Round† / Rose† (CFP Quarterfinal)",
+    "bowlResult": "W",
+    "apRank": null,
+    "champion": false,
+    "conferenceChampion": false
    }
   ],
   "trophies": [
@@ -23333,9 +23391,10 @@
      "2019",
      "2020",
      "2024",
-     "2025"
+     "2025",
+     "2026"
     ],
-    "titles": 33
+    "titles": 34
    },
    {
     "type": "Seasons",
@@ -23401,9 +23460,10 @@
      "2022",
      "2023",
      "2024",
-     "2025"
+     "2025",
+     "2026"
     ],
-    "titles": 61
+    "titles": 62
    }
   ],
   "games": {
@@ -27280,13 +27340,13 @@
      "seed": 2
     },
     "stats": {
-     "ppg": 37.769,
-     "ypg": 437.8,
-     "passYpg": 240.6923,
-     "rushYpg": 197.2,
-     "third": 38.235294,
+     "ppg": 37.429,
+     "ypg": 435.5,
+     "passYpg": 240.64285,
+     "rushYpg": 194.9,
+     "third": 36.756756,
      "toDiff": -1,
-     "sacks": 45
+     "sacks": 50
     },
     "allTime": {
      "wins": 55,
@@ -27650,7 +27710,7 @@
   },
   "stats": null,
   "competitions": null,
-  "historyAt": "2026-12-11T00:13:50.814Z",
+  "historyAt": "2026-12-24T15:10:52.700Z",
   "history": [
    {
     "season": "1883",

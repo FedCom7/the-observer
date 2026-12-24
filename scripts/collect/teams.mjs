@@ -37,8 +37,8 @@ const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st',
 
 /** One season of a team's games from ESPN: [{ date, opp, oppName, home, us, them, result, comp }] */
 async function espnSeason(t, season) {
-  // Baseball: in October the default schedule is the postseason only
-  const j = await get(`${SITE}/${t.sport}/${t.league}/teams/${t.id}/schedule?season=${season}${t.sport === 'baseball' ? '&seasontype=2' : ''}`, { json: true });
+  // Once the postseason starts, the default schedule is the postseason only: always ask for the regular season
+  const j = await get(`${SITE}/${t.sport}/${t.league}/teams/${t.id}/schedule?season=${season}${t.sport === 'soccer' ? '' : '&seasontype=2'}`, { json: true });
   return (j.events ?? []).map(e => {
     const c = e.competitions?.[0];
     const me = c?.competitors?.find(x => x.id === t.id), op = c?.competitors?.find(x => x.id !== t.id);

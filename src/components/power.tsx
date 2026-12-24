@@ -50,7 +50,7 @@ export function QuadrantScatter({ points, xLabel, yLabel, invertY = false, corne
   const cs = { fontSize: narrow ? 9 : 11, fontWeight: 600, fill: 'var(--o-ink2)', letterSpacing: narrow ? 0 : '.04em', textTransform: 'uppercase' } as const;
   const placed = placeLabels(points, x, y, { left: l, right: W - r, top: t, bottom: H - b }, narrow ? [] : [
     [l, t, 150, 18], [W - r - 190, t, 190, 18], [l, H - b - 20, 150, 18], [W - r - 190, H - b - 20, 190, 18],
-  ], (mx_ => (p: QPoint) => Math.hypot((p.x - mx_[0]) / (x1 - x0), (p.y - mx_[1]) / (y1 - y0)))([mx, my]));
+  ], (mx_ => (p: Pick<QPoint, 'x' | 'y'>) => Math.hypot((p.x - mx_[0]) / (x1 - x0), (p.y - mx_[1]) / (y1 - y0)))([mx, my]));
   const cornerY = narrow ? [11, H - b + 28] : [t + 12, H - b - 8];
   const cornerX = narrow ? [2, W - 2] : [l + 6, W - r - 4];
   return (
@@ -86,13 +86,15 @@ const textW = (s: string, size: number) => s.length * size * 0.58;
  * another one or leave the plot is not drawn (hover or tap the dot). Teams in colour first,
  * then the ones furthest from the average, which are the ones worth naming.
  */
-function placeLabels(points: QPoint[], x: (v: number) => number, y: (v: number) => number, box: { left: number; right: number; top: number; bottom: number }, taken: number[][], far: (p: QPoint) => number) {
+export function placeLabels(points: Omit<QPoint, 'tip'>[], x: (v: number) => number, y: (v: number) => number, box: { left: number; right: number; top: number; bottom: number }, taken: number[][], far: (p: Omit<QPoint, 'tip'>) => number, all = false) {
   const out = new Map<string, { x: number; y: number }>();
   const used = taken.map(([a, b, w, h]) => ({ x0: a, y0: b, x1: a + w, y1: b + h }));
   const dots = points.map(p => ({ id: p.id, x: x(p.x), y: y(p.y) }));
   for (const p of [...points].sort((a, b) => Number(Boolean(b.color)) - Number(Boolean(a.color)) || far(b) - far(a))) {
-    const size = p.color ? 11.5 : 10, w = textW(p.label, size), cx = x(p.x), cy = y(p.y);
-    for (const [lx, ly] of [[cx + 7, cy + 4], [cx - 7 - w, cy + 4], [cx - w / 2, cy - 8], [cx - w / 2, cy + 15]]) {
+    const size = p.color || all ? 11.5 : 10, w = textW(p.label, size), cx = x(p.x), cy = y(p.y);
+    for (const [lx, ly] of [[cx + (all ? 10 : 7), cy + 4], [cx - (all ? 10 : 7) - w, cy + 4], [cx - w / 2, cy - 8], [cx - w / 2, cy + 15],
+      // With few dots every name should find a place: try the corners too
+      ...(all ? [[cx - w / 2, cy - 12], [cx - w / 2, cy + 20], [cx + 8, cy - 9], [cx + 8, cy + 17], [cx - 8 - w, cy - 9], [cx - 8 - w, cy + 17], [cx + 8, cy - 20], [cx + 8, cy + 28], [cx - 8 - w, cy - 20], [cx - 8 - w, cy + 28]] : [])]) {
       const r = { x0: lx, y0: ly - size * 0.8, x1: lx + w, y1: ly + size * 0.2 };
       if (r.x0 < box.left || r.x1 > box.right || r.y0 < box.top - 6 || r.y1 > box.bottom + 2) continue;
       if (used.some(u => r.x0 < u.x1 && r.x1 > u.x0 && r.y0 < u.y1 && r.y1 > u.y0)) continue;

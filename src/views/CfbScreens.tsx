@@ -37,7 +37,16 @@ const sg = (v: number, d = 2) => `${v > 0 ? '+' : ''}${v.toFixed(d)}`;
 const pc = (v: number) => `${Math.round(v * 100)}%`;
 
 const useT = (d: CfbFile) => useMemo(() => Object.fromEntries(d.teams.map(t => [t.school, t])), [d]);
-export const CfbLogo = ({ t }: { t?: CfbTeam }) => t?.logo ? <img src={t.logo} alt="" loading="lazy" style={{ height: '1.15em', width: '1.15em', objectFit: 'contain', verticalAlign: '-0.2em', marginRight: '0.4em' }} /> : null;
+export const CfbLogo = ({ t }: { t?: CfbTeam }) => {
+  if (!t?.logo) return null;
+  const box = { height: '1.15em', width: '1.15em', objectFit: 'contain', verticalAlign: '-0.2em', marginRight: '0.4em' } as const, light = t.logo;
+  return (
+    <>
+      <img className="lg-light" src={light} alt="" loading="lazy" style={box} />
+      <img className="lg-dark" src={`https://a.espncdn.com/i/teamlogos/ncaa/500-dark/${t.id}.png`} alt="" loading="lazy" style={box} onError={e => { if (e.currentTarget.src !== light) e.currentTarget.src = light; }} />
+    </>
+  );
+};
 const ink = (t?: CfbTeam) => {
   const lum = (h: string | null) => { if (!h) return -1; const n = parseInt(h.replace('#', ''), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
   for (const c of [t?.color ?? null, t?.alt ?? null]) { const l = lum(c); if (l > 0.12 && l < 0.75) return c!; }
@@ -59,9 +68,9 @@ const record = (d: CfbFile, school: string, confOnly = false) => {
 export function SeasonScreen({ d }: { d: CfbFile }) {
   const T = useT(d);
   const weeks = [...new Set(d.games.filter(g => g.type === 'regular').map(g => g.week))].sort((a, b) => a - b);
-  const current = d.games.find(g => !g.done && g.type === 'regular')?.week ?? weeks.at(-1) ?? 1;
+  const current = d.games.find(g => !g.done && g.type === 'regular')?.week ?? (d.games.some(g => g.type === 'postseason') ? 'post' : weeks.at(-1) ?? 1);
   const [pick, setPick] = usePick('week');
-  const wk = pick === 'post' ? 'post' : Number(pick ?? current);
+  const wk = (pick ?? current) === 'post' ? 'post' : Number(pick ?? current);
   const [filter, setFilter] = useState<'top' | 'p4' | 'all'>('top');
   const rk = apAt(d, wk === 'post' ? undefined : (wk as number));
   const games = d.games.filter(g => (wk === 'post' ? g.type === 'postseason' : g.type === 'regular' && g.week === wk))

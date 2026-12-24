@@ -7,23 +7,39 @@ import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { ChamberScreen, ELEZ_TABS, HouseScreen, MeasuresScreen, NightScreen, StatesScreen } from './ElectionsScreens';
 import {
-  CLOSINGS, FIRST_CLOSE, HOUSE_MAJORITY, HOUSE_SEATS, STATE_NAME, fmtMargin, pct, ratingOf, scoreOf,
+  CLOSINGS, FIRST_CLOSE, HOUSE_MAJORITY, RESULTS_WINDOW, HOUSE_SEATS, STATE_NAME, fmtMargin, pct, ratingOf, scoreOf,
   type Chamber, type ElectionData, type ModelRace, type PollAverage,
 } from '../core/elections';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
-import { liveForced, raceCounties, tally, type LiveData, type LiveRace } from '../sources/electionsLive';
+import { liveForced, loadLive, raceCounties, tally, type LiveData, type LiveRace } from '../sources/electionsLive';
 
 type Office = 'senate' | 'governor';
 const OFFICE_LABEL: Record<Office, string> = { senate: 'Senate', governor: 'Governors' };
 
+/** The final results, read once when the page opens after the results window (the rest of the app stops asking for them). */
+function useFinalResults(on: boolean) {
+  const [d, setD] = useState<LiveData | undefined>(undefined);
+  useEffect(() => {
+    if (!on) return;
+    let alive = true, timer = 0;
+    const read = () => loadLive(Date.now(), true).then(x => { if (alive && x) setD(x); }).catch(() => { if (alive) timer = window.setTimeout(read, 60e3); });
+    read();
+    return () => { alive = false; clearTimeout(timer); };
+  }, [on]);
+  return d;
+}
+
 /** US elections: forecasts and polls before the vote, live results on the night, polls and the calendar the rest of the time. */
 export function ElectionsPage() {
-  const { now, events, elections: e, live } = useData();
+  const { now, events, elections: e, live: running } = useData();
   const [tab, setTab] = useTab(ELEZ_TABS);
+  const over = now >= RESULTS_WINDOW.to;
+  const final = useFinalResults(over && !running);
+  const live = running ?? final;
   if (!e) return <Hero id="elez" dek="Loading forecasts and polls…" />;
   const eday = Date.parse(e.electionDay);
-  const results = inResultsWindow(now) || hasResults(live) || (liveForced() && Boolean(live));
+  const results = inResultsWindow(now) || over || hasResults(live) || (liveForced() && Boolean(live));
   const preseason = !results && eday > now && eday - now < 150 * DAY;
   const upcoming = events.filter(x => x.passion === 'elez' && x.start > now);
   if (tab !== 'now') return (
@@ -123,7 +139,7 @@ function NightHero({ e, live, now }: { e: ElectionData; live?: LiveData; now: nu
     <>
       <Hero id="elez" dek={<>
         {isElectionNight(now) ? <span style={{ color: '#ff453a' }}>● Live. </span> : null}
-        {live ? `Senate: Democrats ${sen.D}, Republicans ${sen.R}, ${sen.open} races uncalled. House: ${house!.D} D, ${house!.R} R called, ${house!.open} still counting.` : 'Waiting for the first results…'}
+        {live ? `Senate: Democrats ${sen.D}, Republicans ${sen.R}, ${sen.open} races uncalled. House: ${house!.D} D, ${house!.R} R called, ${house!.open} still counting.` : now >= RESULTS_WINDOW.to ? 'Loading the final results…' : 'Waiting for the first results…'}
       </>} />
       <section className="s-top">
         <div className="ocard"><div className="lab">Senate · 51 for control</div><SeatBar d={sen.D} r={sen.R} total={100} majority={51} /></div>
@@ -189,7 +205,7 @@ function Results({ e, live, now }: { e: ElectionData; live: LiveData; now: numbe
         <p className="dek">Solid color: race called. Lighter shades: the current leader, by margin. Click a state for its counties and the official state count.</p>
         <UsMap cells={cells} selected={pick} onPick={setPick} />
         {picked && <RaceDetail r={picked} official={(office === 'senate' ? live.official.senate : live.official.governor)[picked.st]} />}
-        <div className="osrc">Results and calls: civicAPI · official state counts: Open America{live.official.asOf ? ` (${hhmm(Date.parse(live.official.asOf))})` : ''} · refreshed every minute, last {hhmm(live.fetched)}</div>
+        <div className="osrc">Results and calls: civicAPI · official state counts: Open America{live.official.asOf ? ` (${hhmm(Date.parse(live.official.asOf))})` : ''}{now < RESULTS_WINDOW.to ? ` · refreshed every minute, last ${hhmm(live.fetched)}` : ''}</div>
       </section>
       <section className="s-two">
         <div className="ocard">

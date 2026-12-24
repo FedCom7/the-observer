@@ -119,8 +119,8 @@ export async function collectSpace() {
     .map(e => ({ id: e.id, name: e.name, type: e.type?.name ?? '', date: e.date, description: e.description ?? '', location: e.location ?? '', webcast: e.webcast_live ?? false })));
   const people = await section('people', async () => {
     const j = await ll('/astronauts/?in_space=true&limit=40&mode=normal');
-    // Launch Library lists SpaceX's mannequin "Starman" as being in space: leave him out
-    return j.results.filter(a => !/^starman$/i.test(a.name)).map(a => ({
+    // Launch Library lists SpaceX's mannequin "Starman" and the dog Laika as being in space: leave them out
+    return j.results.filter(a => !/^(starman|laika)$/i.test(a.name)).map(a => ({
       name: a.name, agency: a.agency?.abbrev ?? '', nationality: a.nationality?.[0]?.nationality_name ?? '',
       lastFlight: a.last_flight, timeInSpace: a.time_in_space, image: a.image?.thumbnail_url ?? null,
     }));

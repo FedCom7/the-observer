@@ -11,6 +11,14 @@ const SOCCER = new Set(['soccer']);
 
 const logoOf = (t: any, rel: string): string | undefined => (t.logos ?? []).find((l: any) => l.rel?.includes(rel) && l.rel?.includes('full') && l.rel.length === 2)?.href ?? (rel === 'default' ? t.logo : undefined);
 
+/** The logo for dark backgrounds; scoreboards only send the normal one, so its dark twin is worked out from the address. */
+const darkLogo = (t: any): string | undefined => {
+  const given = logoOf(t, 'dark');
+  if (given) return given;
+  if (/~l:23~/.test(t.uid ?? '') && t.id) return `https://a.espncdn.com/i/teamlogos/ncaa/500-dark/${t.id}.png`;
+  return /\/teamlogos\/(nfl|nba|mlb|ncaa)\/500\//.test(t.logo ?? '') ? t.logo.replace('/500/', '/500-dark/') : undefined;
+};
+
 function side(c: any, mineId?: string): Side {
   const t = c.team ?? {};
   const rank = c.curatedRank?.current;
@@ -23,7 +31,7 @@ function side(c: any, mineId?: string): Side {
     mine: mineId !== undefined && String(t.id) === mineId,
     id: t.id !== undefined ? String(t.id) : undefined,
     logo: logoOf(t, 'default'),
-    logoDark: logoOf(t, 'dark'),
+    logoDark: darkLogo(t),
     rank: rank && rank <= 25 ? rank : undefined,
   };
 }
@@ -46,7 +54,8 @@ export function toEvent(e: any, passion: PassionId, sport: string, league: strin
   const soccer = SOCCER.has(sport);
   const title = home && away ? (soccer ? `${home.name}–${away.name}` : `${away.name} @ ${home.name}`) : e.name;
   const notes = (comp.notes ?? []).map((n: any) => n.headline).filter(Boolean).join(' · ');
-  const leagueName = e.league?.shortName ?? e.week?.text ?? (e.week?.number ? `Week ${e.week.number}` : undefined);
+  // Baseball is not played by the week, though ESPN numbers them
+  const leagueName = e.league?.shortName ?? (sport === 'baseball' ? undefined : e.week?.text ?? (e.week?.number ? `Week ${e.week.number}` : undefined));
   const city = comp.venue?.address?.city;
   const eventLeague = e.league?.slug ?? league;
   return {
@@ -77,6 +86,12 @@ export async function teamSchedule(passion: PassionId, sport: string, league: st
     .filter((e: any) => !/friendly/i.test(e.league?.slug ?? ''))
     .map(e => toEvent(e, passion, sport, league, teamId))
     .filter(ev => (seen.has(ev.id) ? false : (seen.add(ev.id), true)));
+}
+
+/** A US team's whole season: the default schedule is only the postseason once that starts, so ask for the regular season too. */
+export async function fullSeason(passion: PassionId, sport: string, league: string, teamId: string): Promise<ObsEvent[]> {
+  const [reg, now] = await Promise.all([teamSchedule(passion, sport, league, teamId, '?seasontype=2'), teamSchedule(passion, sport, league, teamId)]);
+  return [...new Map([...reg, ...now].map(e => [e.id, e])).values()];
 }
 
 /** Scoreboard of the current day or week. Preseason games are left out. */

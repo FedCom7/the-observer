@@ -48,11 +48,13 @@ async function teamsAndDivisions(season) {
 }
 
 /** Every game of the season, regular season then playoffs, compact. */
-async function allGames(season) {
+async function allGames(season, prev) {
   const weeks = [...Array.from({ length: 18 }, (_, i) => [2, i + 1]), ...[1, 2, 3, 5].map(w => [3, w])];
   const out = [];
   await Promise.all(weeks.map(async ([type, wk]) => {
     const j = await get(`${SITE}/scoreboard?dates=${season}&seasontype=${type}&week=${wk}`, { json: true }).catch(() => null);
+    // A week ESPN does not answer for keeps the games of the last run
+    if (!j) { out.push(...(prev?.season === season ? prev.games ?? [] : []).filter(g => g.type === type && g.wk === wk)); return; }
     for (const e of j?.events ?? []) {
       const c = e.competitions[0];
       const side = h => c.competitors.find(x => x.homeAway === h);
@@ -302,7 +304,7 @@ export async function collectNfl() {
 
   const teams = await teamsAndDivisions(season);
   const byId = Object.fromEntries(teams.map(t => [t.id, t.abbr]));
-  const games = await allGames(season);
+  const games = await allGames(season, prev);
 
   // Play-by-play is rebuilt nightly by nflverse: download it at most every 3 hours
   let pbp = prev?.pbp ?? null;
@@ -321,7 +323,11 @@ export async function collectNfl() {
   const f = await fpi(season, byId).catch(() => prev?.fpi ?? {});
   // One FPI snapshot per completed week, to draw the race over time
   const played = Math.max(0, ...games.filter(g => g.type === 2 && g.st === 'post').map(g => g.wk));
-  const fpiHistory = (prev?.fpiHistory ?? []).filter(h => h.wk !== played);
+  const fpiHistory = (prev?.fpiHistory ?? []).filter(h => {
+    // Drop snapshots filed under the wrong week: one belongs before the end of the following week
+    const following = games.filter(g => g.type === 2 && g.wk === h.wk + 1).map(g => Date.parse(g.start));
+    return h.wk !== played && (!following.length || Date.parse(h.at) < Math.max(...following) + 24 * HOUR);
+  });
   if (Object.keys(f).length) fpiHistory.push({ wk: played, at: new Date(now).toISOString(), t: Object.fromEntries(Object.entries(f).map(([k, x]) => [k, [x.fpi, x.playoff, x.title]])) });
   fpiHistory.sort((a, b) => a.wk - b.wk);
 

@@ -52,6 +52,28 @@ function wikiRaw(url) {
   return p;
 }
 
+// Kalshi answers 429 to bursts: one request at a time across all the collectors, retried when told to slow down.
+let kalshiQueue = Promise.resolve();
+
+/** A path of Kalshi's public API ("/markets?event_ticker=…"), as JSON. */
+export function kalshi(path) {
+  const run = async () => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const j = await get(`https://api.elections.kalshi.com/trade-api/v2${path}`, { json: true });
+        await sleep(120);
+        return j;
+      } catch (err) {
+        if (!String(err.message).startsWith('429') || attempt >= 4) throw err;
+        await sleep(1000 * 2 ** attempt);
+      }
+    }
+  };
+  const p = kalshiQueue.then(run, run);
+  kalshiQueue = p.catch(() => {});
+  return p;
+}
+
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
 /**
@@ -114,7 +136,7 @@ export function parseFeed(xml) {
   };
   return items.map(s => ({
     title: decode(pick(s, 'title')),
-    link: pick(s, 'link') || (s.match(/<link[^>]*href="([^"]+)"/) ?? [])[1] || '',
+    link: decode(pick(s, 'link') || (s.match(/<link[^>]*href="([^"]+)"/) ?? [])[1] || ''),
     time: Date.parse(pick(s, 'pubDate') || pick(s, 'updated') || pick(s, 'published')) || Date.now(),
     description: decode(pick(s, 'description') || pick(s, 'summary')),
   }));

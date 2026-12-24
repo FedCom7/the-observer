@@ -61,6 +61,9 @@ async function rankings() {
   };
 }
 
+/** Flags the champions' page writes with the country's name instead of its code */
+const NATION = { 'New Zealand': 'NZL', Spain: 'ESP', Czechoslovakia: 'TCH', 'West Germany': 'FRG', Germany: 'GER', 'Nazi Germany': 'GER', Romania: 'ROU', Italy: 'ITA', Argentina: 'ARG', Egypt: 'EGY', Australia: 'AUS', 'United States': 'USA', 'United Kingdom': 'GBR', France: 'FRA', Sweden: 'SWE', Russia: 'RUS', Brazil: 'BRA', Austria: 'AUT', Ecuador: 'ECU' };
+
 /** Every champion since 1877: [{ year, slam, name, country }] */
 async function champions() {
   const w = await wikitext("List of Grand Slam men's singles champions");
@@ -75,9 +78,12 @@ async function champions() {
     if (!year || row[0].head && /Year/.test(row[0].text)) continue;
     row.slice(1, 5).forEach((c, i) => {
       if (!c || c.head) return;
-      const country = c.raw.match(/flag\|icon\|([A-Z]{3})/)?.[1] ?? null;
-      const name = plain(c.raw.replace(/\{\{small\|[^}]*\}\}/g, '')).replace(/\(.*?\)/g, '').trim();
-      if (!name || !/[A-Za-z]{2}/.test(name) || /[{}]|no competition|not held|tournament|cancel|—|n\/a/i.test(name)) return;
+      const flag = c.raw.match(/flag\|icon\|([^|}]+)/)?.[1]?.trim();
+      const country = /^[A-Z]{3}$/.test(flag ?? '') ? flag : NATION[flag] ?? null;
+      const name = plain(c.raw.replace(/\{\{small\|[^}]*\}\}/g, '')).replace(/\(.*?\)|[§†‡*]/g, '').trim();
+      if (!name || /Open Era/.test(name) || !/[A-Za-z]{2}/.test(name) || /[{}]|no competition|not held|tournament|cancel|—|n\/a/i.test(name)) return;
+      // 1977 had two Australian Opens, so its other winners sit in both rows: count them once
+      if (out.some(c => c.year === Number(year) && c.slam === slams[i] && c.name === name)) return;
       out.push({ year: Number(year), slam: slams[i], name, country });
     });
   }

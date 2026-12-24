@@ -13,7 +13,7 @@ export const TEXAS = '251';
 export type CfpRound = 'First Round' | 'Quarterfinal' | 'Semifinal' | 'National Championship';
 export interface PostGame { id: string; bowl: string; cfp: CfpRound | null; start: number; timeValid: boolean; city: string; tv: string; teams: { id: string | null; abbr: string; name: string; seed: number | null; score?: string; winner?: boolean }[]; state: string }
 export interface RankRow { rank: number; id: string; name: string; record: string; prev: number | null; points: number }
-export interface CfbData { season: number; week: number | null; firstGame: number | null; post: PostGame[]; ap: RankRow[]; cfp: RankRow[] | null; history: { week: number; ranks: Record<string, number> }[]; names: Record<string, string> }
+export interface CfbData { season: number; week: number | null; bowlTime: boolean; firstGame: number | null; post: PostGame[]; ap: RankRow[]; cfp: RankRow[] | null; history: { week: number; ranks: Record<string, number> }[]; names: Record<string, string> }
 
 const CFP_ROUNDS: [RegExp, CfpRound][] = [[/first round/i, 'First Round'], [/quarterfinal/i, 'Quarterfinal'], [/semifinal/i, 'Semifinal'], [/national championship/i, 'National Championship']];
 
@@ -60,7 +60,11 @@ export async function cfbData(): Promise<{ data: CfbData; events: ObsEvent[] }> 
     getJSON<any>(`${SITE}/scoreboard?groups=80`, 10 * MIN),
   ]);
   const season = Number(board.season?.year ?? new Date().getFullYear());
-  const week = Number(board.week?.number) || null;
+  // In the postseason ESPN restarts counting from week 1: no week then, and the polls run to the end of the regular season
+  const bowlTime = Number(board.season?.type) >= 3;
+  const week = bowlTime ? null : Number(board.week?.number) || null;
+  const regWeeks: number = (board.leagues?.[0]?.calendar ?? []).find((c: any) => String(c.value) === '2')?.entries?.length ?? 15;
+  const pollWeek = bowlTime ? regWeeks + 1 : week;
 
   // Postseason: bowls plus CFP games (the bowl list already contains the CFP ones; merge by id)
   const byId = new Map<string, PostGame>();
@@ -74,7 +78,7 @@ export async function cfbData(): Promise<{ data: CfbData; events: ObsEvent[] }> 
 
   // AP history: one core-API call per completed week (cached for a day; past polls never change)
   const history: CfbData['history'] = [];
-  const lastWeek = (week ?? 1) - 1;
+  const lastWeek = (pollWeek ?? 1) - 1;
   const polls = await Promise.all(Array.from({ length: Math.max(0, lastWeek - 1) }, (_, i) => i + 2).map(w =>
     getJSON<any>(`${CORE}/seasons/${season}/types/2/weeks/${w}/rankings/1`, w < lastWeek ? 24 * HOUR : HOUR).then(j => ({ w, j })).catch(() => null)));
   for (const p of polls) {
@@ -83,7 +87,7 @@ export async function cfbData(): Promise<{ data: CfbData; events: ObsEvent[] }> 
     for (const r of p.j.ranks) { const id = r.team?.$ref?.match(/teams\/(\d+)/)?.[1]; if (id) ranks[id] = r.current; }
     history.push({ week: p.w, ranks });
   }
-  if (ap.length && week) history.push({ week, ranks: Object.fromEntries(ap.map(r => [r.id, r.rank])) });
+  if (ap.length && pollWeek) history.push({ week: pollWeek, ranks: Object.fromEntries(ap.map(r => [r.id, r.rank])) });
 
   // Calendar: every postseason game, plus this week's games between ranked teams
   const events: ObsEvent[] = [];
@@ -99,6 +103,7 @@ export async function cfbData(): Promise<{ data: CfbData; events: ObsEvent[] }> 
   }
   const ranked = new Set(ap.map(r => r.id));
   for (const e of board.events ?? []) {
+    if (byId.has(String(e.id))) continue; // bowls and playoff games are in already, under their own name
     const ids = (e.competitions?.[0]?.competitors ?? []).map((x: any) => String(x.team?.id));
     if (ids.length === 2 && ids.every((id: string) => ranked.has(id))) {
       const ev = toEvent(e, 'cfb', 'football', 'college-football', TEXAS);
@@ -112,5 +117,5 @@ export async function cfbData(): Promise<{ data: CfbData; events: ObsEvent[] }> 
     }
   }
   const firstGame = post.find(g => g.cfp === 'First Round')?.start ?? null;
-  return { data: { season, week, firstGame, post, ap, cfp: cfpPoll ? rankRows(cfpPoll) : null, history, names }, events };
+  return { data: { season, week, bowlTime, firstGame, post, ap, cfp: cfpPoll ? rankRows(cfpPoll) : null, history, names }, events };
 }
