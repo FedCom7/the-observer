@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T06:05:47.906Z",
- "llAt": "2026-12-24T06:05:47.906Z",
+ "updated": "2026-12-24T13:45:46.619Z",
+ "llAt": "2026-12-24T13:45:46.619Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1136,7 +1136,7 @@
    "date": "2026-12-24T12:00:00Z",
    "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
    "location": "International Space Station",
-   "webcast": false
+   "webcast": true
   },
   {
    "id": 1586,
@@ -1195,13 +1195,15 @@
  ],
  "events": [
   {
-   "id": 1585,
-   "name": "US EVA-102",
+   "id": "agenda:79dn2kt3o7et21qj6c7v5ctmo7@google.com",
+   "name": "US spacewalk #102",
    "type": "EVA",
-   "date": "2026-12-24T12:00:00Z",
-   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
-   "location": "International Space Station",
-   "webcast": false
+   "date": "2026-12-24T12:30:00.000Z",
+   "description": "Menon, Kutryk\n\n- Preparazione alla sostituzione della pompa difettosa del sistema di raffreddamento: rimozione dei collegamenti idraulici e cavi elettrici.\n\n\nLive:\nhttps://www.youtube.com/watch?v=0ZozwjqRTt4",
+   "location": "ISS",
+   "webcast": false,
+   "allDay": false,
+   "source": "AstronauticAgenda"
   },
   {
    "id": 1586,
@@ -1583,7 +1585,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-24T00:16:01.477Z",
+  "at": "2026-12-24T13:45:23.734Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -3594,6 +3596,18 @@
  },
  "news": [
   {
+   "title": "Spacewalkers Exit Station to Replace Faulty Pump with Spare",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-24T12:25:40.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-exit-station-to-replace-faulty-pump-with-spare/"
+  },
+  {
+   "title": "Spacewalkers Prepare to Fix Thermal Issue, Replace Pump Module",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-24T11:00:56.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-prepare-to-fix-thermal-issue-replace-pump-module/"
+  },
+  {
    "title": "NASA Advances Artemis III Rocket Test Preparations, Spacecraft Build",
    "source": "NASA · Artemis blog",
    "time": "2026-12-23T19:20:32.000Z",
@@ -3616,12 +3630,6 @@
    "source": "NASA · Artemis",
    "time": "2026-12-22T22:28:49.000Z",
    "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
-  },
-  {
-   "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-   "source": "NASA · News releases",
-   "time": "2026-12-22T21:57:06.000Z",
-   "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
   },
   {
    "title": "NASA Troubleshooting Space Station Thermal System Issue",
@@ -3672,14 +3680,8 @@
    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/18/biotech-spacesuits-and-dragon-preps-wrap-up-workweek/"
   },
   {
-   "title": "Advanced Space Biology, Spacesuit Duties Keep Station Crew Busy",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-17T23:24:11.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/17/advanced-space-biology-spacesuit-duties-keep-station-crew-busy/"
-  },
-  {
    "title": "NASA, Boeing Programs Evaluate Starliner Readiness During Review for Starliner-1",
-   "source": "NASA · Space Station blog",
+   "source": "NASA · Commercial Crew blog",
    "time": "2026-12-17T17:23:51.000Z",
    "url": "https://www.nasa.gov/blogs/commercialcrew/2026/12/17/nasa-boeing-programs-evaluate-starliner-readiness-during-review-for-starliner-1/"
   },
@@ -3745,7 +3747,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-24T06:05:36.825Z",
+  "at": "2026-12-24T13:45:33.720Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4150,7 +4152,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-24T06:05:42.244Z",
+  "at": "2026-12-24T13:45:38.911Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4663,7 +4665,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-24T06:05:47.905Z",
+  "at": "2026-12-24T13:45:46.618Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
@@ -4816,9 +4818,9 @@
     "station": "ISS",
     "eva": 102,
     "crewed": null,
-    "date": "2026-12-24T11:00:00.000Z",
-    "allDay": true,
-    "description": "Menon, Kutryk\n\n- Preparazione alla sostituzione della poma difettosa del sistema di raffreddamento: rimozione dei collegamenti idraulici e cavi elettrici.\n\n\nLive:",
+    "date": "2026-12-24T12:30:00.000Z",
+    "allDay": false,
+    "description": "Menon, Kutryk\n\n- Preparazione alla sostituzione della pompa difettosa del sistema di raffreddamento: rimozione dei collegamenti idraulici e cavi elettrici.\n\n\nLive:\nhttps://www.youtube.com/watch?v=0ZozwjqRTt4",
     "location": "Quest"
    },
    {
