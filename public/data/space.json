@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T19:57:07.471Z",
- "llAt": "2026-12-23T19:57:07.471Z",
+ "updated": "2026-12-24T00:16:07.055Z",
+ "llAt": "2026-12-24T00:16:07.055Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1583,7 +1583,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-23T13:39:22.459Z",
+  "at": "2026-12-24T00:16:01.477Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1618,7 +1618,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P516DT3H40M5S",
+     "inSpace": "P517DT3H43M15S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1630,7 +1630,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P160DT23H55M1S",
+     "inSpace": "P161DT23H58M13S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1642,7 +1642,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P81DT23H32M22S",
+     "inSpace": "P82DT23H35M32S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1654,7 +1654,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P81DT23H32M38S",
+     "inSpace": "P82DT23H35M49S",
      "evaTime": "P0D"
     },
     {
@@ -1666,7 +1666,7 @@
      "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P81DT23H33M12S",
+     "inSpace": "P82DT23H36M32S",
      "evaTime": "P0D"
     },
     {
@@ -1678,7 +1678,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P318DT9H55M49S",
+     "inSpace": "P319DT9H58M59S",
      "evaTime": "P0D"
     },
     {
@@ -1690,18 +1690,12 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P252DT12H34M20S",
+     "inSpace": "P253DT12H37M23S",
      "evaTime": "P0D"
     }
    ]
   },
   "ports": [
-   {
-    "name": "Harmony zenith",
-    "vehicle": "Crew Dragon Grace",
-    "mission": "Crew-13",
-    "since": "2026-12-21T12:08:00Z"
-   },
    {
     "name": "Node 2 forward",
     "vehicle": null,
@@ -1721,16 +1715,22 @@
     "since": null
    },
    {
+    "name": "Zvezda nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
     "name": "Unity forward",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Unity nadir",
-    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
-    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
-    "since": "2026-12-01T07:54:00Z"
+    "name": "Zvezda zenith",
+    "vehicle": null,
+    "mission": null,
+    "since": null
    },
    {
     "name": "Zvezda",
@@ -1745,25 +1745,19 @@
     "since": null
    },
    {
-    "name": "Zvezda nadir",
+    "name": "Nauka nadir",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Zvezda aft",
-    "vehicle": "Progress MS-34",
-    "mission": "Progress MS-34 (95P)",
-    "since": "2026-04-28T00:00:48Z"
+    "name": "Unity nadir",
+    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
+    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+    "since": "2026-12-01T07:54:00Z"
    },
    {
     "name": "Pirs nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Zvezda zenith",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1775,16 +1769,10 @@
     "since": null
    },
    {
-    "name": "Poisk zenith",
-    "vehicle": "Progress MS-35",
-    "mission": "Progress MS-35 (96P)",
-    "since": "2026-09-19T13:44:20Z"
-   },
-   {
-    "name": "Nauka nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
+    "name": "Zvezda aft",
+    "vehicle": "Progress MS-34",
+    "mission": "Progress MS-34 (95P)",
+    "since": "2026-04-28T00:00:48Z"
    },
    {
     "name": "Zarya nadir",
@@ -1797,6 +1785,18 @@
     "vehicle": null,
     "mission": null,
     "since": null
+   },
+   {
+    "name": "Poisk zenith",
+    "vehicle": "Progress MS-35",
+    "mission": "Progress MS-35 (96P)",
+    "since": "2026-09-19T13:44:20Z"
+   },
+   {
+    "name": "Harmony zenith",
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "since": "2026-12-21T12:08:00Z"
    },
    {
     "name": "Prichal nadir",
@@ -4663,7 +4663,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-23T19:57:07.470Z",
+  "at": "2026-12-24T00:16:07.055Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",

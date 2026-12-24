@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T19:55:54.682Z",
+ "updated": "2026-12-24T00:15:09.441Z",
  "pats": {
-  "at": "2026-12-23T19:55:54.682Z",
+  "at": "2026-12-24T00:15:09.441Z",
   "team": "NE",
   "sport": "nfl",
   "season": 2026,
@@ -463,7 +463,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4240391.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": null,
@@ -648,7 +651,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4427095.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 210,
@@ -1613,7 +1619,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/16771.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 66,
@@ -2076,7 +2085,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4569173.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 120,
@@ -2280,6 +2292,32 @@
       "st": 0
      }
     ]
+   },
+   {
+    "espn": "4361100",
+    "name": "Jack Westover",
+    "short": "J. Westover",
+    "jersey": null,
+    "group": "offense",
+    "pos": "TE",
+    "posName": "Tight End",
+    "unit": "OFF",
+    "age": 27,
+    "ht": "6' 3\"",
+    "wt": "252 lbs",
+    "exp": 2,
+    "college": "Washington",
+    "from": "Bellevue, WA",
+    "state": "WA",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4361100.png",
+    "status": "Active",
+    "injury": null,
+    "stats": null,
+    "draft": null,
+    "depthPos": null,
+    "season": null,
+    "snaps": []
    },
    {
     "espn": "4613202",
@@ -7007,7 +7045,8 @@
       "pos": "FB",
       "name": "Fullback",
       "players": [
-       "4039505"
+       "4039505",
+       "4361100"
       ]
      }
     ]
@@ -7015,7 +7054,7 @@
   ]
  },
  "texas": {
-  "at": "2026-12-22T23:49:54.671Z",
+  "at": "2026-12-24T00:15:09.441Z",
   "team": "TEX",
   "sport": "cfb",
   "season": 2026,
@@ -10108,7 +10147,7 @@
   "cfbd": true
  },
  "dodgers": {
-  "at": "2026-12-23T19:55:54.682Z",
+  "at": "2026-12-24T00:15:09.441Z",
   "team": "LAD",
   "sport": "mlb",
   "season": 2026,
@@ -11429,7 +11468,7 @@
   ]
  },
  "milan": {
-  "at": "2026-12-23T19:55:54.682Z",
+  "at": "2026-12-24T00:15:09.441Z",
   "team": "MIL",
   "sport": "soccer",
   "season": 2026,
