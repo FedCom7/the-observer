@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-24T15:10:37.711Z",
+ "updated": "2026-12-24T13:45:12.964Z",
  "status": {
   "uci": "76 races",
-  "https://www.strade-bianche.it/en": "failed: fetch failed",
-  "https://www.paris-nice.fr/en": "failed: fetch failed",
-  "https://www.tirrenoadriatico.it/en": "failed: fetch failed",
-  "https://www.milanosanremo.it/en": "failed: fetch failed",
-  "https://www.paris-roubaix.fr/en": "failed: fetch failed",
-  "https://www.la-fleche-wallonne.be/en": "failed: fetch failed",
-  "https://www.liege-bastogne-liege.be/en": "failed: fetch failed",
-  "https://www.tour-auvergne-rhone-alpes.fr/en": "failed: fetch failed",
-  "https://www.ilombardia.it/en": "failed: fetch failed",
-  "giroditalia.it": "ok",
+  "paris-nice.fr": "ok",
+  "liege-bastogne-liege.be": "ok",
+  "paris-roubaix.fr": "ok",
+  "la-fleche-wallonne.be": "ok",
   "letour.fr": "ok",
   "lavuelta.es": "ok",
+  "tour-auvergne-rhone-alpes.fr": "ok",
+  "giroditalia.it": "ok",
+  "milanosanremo.it": "ok",
+  "tirrenoadriatico.it": "ok",
+  "strade-bianche.it": "ok",
+  "ilombardia.it": "ok",
   "wikipedia": "36 winners",
   "wikiPages": "0 race pages read, 86 teams",
-  "geocoding": "367 towns, 150 lookups left"
+  "geocoding": "384 towns, 150 lookups left"
  },
  "races": [
   {
@@ -4855,102 +4855,7 @@
    "start": "2026-03-07T09:00:00.000Z",
    "end": "2026-03-07T16:00:00.000Z",
    "approx": true,
-   "rankings": {
-    "final": true,
-    "result": [
-     {
-      "pos": 1,
-      "rider": "Tadej Pogačar",
-      "team": "UAE Team Emirates XRG",
-      "time": "4h 45' 15\"",
-      "gap": null,
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 2,
-      "rider": "Paul Seixas",
-      "team": "Decathlon CMA CGM",
-      "time": null,
-      "gap": "+1' 00\"",
-      "gapS": 60,
-      "points": null
-     },
-     {
-      "pos": 3,
-      "rider": "Isaac del Toro",
-      "team": "UAE Team Emirates XRG",
-      "time": null,
-      "gap": "+1' 09\"",
-      "gapS": 69,
-      "points": null
-     },
-     {
-      "pos": 4,
-      "rider": "Romain Grégoire",
-      "team": "Groupama–FDJ United",
-      "time": null,
-      "gap": "+2' 04\"",
-      "gapS": 124,
-      "points": null
-     },
-     {
-      "pos": 5,
-      "rider": "Gianni Vermeersch",
-      "team": "Red Bull–Bora–Hansgrohe",
-      "time": null,
-      "gap": "+2' 04\"",
-      "gapS": 124,
-      "points": null
-     },
-     {
-      "pos": 6,
-      "rider": "Jan Christen",
-      "team": "UAE Team Emirates XRG",
-      "time": null,
-      "gap": "+2' 07\"",
-      "gapS": 127,
-      "points": null
-     },
-     {
-      "pos": 7,
-      "rider": "Tom Pidcock",
-      "team": "Pinarello–Q36.5 Pro Cycling Team",
-      "time": null,
-      "gap": "+2' 14\"",
-      "gapS": 134,
-      "points": null
-     },
-     {
-      "pos": 8,
-      "rider": "Matteo Jorgenson",
-      "team": "Visma–Lease a Bike",
-      "time": null,
-      "gap": "+2' 20\"",
-      "gapS": 140,
-      "points": null
-     },
-     {
-      "pos": 9,
-      "rider": "Andreas Kron",
-      "team": "Uno-X Mobility",
-      "time": null,
-      "gap": "+3' 46\"",
-      "gapS": 226,
-      "points": null
-     },
-     {
-      "pos": 10,
-      "rider": "Wout van Aert",
-      "team": "Visma–Lease a Bike",
-      "time": null,
-      "gap": "+3' 46\"",
-      "gapS": 226,
-      "points": null
-     }
-    ],
-    "source": "Wikipedia"
-   },
+   "source": "strade-bianche.it",
    "podium": [
     {
      "pos": 1,
@@ -5094,6 +4999,102 @@
     "history": [],
     "v": 2
    },
+   "rankings": {
+    "final": true,
+    "result": [
+     {
+      "pos": 1,
+      "rider": "Tadej Pogačar",
+      "team": "UAE Team Emirates XRG",
+      "time": "4h 45' 15\"",
+      "gap": null,
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 2,
+      "rider": "Paul Seixas",
+      "team": "Decathlon CMA CGM",
+      "time": null,
+      "gap": "+1' 00\"",
+      "gapS": 60,
+      "points": null
+     },
+     {
+      "pos": 3,
+      "rider": "Isaac del Toro",
+      "team": "UAE Team Emirates XRG",
+      "time": null,
+      "gap": "+1' 09\"",
+      "gapS": 69,
+      "points": null
+     },
+     {
+      "pos": 4,
+      "rider": "Romain Grégoire",
+      "team": "Groupama–FDJ United",
+      "time": null,
+      "gap": "+2' 04\"",
+      "gapS": 124,
+      "points": null
+     },
+     {
+      "pos": 5,
+      "rider": "Gianni Vermeersch",
+      "team": "Red Bull–Bora–Hansgrohe",
+      "time": null,
+      "gap": "+2' 04\"",
+      "gapS": 124,
+      "points": null
+     },
+     {
+      "pos": 6,
+      "rider": "Jan Christen",
+      "team": "UAE Team Emirates XRG",
+      "time": null,
+      "gap": "+2' 07\"",
+      "gapS": 127,
+      "points": null
+     },
+     {
+      "pos": 7,
+      "rider": "Tom Pidcock",
+      "team": "Pinarello–Q36.5 Pro Cycling Team",
+      "time": null,
+      "gap": "+2' 14\"",
+      "gapS": 134,
+      "points": null
+     },
+     {
+      "pos": 8,
+      "rider": "Matteo Jorgenson",
+      "team": "Visma–Lease a Bike",
+      "time": null,
+      "gap": "+2' 20\"",
+      "gapS": 140,
+      "points": null
+     },
+     {
+      "pos": 9,
+      "rider": "Andreas Kron",
+      "team": "Uno-X Mobility",
+      "time": null,
+      "gap": "+3' 46\"",
+      "gapS": 226,
+      "points": null
+     },
+     {
+      "pos": 10,
+      "rider": "Wout van Aert",
+      "team": "Visma–Lease a Bike",
+      "time": null,
+      "gap": "+3' 46\"",
+      "gapS": 226,
+      "points": null
+     }
+    ],
+    "source": "Wikipedia"
+   },
    "winner": "Tadej Pogačar"
   },
   {
@@ -5120,157 +5121,886 @@
    "start": "2026-03-08T11:30:00.000Z",
    "end": "2026-03-15T16:00:00.000Z",
    "approx": true,
-   "stages": [
+   "source": "paris-nice.fr",
+   "startlist": [
     {
-     "num": 1,
-     "type": "Flat",
-     "rest": false,
-     "date": "2026-03-08",
-     "from": "Achères",
-     "to": "Carrières-sous-Poissy",
-     "km": 170.9,
-     "start": "2026-03-08T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      2.4492,
-      47.2775
-     ],
-     "toLoc": [
-      2.0342,
-      48.9438
+     "team": "TEAM VISMA | LEASE A BIKE",
+     "riders": [
+      {
+       "bib": 1,
+       "nat": "DEN",
+       "rider": "Jonas Vingegaard"
+      },
+      {
+       "bib": 2,
+       "nat": "ITA",
+       "rider": "Edoardo Affini"
+      },
+      {
+       "bib": 3,
+       "nat": "FRA",
+       "rider": "Bruno Armirail"
+      },
+      {
+       "bib": 4,
+       "nat": "BEL",
+       "rider": "Victor Campenaerts"
+      },
+      {
+       "bib": 5,
+       "nat": "NED",
+       "rider": "Wilco Kelderman"
+      },
+      {
+       "bib": 6,
+       "nat": "ITA",
+       "rider": "Davide Piganzoli"
+      },
+      {
+       "bib": 7,
+       "nat": "FRA",
+       "rider": "Axel Zingle"
+      }
      ]
     },
     {
-     "num": 2,
-     "type": "Flat",
-     "rest": false,
-     "date": "2026-03-09",
-     "from": "Épône",
-     "to": "Montargis",
-     "km": 187,
-     "start": "2026-03-09T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      1.8127,
-      48.9574
-     ],
-     "toLoc": [
-      2.731,
-      47.9979
+     "team": "RED BULL - BORA - HANSGROHE",
+     "riders": [
+      {
+       "bib": 11,
+       "nat": "COL",
+       "rider": "Daniel Felipe Martinez Poveda"
+      },
+      {
+       "bib": 12,
+       "nat": "GER",
+       "rider": "Nico Denz"
+      },
+      {
+       "bib": 13,
+       "nat": "NZL",
+       "rider": "Laurence Pithie"
+      },
+      {
+       "bib": 14,
+       "nat": "GBR",
+       "rider": "Callum Thornley"
+      },
+      {
+       "bib": 15,
+       "nat": "NED",
+       "rider": "Tim Van Dijke"
+      },
+      {
+       "bib": 16,
+       "nat": "NED",
+       "rider": "Mick Van Dijke"
+      },
+      {
+       "bib": 17,
+       "nat": "RUS",
+       "rider": "Aleksandr Vlasov"
+      }
      ]
     },
     {
-     "num": 3,
-     "type": "Team Time-Trial",
-     "rest": false,
-     "date": "2026-03-10",
-     "from": "Cosne-Cours-sur-Loire",
-     "to": "Pouilly-sur-Loire",
-     "km": 23.5,
-     "start": "2026-03-10T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      2.926,
-      47.4113
-     ],
-     "toLoc": [
-      2.9584,
-      47.2814
+     "team": "INEOS GRENADIERS",
+     "riders": [
+      {
+       "bib": 21,
+       "nat": "GBR",
+       "rider": "Oscar Onley"
+      },
+      {
+       "bib": 22,
+       "nat": "FRA",
+       "rider": "Dorian Godon"
+      },
+      {
+       "bib": 23,
+       "nat": "POL",
+       "rider": "Michal Kwiatkowski"
+      },
+      {
+       "bib": 24,
+       "nat": "ESP",
+       "rider": "Carlos Rodriguez"
+      },
+      {
+       "bib": 25,
+       "nat": "GBR",
+       "rider": "Joshua Tarling"
+      },
+      {
+       "bib": 26,
+       "nat": "FRA",
+       "rider": "Kévin Vauquelin"
+      },
+      {
+       "bib": 27,
+       "nat": "GBR",
+       "rider": "Samuel Watson"
+      }
      ]
     },
     {
-     "num": 4,
-     "type": "Flat. Uphill finale",
-     "rest": false,
-     "date": "2026-03-11",
-     "from": "Bourges",
-     "to": "Uchon",
-     "km": 195,
-     "start": "2026-03-11T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      2.3991,
-      47.0812
-     ],
-     "toLoc": [
-      4.2529,
-      46.8128
+     "team": "UAE TEAM EMIRATES XRG",
+     "riders": [
+      {
+       "bib": 31,
+       "nat": "USA",
+       "rider": "Brandon Mcnulty"
+      },
+      {
+       "bib": 32,
+       "nat": "POR",
+       "rider": "Ivo Oliveira"
+      },
+      {
+       "bib": 33,
+       "nat": "ESP",
+       "rider": "Igor Arrieta"
+      },
+      {
+       "bib": 34,
+       "nat": "BEL",
+       "rider": "Rune Herregodts"
+      },
+      {
+       "bib": 35,
+       "nat": "GER",
+       "rider": "Nils Politt"
+      },
+      {
+       "bib": 36,
+       "nat": "FRA",
+       "rider": "Pavel Sivakov"
+      },
+      {
+       "bib": 37,
+       "nat": "ESP",
+       "rider": "Marc Soler"
+      }
      ]
     },
     {
-     "num": 5,
-     "type": "Hilly",
-     "rest": false,
-     "date": "2026-03-12",
-     "from": "Cormoranche-sur-Saône",
-     "to": "Colombier-le-Vieux",
-     "km": 206.3,
-     "start": "2026-03-12T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      4.832,
-      46.2402
-     ],
-     "toLoc": [
-      4.6975,
-      45.0655
+     "team": "LIDL-TREK",
+     "riders": [
+      {
+       "bib": 41,
+       "nat": "ESP",
+       "rider": "Juan Ayuso"
+      },
+      {
+       "bib": 42,
+       "nat": "FRA",
+       "rider": "Julien Bernard"
+      },
+      {
+       "bib": 43,
+       "nat": "GER",
+       "rider": "Lennard Kämna"
+      },
+      {
+       "bib": 44,
+       "nat": "DEN",
+       "rider": "Soren Kragh Andersen"
+      },
+      {
+       "bib": 45,
+       "nat": "LAT",
+       "rider": "Toms Skujins"
+      },
+      {
+       "bib": 46,
+       "nat": "SWE",
+       "rider": "Jakob Söderqvist"
+      },
+      {
+       "bib": 47,
+       "nat": "CZE",
+       "rider": "Mathias Vacek"
+      }
      ]
     },
     {
-     "num": 6,
-     "type": "Hilly",
-     "rest": false,
-     "date": "2026-03-13",
-     "from": "Barbentane",
-     "to": "Apt",
-     "km": 179.3,
-     "start": "2026-03-13T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      4.7477,
-      43.8986
-     ],
-     "toLoc": [
-      5.3971,
-      43.8758
+     "team": "BAHRAIN VICTORIOUS",
+     "riders": [
+      {
+       "bib": 51,
+       "nat": "FRA",
+       "rider": "Lenny Martinez"
+      },
+      {
+       "bib": 52,
+       "nat": "GER",
+       "rider": "Nikias Arndt"
+      },
+      {
+       "bib": 53,
+       "nat": "GER",
+       "rider": "Phil Bauhaus"
+      },
+      {
+       "bib": 54,
+       "nat": "ITA",
+       "rider": "Damiano Caruso"
+      },
+      {
+       "bib": 55,
+       "nat": "POL",
+       "rider": "Kamil Gradek"
+      },
+      {
+       "bib": 56,
+       "nat": "NED",
+       "rider": "Mathijs Paasschens"
+      },
+      {
+       "bib": 57,
+       "nat": "AUS",
+       "rider": "Robert Stannard"
+      }
      ]
     },
     {
-     "num": 7,
-     "type": "Flat",
-     "rest": false,
-     "date": "2026-03-14",
-     "from": "Nice",
-     "to": "Isola-Village",
-     "km": 47,
-     "start": "2026-03-14T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      7.2684,
-      43.7009
-     ],
-     "toLoc": [
-      7.0537,
-      44.1859
+     "team": "GROUPAMA-FDJ UNITED",
+     "riders": [
+      {
+       "bib": 61,
+       "nat": "FRA",
+       "rider": "David Gaudu"
+      },
+      {
+       "bib": 62,
+       "nat": "FRA",
+       "rider": "Rémi Cavagna"
+      },
+      {
+       "bib": 63,
+       "nat": "FRA",
+       "rider": "Ewen Costiou"
+      },
+      {
+       "bib": 64,
+       "nat": "SUI",
+       "rider": "Johan Jacobs"
+      },
+      {
+       "bib": 65,
+       "nat": "FRA",
+       "rider": "Rudy Molard"
+      },
+      {
+       "bib": 66,
+       "nat": "FRA",
+       "rider": "Quentin Pacher"
+      },
+      {
+       "bib": 67,
+       "nat": "FRA",
+       "rider": "Clément Russo"
+      }
      ]
     },
     {
-     "num": 8,
-     "type": "Hilly",
-     "rest": false,
-     "date": "2026-03-15",
-     "from": "Nice",
-     "to": "Nice",
-     "km": 129.2,
-     "start": "2026-03-15T11:30:00.000Z",
-     "approx": true,
-     "fromLoc": [
-      7.2684,
-      43.7009
-     ],
-     "toLoc": [
-      7.2684,
-      43.7009
+     "team": "MOVISTAR TEAM",
+     "riders": [
+      {
+       "bib": 71,
+       "nat": "ESP",
+       "rider": "Ivan Romeo Abad"
+      },
+      {
+       "bib": 72,
+       "nat": "VEN",
+       "rider": "Orluis Alberto Aular Sanabria"
+      },
+      {
+       "bib": 73,
+       "nat": "ESP",
+       "rider": "Pablo Castrillo Zapater"
+      },
+      {
+       "bib": 74,
+       "nat": "ECU",
+       "rider": "Jefferson Cepeda"
+      },
+      {
+       "bib": 75,
+       "nat": "ESP",
+       "rider": "Raul Garcia Pierna"
+      },
+      {
+       "bib": 76,
+       "nat": "GER",
+       "rider": "Michel HEßMANN"
+      },
+      {
+       "bib": 77,
+       "nat": "ITA",
+       "rider": "Lorenzo Milesi"
+      }
+     ]
+    },
+    {
+     "team": "SOUDAL QUICK-STEP",
+     "riders": [
+      {
+       "bib": 81,
+       "nat": "FRA",
+       "rider": "Valentin Paret Peintre"
+      },
+      {
+       "bib": 82,
+       "nat": "BEL",
+       "rider": "Steff Cras"
+      },
+      {
+       "bib": 83,
+       "nat": "NED",
+       "rider": "Pascal Eenkhoorn"
+      },
+      {
+       "bib": 84,
+       "nat": "DEN",
+       "rider": "Casper Pedersen"
+      },
+      {
+       "bib": 85,
+       "nat": "BEL",
+       "rider": "Jasper Stuyven"
+      },
+      {
+       "bib": 86,
+       "nat": "BEL",
+       "rider": "Fabio Van Den Bossche"
+      },
+      {
+       "bib": 87,
+       "nat": "BEL",
+       "rider": "Bert Van Lerberghe"
+      }
+     ]
+    },
+    {
+     "team": "NSN CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 91,
+       "nat": "ERI",
+       "rider": "Biniam Girmay"
+      },
+      {
+       "bib": 92,
+       "nat": "GBR",
+       "rider": "Lewis Askey"
+      },
+      {
+       "bib": 93,
+       "nat": "CAN",
+       "rider": "Guillaume Boivin"
+      },
+      {
+       "bib": 94,
+       "nat": "FRA",
+       "rider": "Matis Louvel"
+      },
+      {
+       "bib": 95,
+       "nat": "IRL",
+       "rider": "Ryan Mullen"
+      },
+      {
+       "bib": 96,
+       "nat": "USA",
+       "rider": "Riley Sheehan"
+      },
+      {
+       "bib": 97,
+       "nat": "BEL",
+       "rider": "Tom Van Asbroeck"
+      }
+     ]
+    },
+    {
+     "team": "DECATHLON CMA CGM TEAM",
+     "riders": [
+      {
+       "bib": 101,
+       "nat": "FRA",
+       "rider": "Nicolas Prodhomme"
+      },
+      {
+       "bib": 102,
+       "nat": "SUI",
+       "rider": "Stefan Bissegger"
+      },
+      {
+       "bib": 103,
+       "nat": "NED",
+       "rider": "Cees Bol"
+      },
+      {
+       "bib": 104,
+       "nat": "AUS",
+       "rider": "Andrew Oscar Chamberlain"
+      },
+      {
+       "bib": 105,
+       "nat": "BEL",
+       "rider": "Sander De Pestel"
+      },
+      {
+       "bib": 106,
+       "nat": "NED",
+       "rider": "Daan Hoole"
+      },
+      {
+       "bib": 107,
+       "nat": "AUS",
+       "rider": "Callum Scotson"
+      }
+     ]
+    },
+    {
+     "team": "TEAM JAYCO ALULA",
+     "riders": [
+      {
+       "bib": 111,
+       "nat": "GER",
+       "rider": "Pascal Ackermann"
+      },
+      {
+       "bib": 112,
+       "nat": "GBR",
+       "rider": "Robert Donaldson"
+      },
+      {
+       "bib": 113,
+       "nat": "AUS",
+       "rider": "Luke Durbridge"
+      },
+      {
+       "bib": 114,
+       "nat": "AUT",
+       "rider": "Patrick Gamper"
+      },
+      {
+       "bib": 115,
+       "nat": "SLO",
+       "rider": "Luka Mezgec"
+      },
+      {
+       "bib": 116,
+       "nat": "AUS",
+       "rider": "Kelland O’brien"
+      },
+      {
+       "bib": 117,
+       "nat": "GER",
+       "rider": "Jasha Sütterlin"
+      }
+     ]
+    },
+    {
+     "team": "XDS ASTANA TEAM",
+     "riders": [
+      {
+       "bib": 121,
+       "nat": "COL",
+       "rider": "Harold Tejada"
+      },
+      {
+       "bib": 122,
+       "nat": "ITA",
+       "rider": "Nicola Conci"
+      },
+      {
+       "bib": 123,
+       "nat": "KAZ",
+       "rider": "Yevgeniy Fedorov"
+      },
+      {
+       "bib": 124,
+       "nat": "GER",
+       "rider": "Max Kanter"
+      },
+      {
+       "bib": 125,
+       "nat": "NED",
+       "rider": "Mike Teunissen"
+      },
+      {
+       "bib": 126,
+       "nat": "NED",
+       "rider": "Darren Van Bekkum"
+      },
+      {
+       "bib": 127,
+       "nat": "KAZ",
+       "rider": "Nicolya Vinokurov"
+      }
+     ]
+    },
+    {
+     "team": "COFIDIS",
+     "riders": [
+      {
+       "bib": 131,
+       "nat": "BEL",
+       "rider": "Milan Fretin"
+      },
+      {
+       "bib": 132,
+       "nat": "BEL",
+       "rider": "Piet Allegaert"
+      },
+      {
+       "bib": 133,
+       "nat": "FRA",
+       "rider": "Bryan Coquard"
+      },
+      {
+       "bib": 134,
+       "nat": "ESP",
+       "rider": "Ion Izagirre"
+      },
+      {
+       "bib": 135,
+       "nat": "LUX",
+       "rider": "Alex Kirsch"
+      },
+      {
+       "bib": 136,
+       "nat": "FRA",
+       "rider": "Louis Rouland"
+      },
+      {
+       "bib": 137,
+       "nat": "FRA",
+       "rider": "Benjamin Thomas"
+      }
+     ]
+    },
+    {
+     "team": "TUDOR PRO CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 141,
+       "nat": "FRA",
+       "rider": "Mathys Rondel"
+      },
+      {
+       "bib": 142,
+       "nat": "USA",
+       "rider": "William Barta"
+      },
+      {
+       "bib": 143,
+       "nat": "AUT",
+       "rider": "Marco Haller"
+      },
+      {
+       "bib": 144,
+       "nat": "CZE",
+       "rider": "Petr Kelemen"
+      },
+      {
+       "bib": 145,
+       "nat": "LUX",
+       "rider": "Arthur Kluckers"
+      },
+      {
+       "bib": 146,
+       "nat": "NED",
+       "rider": "Rick Pluimers"
+      },
+      {
+       "bib": 147,
+       "nat": "ITA",
+       "rider": "Matteo Trentin"
+      }
+     ]
+    },
+    {
+     "team": "TEAM PICNIC POSTNL",
+     "riders": [
+      {
+       "bib": 151,
+       "nat": "COL",
+       "rider": "Guillermo Juan Martinez Huertas"
+      },
+      {
+       "bib": 152,
+       "nat": "NED",
+       "rider": "Timo De Jong"
+      },
+      {
+       "bib": 153,
+       "nat": "AUS",
+       "rider": "Christopher Hamilton"
+      },
+      {
+       "bib": 154,
+       "nat": "GER",
+       "rider": "Niklas Märkl"
+      },
+      {
+       "bib": 155,
+       "nat": "NED",
+       "rider": "Tim Naberman"
+      },
+      {
+       "bib": 156,
+       "nat": "NED",
+       "rider": "Timo Roosen"
+      },
+      {
+       "bib": 157,
+       "nat": "NED",
+       "rider": "Casper Cornelis Van Uden"
+      }
+     ]
+    },
+    {
+     "team": "EF EDUCATION - EASYPOST",
+     "riders": [
+      {
+       "bib": 161,
+       "nat": "USA",
+       "rider": "Luke Lamperti"
+      },
+      {
+       "bib": 162,
+       "nat": "DEN",
+       "rider": "Kasper Asgreen"
+      },
+      {
+       "bib": 163,
+       "nat": "FRA",
+       "rider": "Alex Baudin"
+      },
+      {
+       "bib": 164,
+       "nat": "AUS",
+       "rider": "Alastair Mackellar"
+      },
+      {
+       "bib": 165,
+       "nat": "GER",
+       "rider": "Georg Steinhauser"
+      },
+      {
+       "bib": 166,
+       "nat": "NED",
+       "rider": "Marijn Van Den Berg"
+      },
+      {
+       "bib": 167,
+       "nat": "GBR",
+       "rider": "Max Walker"
+      }
+     ]
+    },
+    {
+     "team": "UNO-X MOBILITY",
+     "riders": [
+      {
+       "bib": 171,
+       "nat": "NOR",
+       "rider": "Andreas Leknessund"
+      },
+      {
+       "bib": 172,
+       "nat": "NOR",
+       "rider": "Sven Erik Bystrom"
+      },
+      {
+       "bib": 173,
+       "nat": "NOR",
+       "rider": "Stian Edvardsen-fredheim"
+      },
+      {
+       "bib": 174,
+       "nat": "DEN",
+       "rider": "Blume William Levy"
+      },
+      {
+       "bib": 175,
+       "nat": "NOR",
+       "rider": "Sakarias Koller Løland"
+      },
+      {
+       "bib": 176,
+       "nat": "NOR",
+       "rider": "Rasmus Tiller"
+      },
+      {
+       "bib": 177,
+       "nat": "NOR",
+       "rider": "Torstein Træen"
+      }
+     ]
+    },
+    {
+     "team": "PINARELLO-Q36.5 PRO CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 181,
+       "nat": "IRL",
+       "rider": "Edward Dunbar"
+      },
+      {
+       "bib": 182,
+       "nat": "SUI",
+       "rider": "Fabio Christen"
+      },
+      {
+       "bib": 183,
+       "nat": "BEL",
+       "rider": "Aime De Gendt"
+      },
+      {
+       "bib": 184,
+       "nat": "ESP",
+       "rider": "David De La Cruz"
+      },
+      {
+       "bib": 185,
+       "nat": "BEL",
+       "rider": "Frederik Frison"
+      },
+      {
+       "bib": 186,
+       "nat": "FRA",
+       "rider": "Emmanuel Houcou"
+      },
+      {
+       "bib": 187,
+       "nat": "CAN",
+       "rider": "Nickolas Zukowsky"
+      }
+     ]
+    },
+    {
+     "team": "TOTALENERGIES",
+     "riders": [
+      {
+       "bib": 191,
+       "nat": "FRA",
+       "rider": "Anthony Turgis"
+      },
+      {
+       "bib": 192,
+       "nat": "FRA",
+       "rider": "Florian Dauphin"
+      },
+      {
+       "bib": 193,
+       "nat": "FRA",
+       "rider": "Joris Delbove"
+      },
+      {
+       "bib": 194,
+       "nat": "FRA",
+       "rider": "Alexandre Delettre"
+      },
+      {
+       "bib": 195,
+       "nat": "FRA",
+       "rider": "Sandy Dujardin"
+      },
+      {
+       "bib": 196,
+       "nat": "FRA",
+       "rider": "Mathis Le Berre"
+      },
+      {
+       "bib": 197,
+       "nat": "FRA",
+       "rider": "Matteo Vercher"
+      }
+     ]
+    },
+    {
+     "team": "ALPECIN-PREMIER TECH",
+     "riders": [
+      {
+       "bib": 201,
+       "nat": "AUS",
+       "rider": "Jensen Plowright"
+      },
+      {
+       "bib": 202,
+       "nat": "GER",
+       "rider": "Maurice Ballerstedt"
+      },
+      {
+       "bib": 203,
+       "nat": "BEL",
+       "rider": "Ramses Debruyne"
+      },
+      {
+       "bib": 204,
+       "nat": "BEL",
+       "rider": "Simon Dehairs"
+      },
+      {
+       "bib": 205,
+       "nat": "BEL",
+       "rider": "Lindsay De Vylder"
+      },
+      {
+       "bib": 206,
+       "nat": "BEL",
+       "rider": "Jonas Geens"
+      },
+      {
+       "bib": 207,
+       "nat": "NED",
+       "rider": "Tim Marsman"
+      }
+     ]
+    },
+    {
+     "team": "LOTTO INTERMARCHE",
+     "riders": [
+      {
+       "bib": 211,
+       "nat": "BEL",
+       "rider": "Milan Menten"
+      },
+      {
+       "bib": 212,
+       "nat": "BEL",
+       "rider": "Vito Braet"
+      },
+      {
+       "bib": 213,
+       "nat": "GBR",
+       "rider": "Joshua Giddings"
+      },
+      {
+       "bib": 214,
+       "nat": "BEL",
+       "rider": "Sébastien Grignard"
+      },
+      {
+       "bib": 215,
+       "nat": "GER",
+       "rider": "Jonas Rutsch"
+      },
+      {
+       "bib": 216,
+       "nat": "BEL",
+       "rider": "Luca Van Boven"
+      },
+      {
+       "bib": 217,
+       "nat": "NED",
+       "rider": "Roel Van Sintmaartensdijk"
+      }
      ]
     }
    ],
@@ -6890,911 +7620,6 @@
     "final": true,
     "v": 3
    },
-   "podium": [
-    {
-     "pos": 1,
-     "rider": "Jonas Vingegaard",
-     "team": "Visma–Lease a Bike",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 2,
-     "rider": "Daniel Martínez",
-     "team": "Red Bull–Bora–Hansgrohe",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 3,
-     "rider": "Georg Steinhauser",
-     "team": "EF Education–EasyPost",
-     "time": null,
-     "gap": null
-    }
-   ],
-   "startlist": [
-    {
-     "team": "TEAM VISMA | LEASE A BIKE",
-     "riders": [
-      {
-       "bib": 1,
-       "nat": "DEN",
-       "rider": "Jonas Vingegaard"
-      },
-      {
-       "bib": 2,
-       "nat": "ITA",
-       "rider": "Edoardo Affini"
-      },
-      {
-       "bib": 3,
-       "nat": "FRA",
-       "rider": "Bruno Armirail"
-      },
-      {
-       "bib": 4,
-       "nat": "BEL",
-       "rider": "Victor Campenaerts"
-      },
-      {
-       "bib": 5,
-       "nat": "NED",
-       "rider": "Wilco Kelderman"
-      },
-      {
-       "bib": 6,
-       "nat": "ITA",
-       "rider": "Davide Piganzoli"
-      },
-      {
-       "bib": 7,
-       "nat": "FRA",
-       "rider": "Axel Zingle"
-      }
-     ]
-    },
-    {
-     "team": "RED BULL - BORA - HANSGROHE",
-     "riders": [
-      {
-       "bib": 11,
-       "nat": "COL",
-       "rider": "Daniel Felipe Martinez Poveda"
-      },
-      {
-       "bib": 12,
-       "nat": "GER",
-       "rider": "Nico Denz"
-      },
-      {
-       "bib": 13,
-       "nat": "NZL",
-       "rider": "Laurence Pithie"
-      },
-      {
-       "bib": 14,
-       "nat": "GBR",
-       "rider": "Callum Thornley"
-      },
-      {
-       "bib": 15,
-       "nat": "NED",
-       "rider": "Tim Van Dijke"
-      },
-      {
-       "bib": 16,
-       "nat": "NED",
-       "rider": "Mick Van Dijke"
-      },
-      {
-       "bib": 17,
-       "nat": "RUS",
-       "rider": "Aleksandr Vlasov"
-      }
-     ]
-    },
-    {
-     "team": "INEOS GRENADIERS",
-     "riders": [
-      {
-       "bib": 21,
-       "nat": "GBR",
-       "rider": "Oscar Onley"
-      },
-      {
-       "bib": 22,
-       "nat": "FRA",
-       "rider": "Dorian Godon"
-      },
-      {
-       "bib": 23,
-       "nat": "POL",
-       "rider": "Michal Kwiatkowski"
-      },
-      {
-       "bib": 24,
-       "nat": "ESP",
-       "rider": "Carlos Rodriguez"
-      },
-      {
-       "bib": 25,
-       "nat": "GBR",
-       "rider": "Joshua Tarling"
-      },
-      {
-       "bib": 26,
-       "nat": "FRA",
-       "rider": "Kévin Vauquelin"
-      },
-      {
-       "bib": 27,
-       "nat": "GBR",
-       "rider": "Samuel Watson"
-      }
-     ]
-    },
-    {
-     "team": "UAE TEAM EMIRATES XRG",
-     "riders": [
-      {
-       "bib": 31,
-       "nat": "USA",
-       "rider": "Brandon Mcnulty"
-      },
-      {
-       "bib": 32,
-       "nat": "POR",
-       "rider": "Ivo Oliveira"
-      },
-      {
-       "bib": 33,
-       "nat": "ESP",
-       "rider": "Igor Arrieta"
-      },
-      {
-       "bib": 34,
-       "nat": "BEL",
-       "rider": "Rune Herregodts"
-      },
-      {
-       "bib": 35,
-       "nat": "GER",
-       "rider": "Nils Politt"
-      },
-      {
-       "bib": 36,
-       "nat": "FRA",
-       "rider": "Pavel Sivakov"
-      },
-      {
-       "bib": 37,
-       "nat": "ESP",
-       "rider": "Marc Soler"
-      }
-     ]
-    },
-    {
-     "team": "LIDL-TREK",
-     "riders": [
-      {
-       "bib": 41,
-       "nat": "ESP",
-       "rider": "Juan Ayuso"
-      },
-      {
-       "bib": 42,
-       "nat": "FRA",
-       "rider": "Julien Bernard"
-      },
-      {
-       "bib": 43,
-       "nat": "GER",
-       "rider": "Lennard Kämna"
-      },
-      {
-       "bib": 44,
-       "nat": "DEN",
-       "rider": "Soren Kragh Andersen"
-      },
-      {
-       "bib": 45,
-       "nat": "LAT",
-       "rider": "Toms Skujins"
-      },
-      {
-       "bib": 46,
-       "nat": "SWE",
-       "rider": "Jakob Söderqvist"
-      },
-      {
-       "bib": 47,
-       "nat": "CZE",
-       "rider": "Mathias Vacek"
-      }
-     ]
-    },
-    {
-     "team": "BAHRAIN VICTORIOUS",
-     "riders": [
-      {
-       "bib": 51,
-       "nat": "FRA",
-       "rider": "Lenny Martinez"
-      },
-      {
-       "bib": 52,
-       "nat": "GER",
-       "rider": "Nikias Arndt"
-      },
-      {
-       "bib": 53,
-       "nat": "GER",
-       "rider": "Phil Bauhaus"
-      },
-      {
-       "bib": 54,
-       "nat": "ITA",
-       "rider": "Damiano Caruso"
-      },
-      {
-       "bib": 55,
-       "nat": "POL",
-       "rider": "Kamil Gradek"
-      },
-      {
-       "bib": 56,
-       "nat": "NED",
-       "rider": "Mathijs Paasschens"
-      },
-      {
-       "bib": 57,
-       "nat": "AUS",
-       "rider": "Robert Stannard"
-      }
-     ]
-    },
-    {
-     "team": "GROUPAMA-FDJ UNITED",
-     "riders": [
-      {
-       "bib": 61,
-       "nat": "FRA",
-       "rider": "David Gaudu"
-      },
-      {
-       "bib": 62,
-       "nat": "FRA",
-       "rider": "Rémi Cavagna"
-      },
-      {
-       "bib": 63,
-       "nat": "FRA",
-       "rider": "Ewen Costiou"
-      },
-      {
-       "bib": 64,
-       "nat": "SUI",
-       "rider": "Johan Jacobs"
-      },
-      {
-       "bib": 65,
-       "nat": "FRA",
-       "rider": "Rudy Molard"
-      },
-      {
-       "bib": 66,
-       "nat": "FRA",
-       "rider": "Quentin Pacher"
-      },
-      {
-       "bib": 67,
-       "nat": "FRA",
-       "rider": "Clément Russo"
-      }
-     ]
-    },
-    {
-     "team": "MOVISTAR TEAM",
-     "riders": [
-      {
-       "bib": 71,
-       "nat": "ESP",
-       "rider": "Ivan Romeo Abad"
-      },
-      {
-       "bib": 72,
-       "nat": "VEN",
-       "rider": "Orluis Alberto Aular Sanabria"
-      },
-      {
-       "bib": 73,
-       "nat": "ESP",
-       "rider": "Pablo Castrillo Zapater"
-      },
-      {
-       "bib": 74,
-       "nat": "ECU",
-       "rider": "Jefferson Cepeda"
-      },
-      {
-       "bib": 75,
-       "nat": "ESP",
-       "rider": "Raul Garcia Pierna"
-      },
-      {
-       "bib": 76,
-       "nat": "GER",
-       "rider": "Michel HEßMANN"
-      },
-      {
-       "bib": 77,
-       "nat": "ITA",
-       "rider": "Lorenzo Milesi"
-      }
-     ]
-    },
-    {
-     "team": "SOUDAL QUICK-STEP",
-     "riders": [
-      {
-       "bib": 81,
-       "nat": "FRA",
-       "rider": "Valentin Paret Peintre"
-      },
-      {
-       "bib": 82,
-       "nat": "BEL",
-       "rider": "Steff Cras"
-      },
-      {
-       "bib": 83,
-       "nat": "NED",
-       "rider": "Pascal Eenkhoorn"
-      },
-      {
-       "bib": 84,
-       "nat": "DEN",
-       "rider": "Casper Pedersen"
-      },
-      {
-       "bib": 85,
-       "nat": "BEL",
-       "rider": "Jasper Stuyven"
-      },
-      {
-       "bib": 86,
-       "nat": "BEL",
-       "rider": "Fabio Van Den Bossche"
-      },
-      {
-       "bib": 87,
-       "nat": "BEL",
-       "rider": "Bert Van Lerberghe"
-      }
-     ]
-    },
-    {
-     "team": "NSN CYCLING TEAM",
-     "riders": [
-      {
-       "bib": 91,
-       "nat": "ERI",
-       "rider": "Biniam Girmay"
-      },
-      {
-       "bib": 92,
-       "nat": "GBR",
-       "rider": "Lewis Askey"
-      },
-      {
-       "bib": 93,
-       "nat": "CAN",
-       "rider": "Guillaume Boivin"
-      },
-      {
-       "bib": 94,
-       "nat": "FRA",
-       "rider": "Matis Louvel"
-      },
-      {
-       "bib": 95,
-       "nat": "IRL",
-       "rider": "Ryan Mullen"
-      },
-      {
-       "bib": 96,
-       "nat": "USA",
-       "rider": "Riley Sheehan"
-      },
-      {
-       "bib": 97,
-       "nat": "BEL",
-       "rider": "Tom Van Asbroeck"
-      }
-     ]
-    },
-    {
-     "team": "DECATHLON CMA CGM TEAM",
-     "riders": [
-      {
-       "bib": 101,
-       "nat": "FRA",
-       "rider": "Nicolas Prodhomme"
-      },
-      {
-       "bib": 102,
-       "nat": "SUI",
-       "rider": "Stefan Bissegger"
-      },
-      {
-       "bib": 103,
-       "nat": "NED",
-       "rider": "Cees Bol"
-      },
-      {
-       "bib": 104,
-       "nat": "AUS",
-       "rider": "Andrew Oscar Chamberlain"
-      },
-      {
-       "bib": 105,
-       "nat": "BEL",
-       "rider": "Sander De Pestel"
-      },
-      {
-       "bib": 106,
-       "nat": "NED",
-       "rider": "Daan Hoole"
-      },
-      {
-       "bib": 107,
-       "nat": "AUS",
-       "rider": "Callum Scotson"
-      }
-     ]
-    },
-    {
-     "team": "TEAM JAYCO ALULA",
-     "riders": [
-      {
-       "bib": 111,
-       "nat": "GER",
-       "rider": "Pascal Ackermann"
-      },
-      {
-       "bib": 112,
-       "nat": "GBR",
-       "rider": "Robert Donaldson"
-      },
-      {
-       "bib": 113,
-       "nat": "AUS",
-       "rider": "Luke Durbridge"
-      },
-      {
-       "bib": 114,
-       "nat": "AUT",
-       "rider": "Patrick Gamper"
-      },
-      {
-       "bib": 115,
-       "nat": "SLO",
-       "rider": "Luka Mezgec"
-      },
-      {
-       "bib": 116,
-       "nat": "AUS",
-       "rider": "Kelland O’brien"
-      },
-      {
-       "bib": 117,
-       "nat": "GER",
-       "rider": "Jasha Sütterlin"
-      }
-     ]
-    },
-    {
-     "team": "XDS ASTANA TEAM",
-     "riders": [
-      {
-       "bib": 121,
-       "nat": "COL",
-       "rider": "Harold Tejada"
-      },
-      {
-       "bib": 122,
-       "nat": "ITA",
-       "rider": "Nicola Conci"
-      },
-      {
-       "bib": 123,
-       "nat": "KAZ",
-       "rider": "Yevgeniy Fedorov"
-      },
-      {
-       "bib": 124,
-       "nat": "GER",
-       "rider": "Max Kanter"
-      },
-      {
-       "bib": 125,
-       "nat": "NED",
-       "rider": "Mike Teunissen"
-      },
-      {
-       "bib": 126,
-       "nat": "NED",
-       "rider": "Darren Van Bekkum"
-      },
-      {
-       "bib": 127,
-       "nat": "KAZ",
-       "rider": "Nicolya Vinokurov"
-      }
-     ]
-    },
-    {
-     "team": "COFIDIS",
-     "riders": [
-      {
-       "bib": 131,
-       "nat": "BEL",
-       "rider": "Milan Fretin"
-      },
-      {
-       "bib": 132,
-       "nat": "BEL",
-       "rider": "Piet Allegaert"
-      },
-      {
-       "bib": 133,
-       "nat": "FRA",
-       "rider": "Bryan Coquard"
-      },
-      {
-       "bib": 134,
-       "nat": "ESP",
-       "rider": "Ion Izagirre"
-      },
-      {
-       "bib": 135,
-       "nat": "LUX",
-       "rider": "Alex Kirsch"
-      },
-      {
-       "bib": 136,
-       "nat": "FRA",
-       "rider": "Louis Rouland"
-      },
-      {
-       "bib": 137,
-       "nat": "FRA",
-       "rider": "Benjamin Thomas"
-      }
-     ]
-    },
-    {
-     "team": "TUDOR PRO CYCLING TEAM",
-     "riders": [
-      {
-       "bib": 141,
-       "nat": "FRA",
-       "rider": "Mathys Rondel"
-      },
-      {
-       "bib": 142,
-       "nat": "USA",
-       "rider": "William Barta"
-      },
-      {
-       "bib": 143,
-       "nat": "AUT",
-       "rider": "Marco Haller"
-      },
-      {
-       "bib": 144,
-       "nat": "CZE",
-       "rider": "Petr Kelemen"
-      },
-      {
-       "bib": 145,
-       "nat": "LUX",
-       "rider": "Arthur Kluckers"
-      },
-      {
-       "bib": 146,
-       "nat": "NED",
-       "rider": "Rick Pluimers"
-      },
-      {
-       "bib": 147,
-       "nat": "ITA",
-       "rider": "Matteo Trentin"
-      }
-     ]
-    },
-    {
-     "team": "TEAM PICNIC POSTNL",
-     "riders": [
-      {
-       "bib": 151,
-       "nat": "COL",
-       "rider": "Guillermo Juan Martinez Huertas"
-      },
-      {
-       "bib": 152,
-       "nat": "NED",
-       "rider": "Timo De Jong"
-      },
-      {
-       "bib": 153,
-       "nat": "AUS",
-       "rider": "Christopher Hamilton"
-      },
-      {
-       "bib": 154,
-       "nat": "GER",
-       "rider": "Niklas Märkl"
-      },
-      {
-       "bib": 155,
-       "nat": "NED",
-       "rider": "Tim Naberman"
-      },
-      {
-       "bib": 156,
-       "nat": "NED",
-       "rider": "Timo Roosen"
-      },
-      {
-       "bib": 157,
-       "nat": "NED",
-       "rider": "Casper Cornelis Van Uden"
-      }
-     ]
-    },
-    {
-     "team": "EF EDUCATION - EASYPOST",
-     "riders": [
-      {
-       "bib": 161,
-       "nat": "USA",
-       "rider": "Luke Lamperti"
-      },
-      {
-       "bib": 162,
-       "nat": "DEN",
-       "rider": "Kasper Asgreen"
-      },
-      {
-       "bib": 163,
-       "nat": "FRA",
-       "rider": "Alex Baudin"
-      },
-      {
-       "bib": 164,
-       "nat": "AUS",
-       "rider": "Alastair Mackellar"
-      },
-      {
-       "bib": 165,
-       "nat": "GER",
-       "rider": "Georg Steinhauser"
-      },
-      {
-       "bib": 166,
-       "nat": "NED",
-       "rider": "Marijn Van Den Berg"
-      },
-      {
-       "bib": 167,
-       "nat": "GBR",
-       "rider": "Max Walker"
-      }
-     ]
-    },
-    {
-     "team": "UNO-X MOBILITY",
-     "riders": [
-      {
-       "bib": 171,
-       "nat": "NOR",
-       "rider": "Andreas Leknessund"
-      },
-      {
-       "bib": 172,
-       "nat": "NOR",
-       "rider": "Sven Erik Bystrom"
-      },
-      {
-       "bib": 173,
-       "nat": "NOR",
-       "rider": "Stian Edvardsen-fredheim"
-      },
-      {
-       "bib": 174,
-       "nat": "DEN",
-       "rider": "Blume William Levy"
-      },
-      {
-       "bib": 175,
-       "nat": "NOR",
-       "rider": "Sakarias Koller Løland"
-      },
-      {
-       "bib": 176,
-       "nat": "NOR",
-       "rider": "Rasmus Tiller"
-      },
-      {
-       "bib": 177,
-       "nat": "NOR",
-       "rider": "Torstein Træen"
-      }
-     ]
-    },
-    {
-     "team": "PINARELLO-Q36.5 PRO CYCLING TEAM",
-     "riders": [
-      {
-       "bib": 181,
-       "nat": "IRL",
-       "rider": "Edward Dunbar"
-      },
-      {
-       "bib": 182,
-       "nat": "SUI",
-       "rider": "Fabio Christen"
-      },
-      {
-       "bib": 183,
-       "nat": "BEL",
-       "rider": "Aime De Gendt"
-      },
-      {
-       "bib": 184,
-       "nat": "ESP",
-       "rider": "David De La Cruz"
-      },
-      {
-       "bib": 185,
-       "nat": "BEL",
-       "rider": "Frederik Frison"
-      },
-      {
-       "bib": 186,
-       "nat": "FRA",
-       "rider": "Emmanuel Houcou"
-      },
-      {
-       "bib": 187,
-       "nat": "CAN",
-       "rider": "Nickolas Zukowsky"
-      }
-     ]
-    },
-    {
-     "team": "TOTALENERGIES",
-     "riders": [
-      {
-       "bib": 191,
-       "nat": "FRA",
-       "rider": "Anthony Turgis"
-      },
-      {
-       "bib": 192,
-       "nat": "FRA",
-       "rider": "Florian Dauphin"
-      },
-      {
-       "bib": 193,
-       "nat": "FRA",
-       "rider": "Joris Delbove"
-      },
-      {
-       "bib": 194,
-       "nat": "FRA",
-       "rider": "Alexandre Delettre"
-      },
-      {
-       "bib": 195,
-       "nat": "FRA",
-       "rider": "Sandy Dujardin"
-      },
-      {
-       "bib": 196,
-       "nat": "FRA",
-       "rider": "Mathis Le Berre"
-      },
-      {
-       "bib": 197,
-       "nat": "FRA",
-       "rider": "Matteo Vercher"
-      }
-     ]
-    },
-    {
-     "team": "ALPECIN-PREMIER TECH",
-     "riders": [
-      {
-       "bib": 201,
-       "nat": "AUS",
-       "rider": "Jensen Plowright"
-      },
-      {
-       "bib": 202,
-       "nat": "GER",
-       "rider": "Maurice Ballerstedt"
-      },
-      {
-       "bib": 203,
-       "nat": "BEL",
-       "rider": "Ramses Debruyne"
-      },
-      {
-       "bib": 204,
-       "nat": "BEL",
-       "rider": "Simon Dehairs"
-      },
-      {
-       "bib": 205,
-       "nat": "BEL",
-       "rider": "Lindsay De Vylder"
-      },
-      {
-       "bib": 206,
-       "nat": "BEL",
-       "rider": "Jonas Geens"
-      },
-      {
-       "bib": 207,
-       "nat": "NED",
-       "rider": "Tim Marsman"
-      }
-     ]
-    },
-    {
-     "team": "LOTTO INTERMARCHE",
-     "riders": [
-      {
-       "bib": 211,
-       "nat": "BEL",
-       "rider": "Milan Menten"
-      },
-      {
-       "bib": 212,
-       "nat": "BEL",
-       "rider": "Vito Braet"
-      },
-      {
-       "bib": 213,
-       "nat": "GBR",
-       "rider": "Joshua Giddings"
-      },
-      {
-       "bib": 214,
-       "nat": "BEL",
-       "rider": "Sébastien Grignard"
-      },
-      {
-       "bib": 215,
-       "nat": "GER",
-       "rider": "Jonas Rutsch"
-      },
-      {
-       "bib": 216,
-       "nat": "BEL",
-       "rider": "Luca Van Boven"
-      },
-      {
-       "bib": 217,
-       "nat": "NED",
-       "rider": "Roel Van Sintmaartensdijk"
-      }
-     ]
-    }
-   ],
    "wiki": {
     "title": "2026 Paris–Nice",
     "url": "https://en.wikipedia.org/wiki/2026_Paris%E2%80%93Nice",
@@ -9045,6 +8870,195 @@
     ],
     "v": 2
    },
+   "stages": [
+    {
+     "num": 1,
+     "type": "Flat",
+     "rest": false,
+     "date": "2026-03-08",
+     "from": "Achères",
+     "to": "Carrières-sous-Poissy",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 171.2,
+     "start": "2026-03-08T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      2.4492,
+      47.2775
+     ],
+     "toLoc": [
+      2.0342,
+      48.9438
+     ]
+    },
+    {
+     "num": 2,
+     "type": "Flat",
+     "rest": false,
+     "date": "2026-03-09",
+     "from": "Épône",
+     "to": "Montargis",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 187,
+     "start": "2026-03-09T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      1.8127,
+      48.9574
+     ],
+     "toLoc": [
+      2.731,
+      47.9979
+     ]
+    },
+    {
+     "num": 3,
+     "type": "Team time trial",
+     "rest": false,
+     "date": "2026-03-10",
+     "from": "Cosne-Cours-sur-Loire",
+     "to": "Pouilly-sur-Loire",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 23.5,
+     "start": "2026-03-10T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      2.926,
+      47.4113
+     ],
+     "toLoc": [
+      2.9584,
+      47.2814
+     ]
+    },
+    {
+     "num": 4,
+     "type": "Medium mountain",
+     "rest": false,
+     "date": "2026-03-11",
+     "from": "Bourges",
+     "to": "Uchon",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 195,
+     "start": "2026-03-11T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      2.3991,
+      47.0812
+     ],
+     "toLoc": [
+      4.2529,
+      46.8128
+     ]
+    },
+    {
+     "num": 5,
+     "type": "Hilly",
+     "rest": false,
+     "date": "2026-03-12",
+     "from": "Cormoranche-sur-Saône",
+     "to": "Colombier-le-Vieux",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 205.4,
+     "start": "2026-03-12T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      4.832,
+      46.2402
+     ],
+     "toLoc": [
+      4.6975,
+      45.0655
+     ]
+    },
+    {
+     "num": 6,
+     "type": "Hilly",
+     "rest": false,
+     "date": "2026-03-13",
+     "from": "Barbentane",
+     "to": "Apt",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 179.3,
+     "start": "2026-03-13T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      4.7477,
+      43.8986
+     ],
+     "toLoc": [
+      5.3971,
+      43.8758
+     ]
+    },
+    {
+     "num": 7,
+     "type": "Mountain",
+     "rest": false,
+     "date": "2026-03-14",
+     "from": "Nice",
+     "to": "Auron Isola-Village",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 138.7,
+     "start": "2026-03-14T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      7.2684,
+      43.7009
+     ]
+    },
+    {
+     "num": 8,
+     "type": "Medium mountain",
+     "rest": false,
+     "date": "2026-03-15",
+     "from": "Nice",
+     "to": "Nice",
+     "fromCountry": null,
+     "toCountry": null,
+     "km": 145,
+     "start": "2026-03-15T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      7.2684,
+      43.7009
+     ],
+     "toLoc": [
+      7.2684,
+      43.7009
+     ]
+    }
+   ],
+   "podium": [
+    {
+     "pos": 1,
+     "rider": "Jonas Vingegaard",
+     "team": "Visma–Lease a Bike",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 2,
+     "rider": "Daniel Martínez",
+     "team": "Red Bull–Bora–Hansgrohe",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 3,
+     "rider": "Georg Steinhauser",
+     "team": "EF Education–EasyPost",
+     "time": null,
+     "gap": null
+    }
+   ],
    "winner": "Jonas Vingegaard"
   },
   {
@@ -9071,6 +9085,1151 @@
    "start": "2026-03-09T11:30:00.000Z",
    "end": "2026-03-15T16:00:00.000Z",
    "approx": true,
+   "source": "tirrenoadriatico.it",
+   "wiki": {
+    "title": "2026 Tirreno–Adriatico",
+    "url": "https://en.wikipedia.org/wiki/2026_Tirreno%E2%80%93Adriatico",
+    "podium": [
+     {
+      "pos": 1,
+      "rider": "Isaac del Toro",
+      "nat": "MEX",
+      "team": "UAE Team Emirates XRG"
+     },
+     {
+      "pos": 2,
+      "rider": "Matteo Jorgenson",
+      "nat": "USA",
+      "team": "Visma–Lease a Bike"
+     },
+     {
+      "pos": 3,
+      "rider": "Giulio Pellizzari",
+      "nat": "ITA",
+      "team": "Red Bull–Bora–Hansgrohe"
+     }
+    ],
+    "jerseys": [
+     {
+      "key": "points",
+      "label": "Points",
+      "rider": "Isaac del Toro",
+      "nat": "MEX",
+      "team": "UAE Team Emirates XRG",
+      "color": "violet"
+     },
+     {
+      "key": "mountains",
+      "label": "Mountains",
+      "rider": "Diego Pablo Sevilla",
+      "nat": "ESP",
+      "team": "Team Polti VisitMalta",
+      "color": "green"
+     },
+     {
+      "key": "youth",
+      "label": "Young rider",
+      "rider": "Isaac del Toro",
+      "nat": "MEX",
+      "team": "UAE Team Emirates XRG",
+      "color": "white"
+     },
+     {
+      "key": "team",
+      "label": "Team",
+      "rider": null,
+      "nat": "GER",
+      "team": "Red Bull–Bora–Hansgrohe",
+      "color": null
+     }
+    ],
+    "gcColor": "blue",
+    "colors": {
+     "gc": "blue",
+     "points": "purple",
+     "mountains": "green",
+     "youth": "white"
+    },
+    "result": [
+     {
+      "pos": 1,
+      "rider": "Isaac del Toro",
+      "nat": "MEX",
+      "team": "UAE Team Emirates XRG",
+      "time": "28h 02' 14\"",
+      "points": null
+     },
+     {
+      "pos": 2,
+      "rider": "Matteo Jorgenson",
+      "nat": "USA",
+      "team": "Visma–Lease a Bike",
+      "time": "+ 40\"",
+      "points": null
+     },
+     {
+      "pos": 3,
+      "rider": "Giulio Pellizzari",
+      "nat": "ITA",
+      "team": "Red Bull–Bora–Hansgrohe",
+      "time": "+ 42\"",
+      "points": null
+     },
+     {
+      "pos": 4,
+      "rider": "Tobias Halland Johannessen",
+      "nat": "NOR",
+      "team": "Uno-X Mobility",
+      "time": "+ 1' 14\"",
+      "points": null
+     },
+     {
+      "pos": 5,
+      "rider": "Primož Roglič",
+      "nat": "SLO",
+      "team": "Red Bull–Bora–Hansgrohe",
+      "time": "+ 1' 21\"",
+      "points": null
+     },
+     {
+      "pos": 6,
+      "rider": "Giulio Ciccone",
+      "nat": "ITA",
+      "team": "Lidl–Trek",
+      "time": "+ 1' 26\"",
+      "points": null
+     },
+     {
+      "pos": 7,
+      "rider": "Santiago Buitrago",
+      "nat": "COL",
+      "team": "Team Bahrain Victorious",
+      "time": "+ 1' 49\"",
+      "points": null
+     },
+     {
+      "pos": 8,
+      "rider": "Ben Healy",
+      "nat": "IRL",
+      "team": "EF Education–EasyPost",
+      "time": "+ 1' 55\"",
+      "points": null
+     },
+     {
+      "pos": 9,
+      "rider": "Magnus Sheffield",
+      "nat": "USA",
+      "team": "INEOS Grenadiers",
+      "time": "+ 2' 02\"",
+      "points": null
+     },
+     {
+      "pos": 10,
+      "rider": "Alessandro Pinarello",
+      "nat": "ITA",
+      "team": "NSN Cycling Team",
+      "time": "+ 2' 06\"",
+      "points": null
+     }
+    ],
+    "classes": {
+     "points": [
+      {
+       "pos": 1,
+       "rider": "Isaac del Toro",
+       "nat": "MEX",
+       "team": "UAE Team Emirates XRG",
+       "time": null,
+       "points": 36
+      },
+      {
+       "pos": 2,
+       "rider": "Tobias Halland Johannessen",
+       "nat": "NOR",
+       "team": "Uno-X Mobility",
+       "time": null,
+       "points": 34
+      },
+      {
+       "pos": 3,
+       "rider": "Giulio Pellizzari",
+       "nat": "ITA",
+       "team": "Red Bull–Bora–Hansgrohe",
+       "time": null,
+       "points": 30
+      },
+      {
+       "pos": 4,
+       "rider": "Mathieu van der Poel",
+       "nat": "NED",
+       "team": "Alpecin–Premier Tech",
+       "time": null,
+       "points": 24
+      },
+      {
+       "pos": 5,
+       "rider": "Matteo Jorgenson",
+       "nat": "USA",
+       "team": "Visma–Lease a Bike",
+       "time": null,
+       "points": 21
+      },
+      {
+       "pos": 6,
+       "rider": "Jonathan Milan",
+       "nat": "ITA",
+       "team": "Lidl–Trek",
+       "time": null,
+       "points": 19
+      },
+      {
+       "pos": 7,
+       "rider": "Filippo Ganna",
+       "nat": "ITA",
+       "team": "INEOS Grenadiers",
+       "time": null,
+       "points": 17
+      },
+      {
+       "pos": 8,
+       "rider": "Tobias Lund Andresen",
+       "nat": "DEN",
+       "team": "Decathlon CMA CGM",
+       "time": null,
+       "points": 17
+      },
+      {
+       "pos": 9,
+       "rider": "Giulio Ciccone",
+       "nat": "ITA",
+       "team": "Lidl–Trek",
+       "time": null,
+       "points": 16
+      },
+      {
+       "pos": 10,
+       "rider": "Sam Welsford",
+       "nat": "AUS",
+       "team": "INEOS Grenadiers",
+       "time": null,
+       "points": 15
+      }
+     ],
+     "mountains": [
+      {
+       "pos": 1,
+       "rider": "Diego Pablo Sevilla",
+       "nat": "ESP",
+       "team": "Team Polti VisitMalta",
+       "time": null,
+       "points": 33
+      },
+      {
+       "pos": 2,
+       "rider": "Joan Bou",
+       "nat": "ESP",
+       "team": "Caja Rural–Seguros RGA",
+       "time": null,
+       "points": 21
+      },
+      {
+       "pos": 3,
+       "rider": "Isaac del Toro",
+       "nat": "MEX",
+       "team": "UAE Team Emirates XRG",
+       "time": null,
+       "points": 18
+      },
+      {
+       "pos": 4,
+       "rider": "Timo Kielich",
+       "nat": "BEL",
+       "team": "Visma–Lease a Bike",
+       "time": null,
+       "points": 17
+      },
+      {
+       "pos": 5,
+       "rider": "Michael Valgren",
+       "nat": "DEN",
+       "team": "EF Education–EasyPost",
+       "time": null,
+       "points": 15
+      },
+      {
+       "pos": 6,
+       "rider": "Jack Haig",
+       "nat": "AUS",
+       "team": "INEOS Grenadiers",
+       "time": null,
+       "points": 14
+      },
+      {
+       "pos": 7,
+       "rider": "Mathieu van der Poel",
+       "nat": "NED",
+       "team": "Alpecin–Premier Tech",
+       "time": null,
+       "points": 13
+      },
+      {
+       "pos": 8,
+       "rider": "Gregor Mühlberger",
+       "nat": "AUT",
+       "team": "Decathlon CMA CGM",
+       "time": null,
+       "points": 11
+      },
+      {
+       "pos": 9,
+       "rider": "Filippo Ganna",
+       "nat": "ITA",
+       "team": "INEOS Grenadiers",
+       "time": null,
+       "points": 11
+      },
+      {
+       "pos": 10,
+       "rider": "Clément Braz Afonso",
+       "nat": "FRA",
+       "team": "Groupama–FDJ United",
+       "time": null,
+       "points": 10
+      }
+     ],
+     "youth": [
+      {
+       "pos": 1,
+       "rider": "Isaac del Toro",
+       "nat": "MEX",
+       "team": "UAE Team Emirates XRG",
+       "time": "28h 02' 14\"",
+       "points": null
+      },
+      {
+       "pos": 2,
+       "rider": "Giulio Pellizzari",
+       "nat": "ITA",
+       "team": "Red Bull–Bora–Hansgrohe",
+       "time": "+ 42\"",
+       "points": null
+      },
+      {
+       "pos": 3,
+       "rider": "Magnus Sheffield",
+       "nat": "USA",
+       "team": "INEOS Grenadiers",
+       "time": "+ 2' 02\"",
+       "points": null
+      },
+      {
+       "pos": 4,
+       "rider": "Alessandro Pinarello",
+       "nat": "ITA",
+       "team": "NSN Cycling Team",
+       "time": "+ 2' 06\"",
+       "points": null
+      },
+      {
+       "pos": 5,
+       "rider": "Guillermo Thomas Silva",
+       "nat": "URU",
+       "team": "XDS Astana Team",
+       "time": "+ 13' 55\"",
+       "points": null
+      },
+      {
+       "pos": 6,
+       "rider": "Brieuc Rolland",
+       "nat": "FRA",
+       "team": "Groupama–FDJ United",
+       "time": "+ 14' 58\"",
+       "points": null
+      },
+      {
+       "pos": 7,
+       "rider": "Ludovico Crescioli",
+       "nat": "ITA",
+       "team": "Team Polti VisitMalta",
+       "time": "+ 22' 07\"",
+       "points": null
+      },
+      {
+       "pos": 8,
+       "rider": "Edoardo Zambanini",
+       "nat": "ITA",
+       "team": "Team Bahrain Victorious",
+       "time": "+ 22' 23\"",
+       "points": null
+      },
+      {
+       "pos": 9,
+       "rider": "Jan Christen",
+       "nat": "SUI",
+       "team": "UAE Team Emirates XRG",
+       "time": "+ 24' 04\"",
+       "points": null
+      },
+      {
+       "pos": 10,
+       "rider": "Antonio Tiberi",
+       "nat": "ITA",
+       "team": "Team Bahrain Victorious",
+       "time": "+ 32' 33\"",
+       "points": null
+      }
+     ]
+    },
+    "stages": [
+     {
+      "num": 1,
+      "type": "Individual time trial",
+      "rest": false,
+      "date": "2026-03-09",
+      "from": "Lido di Camaiore",
+      "to": "Lido di Camaiore",
+      "fromCountry": null,
+      "toCountry": null,
+      "km": 11.5,
+      "winner": "Filippo Ganna",
+      "winnerNat": "ITA",
+      "winnerTeam": null
+     },
+     {
+      "num": 2,
+      "type": "Hilly",
+      "rest": false,
+      "date": "2026-03-10",
+      "from": "Camaiore",
+      "to": "San Gimignano",
+      "fromCountry": null,
+      "toCountry": null,
+      "km": 206,
+      "winner": "Mathieu van der Poel",
+      "winnerNat": "NED",
+      "winnerTeam": null
+     },
+     {
+      "num": 3,
+      "type": "Flat",
+      "rest": false,
+      "date": "2026-03-11",
+      "from": "Cortona",
+      "to": "Magliano de' Marsi",
+      "fromCountry": null,
+      "toCountry": null,
+      "km": 221,
+      "winner": "Tobias Lund Andresen",
+      "winnerNat": "DEN",
+      "winnerTeam": null
+     },
+     {
+      "num": 4,
+      "type": "Intermediate",
+      "rest": false,
+      "date": "2026-03-12",
+      "from": "Tagliacozzo",
+      "to": "Martinsicuro",
+      "fromCountry": null,
+      "toCountry": null,
+      "km": 213,
+      "winner": "Mathieu van der Poel",
+      "winnerNat": "NED",
+      "winnerTeam": null
+     },
+     {
+      "num": 5,
+      "type": "Mountain",
+      "rest": false,
+      "date": "2026-03-13",
+      "from": "Marotta-Mondolfo",
+      "to": "Mombaroccio",
+      "fromCountry": null,
+      "toCountry": null,
+      "km": 184,
+      "winner": "Michael Valgren",
+      "winnerNat": "DEN",
+      "winnerTeam": null
+     },
+     {
+      "num": 6,
+      "type": "Mountain",
+      "rest": false,
+      "date": "2026-03-14",
+      "from": "San Severino Marche",
+      "to": "Camerino",
+      "fromCountry": null,
+      "toCountry": null,
+      "km": 188,
+      "winner": "Isaac del Toro",
+      "winnerNat": "MEX",
+      "winnerTeam": null
+     },
+     {
+      "num": 7,
+      "type": "Flat",
+      "rest": false,
+      "date": "2026-03-15",
+      "from": "Civitanova Marche",
+      "to": "San Benedetto del Tronto",
+      "fromCountry": null,
+      "toCountry": null,
+      "km": 142,
+      "winner": "Jonathan Milan",
+      "winnerNat": "ITA",
+      "winnerTeam": null
+     }
+    ],
+    "leaders": [
+     {
+      "stage": 1,
+      "gc": "Filippo Ganna",
+      "points": "Filippo Ganna",
+      "mountains": null,
+      "youth": "Magnus Sheffield"
+     },
+     {
+      "stage": 2,
+      "gc": "Isaac del Toro",
+      "points": "Filippo Ganna",
+      "mountains": "Mathieu van der Poel",
+      "youth": "Isaac del Toro"
+     },
+     {
+      "stage": 3,
+      "gc": "Isaac del Toro",
+      "points": "Isaac del Toro",
+      "mountains": "Diego Pablo Sevilla",
+      "youth": "Isaac del Toro"
+     },
+     {
+      "stage": 4,
+      "gc": "Giulio Pellizzari",
+      "points": "Mathieu van der Poel",
+      "mountains": "Diego Pablo Sevilla",
+      "youth": "Giulio Pellizzari"
+     },
+     {
+      "stage": 5,
+      "gc": "Isaac del Toro",
+      "points": "Mathieu van der Poel",
+      "mountains": "Diego Pablo Sevilla",
+      "youth": "Isaac del Toro"
+     },
+     {
+      "stage": 6,
+      "gc": "Isaac del Toro",
+      "points": "Isaac del Toro",
+      "mountains": "Diego Pablo Sevilla",
+      "youth": "Isaac del Toro"
+     },
+     {
+      "stage": 7,
+      "gc": "Isaac del Toro",
+      "points": "Isaac del Toro",
+      "mountains": "Diego Pablo Sevilla",
+      "youth": "Isaac del Toro"
+     }
+    ],
+    "history": [
+     {
+      "stage": 1,
+      "gc": [
+       {
+        "pos": 1,
+        "rider": "Filippo Ganna",
+        "nat": "ITA",
+        "team": "INEOS Grenadiers",
+        "time": "12' 08\"",
+        "points": null
+       },
+       {
+        "pos": 2,
+        "rider": "Thymen Arensman",
+        "nat": "NED",
+        "team": "INEOS Grenadiers",
+        "time": "+ 22\"",
+        "points": null
+       },
+       {
+        "pos": 3,
+        "rider": "Max Walscheid",
+        "nat": "GER",
+        "team": "Lidl–Trek",
+        "time": "+ 26\"",
+        "points": null
+       },
+       {
+        "pos": 4,
+        "rider": "Magnus Sheffield",
+        "nat": "USA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 26\"",
+        "points": null
+       },
+       {
+        "pos": 5,
+        "rider": "Jonathan Milan",
+        "nat": "ITA",
+        "team": "Lidl–Trek",
+        "time": "+ 29\"",
+        "points": null
+       },
+       {
+        "pos": 6,
+        "rider": "Alan Hatherly",
+        "nat": "RSA",
+        "team": "Team Jayco–AlUla",
+        "time": "+ 30\"",
+        "points": null
+       },
+       {
+        "pos": 7,
+        "rider": "Primož Roglič",
+        "nat": "SLO",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 30\"",
+        "points": null
+       },
+       {
+        "pos": 8,
+        "rider": "Ethan Hayter",
+        "nat": "GBR",
+        "team": "Soudal–Quick-Step",
+        "time": "+ 32\"",
+        "points": null
+       },
+       {
+        "pos": 9,
+        "rider": "Antonio Tiberi",
+        "nat": "ITA",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 33\"",
+        "points": null
+       },
+       {
+        "pos": 10,
+        "rider": "Isaac del Toro",
+        "nat": "MEX",
+        "team": "UAE Team Emirates XRG",
+        "time": "+ 36\"",
+        "points": null
+       }
+      ]
+     },
+     {
+      "stage": 2,
+      "gc": [
+       {
+        "pos": 1,
+        "rider": "Isaac del Toro",
+        "nat": "MEX",
+        "team": "UAE Team Emirates XRG",
+        "time": "5h 06' 01\"",
+        "points": null
+       },
+       {
+        "pos": 2,
+        "rider": "Giulio Pellizzari",
+        "nat": "ITA",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 3\"",
+        "points": null
+       },
+       {
+        "pos": 3,
+        "rider": "Magnus Sheffield",
+        "nat": "USA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 13\"",
+        "points": null
+       },
+       {
+        "pos": 4,
+        "rider": "Alan Hatherly",
+        "nat": "RSA",
+        "team": "Team Jayco–AlUla",
+        "time": "+ 17\"",
+        "points": null
+       },
+       {
+        "pos": 5,
+        "rider": "Primož Roglič",
+        "nat": "SLO",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 18\"",
+        "points": null
+       },
+       {
+        "pos": 6,
+        "rider": "Antonio Tiberi",
+        "nat": "ITA",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 20\"",
+        "points": null
+       },
+       {
+        "pos": 7,
+        "rider": "Matteo Jorgenson",
+        "nat": "USA",
+        "team": "Visma–Lease a Bike",
+        "time": "+ 31\"",
+        "points": null
+       },
+       {
+        "pos": 8,
+        "rider": "Filippo Ganna",
+        "nat": "ITA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 34\"",
+        "points": null
+       },
+       {
+        "pos": 9,
+        "rider": "Javier Romo",
+        "nat": "ESP",
+        "team": "Movistar Team",
+        "time": "+ 34\"",
+        "points": null
+       },
+       {
+        "pos": 10,
+        "rider": "Ben Healy",
+        "nat": "IRL",
+        "team": "EF Education–EasyPost",
+        "time": "+ 36\"",
+        "points": null
+       }
+      ]
+     },
+     {
+      "stage": 3,
+      "gc": [
+       {
+        "pos": 1,
+        "rider": "Isaac del Toro",
+        "nat": "MEX",
+        "team": "UAE Team Emirates XRG",
+        "time": "10h 35' 22\"",
+        "points": null
+       },
+       {
+        "pos": 2,
+        "rider": "Giulio Pellizzari",
+        "nat": "ITA",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 4\"",
+        "points": null
+       },
+       {
+        "pos": 3,
+        "rider": "Magnus Sheffield",
+        "nat": "USA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 14\"",
+        "points": null
+       },
+       {
+        "pos": 4,
+        "rider": "Alan Hatherly",
+        "nat": "RSA",
+        "team": "Team Jayco–AlUla",
+        "time": "+ 18\"",
+        "points": null
+       },
+       {
+        "pos": 5,
+        "rider": "Primož Roglič",
+        "nat": "SLO",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 19\"",
+        "points": null
+       },
+       {
+        "pos": 6,
+        "rider": "Antonio Tiberi",
+        "nat": "ITA",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 21\"",
+        "points": null
+       },
+       {
+        "pos": 7,
+        "rider": "Matteo Jorgenson",
+        "nat": "USA",
+        "team": "Visma–Lease a Bike",
+        "time": "+ 32\"",
+        "points": null
+       },
+       {
+        "pos": 8,
+        "rider": "Javier Romo",
+        "nat": "ESP",
+        "team": "Movistar Team",
+        "time": "+ 35\"",
+        "points": null
+       },
+       {
+        "pos": 9,
+        "rider": "Ben Healy",
+        "nat": "IRL",
+        "team": "EF Education–EasyPost",
+        "time": "+ 37\"",
+        "points": null
+       },
+       {
+        "pos": 10,
+        "rider": "Santiago Buitrago",
+        "nat": "COL",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 38\"",
+        "points": null
+       }
+      ]
+     },
+     {
+      "stage": 4,
+      "gc": [
+       {
+        "pos": 1,
+        "rider": "Giulio Pellizzari",
+        "nat": "ITA",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "15h 27' 00\"",
+        "points": null
+       },
+       {
+        "pos": 2,
+        "rider": "Isaac del Toro",
+        "nat": "MEX",
+        "team": "UAE Team Emirates XRG",
+        "time": "+ 2\"",
+        "points": null
+       },
+       {
+        "pos": 3,
+        "rider": "Primož Roglič",
+        "nat": "SLO",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 21\"",
+        "points": null
+       },
+       {
+        "pos": 4,
+        "rider": "Matteo Jorgenson",
+        "nat": "USA",
+        "team": "Visma–Lease a Bike",
+        "time": "+ 34\"",
+        "points": null
+       },
+       {
+        "pos": 5,
+        "rider": "Ben Healy",
+        "nat": "IRL",
+        "team": "EF Education–EasyPost",
+        "time": "+ 39\"",
+        "points": null
+       },
+       {
+        "pos": 6,
+        "rider": "Andrea Vendrame",
+        "nat": "ITA",
+        "team": "Team Jayco–AlUla",
+        "time": "+ 42\"",
+        "points": null
+       },
+       {
+        "pos": 7,
+        "rider": "Magnus Sheffield",
+        "nat": "USA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 42\"",
+        "points": null
+       },
+       {
+        "pos": 8,
+        "rider": "Giulio Ciccone",
+        "nat": "ITA",
+        "team": "Lidl–Trek",
+        "time": "+ 44\"",
+        "points": null
+       },
+       {
+        "pos": 9,
+        "rider": "Alan Hatherly",
+        "nat": "RSA",
+        "team": "Team Jayco–AlUla",
+        "time": "+ 46\"",
+        "points": null
+       },
+       {
+        "pos": 10,
+        "rider": "Antonio Tiberi",
+        "nat": "ITA",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 49\"",
+        "points": null
+       }
+      ]
+     },
+     {
+      "stage": 5,
+      "gc": [
+       {
+        "pos": 1,
+        "rider": "Isaac del Toro",
+        "nat": "MEX",
+        "team": "UAE Team Emirates XRG",
+        "time": "20h 10' 40\"",
+        "points": null
+       },
+       {
+        "pos": 2,
+        "rider": "Giulio Pellizzari",
+        "nat": "ITA",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 23\"",
+        "points": null
+       },
+       {
+        "pos": 3,
+        "rider": "Matteo Jorgenson",
+        "nat": "USA",
+        "team": "Visma–Lease a Bike",
+        "time": "+ 34\"",
+        "points": null
+       },
+       {
+        "pos": 4,
+        "rider": "Primož Roglič",
+        "nat": "SLO",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 44\"",
+        "points": null
+       },
+       {
+        "pos": 5,
+        "rider": "Giulio Ciccone",
+        "nat": "ITA",
+        "team": "Lidl–Trek",
+        "time": "+ 1' 05\"",
+        "points": null
+       },
+       {
+        "pos": 6,
+        "rider": "Tobias Halland Johannessen",
+        "nat": "NOR",
+        "team": "Uno-X Mobility",
+        "time": "+ 1' 08\"",
+        "points": null
+       },
+       {
+        "pos": 7,
+        "rider": "Alessandro Pinarello",
+        "nat": "ITA",
+        "team": "NSN Cycling Team",
+        "time": "+ 1' 24\"",
+        "points": null
+       },
+       {
+        "pos": 8,
+        "rider": "Ben Healy",
+        "nat": "IRL",
+        "team": "EF Education–EasyPost",
+        "time": "+ 1' 24\"",
+        "points": null
+       },
+       {
+        "pos": 9,
+        "rider": "Magnus Sheffield",
+        "nat": "USA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 1' 27\"",
+        "points": null
+       },
+       {
+        "pos": 10,
+        "rider": "Santiago Buitrago",
+        "nat": "COL",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 1' 28\"",
+        "points": null
+       }
+      ]
+     },
+     {
+      "stage": 6,
+      "gc": [
+       {
+        "pos": 1,
+        "rider": "Isaac del Toro",
+        "nat": "MEX",
+        "team": "UAE Team Emirates XRG",
+        "time": "24h 57' 20\"",
+        "points": null
+       },
+       {
+        "pos": 2,
+        "rider": "Giulio Pellizzari",
+        "nat": "ITA",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 42\"",
+        "points": null
+       },
+       {
+        "pos": 3,
+        "rider": "Matteo Jorgenson",
+        "nat": "USA",
+        "team": "Visma–Lease a Bike",
+        "time": "+ 43\"",
+        "points": null
+       },
+       {
+        "pos": 4,
+        "rider": "Tobias Halland Johannessen",
+        "nat": "NOR",
+        "team": "Uno-X Mobility",
+        "time": "+ 1' 15\"",
+        "points": null
+       },
+       {
+        "pos": 5,
+        "rider": "Primož Roglič",
+        "nat": "SLO",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 1' 21\"",
+        "points": null
+       },
+       {
+        "pos": 6,
+        "rider": "Giulio Ciccone",
+        "nat": "ITA",
+        "team": "Lidl–Trek",
+        "time": "+ 1' 26\"",
+        "points": null
+       },
+       {
+        "pos": 7,
+        "rider": "Santiago Buitrago",
+        "nat": "COL",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 1' 49\"",
+        "points": null
+       },
+       {
+        "pos": 8,
+        "rider": "Ben Healy",
+        "nat": "IRL",
+        "team": "EF Education–EasyPost",
+        "time": "+ 1' 55\"",
+        "points": null
+       },
+       {
+        "pos": 9,
+        "rider": "Magnus Sheffield",
+        "nat": "USA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 2' 02\"",
+        "points": null
+       },
+       {
+        "pos": 10,
+        "rider": "Alessandro Pinarello",
+        "nat": "ITA",
+        "team": "NSN Cycling Team",
+        "time": "+ 2' 06\"",
+        "points": null
+       }
+      ]
+     },
+     {
+      "stage": 7,
+      "gc": [
+       {
+        "pos": 1,
+        "rider": "Isaac del Toro",
+        "nat": "MEX",
+        "team": "UAE Team Emirates XRG",
+        "time": "28h 02' 14\"",
+        "points": null
+       },
+       {
+        "pos": 2,
+        "rider": "Matteo Jorgenson",
+        "nat": "USA",
+        "team": "Visma–Lease a Bike",
+        "time": "+ 40\"",
+        "points": null
+       },
+       {
+        "pos": 3,
+        "rider": "Giulio Pellizzari",
+        "nat": "ITA",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 42\"",
+        "points": null
+       },
+       {
+        "pos": 4,
+        "rider": "Tobias Halland Johannessen",
+        "nat": "NOR",
+        "team": "Uno-X Mobility",
+        "time": "+ 1' 14\"",
+        "points": null
+       },
+       {
+        "pos": 5,
+        "rider": "Primož Roglič",
+        "nat": "SLO",
+        "team": "Red Bull–Bora–Hansgrohe",
+        "time": "+ 1' 21\"",
+        "points": null
+       },
+       {
+        "pos": 6,
+        "rider": "Giulio Ciccone",
+        "nat": "ITA",
+        "team": "Lidl–Trek",
+        "time": "+ 1' 26\"",
+        "points": null
+       },
+       {
+        "pos": 7,
+        "rider": "Santiago Buitrago",
+        "nat": "COL",
+        "team": "Team Bahrain Victorious",
+        "time": "+ 1' 49\"",
+        "points": null
+       },
+       {
+        "pos": 8,
+        "rider": "Ben Healy",
+        "nat": "IRL",
+        "team": "EF Education–EasyPost",
+        "time": "+ 1' 55\"",
+        "points": null
+       },
+       {
+        "pos": 9,
+        "rider": "Magnus Sheffield",
+        "nat": "USA",
+        "team": "INEOS Grenadiers",
+        "time": "+ 2' 02\"",
+        "points": null
+       },
+       {
+        "pos": 10,
+        "rider": "Alessandro Pinarello",
+        "nat": "ITA",
+        "team": "NSN Cycling Team",
+        "time": "+ 2' 06\"",
+        "points": null
+       }
+      ]
+     }
+    ],
+    "v": 2
+   },
    "stages": [
     {
      "num": 1,
@@ -10346,1150 +11505,6 @@
      "gap": null
     }
    ],
-   "wiki": {
-    "title": "2026 Tirreno–Adriatico",
-    "url": "https://en.wikipedia.org/wiki/2026_Tirreno%E2%80%93Adriatico",
-    "podium": [
-     {
-      "pos": 1,
-      "rider": "Isaac del Toro",
-      "nat": "MEX",
-      "team": "UAE Team Emirates XRG"
-     },
-     {
-      "pos": 2,
-      "rider": "Matteo Jorgenson",
-      "nat": "USA",
-      "team": "Visma–Lease a Bike"
-     },
-     {
-      "pos": 3,
-      "rider": "Giulio Pellizzari",
-      "nat": "ITA",
-      "team": "Red Bull–Bora–Hansgrohe"
-     }
-    ],
-    "jerseys": [
-     {
-      "key": "points",
-      "label": "Points",
-      "rider": "Isaac del Toro",
-      "nat": "MEX",
-      "team": "UAE Team Emirates XRG",
-      "color": "violet"
-     },
-     {
-      "key": "mountains",
-      "label": "Mountains",
-      "rider": "Diego Pablo Sevilla",
-      "nat": "ESP",
-      "team": "Team Polti VisitMalta",
-      "color": "green"
-     },
-     {
-      "key": "youth",
-      "label": "Young rider",
-      "rider": "Isaac del Toro",
-      "nat": "MEX",
-      "team": "UAE Team Emirates XRG",
-      "color": "white"
-     },
-     {
-      "key": "team",
-      "label": "Team",
-      "rider": null,
-      "nat": "GER",
-      "team": "Red Bull–Bora–Hansgrohe",
-      "color": null
-     }
-    ],
-    "gcColor": "blue",
-    "colors": {
-     "gc": "blue",
-     "points": "purple",
-     "mountains": "green",
-     "youth": "white"
-    },
-    "result": [
-     {
-      "pos": 1,
-      "rider": "Isaac del Toro",
-      "nat": "MEX",
-      "team": "UAE Team Emirates XRG",
-      "time": "28h 02' 14\"",
-      "points": null
-     },
-     {
-      "pos": 2,
-      "rider": "Matteo Jorgenson",
-      "nat": "USA",
-      "team": "Visma–Lease a Bike",
-      "time": "+ 40\"",
-      "points": null
-     },
-     {
-      "pos": 3,
-      "rider": "Giulio Pellizzari",
-      "nat": "ITA",
-      "team": "Red Bull–Bora–Hansgrohe",
-      "time": "+ 42\"",
-      "points": null
-     },
-     {
-      "pos": 4,
-      "rider": "Tobias Halland Johannessen",
-      "nat": "NOR",
-      "team": "Uno-X Mobility",
-      "time": "+ 1' 14\"",
-      "points": null
-     },
-     {
-      "pos": 5,
-      "rider": "Primož Roglič",
-      "nat": "SLO",
-      "team": "Red Bull–Bora–Hansgrohe",
-      "time": "+ 1' 21\"",
-      "points": null
-     },
-     {
-      "pos": 6,
-      "rider": "Giulio Ciccone",
-      "nat": "ITA",
-      "team": "Lidl–Trek",
-      "time": "+ 1' 26\"",
-      "points": null
-     },
-     {
-      "pos": 7,
-      "rider": "Santiago Buitrago",
-      "nat": "COL",
-      "team": "Team Bahrain Victorious",
-      "time": "+ 1' 49\"",
-      "points": null
-     },
-     {
-      "pos": 8,
-      "rider": "Ben Healy",
-      "nat": "IRL",
-      "team": "EF Education–EasyPost",
-      "time": "+ 1' 55\"",
-      "points": null
-     },
-     {
-      "pos": 9,
-      "rider": "Magnus Sheffield",
-      "nat": "USA",
-      "team": "INEOS Grenadiers",
-      "time": "+ 2' 02\"",
-      "points": null
-     },
-     {
-      "pos": 10,
-      "rider": "Alessandro Pinarello",
-      "nat": "ITA",
-      "team": "NSN Cycling Team",
-      "time": "+ 2' 06\"",
-      "points": null
-     }
-    ],
-    "classes": {
-     "points": [
-      {
-       "pos": 1,
-       "rider": "Isaac del Toro",
-       "nat": "MEX",
-       "team": "UAE Team Emirates XRG",
-       "time": null,
-       "points": 36
-      },
-      {
-       "pos": 2,
-       "rider": "Tobias Halland Johannessen",
-       "nat": "NOR",
-       "team": "Uno-X Mobility",
-       "time": null,
-       "points": 34
-      },
-      {
-       "pos": 3,
-       "rider": "Giulio Pellizzari",
-       "nat": "ITA",
-       "team": "Red Bull–Bora–Hansgrohe",
-       "time": null,
-       "points": 30
-      },
-      {
-       "pos": 4,
-       "rider": "Mathieu van der Poel",
-       "nat": "NED",
-       "team": "Alpecin–Premier Tech",
-       "time": null,
-       "points": 24
-      },
-      {
-       "pos": 5,
-       "rider": "Matteo Jorgenson",
-       "nat": "USA",
-       "team": "Visma–Lease a Bike",
-       "time": null,
-       "points": 21
-      },
-      {
-       "pos": 6,
-       "rider": "Jonathan Milan",
-       "nat": "ITA",
-       "team": "Lidl–Trek",
-       "time": null,
-       "points": 19
-      },
-      {
-       "pos": 7,
-       "rider": "Filippo Ganna",
-       "nat": "ITA",
-       "team": "INEOS Grenadiers",
-       "time": null,
-       "points": 17
-      },
-      {
-       "pos": 8,
-       "rider": "Tobias Lund Andresen",
-       "nat": "DEN",
-       "team": "Decathlon CMA CGM",
-       "time": null,
-       "points": 17
-      },
-      {
-       "pos": 9,
-       "rider": "Giulio Ciccone",
-       "nat": "ITA",
-       "team": "Lidl–Trek",
-       "time": null,
-       "points": 16
-      },
-      {
-       "pos": 10,
-       "rider": "Sam Welsford",
-       "nat": "AUS",
-       "team": "INEOS Grenadiers",
-       "time": null,
-       "points": 15
-      }
-     ],
-     "mountains": [
-      {
-       "pos": 1,
-       "rider": "Diego Pablo Sevilla",
-       "nat": "ESP",
-       "team": "Team Polti VisitMalta",
-       "time": null,
-       "points": 33
-      },
-      {
-       "pos": 2,
-       "rider": "Joan Bou",
-       "nat": "ESP",
-       "team": "Caja Rural–Seguros RGA",
-       "time": null,
-       "points": 21
-      },
-      {
-       "pos": 3,
-       "rider": "Isaac del Toro",
-       "nat": "MEX",
-       "team": "UAE Team Emirates XRG",
-       "time": null,
-       "points": 18
-      },
-      {
-       "pos": 4,
-       "rider": "Timo Kielich",
-       "nat": "BEL",
-       "team": "Visma–Lease a Bike",
-       "time": null,
-       "points": 17
-      },
-      {
-       "pos": 5,
-       "rider": "Michael Valgren",
-       "nat": "DEN",
-       "team": "EF Education–EasyPost",
-       "time": null,
-       "points": 15
-      },
-      {
-       "pos": 6,
-       "rider": "Jack Haig",
-       "nat": "AUS",
-       "team": "INEOS Grenadiers",
-       "time": null,
-       "points": 14
-      },
-      {
-       "pos": 7,
-       "rider": "Mathieu van der Poel",
-       "nat": "NED",
-       "team": "Alpecin–Premier Tech",
-       "time": null,
-       "points": 13
-      },
-      {
-       "pos": 8,
-       "rider": "Gregor Mühlberger",
-       "nat": "AUT",
-       "team": "Decathlon CMA CGM",
-       "time": null,
-       "points": 11
-      },
-      {
-       "pos": 9,
-       "rider": "Filippo Ganna",
-       "nat": "ITA",
-       "team": "INEOS Grenadiers",
-       "time": null,
-       "points": 11
-      },
-      {
-       "pos": 10,
-       "rider": "Clément Braz Afonso",
-       "nat": "FRA",
-       "team": "Groupama–FDJ United",
-       "time": null,
-       "points": 10
-      }
-     ],
-     "youth": [
-      {
-       "pos": 1,
-       "rider": "Isaac del Toro",
-       "nat": "MEX",
-       "team": "UAE Team Emirates XRG",
-       "time": "28h 02' 14\"",
-       "points": null
-      },
-      {
-       "pos": 2,
-       "rider": "Giulio Pellizzari",
-       "nat": "ITA",
-       "team": "Red Bull–Bora–Hansgrohe",
-       "time": "+ 42\"",
-       "points": null
-      },
-      {
-       "pos": 3,
-       "rider": "Magnus Sheffield",
-       "nat": "USA",
-       "team": "INEOS Grenadiers",
-       "time": "+ 2' 02\"",
-       "points": null
-      },
-      {
-       "pos": 4,
-       "rider": "Alessandro Pinarello",
-       "nat": "ITA",
-       "team": "NSN Cycling Team",
-       "time": "+ 2' 06\"",
-       "points": null
-      },
-      {
-       "pos": 5,
-       "rider": "Guillermo Thomas Silva",
-       "nat": "URU",
-       "team": "XDS Astana Team",
-       "time": "+ 13' 55\"",
-       "points": null
-      },
-      {
-       "pos": 6,
-       "rider": "Brieuc Rolland",
-       "nat": "FRA",
-       "team": "Groupama–FDJ United",
-       "time": "+ 14' 58\"",
-       "points": null
-      },
-      {
-       "pos": 7,
-       "rider": "Ludovico Crescioli",
-       "nat": "ITA",
-       "team": "Team Polti VisitMalta",
-       "time": "+ 22' 07\"",
-       "points": null
-      },
-      {
-       "pos": 8,
-       "rider": "Edoardo Zambanini",
-       "nat": "ITA",
-       "team": "Team Bahrain Victorious",
-       "time": "+ 22' 23\"",
-       "points": null
-      },
-      {
-       "pos": 9,
-       "rider": "Jan Christen",
-       "nat": "SUI",
-       "team": "UAE Team Emirates XRG",
-       "time": "+ 24' 04\"",
-       "points": null
-      },
-      {
-       "pos": 10,
-       "rider": "Antonio Tiberi",
-       "nat": "ITA",
-       "team": "Team Bahrain Victorious",
-       "time": "+ 32' 33\"",
-       "points": null
-      }
-     ]
-    },
-    "stages": [
-     {
-      "num": 1,
-      "type": "Individual time trial",
-      "rest": false,
-      "date": "2026-03-09",
-      "from": "Lido di Camaiore",
-      "to": "Lido di Camaiore",
-      "fromCountry": null,
-      "toCountry": null,
-      "km": 11.5,
-      "winner": "Filippo Ganna",
-      "winnerNat": "ITA",
-      "winnerTeam": null
-     },
-     {
-      "num": 2,
-      "type": "Hilly",
-      "rest": false,
-      "date": "2026-03-10",
-      "from": "Camaiore",
-      "to": "San Gimignano",
-      "fromCountry": null,
-      "toCountry": null,
-      "km": 206,
-      "winner": "Mathieu van der Poel",
-      "winnerNat": "NED",
-      "winnerTeam": null
-     },
-     {
-      "num": 3,
-      "type": "Flat",
-      "rest": false,
-      "date": "2026-03-11",
-      "from": "Cortona",
-      "to": "Magliano de' Marsi",
-      "fromCountry": null,
-      "toCountry": null,
-      "km": 221,
-      "winner": "Tobias Lund Andresen",
-      "winnerNat": "DEN",
-      "winnerTeam": null
-     },
-     {
-      "num": 4,
-      "type": "Intermediate",
-      "rest": false,
-      "date": "2026-03-12",
-      "from": "Tagliacozzo",
-      "to": "Martinsicuro",
-      "fromCountry": null,
-      "toCountry": null,
-      "km": 213,
-      "winner": "Mathieu van der Poel",
-      "winnerNat": "NED",
-      "winnerTeam": null
-     },
-     {
-      "num": 5,
-      "type": "Mountain",
-      "rest": false,
-      "date": "2026-03-13",
-      "from": "Marotta-Mondolfo",
-      "to": "Mombaroccio",
-      "fromCountry": null,
-      "toCountry": null,
-      "km": 184,
-      "winner": "Michael Valgren",
-      "winnerNat": "DEN",
-      "winnerTeam": null
-     },
-     {
-      "num": 6,
-      "type": "Mountain",
-      "rest": false,
-      "date": "2026-03-14",
-      "from": "San Severino Marche",
-      "to": "Camerino",
-      "fromCountry": null,
-      "toCountry": null,
-      "km": 188,
-      "winner": "Isaac del Toro",
-      "winnerNat": "MEX",
-      "winnerTeam": null
-     },
-     {
-      "num": 7,
-      "type": "Flat",
-      "rest": false,
-      "date": "2026-03-15",
-      "from": "Civitanova Marche",
-      "to": "San Benedetto del Tronto",
-      "fromCountry": null,
-      "toCountry": null,
-      "km": 142,
-      "winner": "Jonathan Milan",
-      "winnerNat": "ITA",
-      "winnerTeam": null
-     }
-    ],
-    "leaders": [
-     {
-      "stage": 1,
-      "gc": "Filippo Ganna",
-      "points": "Filippo Ganna",
-      "mountains": null,
-      "youth": "Magnus Sheffield"
-     },
-     {
-      "stage": 2,
-      "gc": "Isaac del Toro",
-      "points": "Filippo Ganna",
-      "mountains": "Mathieu van der Poel",
-      "youth": "Isaac del Toro"
-     },
-     {
-      "stage": 3,
-      "gc": "Isaac del Toro",
-      "points": "Isaac del Toro",
-      "mountains": "Diego Pablo Sevilla",
-      "youth": "Isaac del Toro"
-     },
-     {
-      "stage": 4,
-      "gc": "Giulio Pellizzari",
-      "points": "Mathieu van der Poel",
-      "mountains": "Diego Pablo Sevilla",
-      "youth": "Giulio Pellizzari"
-     },
-     {
-      "stage": 5,
-      "gc": "Isaac del Toro",
-      "points": "Mathieu van der Poel",
-      "mountains": "Diego Pablo Sevilla",
-      "youth": "Isaac del Toro"
-     },
-     {
-      "stage": 6,
-      "gc": "Isaac del Toro",
-      "points": "Isaac del Toro",
-      "mountains": "Diego Pablo Sevilla",
-      "youth": "Isaac del Toro"
-     },
-     {
-      "stage": 7,
-      "gc": "Isaac del Toro",
-      "points": "Isaac del Toro",
-      "mountains": "Diego Pablo Sevilla",
-      "youth": "Isaac del Toro"
-     }
-    ],
-    "history": [
-     {
-      "stage": 1,
-      "gc": [
-       {
-        "pos": 1,
-        "rider": "Filippo Ganna",
-        "nat": "ITA",
-        "team": "INEOS Grenadiers",
-        "time": "12' 08\"",
-        "points": null
-       },
-       {
-        "pos": 2,
-        "rider": "Thymen Arensman",
-        "nat": "NED",
-        "team": "INEOS Grenadiers",
-        "time": "+ 22\"",
-        "points": null
-       },
-       {
-        "pos": 3,
-        "rider": "Max Walscheid",
-        "nat": "GER",
-        "team": "Lidl–Trek",
-        "time": "+ 26\"",
-        "points": null
-       },
-       {
-        "pos": 4,
-        "rider": "Magnus Sheffield",
-        "nat": "USA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 26\"",
-        "points": null
-       },
-       {
-        "pos": 5,
-        "rider": "Jonathan Milan",
-        "nat": "ITA",
-        "team": "Lidl–Trek",
-        "time": "+ 29\"",
-        "points": null
-       },
-       {
-        "pos": 6,
-        "rider": "Alan Hatherly",
-        "nat": "RSA",
-        "team": "Team Jayco–AlUla",
-        "time": "+ 30\"",
-        "points": null
-       },
-       {
-        "pos": 7,
-        "rider": "Primož Roglič",
-        "nat": "SLO",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 30\"",
-        "points": null
-       },
-       {
-        "pos": 8,
-        "rider": "Ethan Hayter",
-        "nat": "GBR",
-        "team": "Soudal–Quick-Step",
-        "time": "+ 32\"",
-        "points": null
-       },
-       {
-        "pos": 9,
-        "rider": "Antonio Tiberi",
-        "nat": "ITA",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 33\"",
-        "points": null
-       },
-       {
-        "pos": 10,
-        "rider": "Isaac del Toro",
-        "nat": "MEX",
-        "team": "UAE Team Emirates XRG",
-        "time": "+ 36\"",
-        "points": null
-       }
-      ]
-     },
-     {
-      "stage": 2,
-      "gc": [
-       {
-        "pos": 1,
-        "rider": "Isaac del Toro",
-        "nat": "MEX",
-        "team": "UAE Team Emirates XRG",
-        "time": "5h 06' 01\"",
-        "points": null
-       },
-       {
-        "pos": 2,
-        "rider": "Giulio Pellizzari",
-        "nat": "ITA",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 3\"",
-        "points": null
-       },
-       {
-        "pos": 3,
-        "rider": "Magnus Sheffield",
-        "nat": "USA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 13\"",
-        "points": null
-       },
-       {
-        "pos": 4,
-        "rider": "Alan Hatherly",
-        "nat": "RSA",
-        "team": "Team Jayco–AlUla",
-        "time": "+ 17\"",
-        "points": null
-       },
-       {
-        "pos": 5,
-        "rider": "Primož Roglič",
-        "nat": "SLO",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 18\"",
-        "points": null
-       },
-       {
-        "pos": 6,
-        "rider": "Antonio Tiberi",
-        "nat": "ITA",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 20\"",
-        "points": null
-       },
-       {
-        "pos": 7,
-        "rider": "Matteo Jorgenson",
-        "nat": "USA",
-        "team": "Visma–Lease a Bike",
-        "time": "+ 31\"",
-        "points": null
-       },
-       {
-        "pos": 8,
-        "rider": "Filippo Ganna",
-        "nat": "ITA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 34\"",
-        "points": null
-       },
-       {
-        "pos": 9,
-        "rider": "Javier Romo",
-        "nat": "ESP",
-        "team": "Movistar Team",
-        "time": "+ 34\"",
-        "points": null
-       },
-       {
-        "pos": 10,
-        "rider": "Ben Healy",
-        "nat": "IRL",
-        "team": "EF Education–EasyPost",
-        "time": "+ 36\"",
-        "points": null
-       }
-      ]
-     },
-     {
-      "stage": 3,
-      "gc": [
-       {
-        "pos": 1,
-        "rider": "Isaac del Toro",
-        "nat": "MEX",
-        "team": "UAE Team Emirates XRG",
-        "time": "10h 35' 22\"",
-        "points": null
-       },
-       {
-        "pos": 2,
-        "rider": "Giulio Pellizzari",
-        "nat": "ITA",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 4\"",
-        "points": null
-       },
-       {
-        "pos": 3,
-        "rider": "Magnus Sheffield",
-        "nat": "USA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 14\"",
-        "points": null
-       },
-       {
-        "pos": 4,
-        "rider": "Alan Hatherly",
-        "nat": "RSA",
-        "team": "Team Jayco–AlUla",
-        "time": "+ 18\"",
-        "points": null
-       },
-       {
-        "pos": 5,
-        "rider": "Primož Roglič",
-        "nat": "SLO",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 19\"",
-        "points": null
-       },
-       {
-        "pos": 6,
-        "rider": "Antonio Tiberi",
-        "nat": "ITA",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 21\"",
-        "points": null
-       },
-       {
-        "pos": 7,
-        "rider": "Matteo Jorgenson",
-        "nat": "USA",
-        "team": "Visma–Lease a Bike",
-        "time": "+ 32\"",
-        "points": null
-       },
-       {
-        "pos": 8,
-        "rider": "Javier Romo",
-        "nat": "ESP",
-        "team": "Movistar Team",
-        "time": "+ 35\"",
-        "points": null
-       },
-       {
-        "pos": 9,
-        "rider": "Ben Healy",
-        "nat": "IRL",
-        "team": "EF Education–EasyPost",
-        "time": "+ 37\"",
-        "points": null
-       },
-       {
-        "pos": 10,
-        "rider": "Santiago Buitrago",
-        "nat": "COL",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 38\"",
-        "points": null
-       }
-      ]
-     },
-     {
-      "stage": 4,
-      "gc": [
-       {
-        "pos": 1,
-        "rider": "Giulio Pellizzari",
-        "nat": "ITA",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "15h 27' 00\"",
-        "points": null
-       },
-       {
-        "pos": 2,
-        "rider": "Isaac del Toro",
-        "nat": "MEX",
-        "team": "UAE Team Emirates XRG",
-        "time": "+ 2\"",
-        "points": null
-       },
-       {
-        "pos": 3,
-        "rider": "Primož Roglič",
-        "nat": "SLO",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 21\"",
-        "points": null
-       },
-       {
-        "pos": 4,
-        "rider": "Matteo Jorgenson",
-        "nat": "USA",
-        "team": "Visma–Lease a Bike",
-        "time": "+ 34\"",
-        "points": null
-       },
-       {
-        "pos": 5,
-        "rider": "Ben Healy",
-        "nat": "IRL",
-        "team": "EF Education–EasyPost",
-        "time": "+ 39\"",
-        "points": null
-       },
-       {
-        "pos": 6,
-        "rider": "Andrea Vendrame",
-        "nat": "ITA",
-        "team": "Team Jayco–AlUla",
-        "time": "+ 42\"",
-        "points": null
-       },
-       {
-        "pos": 7,
-        "rider": "Magnus Sheffield",
-        "nat": "USA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 42\"",
-        "points": null
-       },
-       {
-        "pos": 8,
-        "rider": "Giulio Ciccone",
-        "nat": "ITA",
-        "team": "Lidl–Trek",
-        "time": "+ 44\"",
-        "points": null
-       },
-       {
-        "pos": 9,
-        "rider": "Alan Hatherly",
-        "nat": "RSA",
-        "team": "Team Jayco–AlUla",
-        "time": "+ 46\"",
-        "points": null
-       },
-       {
-        "pos": 10,
-        "rider": "Antonio Tiberi",
-        "nat": "ITA",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 49\"",
-        "points": null
-       }
-      ]
-     },
-     {
-      "stage": 5,
-      "gc": [
-       {
-        "pos": 1,
-        "rider": "Isaac del Toro",
-        "nat": "MEX",
-        "team": "UAE Team Emirates XRG",
-        "time": "20h 10' 40\"",
-        "points": null
-       },
-       {
-        "pos": 2,
-        "rider": "Giulio Pellizzari",
-        "nat": "ITA",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 23\"",
-        "points": null
-       },
-       {
-        "pos": 3,
-        "rider": "Matteo Jorgenson",
-        "nat": "USA",
-        "team": "Visma–Lease a Bike",
-        "time": "+ 34\"",
-        "points": null
-       },
-       {
-        "pos": 4,
-        "rider": "Primož Roglič",
-        "nat": "SLO",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 44\"",
-        "points": null
-       },
-       {
-        "pos": 5,
-        "rider": "Giulio Ciccone",
-        "nat": "ITA",
-        "team": "Lidl–Trek",
-        "time": "+ 1' 05\"",
-        "points": null
-       },
-       {
-        "pos": 6,
-        "rider": "Tobias Halland Johannessen",
-        "nat": "NOR",
-        "team": "Uno-X Mobility",
-        "time": "+ 1' 08\"",
-        "points": null
-       },
-       {
-        "pos": 7,
-        "rider": "Alessandro Pinarello",
-        "nat": "ITA",
-        "team": "NSN Cycling Team",
-        "time": "+ 1' 24\"",
-        "points": null
-       },
-       {
-        "pos": 8,
-        "rider": "Ben Healy",
-        "nat": "IRL",
-        "team": "EF Education–EasyPost",
-        "time": "+ 1' 24\"",
-        "points": null
-       },
-       {
-        "pos": 9,
-        "rider": "Magnus Sheffield",
-        "nat": "USA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 1' 27\"",
-        "points": null
-       },
-       {
-        "pos": 10,
-        "rider": "Santiago Buitrago",
-        "nat": "COL",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 1' 28\"",
-        "points": null
-       }
-      ]
-     },
-     {
-      "stage": 6,
-      "gc": [
-       {
-        "pos": 1,
-        "rider": "Isaac del Toro",
-        "nat": "MEX",
-        "team": "UAE Team Emirates XRG",
-        "time": "24h 57' 20\"",
-        "points": null
-       },
-       {
-        "pos": 2,
-        "rider": "Giulio Pellizzari",
-        "nat": "ITA",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 42\"",
-        "points": null
-       },
-       {
-        "pos": 3,
-        "rider": "Matteo Jorgenson",
-        "nat": "USA",
-        "team": "Visma–Lease a Bike",
-        "time": "+ 43\"",
-        "points": null
-       },
-       {
-        "pos": 4,
-        "rider": "Tobias Halland Johannessen",
-        "nat": "NOR",
-        "team": "Uno-X Mobility",
-        "time": "+ 1' 15\"",
-        "points": null
-       },
-       {
-        "pos": 5,
-        "rider": "Primož Roglič",
-        "nat": "SLO",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 1' 21\"",
-        "points": null
-       },
-       {
-        "pos": 6,
-        "rider": "Giulio Ciccone",
-        "nat": "ITA",
-        "team": "Lidl–Trek",
-        "time": "+ 1' 26\"",
-        "points": null
-       },
-       {
-        "pos": 7,
-        "rider": "Santiago Buitrago",
-        "nat": "COL",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 1' 49\"",
-        "points": null
-       },
-       {
-        "pos": 8,
-        "rider": "Ben Healy",
-        "nat": "IRL",
-        "team": "EF Education–EasyPost",
-        "time": "+ 1' 55\"",
-        "points": null
-       },
-       {
-        "pos": 9,
-        "rider": "Magnus Sheffield",
-        "nat": "USA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 2' 02\"",
-        "points": null
-       },
-       {
-        "pos": 10,
-        "rider": "Alessandro Pinarello",
-        "nat": "ITA",
-        "team": "NSN Cycling Team",
-        "time": "+ 2' 06\"",
-        "points": null
-       }
-      ]
-     },
-     {
-      "stage": 7,
-      "gc": [
-       {
-        "pos": 1,
-        "rider": "Isaac del Toro",
-        "nat": "MEX",
-        "team": "UAE Team Emirates XRG",
-        "time": "28h 02' 14\"",
-        "points": null
-       },
-       {
-        "pos": 2,
-        "rider": "Matteo Jorgenson",
-        "nat": "USA",
-        "team": "Visma–Lease a Bike",
-        "time": "+ 40\"",
-        "points": null
-       },
-       {
-        "pos": 3,
-        "rider": "Giulio Pellizzari",
-        "nat": "ITA",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 42\"",
-        "points": null
-       },
-       {
-        "pos": 4,
-        "rider": "Tobias Halland Johannessen",
-        "nat": "NOR",
-        "team": "Uno-X Mobility",
-        "time": "+ 1' 14\"",
-        "points": null
-       },
-       {
-        "pos": 5,
-        "rider": "Primož Roglič",
-        "nat": "SLO",
-        "team": "Red Bull–Bora–Hansgrohe",
-        "time": "+ 1' 21\"",
-        "points": null
-       },
-       {
-        "pos": 6,
-        "rider": "Giulio Ciccone",
-        "nat": "ITA",
-        "team": "Lidl–Trek",
-        "time": "+ 1' 26\"",
-        "points": null
-       },
-       {
-        "pos": 7,
-        "rider": "Santiago Buitrago",
-        "nat": "COL",
-        "team": "Team Bahrain Victorious",
-        "time": "+ 1' 49\"",
-        "points": null
-       },
-       {
-        "pos": 8,
-        "rider": "Ben Healy",
-        "nat": "IRL",
-        "team": "EF Education–EasyPost",
-        "time": "+ 1' 55\"",
-        "points": null
-       },
-       {
-        "pos": 9,
-        "rider": "Magnus Sheffield",
-        "nat": "USA",
-        "team": "INEOS Grenadiers",
-        "time": "+ 2' 02\"",
-        "points": null
-       },
-       {
-        "pos": 10,
-        "rider": "Alessandro Pinarello",
-        "nat": "ITA",
-        "team": "NSN Cycling Team",
-        "time": "+ 2' 06\"",
-        "points": null
-       }
-      ]
-     }
-    ],
-    "v": 2
-   },
    "winner": "Isaac del Toro"
   },
   {
@@ -11516,102 +11531,7 @@
    "start": "2026-03-21T09:00:00.000Z",
    "end": "2026-03-21T16:00:00.000Z",
    "approx": true,
-   "rankings": {
-    "final": true,
-    "result": [
-     {
-      "pos": 1,
-      "rider": "Tadej Pogačar",
-      "team": "UAE Team Emirates XRG",
-      "time": "6h 35' 49\"",
-      "gap": null,
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 2,
-      "rider": "Tom Pidcock",
-      "team": "Pinarello–Q36.5 Pro Cycling Team",
-      "time": null,
-      "gap": "+0\"",
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 3,
-      "rider": "Wout van Aert",
-      "team": "Visma–Lease a Bike",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     },
-     {
-      "pos": 4,
-      "rider": "Mads Pedersen",
-      "team": "Lidl–Trek",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     },
-     {
-      "pos": 5,
-      "rider": "Corbin Strong",
-      "team": "NSN Cycling Team",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     },
-     {
-      "pos": 6,
-      "rider": "Andrea Vendrame",
-      "team": "Team Jayco–AlUla",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     },
-     {
-      "pos": 7,
-      "rider": "Jasper Stuyven",
-      "team": "Soudal–Quick-Step",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     },
-     {
-      "pos": 8,
-      "rider": "Mathieu van der Poel",
-      "team": "Alpecin–Premier Tech",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     },
-     {
-      "pos": 9,
-      "rider": "Matteo Trentin",
-      "team": "Tudor Pro Cycling Team",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     },
-     {
-      "pos": 10,
-      "rider": "Edoardo Zambanini",
-      "team": "Team Bahrain Victorious",
-      "time": null,
-      "gap": "+4\"",
-      "gapS": 4,
-      "points": null
-     }
-    ],
-    "source": "Wikipedia"
-   },
+   "source": "milanosanremo.it",
    "podium": [
     {
      "pos": 1,
@@ -11754,6 +11674,102 @@
     "leaders": [],
     "history": [],
     "v": 2
+   },
+   "rankings": {
+    "final": true,
+    "result": [
+     {
+      "pos": 1,
+      "rider": "Tadej Pogačar",
+      "team": "UAE Team Emirates XRG",
+      "time": "6h 35' 49\"",
+      "gap": null,
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 2,
+      "rider": "Tom Pidcock",
+      "team": "Pinarello–Q36.5 Pro Cycling Team",
+      "time": null,
+      "gap": "+0\"",
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 3,
+      "rider": "Wout van Aert",
+      "team": "Visma–Lease a Bike",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     },
+     {
+      "pos": 4,
+      "rider": "Mads Pedersen",
+      "team": "Lidl–Trek",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     },
+     {
+      "pos": 5,
+      "rider": "Corbin Strong",
+      "team": "NSN Cycling Team",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     },
+     {
+      "pos": 6,
+      "rider": "Andrea Vendrame",
+      "team": "Team Jayco–AlUla",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     },
+     {
+      "pos": 7,
+      "rider": "Jasper Stuyven",
+      "team": "Soudal–Quick-Step",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     },
+     {
+      "pos": 8,
+      "rider": "Mathieu van der Poel",
+      "team": "Alpecin–Premier Tech",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     },
+     {
+      "pos": 9,
+      "rider": "Matteo Trentin",
+      "team": "Tudor Pro Cycling Team",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     },
+     {
+      "pos": 10,
+      "rider": "Edoardo Zambanini",
+      "team": "Team Bahrain Victorious",
+      "time": null,
+      "gap": "+4\"",
+      "gapS": 4,
+      "points": null
+     }
+    ],
+    "source": "Wikipedia"
    },
    "winner": "Tadej Pogačar"
   },
@@ -17755,125 +17771,7 @@
    "start": "2026-04-12T08:00:00.000Z",
    "end": "2026-04-12T15:00:00.000Z",
    "approx": true,
-   "rankings": {
-    "result": [
-     {
-      "pos": 1,
-      "rider": "Wout Van Aert",
-      "team": "TEAM VISMA | LEASE A BIKE",
-      "time": "05h 16' 52''",
-      "gap": null,
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 2,
-      "rider": "Tadej Pogacar",
-      "team": "UAE TEAM EMIRATES XRG",
-      "time": "05h 16' 52''",
-      "gap": null,
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 3,
-      "rider": "Jasper Stuyven",
-      "team": "SOUDAL QUICK-STEP",
-      "time": "05h 17' 05''",
-      "gap": "+00h 00' 13''",
-      "gapS": 13,
-      "points": null
-     },
-     {
-      "pos": 4,
-      "rider": "Mathieu Van Der Poel",
-      "team": "ALPECIN-PREMIER TECH",
-      "time": "05h 17' 07''",
-      "gap": "+00h 00' 15''",
-      "gapS": 15,
-      "points": null
-     },
-     {
-      "pos": 5,
-      "rider": "Christophe Laporte",
-      "team": "TEAM VISMA | LEASE A BIKE",
-      "time": "05h 17' 07''",
-      "gap": "+00h 00' 15''",
-      "gapS": 15,
-      "points": null
-     },
-     {
-      "pos": 6,
-      "rider": "Mick Van Dijke",
-      "team": "RED BULL - BORA - HANSGROHE",
-      "time": "05h 17' 07''",
-      "gap": "+00h 00' 15''",
-      "gapS": 15,
-      "points": null
-     },
-     {
-      "pos": 7,
-      "rider": "Mads Pedersen",
-      "team": "LIDL-TREK",
-      "time": "05h 17' 07''",
-      "gap": "+00h 00' 15''",
-      "gapS": 15,
-      "points": null
-     },
-     {
-      "pos": 8,
-      "rider": "Stefan Bissegger",
-      "team": "DECATHLON CMA CGM TEAM",
-      "time": "05h 17' 12''",
-      "gap": "+00h 00' 20''",
-      "gapS": 20,
-      "points": null
-     },
-     {
-      "pos": 9,
-      "rider": "Nils Politt",
-      "team": "UAE TEAM EMIRATES XRG",
-      "time": "05h 19' 28''",
-      "gap": "+00h 02' 36''",
-      "gapS": 156,
-      "points": null
-     },
-     {
-      "pos": 10,
-      "rider": "Mike Teunissen",
-      "team": "XDS ASTANA TEAM",
-      "time": "05h 19' 28''",
-      "gap": "+00h 02' 36''",
-      "gapS": 156,
-      "points": null
-     }
-    ],
-    "final": true,
-    "v": 3
-   },
-   "podium": [
-    {
-     "pos": 1,
-     "rider": "Wout van Aert",
-     "team": "Visma–Lease a Bike",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 2,
-     "rider": "Tadej Pogačar",
-     "team": "UAE Team Emirates XRG",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 3,
-     "rider": "Jasper Stuyven",
-     "team": "Soudal–Quick-Step",
-     "time": null,
-     "gap": null
-    }
-   ],
+   "source": "paris-roubaix.fr",
    "startlist": [
     {
      "team": "ALPECIN-PREMIER TECH",
@@ -18876,6 +18774,102 @@
      ]
     }
    ],
+   "rankings": {
+    "result": [
+     {
+      "pos": 1,
+      "rider": "Wout Van Aert",
+      "team": "TEAM VISMA | LEASE A BIKE",
+      "time": "05h 16' 52''",
+      "gap": null,
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 2,
+      "rider": "Tadej Pogacar",
+      "team": "UAE TEAM EMIRATES XRG",
+      "time": "05h 16' 52''",
+      "gap": null,
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 3,
+      "rider": "Jasper Stuyven",
+      "team": "SOUDAL QUICK-STEP",
+      "time": "05h 17' 05''",
+      "gap": "+00h 00' 13''",
+      "gapS": 13,
+      "points": null
+     },
+     {
+      "pos": 4,
+      "rider": "Mathieu Van Der Poel",
+      "team": "ALPECIN-PREMIER TECH",
+      "time": "05h 17' 07''",
+      "gap": "+00h 00' 15''",
+      "gapS": 15,
+      "points": null
+     },
+     {
+      "pos": 5,
+      "rider": "Christophe Laporte",
+      "team": "TEAM VISMA | LEASE A BIKE",
+      "time": "05h 17' 07''",
+      "gap": "+00h 00' 15''",
+      "gapS": 15,
+      "points": null
+     },
+     {
+      "pos": 6,
+      "rider": "Mick Van Dijke",
+      "team": "RED BULL - BORA - HANSGROHE",
+      "time": "05h 17' 07''",
+      "gap": "+00h 00' 15''",
+      "gapS": 15,
+      "points": null
+     },
+     {
+      "pos": 7,
+      "rider": "Mads Pedersen",
+      "team": "LIDL-TREK",
+      "time": "05h 17' 07''",
+      "gap": "+00h 00' 15''",
+      "gapS": 15,
+      "points": null
+     },
+     {
+      "pos": 8,
+      "rider": "Stefan Bissegger",
+      "team": "DECATHLON CMA CGM TEAM",
+      "time": "05h 17' 12''",
+      "gap": "+00h 00' 20''",
+      "gapS": 20,
+      "points": null
+     },
+     {
+      "pos": 9,
+      "rider": "Nils Politt",
+      "team": "UAE TEAM EMIRATES XRG",
+      "time": "05h 19' 28''",
+      "gap": "+00h 02' 36''",
+      "gapS": 156,
+      "points": null
+     },
+     {
+      "pos": 10,
+      "rider": "Mike Teunissen",
+      "team": "XDS ASTANA TEAM",
+      "time": "05h 19' 28''",
+      "gap": "+00h 02' 36''",
+      "gapS": 156,
+      "points": null
+     }
+    ],
+    "final": true,
+    "v": 3
+   },
    "wiki": {
     "title": "2026 Paris–Roubaix",
     "url": "https://en.wikipedia.org/wiki/2026_Paris%E2%80%93Roubaix",
@@ -18996,6 +18990,29 @@
     "history": [],
     "v": 2
    },
+   "podium": [
+    {
+     "pos": 1,
+     "rider": "Wout van Aert",
+     "team": "Visma–Lease a Bike",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 2,
+     "rider": "Tadej Pogačar",
+     "team": "UAE Team Emirates XRG",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 3,
+     "rider": "Jasper Stuyven",
+     "team": "Soudal–Quick-Step",
+     "time": null,
+     "gap": null
+    }
+   ],
    "winner": "Wout van Aert"
   },
   {
@@ -19287,125 +19304,7 @@
    "start": "2026-04-22T08:00:00.000Z",
    "end": "2026-04-22T15:00:00.000Z",
    "approx": true,
-   "rankings": {
-    "result": [
-     {
-      "pos": 1,
-      "rider": "Paul Seixas",
-      "team": "DECATHLON CMA CGM TEAM",
-      "time": "04h 35' 29''",
-      "gap": null,
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 2,
-      "rider": "Mauro Schmid",
-      "team": "TEAM JAYCO ALULA",
-      "time": "04h 35' 32''",
-      "gap": "+00h 00' 03''",
-      "gapS": 3,
-      "points": null
-     },
-     {
-      "pos": 3,
-      "rider": "Ben Tulett",
-      "team": "TEAM VISMA | LEASE A BIKE",
-      "time": "04h 35' 32''",
-      "gap": "+00h 00' 03''",
-      "gapS": 3,
-      "points": null
-     },
-     {
-      "pos": 4,
-      "rider": "Benoit Cosnefroy",
-      "team": "UAE TEAM EMIRATES XRG",
-      "time": "04h 35' 32''",
-      "gap": "+00h 00' 03''",
-      "gapS": 3,
-      "points": null
-     },
-     {
-      "pos": 5,
-      "rider": "Mattias Skjelmose",
-      "team": "LIDL-TREK",
-      "time": "04h 35' 37''",
-      "gap": "+00h 00' 08''",
-      "gapS": 8,
-      "points": null
-     },
-     {
-      "pos": 6,
-      "rider": "Alex Baudin",
-      "team": "EF EDUCATION - EASYPOST",
-      "time": "04h 35' 37''",
-      "gap": "+00h 00' 08''",
-      "gapS": 8,
-      "points": null
-     },
-     {
-      "pos": 7,
-      "rider": "Ion Izagirre",
-      "team": "COFIDIS",
-      "time": "04h 35' 39''",
-      "gap": "+00h 00' 10''",
-      "gapS": 10,
-      "points": null
-     },
-     {
-      "pos": 8,
-      "rider": "Lenny Martinez",
-      "team": "BAHRAIN VICTORIOUS",
-      "time": "04h 35' 39''",
-      "gap": "+00h 00' 10''",
-      "gapS": 10,
-      "points": null
-     },
-     {
-      "pos": 9,
-      "rider": "Romain Gregoire",
-      "team": "GROUPAMA-FDJ UNITED",
-      "time": "04h 35' 39''",
-      "gap": "+00h 00' 10''",
-      "gapS": 10,
-      "points": null
-     },
-     {
-      "pos": 10,
-      "rider": "Andreas Kron",
-      "team": "UNO-X MOBILITY",
-      "time": "04h 35' 39''",
-      "gap": "+00h 00' 10''",
-      "gapS": 10,
-      "points": null
-     }
-    ],
-    "final": true,
-    "v": 3
-   },
-   "podium": [
-    {
-     "pos": 1,
-     "rider": "Paul Seixas",
-     "team": "Decathlon CMA CGM",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 2,
-     "rider": "Mauro Schmid",
-     "team": "Team Jayco–AlUla",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 3,
-     "rider": "Ben Tulett",
-     "team": "Visma–Lease a Bike",
-     "time": null,
-     "gap": null
-    }
-   ],
+   "source": "la-fleche-wallonne.be",
    "startlist": [
     {
      "team": "TUDOR PRO CYCLING TEAM",
@@ -20408,6 +20307,102 @@
      ]
     }
    ],
+   "rankings": {
+    "result": [
+     {
+      "pos": 1,
+      "rider": "Paul Seixas",
+      "team": "DECATHLON CMA CGM TEAM",
+      "time": "04h 35' 29''",
+      "gap": null,
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 2,
+      "rider": "Mauro Schmid",
+      "team": "TEAM JAYCO ALULA",
+      "time": "04h 35' 32''",
+      "gap": "+00h 00' 03''",
+      "gapS": 3,
+      "points": null
+     },
+     {
+      "pos": 3,
+      "rider": "Ben Tulett",
+      "team": "TEAM VISMA | LEASE A BIKE",
+      "time": "04h 35' 32''",
+      "gap": "+00h 00' 03''",
+      "gapS": 3,
+      "points": null
+     },
+     {
+      "pos": 4,
+      "rider": "Benoit Cosnefroy",
+      "team": "UAE TEAM EMIRATES XRG",
+      "time": "04h 35' 32''",
+      "gap": "+00h 00' 03''",
+      "gapS": 3,
+      "points": null
+     },
+     {
+      "pos": 5,
+      "rider": "Mattias Skjelmose",
+      "team": "LIDL-TREK",
+      "time": "04h 35' 37''",
+      "gap": "+00h 00' 08''",
+      "gapS": 8,
+      "points": null
+     },
+     {
+      "pos": 6,
+      "rider": "Alex Baudin",
+      "team": "EF EDUCATION - EASYPOST",
+      "time": "04h 35' 37''",
+      "gap": "+00h 00' 08''",
+      "gapS": 8,
+      "points": null
+     },
+     {
+      "pos": 7,
+      "rider": "Ion Izagirre",
+      "team": "COFIDIS",
+      "time": "04h 35' 39''",
+      "gap": "+00h 00' 10''",
+      "gapS": 10,
+      "points": null
+     },
+     {
+      "pos": 8,
+      "rider": "Lenny Martinez",
+      "team": "BAHRAIN VICTORIOUS",
+      "time": "04h 35' 39''",
+      "gap": "+00h 00' 10''",
+      "gapS": 10,
+      "points": null
+     },
+     {
+      "pos": 9,
+      "rider": "Romain Gregoire",
+      "team": "GROUPAMA-FDJ UNITED",
+      "time": "04h 35' 39''",
+      "gap": "+00h 00' 10''",
+      "gapS": 10,
+      "points": null
+     },
+     {
+      "pos": 10,
+      "rider": "Andreas Kron",
+      "team": "UNO-X MOBILITY",
+      "time": "04h 35' 39''",
+      "gap": "+00h 00' 10''",
+      "gapS": 10,
+      "points": null
+     }
+    ],
+    "final": true,
+    "v": 3
+   },
    "wiki": {
     "title": "2026 La Flèche Wallonne",
     "url": "https://en.wikipedia.org/wiki/2026_La_Fl%C3%A8che_Wallonne",
@@ -20528,6 +20523,29 @@
     "history": [],
     "v": 2
    },
+   "podium": [
+    {
+     "pos": 1,
+     "rider": "Paul Seixas",
+     "team": "Decathlon CMA CGM",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 2,
+     "rider": "Mauro Schmid",
+     "team": "Team Jayco–AlUla",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 3,
+     "rider": "Ben Tulett",
+     "team": "Visma–Lease a Bike",
+     "time": null,
+     "gap": null
+    }
+   ],
    "winner": "Paul Seixas"
   },
   {
@@ -20554,125 +20572,7 @@
    "start": "2026-04-26T08:00:00.000Z",
    "end": "2026-04-26T15:00:00.000Z",
    "approx": true,
-   "rankings": {
-    "result": [
-     {
-      "pos": 1,
-      "rider": "Tadej Pogacar",
-      "team": "UAE TEAM EMIRATES XRG",
-      "time": "05h 50' 28''",
-      "gap": null,
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 2,
-      "rider": "Paul Seixas",
-      "team": "DECATHLON CMA CGM TEAM",
-      "time": "05h 51' 13''",
-      "gap": "+00h 00' 45''",
-      "gapS": 45,
-      "points": null
-     },
-     {
-      "pos": 3,
-      "rider": "Remco Evenepoel",
-      "team": "RED BULL - BORA - HANSGROHE",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     },
-     {
-      "pos": 4,
-      "rider": "Emiel Verstrynge",
-      "team": "ALPECIN-PREMIER TECH",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     },
-     {
-      "pos": 5,
-      "rider": "Egan Bernal",
-      "team": "INEOS GRENADIERS",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     },
-     {
-      "pos": 6,
-      "rider": "Pello Bilbao",
-      "team": "BAHRAIN VICTORIOUS",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     },
-     {
-      "pos": 7,
-      "rider": "Romain Gregoire",
-      "team": "GROUPAMA-FDJ UNITED",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     },
-     {
-      "pos": 8,
-      "rider": "Christian Scaroni",
-      "team": "XDS ASTANA TEAM",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     },
-     {
-      "pos": 9,
-      "rider": "Tobias Johannessen",
-      "team": "UNO-X MOBILITY",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     },
-     {
-      "pos": 10,
-      "rider": "Filippo Zana",
-      "team": "SOUDAL QUICK-STEP",
-      "time": "05h 52' 10''",
-      "gap": "+00h 01' 42''",
-      "gapS": 102,
-      "points": null
-     }
-    ],
-    "final": true,
-    "v": 3
-   },
-   "podium": [
-    {
-     "pos": 1,
-     "rider": "Tadej Pogačar",
-     "team": "UAE Team Emirates XRG",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 2,
-     "rider": "Paul Seixas",
-     "team": "Decathlon CMA CGM",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 3,
-     "rider": "Remco Evenepoel",
-     "team": "Red Bull–Bora–Hansgrohe",
-     "time": null,
-     "gap": null
-    }
-   ],
+   "source": "liege-bastogne-liege.be",
    "startlist": [
     {
      "team": "UAE TEAM EMIRATES XRG",
@@ -21675,6 +21575,102 @@
      ]
     }
    ],
+   "rankings": {
+    "result": [
+     {
+      "pos": 1,
+      "rider": "Tadej Pogacar",
+      "team": "UAE TEAM EMIRATES XRG",
+      "time": "05h 50' 28''",
+      "gap": null,
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 2,
+      "rider": "Paul Seixas",
+      "team": "DECATHLON CMA CGM TEAM",
+      "time": "05h 51' 13''",
+      "gap": "+00h 00' 45''",
+      "gapS": 45,
+      "points": null
+     },
+     {
+      "pos": 3,
+      "rider": "Remco Evenepoel",
+      "team": "RED BULL - BORA - HANSGROHE",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     },
+     {
+      "pos": 4,
+      "rider": "Emiel Verstrynge",
+      "team": "ALPECIN-PREMIER TECH",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     },
+     {
+      "pos": 5,
+      "rider": "Egan Bernal",
+      "team": "INEOS GRENADIERS",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     },
+     {
+      "pos": 6,
+      "rider": "Pello Bilbao",
+      "team": "BAHRAIN VICTORIOUS",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     },
+     {
+      "pos": 7,
+      "rider": "Romain Gregoire",
+      "team": "GROUPAMA-FDJ UNITED",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     },
+     {
+      "pos": 8,
+      "rider": "Christian Scaroni",
+      "team": "XDS ASTANA TEAM",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     },
+     {
+      "pos": 9,
+      "rider": "Tobias Johannessen",
+      "team": "UNO-X MOBILITY",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     },
+     {
+      "pos": 10,
+      "rider": "Filippo Zana",
+      "team": "SOUDAL QUICK-STEP",
+      "time": "05h 52' 10''",
+      "gap": "+00h 01' 42''",
+      "gapS": 102,
+      "points": null
+     }
+    ],
+    "final": true,
+    "v": 3
+   },
    "wiki": {
     "title": "2026 Liège–Bastogne–Liège",
     "url": "https://en.wikipedia.org/wiki/2026_Li%C3%A8ge%E2%80%93Bastogne%E2%80%93Li%C3%A8ge",
@@ -21795,6 +21791,29 @@
     "history": [],
     "v": 2
    },
+   "podium": [
+    {
+     "pos": 1,
+     "rider": "Tadej Pogačar",
+     "team": "UAE Team Emirates XRG",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 2,
+     "rider": "Paul Seixas",
+     "team": "Decathlon CMA CGM",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 3,
+     "rider": "Remco Evenepoel",
+     "team": "Red Bull–Bora–Hansgrohe",
+     "time": null,
+     "gap": null
+    }
+   ],
    "winner": "Tadej Pogačar"
   },
   {
@@ -30057,6 +30076,889 @@
    "start": "2026-06-07T10:30:00.000Z",
    "end": "2026-06-14T15:00:00.000Z",
    "approx": true,
+   "source": "tour-auvergne-rhone-alpes.fr",
+   "startlist": [
+    {
+     "team": "UAE TEAM EMIRATES XRG",
+     "riders": [
+      {
+       "bib": 1,
+       "nat": "MEX",
+       "rider": "Isaac Del Toro Romero"
+      },
+      {
+       "bib": 2,
+       "nat": "POR",
+       "rider": "Joao Almeida"
+      },
+      {
+       "bib": 3,
+       "nat": "FRA",
+       "rider": "Benoit Cosnefroy"
+      },
+      {
+       "bib": 4,
+       "nat": "POR",
+       "rider": "Ivo Oliveira"
+      },
+      {
+       "bib": 5,
+       "nat": "FRA",
+       "rider": "Pavel Sivakov"
+      },
+      {
+       "bib": 6,
+       "nat": "ESP",
+       "rider": "Pablo Torres Arias"
+      },
+      {
+       "bib": 7,
+       "nat": "USA",
+       "rider": "Kevin Vermaerke"
+      }
+     ]
+    },
+    {
+     "team": "TEAM VISMA | LEASE A BIKE",
+     "riders": [
+      {
+       "bib": 11,
+       "nat": "USA",
+       "rider": "Matteo Jorgenson"
+      },
+      {
+       "bib": 12,
+       "nat": "ITA",
+       "rider": "Edoardo Affini"
+      },
+      {
+       "bib": 13,
+       "nat": "FRA",
+       "rider": "Bruno Armirail"
+      },
+      {
+       "bib": 14,
+       "nat": "NOR",
+       "rider": "Per Strand Hagenes"
+      },
+      {
+       "bib": 15,
+       "nat": "NOR",
+       "rider": "Jørgen Nordhagen"
+      },
+      {
+       "bib": 16,
+       "nat": "GBR",
+       "rider": "Ben Tulett"
+      },
+      {
+       "bib": 17,
+       "nat": "BEL",
+       "rider": "Wout Van Aert"
+      }
+     ]
+    },
+    {
+     "team": "LIDL-TREK",
+     "riders": [
+      {
+       "bib": 21,
+       "nat": "ESP",
+       "rider": "Juan Ayuso"
+      },
+      {
+       "bib": 22,
+       "nat": "FRA",
+       "rider": "Julien Bernard"
+      },
+      {
+       "bib": 23,
+       "nat": "GER",
+       "rider": "Lennard Kämna"
+      },
+      {
+       "bib": 24,
+       "nat": "USA",
+       "rider": "Quinn Simmons"
+      },
+      {
+       "bib": 25,
+       "nat": "DEN",
+       "rider": "Mattias Skjelmose"
+      },
+      {
+       "bib": 26,
+       "nat": "LAT",
+       "rider": "Toms Skujins"
+      },
+      {
+       "bib": 27,
+       "nat": "ESP",
+       "rider": "Carlos Verona"
+      }
+     ]
+    },
+    {
+     "team": "NETCOMPANY INEOS CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 31,
+       "nat": "GBR",
+       "rider": "Oscar Onley"
+      },
+      {
+       "bib": 32,
+       "nat": "BEL",
+       "rider": "Laurens De Plus"
+      },
+      {
+       "bib": 33,
+       "nat": "FRA",
+       "rider": "Dorian Godon"
+      },
+      {
+       "bib": 34,
+       "nat": "ESP",
+       "rider": "Carlos Rodriguez"
+      },
+      {
+       "bib": 35,
+       "nat": "GBR",
+       "rider": "Joshua Tarling"
+      },
+      {
+       "bib": 36,
+       "nat": "FRA",
+       "rider": "Kévin Vauquelin"
+      },
+      {
+       "bib": 37,
+       "nat": "GBR",
+       "rider": "Samuel Watson"
+      }
+     ]
+    },
+    {
+     "team": "RED BULL - BORA - HANSGROHE",
+     "riders": [
+      {
+       "bib": 41,
+       "nat": "COL",
+       "rider": "Daniel Felipe Martinez Poveda"
+      },
+      {
+       "bib": 42,
+       "nat": "ESP",
+       "rider": "Haimar Exteberria"
+      },
+      {
+       "bib": 43,
+       "nat": "NZL",
+       "rider": "Finn Fisher - Black"
+      },
+      {
+       "bib": 44,
+       "nat": "GBR",
+       "rider": "Callum Thornley"
+      },
+      {
+       "bib": 45,
+       "nat": "AUS",
+       "rider": "Luke Tuckwell"
+      },
+      {
+       "bib": 46,
+       "nat": "BEL",
+       "rider": "Maxim Van Gils"
+      },
+      {
+       "bib": 47,
+       "nat": "BEL",
+       "rider": "Gianni Vermeersch"
+      }
+     ]
+    },
+    {
+     "team": "DECATHLON CMA CGM TEAM",
+     "riders": [
+      {
+       "bib": 51,
+       "nat": "FRA",
+       "rider": "Paul Seixas"
+      },
+      {
+       "bib": 52,
+       "nat": "FRA",
+       "rider": "Léo Bisiaux"
+      },
+      {
+       "bib": 53,
+       "nat": "SUI",
+       "rider": "Stefan Bissegger"
+      },
+      {
+       "bib": 54,
+       "nat": "NED",
+       "rider": "Daan Hoole"
+      },
+      {
+       "bib": 55,
+       "nat": "FRA",
+       "rider": "Aurélien Paret Peintre"
+      },
+      {
+       "bib": 56,
+       "nat": "FRA",
+       "rider": "Nicolas Prodhomme"
+      },
+      {
+       "bib": 57,
+       "nat": "USA",
+       "rider": "Matthew Riccitello"
+      }
+     ]
+    },
+    {
+     "team": "UNO-X MOBILITY",
+     "riders": [
+      {
+       "bib": 61,
+       "nat": "NOR",
+       "rider": "Tobias Johannessen"
+      },
+      {
+       "bib": 62,
+       "nat": "NOR",
+       "rider": "Martin Urianstad Bugge"
+      },
+      {
+       "bib": 63,
+       "nat": "DEN",
+       "rider": "Anthon Charmig"
+      },
+      {
+       "bib": 64,
+       "nat": "NOR",
+       "rider": "Anders Johannessen"
+      },
+      {
+       "bib": 65,
+       "nat": "DEN",
+       "rider": "Andreas Kron"
+      },
+      {
+       "bib": 66,
+       "nat": "NOR",
+       "rider": "Anders Skaarseth"
+      },
+      {
+       "bib": 67,
+       "nat": "NOR",
+       "rider": "Torstein Træen"
+      }
+     ]
+    },
+    {
+     "team": "EF EDUCATION - EASYPOST",
+     "riders": [
+      {
+       "bib": 71,
+       "nat": "IRL",
+       "rider": "Ben Healy"
+      },
+      {
+       "bib": 72,
+       "nat": "FRA",
+       "rider": "Alex Baudin"
+      },
+      {
+       "bib": 73,
+       "nat": "CAN",
+       "rider": "Michael Shea Leonard"
+      },
+      {
+       "bib": 74,
+       "nat": "AUS",
+       "rider": "Alastair Mackellar"
+      },
+      {
+       "bib": 75,
+       "nat": "USA",
+       "rider": "Sean Quinn"
+      },
+      {
+       "bib": 76,
+       "nat": "GER",
+       "rider": "Georg Steinhauser"
+      },
+      {
+       "bib": 77,
+       "nat": "GBR",
+       "rider": "Max Walker"
+      }
+     ]
+    },
+    {
+     "team": "SOUDAL QUICK-STEP",
+     "riders": [
+      {
+       "bib": 81,
+       "nat": "FRA",
+       "rider": "Valentin Paret Peintre"
+      },
+      {
+       "bib": 82,
+       "nat": "BEL",
+       "rider": "Steff Cras"
+      },
+      {
+       "bib": 83,
+       "nat": "NED",
+       "rider": "Pascal Eenkhoorn"
+      },
+      {
+       "bib": 84,
+       "nat": "GBR",
+       "rider": "Ethan Edward Hayter"
+      },
+      {
+       "bib": 85,
+       "nat": "NED",
+       "rider": "Pepijn Reinderink"
+      },
+      {
+       "bib": 86,
+       "nat": "SVK",
+       "rider": "Martin Svrcek"
+      },
+      {
+       "bib": 87,
+       "nat": "BEL",
+       "rider": "Mauri Vansevenant"
+      }
+     ]
+    },
+    {
+     "team": "XDS ASTANA TEAM",
+     "riders": [
+      {
+       "bib": 91,
+       "nat": "COL",
+       "rider": "Harold Tejada"
+      },
+      {
+       "bib": 92,
+       "nat": "ITA",
+       "rider": "Nicola Conci"
+      },
+      {
+       "bib": 93,
+       "nat": "ITA",
+       "rider": "Lorenzo Fortunato"
+      },
+      {
+       "bib": 94,
+       "nat": "ITA",
+       "rider": "Florian Samuel Kajamini"
+      },
+      {
+       "bib": 95,
+       "nat": "KAZ",
+       "rider": "Anton Kuzmin"
+      },
+      {
+       "bib": 96,
+       "nat": "ESP",
+       "rider": "Cristian Rodriguez"
+      },
+      {
+       "bib": 97,
+       "nat": "ITA",
+       "rider": "Simone Velasco"
+      }
+     ]
+    },
+    {
+     "team": "MOVISTAR TEAM",
+     "riders": [
+      {
+       "bib": 101,
+       "nat": "BEL",
+       "rider": "Cian Uijtdebroeks"
+      },
+      {
+       "bib": 102,
+       "nat": "ESP",
+       "rider": "Pablo Castrillo Zapater"
+      },
+      {
+       "bib": 103,
+       "nat": "ECU",
+       "rider": "Jefferson Cepeda"
+      },
+      {
+       "bib": 104,
+       "nat": "ESP",
+       "rider": "Raul Garcia Pierna"
+      },
+      {
+       "bib": 105,
+       "nat": "GER",
+       "rider": "Michel HEßMANN"
+      },
+      {
+       "bib": 106,
+       "nat": "COL",
+       "rider": "Fernando Diego Pescador Castro"
+      },
+      {
+       "bib": 107,
+       "nat": "ESP",
+       "rider": "Ivan Romeo Abad"
+      }
+     ]
+    },
+    {
+     "team": "TUDOR PRO CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 111,
+       "nat": "SUI",
+       "rider": "Yannis Voisard"
+      },
+      {
+       "bib": 112,
+       "nat": "SUI",
+       "rider": "Robin Donzé"
+      },
+      {
+       "bib": 113,
+       "nat": "SWE",
+       "rider": "Jacob Eriksson"
+      },
+      {
+       "bib": 114,
+       "nat": "GER",
+       "rider": "Lennart Jasch"
+      },
+      {
+       "bib": 115,
+       "nat": "SUI",
+       "rider": "Roland Thalmann"
+      },
+      {
+       "bib": 116,
+       "nat": "ITA",
+       "rider": "Matteo Trentin"
+      },
+      {
+       "bib": 117,
+       "nat": "GER",
+       "rider": "Hannes Wilksch"
+      }
+     ]
+    },
+    {
+     "team": "BAHRAIN VICTORIOUS",
+     "riders": [
+      {
+       "bib": 121,
+       "nat": "ESP",
+       "rider": "Pello Bilbao"
+      },
+      {
+       "bib": 122,
+       "nat": "GER",
+       "rider": "Nikias Arndt"
+      },
+      {
+       "bib": 123,
+       "nat": "GER",
+       "rider": "Phil Bauhaus"
+      },
+      {
+       "bib": 124,
+       "nat": "COL",
+       "rider": "Santiago Buitrago"
+      },
+      {
+       "bib": 125,
+       "nat": "SLO",
+       "rider": "Matevž Govekar"
+      },
+      {
+       "bib": 126,
+       "nat": "SLO",
+       "rider": "Matej Mohoric"
+      },
+      {
+       "bib": 127,
+       "nat": "BEL",
+       "rider": "Vlad Van Mechelen"
+      }
+     ]
+    },
+    {
+     "team": "LOTTO INTERMARCHE",
+     "riders": [
+      {
+       "bib": 131,
+       "nat": "GER",
+       "rider": "Georg Zimmermann"
+      },
+      {
+       "bib": 132,
+       "nat": "BEL",
+       "rider": "Vito Braet"
+      },
+      {
+       "bib": 133,
+       "nat": "BEL",
+       "rider": "Lars Craps"
+      },
+      {
+       "bib": 134,
+       "nat": "AUS",
+       "rider": "Matthew Fox"
+      },
+      {
+       "bib": 135,
+       "nat": "LUX",
+       "rider": "Mathieu Kockelmann"
+      },
+      {
+       "bib": 136,
+       "nat": "NED",
+       "rider": "Roel Van Sintmaartensdijk"
+      },
+      {
+       "bib": 137,
+       "nat": "FRA",
+       "rider": "Baptiste Veistroffer"
+      }
+     ]
+    },
+    {
+     "team": "TOTALENERGIES",
+     "riders": [
+      {
+       "bib": 141,
+       "nat": "FRA",
+       "rider": "Jordan Jegat"
+      },
+      {
+       "bib": 142,
+       "nat": "FRA",
+       "rider": "Geoffrey Bouchard"
+      },
+      {
+       "bib": 143,
+       "nat": "FRA",
+       "rider": "Nicolas Breuillard"
+      },
+      {
+       "bib": 144,
+       "nat": "FRA",
+       "rider": "Mathieu Burgaudeau"
+      },
+      {
+       "bib": 145,
+       "nat": "FRA",
+       "rider": "Thibault Guernalec"
+      },
+      {
+       "bib": 146,
+       "nat": "FRA",
+       "rider": "Mathis Le Berre"
+      },
+      {
+       "bib": 147,
+       "nat": "FRA",
+       "rider": "Matteo Vercher"
+      }
+     ]
+    },
+    {
+     "team": "CAJA RURAL-SEGUROS RGA",
+     "riders": [
+      {
+       "bib": 151,
+       "nat": "ESP",
+       "rider": "Jose Felix Parra Cuerda"
+      },
+      {
+       "bib": 152,
+       "nat": "ESP",
+       "rider": "Julen Arriola-bengoa Beitia"
+      },
+      {
+       "bib": 153,
+       "nat": "ESP",
+       "rider": "Joan Bou Company"
+      },
+      {
+       "bib": 154,
+       "nat": "ESP",
+       "rider": "Jan Castellon Ribalta"
+      },
+      {
+       "bib": 155,
+       "nat": "ESP",
+       "rider": "Sergi Darder Gari"
+      },
+      {
+       "bib": 156,
+       "nat": "ESP",
+       "rider": "Alex Diaz Alvarez"
+      },
+      {
+       "bib": 157,
+       "nat": "ESP",
+       "rider": "Gorka Sorarrain Agirrezabala"
+      }
+     ]
+    },
+    {
+     "team": "NSN CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 161,
+       "nat": "NZL",
+       "rider": "George Bennett"
+      },
+      {
+       "bib": 162,
+       "nat": "ITA",
+       "rider": "Marco Frigo"
+      },
+      {
+       "bib": 163,
+       "nat": "AUS",
+       "rider": "Brady Gilmore"
+      },
+      {
+       "bib": 164,
+       "nat": "FRA",
+       "rider": "Hugo Hofstetter"
+      },
+      {
+       "bib": 165,
+       "nat": "ESP",
+       "rider": "Pau Marti Soriano"
+      },
+      {
+       "bib": 166,
+       "nat": "ISR",
+       "rider": "Nadav Raisberg"
+      },
+      {
+       "bib": 167,
+       "nat": "ISR",
+       "rider": "Rotem Tene"
+      }
+     ]
+    },
+    {
+     "team": "TEAM JAYCO ALULA",
+     "riders": [
+      {
+       "bib": 171,
+       "nat": "AUS",
+       "rider": "Luke Plapp"
+      },
+      {
+       "bib": 172,
+       "nat": "ITA",
+       "rider": "Alessandro Covi"
+      },
+      {
+       "bib": 173,
+       "nat": "AUS",
+       "rider": "Luke Durbridge"
+      },
+      {
+       "bib": 174,
+       "nat": "GER",
+       "rider": "Felix Engelhardt"
+      },
+      {
+       "bib": 175,
+       "nat": "AUS",
+       "rider": "Michael Matthews"
+      },
+      {
+       "bib": 176,
+       "nat": "AUS",
+       "rider": "Hamish Mckenzie"
+      },
+      {
+       "bib": 177,
+       "nat": "GER",
+       "rider": "Jasha Sütterlin"
+      }
+     ]
+    },
+    {
+     "team": "COFIDIS",
+     "riders": [
+      {
+       "bib": 181,
+       "nat": "FRA",
+       "rider": "Bryan Coquard"
+      },
+      {
+       "bib": 182,
+       "nat": "GER",
+       "rider": "Emanuel Buchmann"
+      },
+      {
+       "bib": 183,
+       "nat": "FRA",
+       "rider": "Valentin Ferron"
+      },
+      {
+       "bib": 184,
+       "nat": "FRA",
+       "rider": "Sam Maisonobe"
+      },
+      {
+       "bib": 185,
+       "nat": "FRA",
+       "rider": "Louis Rouland"
+      },
+      {
+       "bib": 186,
+       "nat": "ESP",
+       "rider": "Sergio Samitier Samitier"
+      },
+      {
+       "bib": 187,
+       "nat": "FRA",
+       "rider": "Benjamin Thomas"
+      }
+     ]
+    },
+    {
+     "team": "GROUPAMA-FDJ UNITED",
+     "riders": [
+      {
+       "bib": 191,
+       "nat": "FRA",
+       "rider": "Clément Berthet"
+      },
+      {
+       "bib": 192,
+       "nat": "FRA",
+       "rider": "Clément Braz Afonso"
+      },
+      {
+       "bib": 193,
+       "nat": "FRA",
+       "rider": "Maxime Decomble"
+      },
+      {
+       "bib": 194,
+       "nat": "LUX",
+       "rider": "Kévin Geniets"
+      },
+      {
+       "bib": 195,
+       "nat": "FRA",
+       "rider": "Guillaume Martin Guyonnet"
+      },
+      {
+       "bib": 196,
+       "nat": "FRA",
+       "rider": "Rudy Molard"
+      },
+      {
+       "bib": 197,
+       "nat": "FRA",
+       "rider": "Quentin Pacher"
+      }
+     ]
+    },
+    {
+     "team": "ALPECIN-PREMIER TECH",
+     "riders": [
+      {
+       "bib": 201,
+       "nat": "GER",
+       "rider": "Henri Uhlig"
+      },
+      {
+       "bib": 202,
+       "nat": "BEL",
+       "rider": "Lennert Belmans"
+      },
+      {
+       "bib": 203,
+       "nat": "BEL",
+       "rider": "Ramses Debruyne"
+      },
+      {
+       "bib": 204,
+       "nat": "SLO",
+       "rider": "Gal Glivar"
+      },
+      {
+       "bib": 205,
+       "nat": "AUT",
+       "rider": "Michael Gogl"
+      },
+      {
+       "bib": 206,
+       "nat": "CAN",
+       "rider": "Hugo Houle"
+      },
+      {
+       "bib": 207,
+       "nat": "NED",
+       "rider": "Senna Remijn"
+      }
+     ]
+    },
+    {
+     "team": "TEAM PICNIC POSTNL",
+     "riders": [
+      {
+       "bib": 211,
+       "nat": "NED",
+       "rider": "Gijs Leemreize"
+      },
+      {
+       "bib": 212,
+       "nat": "IRL",
+       "rider": "Dillon Corkery"
+      },
+      {
+       "bib": 213,
+       "nat": "BEL",
+       "rider": "Robbe Dhondt"
+      },
+      {
+       "bib": 214,
+       "nat": "FRA",
+       "rider": "Alexy Faure Prost"
+      },
+      {
+       "bib": 215,
+       "nat": "GBR",
+       "rider": "James Knox"
+      },
+      {
+       "bib": 216,
+       "nat": "COL",
+       "rider": "Guillermo Juan Martinez Huertas"
+      },
+      {
+       "bib": 217,
+       "nat": "FRA",
+       "rider": "Henri François Renard Haquin"
+      }
+     ]
+    }
+   ],
    "stages": [
     {
      "num": 1,
@@ -31827,911 +32729,6 @@
     "final": true,
     "v": 3
    },
-   "podium": [
-    {
-     "pos": 1,
-     "rider": "Isaac del Toro",
-     "team": "UAE Team Emirates XRG",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 2,
-     "rider": "Luke Tuckwell",
-     "team": "Red Bull–Bora–Hansgrohe",
-     "time": null,
-     "gap": null
-    },
-    {
-     "pos": 3,
-     "rider": "Juan Ayuso",
-     "team": "Lidl–Trek",
-     "time": null,
-     "gap": null
-    }
-   ],
-   "startlist": [
-    {
-     "team": "UAE TEAM EMIRATES XRG",
-     "riders": [
-      {
-       "bib": 1,
-       "nat": "MEX",
-       "rider": "Isaac Del Toro Romero"
-      },
-      {
-       "bib": 2,
-       "nat": "POR",
-       "rider": "Joao Almeida"
-      },
-      {
-       "bib": 3,
-       "nat": "FRA",
-       "rider": "Benoit Cosnefroy"
-      },
-      {
-       "bib": 4,
-       "nat": "POR",
-       "rider": "Ivo Oliveira"
-      },
-      {
-       "bib": 5,
-       "nat": "FRA",
-       "rider": "Pavel Sivakov"
-      },
-      {
-       "bib": 6,
-       "nat": "ESP",
-       "rider": "Pablo Torres Arias"
-      },
-      {
-       "bib": 7,
-       "nat": "USA",
-       "rider": "Kevin Vermaerke"
-      }
-     ]
-    },
-    {
-     "team": "TEAM VISMA | LEASE A BIKE",
-     "riders": [
-      {
-       "bib": 11,
-       "nat": "USA",
-       "rider": "Matteo Jorgenson"
-      },
-      {
-       "bib": 12,
-       "nat": "ITA",
-       "rider": "Edoardo Affini"
-      },
-      {
-       "bib": 13,
-       "nat": "FRA",
-       "rider": "Bruno Armirail"
-      },
-      {
-       "bib": 14,
-       "nat": "NOR",
-       "rider": "Per Strand Hagenes"
-      },
-      {
-       "bib": 15,
-       "nat": "NOR",
-       "rider": "Jørgen Nordhagen"
-      },
-      {
-       "bib": 16,
-       "nat": "GBR",
-       "rider": "Ben Tulett"
-      },
-      {
-       "bib": 17,
-       "nat": "BEL",
-       "rider": "Wout Van Aert"
-      }
-     ]
-    },
-    {
-     "team": "LIDL-TREK",
-     "riders": [
-      {
-       "bib": 21,
-       "nat": "ESP",
-       "rider": "Juan Ayuso"
-      },
-      {
-       "bib": 22,
-       "nat": "FRA",
-       "rider": "Julien Bernard"
-      },
-      {
-       "bib": 23,
-       "nat": "GER",
-       "rider": "Lennard Kämna"
-      },
-      {
-       "bib": 24,
-       "nat": "USA",
-       "rider": "Quinn Simmons"
-      },
-      {
-       "bib": 25,
-       "nat": "DEN",
-       "rider": "Mattias Skjelmose"
-      },
-      {
-       "bib": 26,
-       "nat": "LAT",
-       "rider": "Toms Skujins"
-      },
-      {
-       "bib": 27,
-       "nat": "ESP",
-       "rider": "Carlos Verona"
-      }
-     ]
-    },
-    {
-     "team": "NETCOMPANY INEOS CYCLING TEAM",
-     "riders": [
-      {
-       "bib": 31,
-       "nat": "GBR",
-       "rider": "Oscar Onley"
-      },
-      {
-       "bib": 32,
-       "nat": "BEL",
-       "rider": "Laurens De Plus"
-      },
-      {
-       "bib": 33,
-       "nat": "FRA",
-       "rider": "Dorian Godon"
-      },
-      {
-       "bib": 34,
-       "nat": "ESP",
-       "rider": "Carlos Rodriguez"
-      },
-      {
-       "bib": 35,
-       "nat": "GBR",
-       "rider": "Joshua Tarling"
-      },
-      {
-       "bib": 36,
-       "nat": "FRA",
-       "rider": "Kévin Vauquelin"
-      },
-      {
-       "bib": 37,
-       "nat": "GBR",
-       "rider": "Samuel Watson"
-      }
-     ]
-    },
-    {
-     "team": "RED BULL - BORA - HANSGROHE",
-     "riders": [
-      {
-       "bib": 41,
-       "nat": "COL",
-       "rider": "Daniel Felipe Martinez Poveda"
-      },
-      {
-       "bib": 42,
-       "nat": "ESP",
-       "rider": "Haimar Exteberria"
-      },
-      {
-       "bib": 43,
-       "nat": "NZL",
-       "rider": "Finn Fisher - Black"
-      },
-      {
-       "bib": 44,
-       "nat": "GBR",
-       "rider": "Callum Thornley"
-      },
-      {
-       "bib": 45,
-       "nat": "AUS",
-       "rider": "Luke Tuckwell"
-      },
-      {
-       "bib": 46,
-       "nat": "BEL",
-       "rider": "Maxim Van Gils"
-      },
-      {
-       "bib": 47,
-       "nat": "BEL",
-       "rider": "Gianni Vermeersch"
-      }
-     ]
-    },
-    {
-     "team": "DECATHLON CMA CGM TEAM",
-     "riders": [
-      {
-       "bib": 51,
-       "nat": "FRA",
-       "rider": "Paul Seixas"
-      },
-      {
-       "bib": 52,
-       "nat": "FRA",
-       "rider": "Léo Bisiaux"
-      },
-      {
-       "bib": 53,
-       "nat": "SUI",
-       "rider": "Stefan Bissegger"
-      },
-      {
-       "bib": 54,
-       "nat": "NED",
-       "rider": "Daan Hoole"
-      },
-      {
-       "bib": 55,
-       "nat": "FRA",
-       "rider": "Aurélien Paret Peintre"
-      },
-      {
-       "bib": 56,
-       "nat": "FRA",
-       "rider": "Nicolas Prodhomme"
-      },
-      {
-       "bib": 57,
-       "nat": "USA",
-       "rider": "Matthew Riccitello"
-      }
-     ]
-    },
-    {
-     "team": "UNO-X MOBILITY",
-     "riders": [
-      {
-       "bib": 61,
-       "nat": "NOR",
-       "rider": "Tobias Johannessen"
-      },
-      {
-       "bib": 62,
-       "nat": "NOR",
-       "rider": "Martin Urianstad Bugge"
-      },
-      {
-       "bib": 63,
-       "nat": "DEN",
-       "rider": "Anthon Charmig"
-      },
-      {
-       "bib": 64,
-       "nat": "NOR",
-       "rider": "Anders Johannessen"
-      },
-      {
-       "bib": 65,
-       "nat": "DEN",
-       "rider": "Andreas Kron"
-      },
-      {
-       "bib": 66,
-       "nat": "NOR",
-       "rider": "Anders Skaarseth"
-      },
-      {
-       "bib": 67,
-       "nat": "NOR",
-       "rider": "Torstein Træen"
-      }
-     ]
-    },
-    {
-     "team": "EF EDUCATION - EASYPOST",
-     "riders": [
-      {
-       "bib": 71,
-       "nat": "IRL",
-       "rider": "Ben Healy"
-      },
-      {
-       "bib": 72,
-       "nat": "FRA",
-       "rider": "Alex Baudin"
-      },
-      {
-       "bib": 73,
-       "nat": "CAN",
-       "rider": "Michael Shea Leonard"
-      },
-      {
-       "bib": 74,
-       "nat": "AUS",
-       "rider": "Alastair Mackellar"
-      },
-      {
-       "bib": 75,
-       "nat": "USA",
-       "rider": "Sean Quinn"
-      },
-      {
-       "bib": 76,
-       "nat": "GER",
-       "rider": "Georg Steinhauser"
-      },
-      {
-       "bib": 77,
-       "nat": "GBR",
-       "rider": "Max Walker"
-      }
-     ]
-    },
-    {
-     "team": "SOUDAL QUICK-STEP",
-     "riders": [
-      {
-       "bib": 81,
-       "nat": "FRA",
-       "rider": "Valentin Paret Peintre"
-      },
-      {
-       "bib": 82,
-       "nat": "BEL",
-       "rider": "Steff Cras"
-      },
-      {
-       "bib": 83,
-       "nat": "NED",
-       "rider": "Pascal Eenkhoorn"
-      },
-      {
-       "bib": 84,
-       "nat": "GBR",
-       "rider": "Ethan Edward Hayter"
-      },
-      {
-       "bib": 85,
-       "nat": "NED",
-       "rider": "Pepijn Reinderink"
-      },
-      {
-       "bib": 86,
-       "nat": "SVK",
-       "rider": "Martin Svrcek"
-      },
-      {
-       "bib": 87,
-       "nat": "BEL",
-       "rider": "Mauri Vansevenant"
-      }
-     ]
-    },
-    {
-     "team": "XDS ASTANA TEAM",
-     "riders": [
-      {
-       "bib": 91,
-       "nat": "COL",
-       "rider": "Harold Tejada"
-      },
-      {
-       "bib": 92,
-       "nat": "ITA",
-       "rider": "Nicola Conci"
-      },
-      {
-       "bib": 93,
-       "nat": "ITA",
-       "rider": "Lorenzo Fortunato"
-      },
-      {
-       "bib": 94,
-       "nat": "ITA",
-       "rider": "Florian Samuel Kajamini"
-      },
-      {
-       "bib": 95,
-       "nat": "KAZ",
-       "rider": "Anton Kuzmin"
-      },
-      {
-       "bib": 96,
-       "nat": "ESP",
-       "rider": "Cristian Rodriguez"
-      },
-      {
-       "bib": 97,
-       "nat": "ITA",
-       "rider": "Simone Velasco"
-      }
-     ]
-    },
-    {
-     "team": "MOVISTAR TEAM",
-     "riders": [
-      {
-       "bib": 101,
-       "nat": "BEL",
-       "rider": "Cian Uijtdebroeks"
-      },
-      {
-       "bib": 102,
-       "nat": "ESP",
-       "rider": "Pablo Castrillo Zapater"
-      },
-      {
-       "bib": 103,
-       "nat": "ECU",
-       "rider": "Jefferson Cepeda"
-      },
-      {
-       "bib": 104,
-       "nat": "ESP",
-       "rider": "Raul Garcia Pierna"
-      },
-      {
-       "bib": 105,
-       "nat": "GER",
-       "rider": "Michel HEßMANN"
-      },
-      {
-       "bib": 106,
-       "nat": "COL",
-       "rider": "Fernando Diego Pescador Castro"
-      },
-      {
-       "bib": 107,
-       "nat": "ESP",
-       "rider": "Ivan Romeo Abad"
-      }
-     ]
-    },
-    {
-     "team": "TUDOR PRO CYCLING TEAM",
-     "riders": [
-      {
-       "bib": 111,
-       "nat": "SUI",
-       "rider": "Yannis Voisard"
-      },
-      {
-       "bib": 112,
-       "nat": "SUI",
-       "rider": "Robin Donzé"
-      },
-      {
-       "bib": 113,
-       "nat": "SWE",
-       "rider": "Jacob Eriksson"
-      },
-      {
-       "bib": 114,
-       "nat": "GER",
-       "rider": "Lennart Jasch"
-      },
-      {
-       "bib": 115,
-       "nat": "SUI",
-       "rider": "Roland Thalmann"
-      },
-      {
-       "bib": 116,
-       "nat": "ITA",
-       "rider": "Matteo Trentin"
-      },
-      {
-       "bib": 117,
-       "nat": "GER",
-       "rider": "Hannes Wilksch"
-      }
-     ]
-    },
-    {
-     "team": "BAHRAIN VICTORIOUS",
-     "riders": [
-      {
-       "bib": 121,
-       "nat": "ESP",
-       "rider": "Pello Bilbao"
-      },
-      {
-       "bib": 122,
-       "nat": "GER",
-       "rider": "Nikias Arndt"
-      },
-      {
-       "bib": 123,
-       "nat": "GER",
-       "rider": "Phil Bauhaus"
-      },
-      {
-       "bib": 124,
-       "nat": "COL",
-       "rider": "Santiago Buitrago"
-      },
-      {
-       "bib": 125,
-       "nat": "SLO",
-       "rider": "Matevž Govekar"
-      },
-      {
-       "bib": 126,
-       "nat": "SLO",
-       "rider": "Matej Mohoric"
-      },
-      {
-       "bib": 127,
-       "nat": "BEL",
-       "rider": "Vlad Van Mechelen"
-      }
-     ]
-    },
-    {
-     "team": "LOTTO INTERMARCHE",
-     "riders": [
-      {
-       "bib": 131,
-       "nat": "GER",
-       "rider": "Georg Zimmermann"
-      },
-      {
-       "bib": 132,
-       "nat": "BEL",
-       "rider": "Vito Braet"
-      },
-      {
-       "bib": 133,
-       "nat": "BEL",
-       "rider": "Lars Craps"
-      },
-      {
-       "bib": 134,
-       "nat": "AUS",
-       "rider": "Matthew Fox"
-      },
-      {
-       "bib": 135,
-       "nat": "LUX",
-       "rider": "Mathieu Kockelmann"
-      },
-      {
-       "bib": 136,
-       "nat": "NED",
-       "rider": "Roel Van Sintmaartensdijk"
-      },
-      {
-       "bib": 137,
-       "nat": "FRA",
-       "rider": "Baptiste Veistroffer"
-      }
-     ]
-    },
-    {
-     "team": "TOTALENERGIES",
-     "riders": [
-      {
-       "bib": 141,
-       "nat": "FRA",
-       "rider": "Jordan Jegat"
-      },
-      {
-       "bib": 142,
-       "nat": "FRA",
-       "rider": "Geoffrey Bouchard"
-      },
-      {
-       "bib": 143,
-       "nat": "FRA",
-       "rider": "Nicolas Breuillard"
-      },
-      {
-       "bib": 144,
-       "nat": "FRA",
-       "rider": "Mathieu Burgaudeau"
-      },
-      {
-       "bib": 145,
-       "nat": "FRA",
-       "rider": "Thibault Guernalec"
-      },
-      {
-       "bib": 146,
-       "nat": "FRA",
-       "rider": "Mathis Le Berre"
-      },
-      {
-       "bib": 147,
-       "nat": "FRA",
-       "rider": "Matteo Vercher"
-      }
-     ]
-    },
-    {
-     "team": "CAJA RURAL-SEGUROS RGA",
-     "riders": [
-      {
-       "bib": 151,
-       "nat": "ESP",
-       "rider": "Jose Felix Parra Cuerda"
-      },
-      {
-       "bib": 152,
-       "nat": "ESP",
-       "rider": "Julen Arriola-bengoa Beitia"
-      },
-      {
-       "bib": 153,
-       "nat": "ESP",
-       "rider": "Joan Bou Company"
-      },
-      {
-       "bib": 154,
-       "nat": "ESP",
-       "rider": "Jan Castellon Ribalta"
-      },
-      {
-       "bib": 155,
-       "nat": "ESP",
-       "rider": "Sergi Darder Gari"
-      },
-      {
-       "bib": 156,
-       "nat": "ESP",
-       "rider": "Alex Diaz Alvarez"
-      },
-      {
-       "bib": 157,
-       "nat": "ESP",
-       "rider": "Gorka Sorarrain Agirrezabala"
-      }
-     ]
-    },
-    {
-     "team": "NSN CYCLING TEAM",
-     "riders": [
-      {
-       "bib": 161,
-       "nat": "NZL",
-       "rider": "George Bennett"
-      },
-      {
-       "bib": 162,
-       "nat": "ITA",
-       "rider": "Marco Frigo"
-      },
-      {
-       "bib": 163,
-       "nat": "AUS",
-       "rider": "Brady Gilmore"
-      },
-      {
-       "bib": 164,
-       "nat": "FRA",
-       "rider": "Hugo Hofstetter"
-      },
-      {
-       "bib": 165,
-       "nat": "ESP",
-       "rider": "Pau Marti Soriano"
-      },
-      {
-       "bib": 166,
-       "nat": "ISR",
-       "rider": "Nadav Raisberg"
-      },
-      {
-       "bib": 167,
-       "nat": "ISR",
-       "rider": "Rotem Tene"
-      }
-     ]
-    },
-    {
-     "team": "TEAM JAYCO ALULA",
-     "riders": [
-      {
-       "bib": 171,
-       "nat": "AUS",
-       "rider": "Luke Plapp"
-      },
-      {
-       "bib": 172,
-       "nat": "ITA",
-       "rider": "Alessandro Covi"
-      },
-      {
-       "bib": 173,
-       "nat": "AUS",
-       "rider": "Luke Durbridge"
-      },
-      {
-       "bib": 174,
-       "nat": "GER",
-       "rider": "Felix Engelhardt"
-      },
-      {
-       "bib": 175,
-       "nat": "AUS",
-       "rider": "Michael Matthews"
-      },
-      {
-       "bib": 176,
-       "nat": "AUS",
-       "rider": "Hamish Mckenzie"
-      },
-      {
-       "bib": 177,
-       "nat": "GER",
-       "rider": "Jasha Sütterlin"
-      }
-     ]
-    },
-    {
-     "team": "COFIDIS",
-     "riders": [
-      {
-       "bib": 181,
-       "nat": "FRA",
-       "rider": "Bryan Coquard"
-      },
-      {
-       "bib": 182,
-       "nat": "GER",
-       "rider": "Emanuel Buchmann"
-      },
-      {
-       "bib": 183,
-       "nat": "FRA",
-       "rider": "Valentin Ferron"
-      },
-      {
-       "bib": 184,
-       "nat": "FRA",
-       "rider": "Sam Maisonobe"
-      },
-      {
-       "bib": 185,
-       "nat": "FRA",
-       "rider": "Louis Rouland"
-      },
-      {
-       "bib": 186,
-       "nat": "ESP",
-       "rider": "Sergio Samitier Samitier"
-      },
-      {
-       "bib": 187,
-       "nat": "FRA",
-       "rider": "Benjamin Thomas"
-      }
-     ]
-    },
-    {
-     "team": "GROUPAMA-FDJ UNITED",
-     "riders": [
-      {
-       "bib": 191,
-       "nat": "FRA",
-       "rider": "Clément Berthet"
-      },
-      {
-       "bib": 192,
-       "nat": "FRA",
-       "rider": "Clément Braz Afonso"
-      },
-      {
-       "bib": 193,
-       "nat": "FRA",
-       "rider": "Maxime Decomble"
-      },
-      {
-       "bib": 194,
-       "nat": "LUX",
-       "rider": "Kévin Geniets"
-      },
-      {
-       "bib": 195,
-       "nat": "FRA",
-       "rider": "Guillaume Martin Guyonnet"
-      },
-      {
-       "bib": 196,
-       "nat": "FRA",
-       "rider": "Rudy Molard"
-      },
-      {
-       "bib": 197,
-       "nat": "FRA",
-       "rider": "Quentin Pacher"
-      }
-     ]
-    },
-    {
-     "team": "ALPECIN-PREMIER TECH",
-     "riders": [
-      {
-       "bib": 201,
-       "nat": "GER",
-       "rider": "Henri Uhlig"
-      },
-      {
-       "bib": 202,
-       "nat": "BEL",
-       "rider": "Lennert Belmans"
-      },
-      {
-       "bib": 203,
-       "nat": "BEL",
-       "rider": "Ramses Debruyne"
-      },
-      {
-       "bib": 204,
-       "nat": "SLO",
-       "rider": "Gal Glivar"
-      },
-      {
-       "bib": 205,
-       "nat": "AUT",
-       "rider": "Michael Gogl"
-      },
-      {
-       "bib": 206,
-       "nat": "CAN",
-       "rider": "Hugo Houle"
-      },
-      {
-       "bib": 207,
-       "nat": "NED",
-       "rider": "Senna Remijn"
-      }
-     ]
-    },
-    {
-     "team": "TEAM PICNIC POSTNL",
-     "riders": [
-      {
-       "bib": 211,
-       "nat": "NED",
-       "rider": "Gijs Leemreize"
-      },
-      {
-       "bib": 212,
-       "nat": "IRL",
-       "rider": "Dillon Corkery"
-      },
-      {
-       "bib": 213,
-       "nat": "BEL",
-       "rider": "Robbe Dhondt"
-      },
-      {
-       "bib": 214,
-       "nat": "FRA",
-       "rider": "Alexy Faure Prost"
-      },
-      {
-       "bib": 215,
-       "nat": "GBR",
-       "rider": "James Knox"
-      },
-      {
-       "bib": 216,
-       "nat": "COL",
-       "rider": "Guillermo Juan Martinez Huertas"
-      },
-      {
-       "bib": 217,
-       "nat": "FRA",
-       "rider": "Henri François Renard Haquin"
-      }
-     ]
-    }
-   ],
    "wiki": {
     "title": "2026 Tour Auvergne-Rhône-Alpes",
     "url": "https://en.wikipedia.org/wiki/2026_Tour_Auvergne-Rh%C3%B4ne-Alpes",
@@ -33897,6 +33894,29 @@
     ],
     "v": 2
    },
+   "podium": [
+    {
+     "pos": 1,
+     "rider": "Isaac del Toro",
+     "team": "UAE Team Emirates XRG",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 2,
+     "rider": "Luke Tuckwell",
+     "team": "Red Bull–Bora–Hansgrohe",
+     "time": null,
+     "gap": null
+    },
+    {
+     "pos": 3,
+     "rider": "Juan Ayuso",
+     "team": "Lidl–Trek",
+     "time": null,
+     "gap": null
+    }
+   ],
    "winner": "Isaac del Toro"
   },
   {
@@ -56929,102 +56949,7 @@
    "start": "2026-10-10T08:00:00.000Z",
    "end": "2026-10-10T15:00:00.000Z",
    "approx": true,
-   "rankings": {
-    "final": true,
-    "result": [
-     {
-      "pos": 1,
-      "rider": "Paul Seixas",
-      "team": "Decathlon CMA CGM",
-      "time": "5h 49' 28\"",
-      "gap": null,
-      "gapS": 0,
-      "points": null
-     },
-     {
-      "pos": 2,
-      "rider": "Enric Mas",
-      "team": "Movistar Team",
-      "time": null,
-      "gap": "+48\"",
-      "gapS": 48,
-      "points": null
-     },
-     {
-      "pos": 3,
-      "rider": "Giulio Ciccone",
-      "team": "Lidl–Trek",
-      "time": null,
-      "gap": "+1' 05\"",
-      "gapS": 65,
-      "points": null
-     },
-     {
-      "pos": 4,
-      "rider": "Remco Evenepoel",
-      "team": "Red Bull–Bora–Hansgrohe",
-      "time": null,
-      "gap": "+1' 20\"",
-      "gapS": 80,
-      "points": null
-     },
-     {
-      "pos": 5,
-      "rider": "Brandon McNulty",
-      "team": "UAE Team Emirates XRG",
-      "time": null,
-      "gap": "+1' 20\"",
-      "gapS": 80,
-      "points": null
-     },
-     {
-      "pos": 6,
-      "rider": "Thomas Pidcock",
-      "team": "Pinarello–Q36.5 Pro Cycling Team",
-      "time": null,
-      "gap": "+1' 20\"",
-      "gapS": 80,
-      "points": null
-     },
-     {
-      "pos": 7,
-      "rider": "Pello Bilbao",
-      "team": "Team Bahrain Victorious",
-      "time": null,
-      "gap": "+1' 20\"",
-      "gapS": 80,
-      "points": null
-     },
-     {
-      "pos": 8,
-      "rider": "Christian Scaroni",
-      "team": "XDS Astana Team",
-      "time": null,
-      "gap": "+1' 20\"",
-      "gapS": 80,
-      "points": null
-     },
-     {
-      "pos": 9,
-      "rider": "Filippo Zana",
-      "team": "Soudal–Quick-Step",
-      "time": null,
-      "gap": "+1' 20\"",
-      "gapS": 80,
-      "points": null
-     },
-     {
-      "pos": 10,
-      "rider": "Mathys Rondel",
-      "team": "Tudor Pro Cycling Team",
-      "time": null,
-      "gap": "+1' 20\"",
-      "gapS": 80,
-      "points": null
-     }
-    ],
-    "source": "Wikipedia"
-   },
+   "source": "ilombardia.it",
    "podium": [
     {
      "pos": 1,
@@ -57167,6 +57092,102 @@
     "leaders": [],
     "history": [],
     "v": 2
+   },
+   "rankings": {
+    "final": true,
+    "result": [
+     {
+      "pos": 1,
+      "rider": "Paul Seixas",
+      "team": "Decathlon CMA CGM",
+      "time": "5h 49' 28\"",
+      "gap": null,
+      "gapS": 0,
+      "points": null
+     },
+     {
+      "pos": 2,
+      "rider": "Enric Mas",
+      "team": "Movistar Team",
+      "time": null,
+      "gap": "+48\"",
+      "gapS": 48,
+      "points": null
+     },
+     {
+      "pos": 3,
+      "rider": "Giulio Ciccone",
+      "team": "Lidl–Trek",
+      "time": null,
+      "gap": "+1' 05\"",
+      "gapS": 65,
+      "points": null
+     },
+     {
+      "pos": 4,
+      "rider": "Remco Evenepoel",
+      "team": "Red Bull–Bora–Hansgrohe",
+      "time": null,
+      "gap": "+1' 20\"",
+      "gapS": 80,
+      "points": null
+     },
+     {
+      "pos": 5,
+      "rider": "Brandon McNulty",
+      "team": "UAE Team Emirates XRG",
+      "time": null,
+      "gap": "+1' 20\"",
+      "gapS": 80,
+      "points": null
+     },
+     {
+      "pos": 6,
+      "rider": "Thomas Pidcock",
+      "team": "Pinarello–Q36.5 Pro Cycling Team",
+      "time": null,
+      "gap": "+1' 20\"",
+      "gapS": 80,
+      "points": null
+     },
+     {
+      "pos": 7,
+      "rider": "Pello Bilbao",
+      "team": "Team Bahrain Victorious",
+      "time": null,
+      "gap": "+1' 20\"",
+      "gapS": 80,
+      "points": null
+     },
+     {
+      "pos": 8,
+      "rider": "Christian Scaroni",
+      "team": "XDS Astana Team",
+      "time": null,
+      "gap": "+1' 20\"",
+      "gapS": 80,
+      "points": null
+     },
+     {
+      "pos": 9,
+      "rider": "Filippo Zana",
+      "team": "Soudal–Quick-Step",
+      "time": null,
+      "gap": "+1' 20\"",
+      "gapS": 80,
+      "points": null
+     },
+     {
+      "pos": 10,
+      "rider": "Mathys Rondel",
+      "team": "Tudor Pro Cycling Team",
+      "time": null,
+      "gap": "+1' 20\"",
+      "gapS": 80,
+      "points": null
+     }
+    ],
+    "source": "Wikipedia"
    },
    "winner": "Paul Seixas"
   },
@@ -59311,6 +59332,7 @@
    "start": "2027-03-06T11:00:00.000Z",
    "end": "2027-03-06T16:00:00.000Z",
    "approx": true,
+   "source": "strade-bianche.it",
    "winner": null
   },
   {
@@ -59337,6 +59359,1035 @@
    "start": "2027-03-07T12:10:00.000Z",
    "end": "2027-03-14T16:00:00.000Z",
    "approx": false,
+   "source": "paris-nice.fr",
+   "startlist": [
+    {
+     "team": "TEAM VISMA | LEASE A BIKE",
+     "riders": [
+      {
+       "bib": 1,
+       "nat": "DEN",
+       "rider": "Jonas Vingegaard"
+      },
+      {
+       "bib": 2,
+       "nat": "ITA",
+       "rider": "Edoardo Affini"
+      },
+      {
+       "bib": 3,
+       "nat": "FRA",
+       "rider": "Bruno Armirail"
+      },
+      {
+       "bib": 4,
+       "nat": "BEL",
+       "rider": "Victor Campenaerts"
+      },
+      {
+       "bib": 5,
+       "nat": "NED",
+       "rider": "Wilco Kelderman"
+      },
+      {
+       "bib": 6,
+       "nat": "ITA",
+       "rider": "Davide Piganzoli"
+      },
+      {
+       "bib": 7,
+       "nat": "FRA",
+       "rider": "Axel Zingle"
+      }
+     ]
+    },
+    {
+     "team": "RED BULL - BORA - HANSGROHE",
+     "riders": [
+      {
+       "bib": 11,
+       "nat": "COL",
+       "rider": "Daniel Felipe Martinez Poveda"
+      },
+      {
+       "bib": 12,
+       "nat": "GER",
+       "rider": "Nico Denz"
+      },
+      {
+       "bib": 13,
+       "nat": "NZL",
+       "rider": "Laurence Pithie"
+      },
+      {
+       "bib": 14,
+       "nat": "GBR",
+       "rider": "Callum Thornley"
+      },
+      {
+       "bib": 15,
+       "nat": "NED",
+       "rider": "Tim Van Dijke"
+      },
+      {
+       "bib": 16,
+       "nat": "NED",
+       "rider": "Mick Van Dijke"
+      },
+      {
+       "bib": 17,
+       "nat": "RUS",
+       "rider": "Aleksandr Vlasov"
+      }
+     ]
+    },
+    {
+     "team": "INEOS GRENADIERS",
+     "riders": [
+      {
+       "bib": 21,
+       "nat": "GBR",
+       "rider": "Oscar Onley"
+      },
+      {
+       "bib": 22,
+       "nat": "FRA",
+       "rider": "Dorian Godon"
+      },
+      {
+       "bib": 23,
+       "nat": "POL",
+       "rider": "Michal Kwiatkowski"
+      },
+      {
+       "bib": 24,
+       "nat": "ESP",
+       "rider": "Carlos Rodriguez"
+      },
+      {
+       "bib": 25,
+       "nat": "GBR",
+       "rider": "Joshua Tarling"
+      },
+      {
+       "bib": 26,
+       "nat": "FRA",
+       "rider": "Kévin Vauquelin"
+      },
+      {
+       "bib": 27,
+       "nat": "GBR",
+       "rider": "Samuel Watson"
+      }
+     ]
+    },
+    {
+     "team": "UAE TEAM EMIRATES XRG",
+     "riders": [
+      {
+       "bib": 31,
+       "nat": "USA",
+       "rider": "Brandon Mcnulty"
+      },
+      {
+       "bib": 32,
+       "nat": "POR",
+       "rider": "Ivo Oliveira"
+      },
+      {
+       "bib": 33,
+       "nat": "ESP",
+       "rider": "Igor Arrieta"
+      },
+      {
+       "bib": 34,
+       "nat": "BEL",
+       "rider": "Rune Herregodts"
+      },
+      {
+       "bib": 35,
+       "nat": "GER",
+       "rider": "Nils Politt"
+      },
+      {
+       "bib": 36,
+       "nat": "FRA",
+       "rider": "Pavel Sivakov"
+      },
+      {
+       "bib": 37,
+       "nat": "ESP",
+       "rider": "Marc Soler"
+      }
+     ]
+    },
+    {
+     "team": "LIDL-TREK",
+     "riders": [
+      {
+       "bib": 41,
+       "nat": "ESP",
+       "rider": "Juan Ayuso"
+      },
+      {
+       "bib": 42,
+       "nat": "FRA",
+       "rider": "Julien Bernard"
+      },
+      {
+       "bib": 43,
+       "nat": "GER",
+       "rider": "Lennard Kämna"
+      },
+      {
+       "bib": 44,
+       "nat": "DEN",
+       "rider": "Soren Kragh Andersen"
+      },
+      {
+       "bib": 45,
+       "nat": "LAT",
+       "rider": "Toms Skujins"
+      },
+      {
+       "bib": 46,
+       "nat": "SWE",
+       "rider": "Jakob Söderqvist"
+      },
+      {
+       "bib": 47,
+       "nat": "CZE",
+       "rider": "Mathias Vacek"
+      }
+     ]
+    },
+    {
+     "team": "BAHRAIN VICTORIOUS",
+     "riders": [
+      {
+       "bib": 51,
+       "nat": "FRA",
+       "rider": "Lenny Martinez"
+      },
+      {
+       "bib": 52,
+       "nat": "GER",
+       "rider": "Nikias Arndt"
+      },
+      {
+       "bib": 53,
+       "nat": "GER",
+       "rider": "Phil Bauhaus"
+      },
+      {
+       "bib": 54,
+       "nat": "ITA",
+       "rider": "Damiano Caruso"
+      },
+      {
+       "bib": 55,
+       "nat": "POL",
+       "rider": "Kamil Gradek"
+      },
+      {
+       "bib": 56,
+       "nat": "NED",
+       "rider": "Mathijs Paasschens"
+      },
+      {
+       "bib": 57,
+       "nat": "AUS",
+       "rider": "Robert Stannard"
+      }
+     ]
+    },
+    {
+     "team": "GROUPAMA-FDJ UNITED",
+     "riders": [
+      {
+       "bib": 61,
+       "nat": "FRA",
+       "rider": "David Gaudu"
+      },
+      {
+       "bib": 62,
+       "nat": "FRA",
+       "rider": "Rémi Cavagna"
+      },
+      {
+       "bib": 63,
+       "nat": "FRA",
+       "rider": "Ewen Costiou"
+      },
+      {
+       "bib": 64,
+       "nat": "SUI",
+       "rider": "Johan Jacobs"
+      },
+      {
+       "bib": 65,
+       "nat": "FRA",
+       "rider": "Rudy Molard"
+      },
+      {
+       "bib": 66,
+       "nat": "FRA",
+       "rider": "Quentin Pacher"
+      },
+      {
+       "bib": 67,
+       "nat": "FRA",
+       "rider": "Clément Russo"
+      }
+     ]
+    },
+    {
+     "team": "MOVISTAR TEAM",
+     "riders": [
+      {
+       "bib": 71,
+       "nat": "ESP",
+       "rider": "Ivan Romeo Abad"
+      },
+      {
+       "bib": 72,
+       "nat": "VEN",
+       "rider": "Orluis Alberto Aular Sanabria"
+      },
+      {
+       "bib": 73,
+       "nat": "ESP",
+       "rider": "Pablo Castrillo Zapater"
+      },
+      {
+       "bib": 74,
+       "nat": "ECU",
+       "rider": "Jefferson Cepeda"
+      },
+      {
+       "bib": 75,
+       "nat": "ESP",
+       "rider": "Raul Garcia Pierna"
+      },
+      {
+       "bib": 76,
+       "nat": "GER",
+       "rider": "Michel HEßMANN"
+      },
+      {
+       "bib": 77,
+       "nat": "ITA",
+       "rider": "Lorenzo Milesi"
+      }
+     ]
+    },
+    {
+     "team": "SOUDAL QUICK-STEP",
+     "riders": [
+      {
+       "bib": 81,
+       "nat": "FRA",
+       "rider": "Valentin Paret Peintre"
+      },
+      {
+       "bib": 82,
+       "nat": "BEL",
+       "rider": "Steff Cras"
+      },
+      {
+       "bib": 83,
+       "nat": "NED",
+       "rider": "Pascal Eenkhoorn"
+      },
+      {
+       "bib": 84,
+       "nat": "DEN",
+       "rider": "Casper Pedersen"
+      },
+      {
+       "bib": 85,
+       "nat": "BEL",
+       "rider": "Jasper Stuyven"
+      },
+      {
+       "bib": 86,
+       "nat": "BEL",
+       "rider": "Fabio Van Den Bossche"
+      },
+      {
+       "bib": 87,
+       "nat": "BEL",
+       "rider": "Bert Van Lerberghe"
+      }
+     ]
+    },
+    {
+     "team": "NSN CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 91,
+       "nat": "ERI",
+       "rider": "Biniam Girmay"
+      },
+      {
+       "bib": 92,
+       "nat": "GBR",
+       "rider": "Lewis Askey"
+      },
+      {
+       "bib": 93,
+       "nat": "CAN",
+       "rider": "Guillaume Boivin"
+      },
+      {
+       "bib": 94,
+       "nat": "FRA",
+       "rider": "Matis Louvel"
+      },
+      {
+       "bib": 95,
+       "nat": "IRL",
+       "rider": "Ryan Mullen"
+      },
+      {
+       "bib": 96,
+       "nat": "USA",
+       "rider": "Riley Sheehan"
+      },
+      {
+       "bib": 97,
+       "nat": "BEL",
+       "rider": "Tom Van Asbroeck"
+      }
+     ]
+    },
+    {
+     "team": "DECATHLON CMA CGM TEAM",
+     "riders": [
+      {
+       "bib": 101,
+       "nat": "FRA",
+       "rider": "Nicolas Prodhomme"
+      },
+      {
+       "bib": 102,
+       "nat": "SUI",
+       "rider": "Stefan Bissegger"
+      },
+      {
+       "bib": 103,
+       "nat": "NED",
+       "rider": "Cees Bol"
+      },
+      {
+       "bib": 104,
+       "nat": "AUS",
+       "rider": "Andrew Oscar Chamberlain"
+      },
+      {
+       "bib": 105,
+       "nat": "BEL",
+       "rider": "Sander De Pestel"
+      },
+      {
+       "bib": 106,
+       "nat": "NED",
+       "rider": "Daan Hoole"
+      },
+      {
+       "bib": 107,
+       "nat": "AUS",
+       "rider": "Callum Scotson"
+      }
+     ]
+    },
+    {
+     "team": "TEAM JAYCO ALULA",
+     "riders": [
+      {
+       "bib": 111,
+       "nat": "GER",
+       "rider": "Pascal Ackermann"
+      },
+      {
+       "bib": 112,
+       "nat": "GBR",
+       "rider": "Robert Donaldson"
+      },
+      {
+       "bib": 113,
+       "nat": "AUS",
+       "rider": "Luke Durbridge"
+      },
+      {
+       "bib": 114,
+       "nat": "AUT",
+       "rider": "Patrick Gamper"
+      },
+      {
+       "bib": 115,
+       "nat": "SLO",
+       "rider": "Luka Mezgec"
+      },
+      {
+       "bib": 116,
+       "nat": "AUS",
+       "rider": "Kelland O’brien"
+      },
+      {
+       "bib": 117,
+       "nat": "GER",
+       "rider": "Jasha Sütterlin"
+      }
+     ]
+    },
+    {
+     "team": "XDS ASTANA TEAM",
+     "riders": [
+      {
+       "bib": 121,
+       "nat": "COL",
+       "rider": "Harold Tejada"
+      },
+      {
+       "bib": 122,
+       "nat": "ITA",
+       "rider": "Nicola Conci"
+      },
+      {
+       "bib": 123,
+       "nat": "KAZ",
+       "rider": "Yevgeniy Fedorov"
+      },
+      {
+       "bib": 124,
+       "nat": "GER",
+       "rider": "Max Kanter"
+      },
+      {
+       "bib": 125,
+       "nat": "NED",
+       "rider": "Mike Teunissen"
+      },
+      {
+       "bib": 126,
+       "nat": "NED",
+       "rider": "Darren Van Bekkum"
+      },
+      {
+       "bib": 127,
+       "nat": "KAZ",
+       "rider": "Nicolya Vinokurov"
+      }
+     ]
+    },
+    {
+     "team": "COFIDIS",
+     "riders": [
+      {
+       "bib": 131,
+       "nat": "BEL",
+       "rider": "Milan Fretin"
+      },
+      {
+       "bib": 132,
+       "nat": "BEL",
+       "rider": "Piet Allegaert"
+      },
+      {
+       "bib": 133,
+       "nat": "FRA",
+       "rider": "Bryan Coquard"
+      },
+      {
+       "bib": 134,
+       "nat": "ESP",
+       "rider": "Ion Izagirre"
+      },
+      {
+       "bib": 135,
+       "nat": "LUX",
+       "rider": "Alex Kirsch"
+      },
+      {
+       "bib": 136,
+       "nat": "FRA",
+       "rider": "Louis Rouland"
+      },
+      {
+       "bib": 137,
+       "nat": "FRA",
+       "rider": "Benjamin Thomas"
+      }
+     ]
+    },
+    {
+     "team": "TUDOR PRO CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 141,
+       "nat": "FRA",
+       "rider": "Mathys Rondel"
+      },
+      {
+       "bib": 142,
+       "nat": "USA",
+       "rider": "William Barta"
+      },
+      {
+       "bib": 143,
+       "nat": "AUT",
+       "rider": "Marco Haller"
+      },
+      {
+       "bib": 144,
+       "nat": "CZE",
+       "rider": "Petr Kelemen"
+      },
+      {
+       "bib": 145,
+       "nat": "LUX",
+       "rider": "Arthur Kluckers"
+      },
+      {
+       "bib": 146,
+       "nat": "NED",
+       "rider": "Rick Pluimers"
+      },
+      {
+       "bib": 147,
+       "nat": "ITA",
+       "rider": "Matteo Trentin"
+      }
+     ]
+    },
+    {
+     "team": "TEAM PICNIC POSTNL",
+     "riders": [
+      {
+       "bib": 151,
+       "nat": "COL",
+       "rider": "Guillermo Juan Martinez Huertas"
+      },
+      {
+       "bib": 152,
+       "nat": "NED",
+       "rider": "Timo De Jong"
+      },
+      {
+       "bib": 153,
+       "nat": "AUS",
+       "rider": "Christopher Hamilton"
+      },
+      {
+       "bib": 154,
+       "nat": "GER",
+       "rider": "Niklas Märkl"
+      },
+      {
+       "bib": 155,
+       "nat": "NED",
+       "rider": "Tim Naberman"
+      },
+      {
+       "bib": 156,
+       "nat": "NED",
+       "rider": "Timo Roosen"
+      },
+      {
+       "bib": 157,
+       "nat": "NED",
+       "rider": "Casper Cornelis Van Uden"
+      }
+     ]
+    },
+    {
+     "team": "EF EDUCATION - EASYPOST",
+     "riders": [
+      {
+       "bib": 161,
+       "nat": "USA",
+       "rider": "Luke Lamperti"
+      },
+      {
+       "bib": 162,
+       "nat": "DEN",
+       "rider": "Kasper Asgreen"
+      },
+      {
+       "bib": 163,
+       "nat": "FRA",
+       "rider": "Alex Baudin"
+      },
+      {
+       "bib": 164,
+       "nat": "AUS",
+       "rider": "Alastair Mackellar"
+      },
+      {
+       "bib": 165,
+       "nat": "GER",
+       "rider": "Georg Steinhauser"
+      },
+      {
+       "bib": 166,
+       "nat": "NED",
+       "rider": "Marijn Van Den Berg"
+      },
+      {
+       "bib": 167,
+       "nat": "GBR",
+       "rider": "Max Walker"
+      }
+     ]
+    },
+    {
+     "team": "UNO-X MOBILITY",
+     "riders": [
+      {
+       "bib": 171,
+       "nat": "NOR",
+       "rider": "Andreas Leknessund"
+      },
+      {
+       "bib": 172,
+       "nat": "NOR",
+       "rider": "Sven Erik Bystrom"
+      },
+      {
+       "bib": 173,
+       "nat": "NOR",
+       "rider": "Stian Edvardsen-fredheim"
+      },
+      {
+       "bib": 174,
+       "nat": "DEN",
+       "rider": "Blume William Levy"
+      },
+      {
+       "bib": 175,
+       "nat": "NOR",
+       "rider": "Sakarias Koller Løland"
+      },
+      {
+       "bib": 176,
+       "nat": "NOR",
+       "rider": "Rasmus Tiller"
+      },
+      {
+       "bib": 177,
+       "nat": "NOR",
+       "rider": "Torstein Træen"
+      }
+     ]
+    },
+    {
+     "team": "PINARELLO-Q36.5 PRO CYCLING TEAM",
+     "riders": [
+      {
+       "bib": 181,
+       "nat": "IRL",
+       "rider": "Edward Dunbar"
+      },
+      {
+       "bib": 182,
+       "nat": "SUI",
+       "rider": "Fabio Christen"
+      },
+      {
+       "bib": 183,
+       "nat": "BEL",
+       "rider": "Aime De Gendt"
+      },
+      {
+       "bib": 184,
+       "nat": "ESP",
+       "rider": "David De La Cruz"
+      },
+      {
+       "bib": 185,
+       "nat": "BEL",
+       "rider": "Frederik Frison"
+      },
+      {
+       "bib": 186,
+       "nat": "FRA",
+       "rider": "Emmanuel Houcou"
+      },
+      {
+       "bib": 187,
+       "nat": "CAN",
+       "rider": "Nickolas Zukowsky"
+      }
+     ]
+    },
+    {
+     "team": "TOTALENERGIES",
+     "riders": [
+      {
+       "bib": 191,
+       "nat": "FRA",
+       "rider": "Anthony Turgis"
+      },
+      {
+       "bib": 192,
+       "nat": "FRA",
+       "rider": "Florian Dauphin"
+      },
+      {
+       "bib": 193,
+       "nat": "FRA",
+       "rider": "Joris Delbove"
+      },
+      {
+       "bib": 194,
+       "nat": "FRA",
+       "rider": "Alexandre Delettre"
+      },
+      {
+       "bib": 195,
+       "nat": "FRA",
+       "rider": "Sandy Dujardin"
+      },
+      {
+       "bib": 196,
+       "nat": "FRA",
+       "rider": "Mathis Le Berre"
+      },
+      {
+       "bib": 197,
+       "nat": "FRA",
+       "rider": "Matteo Vercher"
+      }
+     ]
+    },
+    {
+     "team": "ALPECIN-PREMIER TECH",
+     "riders": [
+      {
+       "bib": 201,
+       "nat": "AUS",
+       "rider": "Jensen Plowright"
+      },
+      {
+       "bib": 202,
+       "nat": "GER",
+       "rider": "Maurice Ballerstedt"
+      },
+      {
+       "bib": 203,
+       "nat": "BEL",
+       "rider": "Ramses Debruyne"
+      },
+      {
+       "bib": 204,
+       "nat": "BEL",
+       "rider": "Simon Dehairs"
+      },
+      {
+       "bib": 205,
+       "nat": "BEL",
+       "rider": "Lindsay De Vylder"
+      },
+      {
+       "bib": 206,
+       "nat": "BEL",
+       "rider": "Jonas Geens"
+      },
+      {
+       "bib": 207,
+       "nat": "NED",
+       "rider": "Tim Marsman"
+      }
+     ]
+    },
+    {
+     "team": "LOTTO INTERMARCHE",
+     "riders": [
+      {
+       "bib": 211,
+       "nat": "BEL",
+       "rider": "Milan Menten"
+      },
+      {
+       "bib": 212,
+       "nat": "BEL",
+       "rider": "Vito Braet"
+      },
+      {
+       "bib": 213,
+       "nat": "GBR",
+       "rider": "Joshua Giddings"
+      },
+      {
+       "bib": 214,
+       "nat": "BEL",
+       "rider": "Sébastien Grignard"
+      },
+      {
+       "bib": 215,
+       "nat": "GER",
+       "rider": "Jonas Rutsch"
+      },
+      {
+       "bib": 216,
+       "nat": "BEL",
+       "rider": "Luca Van Boven"
+      },
+      {
+       "bib": 217,
+       "nat": "NED",
+       "rider": "Roel Van Sintmaartensdijk"
+      }
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "num": 1,
+     "type": "Flat",
+     "rest": false,
+     "date": "2027-03-07",
+     "from": "Île de loisirs du Val-de-Seine",
+     "to": "Voisins-le-Bretonneux",
+     "km": 158,
+     "start": "2027-03-07T11:30:00.000Z",
+     "approx": true,
+     "toLoc": [
+      2.051,
+      48.7587
+     ]
+    },
+    {
+     "num": 2,
+     "type": "Flat",
+     "rest": false,
+     "date": "2027-03-08",
+     "from": "Le Tremblay-sur-Mauldre",
+     "to": "Romorantin-Lanthenay",
+     "km": 205,
+     "start": "2027-03-08T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      1.877,
+      48.7781
+     ],
+     "toLoc": [
+      1.7435,
+      47.3592
+     ]
+    },
+    {
+     "num": 3,
+     "type": "Flat. Uphill finale",
+     "rest": false,
+     "date": "2027-03-09",
+     "from": "Aigurande",
+     "to": "Mont Gargan en Haute-Vienne",
+     "km": 199,
+     "start": "2027-03-09T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      1.8296,
+      46.4343
+     ]
+    },
+    {
+     "num": 4,
+     "type": "Hilly",
+     "rest": false,
+     "date": "2027-03-10",
+     "from": "Saint-Léonard-de-Noblat",
+     "to": "Gannat",
+     "km": 189,
+     "start": "2027-03-10T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      1.4925,
+      45.8377
+     ],
+     "toLoc": [
+      3.1995,
+      46.0996
+     ]
+    },
+    {
+     "num": 5,
+     "type": "Hilly",
+     "rest": false,
+     "date": "2027-03-11",
+     "from": "Saint-Étienne",
+     "to": "Alboussière",
+     "km": 136,
+     "start": "2027-03-11T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      4.3873,
+      45.4401
+     ],
+     "toLoc": [
+      4.7288,
+      44.9444
+     ]
+    },
+    {
+     "num": 6,
+     "type": "Flat",
+     "rest": false,
+     "date": "2027-03-12",
+     "from": "Salon-de-Provence",
+     "to": "Saint-Tropez",
+     "km": 192,
+     "start": "2027-03-12T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      5.098,
+      43.6405
+     ],
+     "toLoc": [
+      6.6405,
+      43.2727
+     ]
+    },
+    {
+     "num": 7,
+     "type": "Individual time-trial",
+     "rest": false,
+     "date": "2027-03-13",
+     "from": "Nice",
+     "to": "Col d'Èze",
+     "km": 11.4,
+     "start": "2027-03-13T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      7.2684,
+      43.7009
+     ],
+     "toLoc": [
+      7.3466,
+      43.734
+     ]
+    },
+    {
+     "num": 8,
+     "type": "Mountain",
+     "rest": false,
+     "date": "2027-03-14",
+     "from": "Nice",
+     "to": "Nice",
+     "km": 111,
+     "start": "2027-03-14T11:30:00.000Z",
+     "approx": true,
+     "fromLoc": [
+      7.2684,
+      43.7009
+     ],
+     "toLoc": [
+      7.2684,
+      43.7009
+     ]
+    }
+   ],
    "winner": null
   },
   {
@@ -59363,6 +60414,7 @@
    "start": "2027-03-08T11:00:00.000Z",
    "end": "2027-03-14T16:00:00.000Z",
    "approx": true,
+   "source": "tirrenoadriatico.it",
    "winner": null
   },
   {
@@ -59389,6 +60441,7 @@
    "start": "2027-03-20T11:00:00.000Z",
    "end": "2027-03-20T16:00:00.000Z",
    "approx": true,
+   "source": "milanosanremo.it",
    "winner": null
   },
   {
@@ -59597,6 +60650,7 @@
    "start": "2027-04-11T09:05:00.000Z",
    "end": "2027-04-11T15:00:00.000Z",
    "approx": false,
+   "source": "paris-roubaix.fr",
    "winner": null
   },
   {
@@ -59649,6 +60703,7 @@
    "start": "2027-04-21T09:50:00.000Z",
    "end": "2027-04-21T15:00:00.000Z",
    "approx": false,
+   "source": "la-fleche-wallonne.be",
    "winner": null
   },
   {
@@ -59675,6 +60730,7 @@
    "start": "2027-04-25T08:00:00.000Z",
    "end": "2027-04-25T15:00:00.000Z",
    "approx": false,
+   "source": "liege-bastogne-liege.be",
    "winner": null
   },
   {
@@ -60161,6 +61217,7 @@
    "start": "2027-06-06T10:30:00.000Z",
    "end": "2027-06-13T15:00:00.000Z",
    "approx": true,
+   "source": "tour-auvergne-rhone-alpes.fr",
    "winner": null
   },
   {
@@ -60979,6 +62036,7 @@
    "start": "2027-10-09T10:45:00.000Z",
    "end": "2027-10-09T15:00:00.000Z",
    "approx": true,
+   "source": "ilombardia.it",
    "winner": null
   },
   {

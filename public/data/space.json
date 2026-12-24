@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T15:37:02.757Z",
- "llAt": "2026-12-24T15:11:38.920Z",
- "llBlockedUntil": "2026-12-24T15:57:02.650Z",
+ "updated": "2026-12-24T13:45:46.619Z",
+ "llAt": "2026-12-24T13:45:46.619Z",
+ "llBlockedUntil": null,
  "crewed": [
   {
    "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
@@ -1195,13 +1195,15 @@
  ],
  "events": [
   {
-   "id": 1585,
-   "name": "US EVA-102",
+   "id": "agenda:79dn2kt3o7et21qj6c7v5ctmo7@google.com",
+   "name": "US spacewalk #102",
    "type": "EVA",
-   "date": "2026-12-24T12:00:00Z",
-   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
-   "location": "International Space Station",
-   "webcast": true
+   "date": "2026-12-24T12:30:00.000Z",
+   "description": "Menon, Kutryk\n\n- Preparazione alla sostituzione della pompa difettosa del sistema di raffreddamento: rimozione dei collegamenti idraulici e cavi elettrici.\n\n\nLive:\nhttps://www.youtube.com/watch?v=0ZozwjqRTt4",
+   "location": "ISS",
+   "webcast": false,
+   "allDay": false,
+   "source": "AstronauticAgenda"
   },
   {
    "id": 1586,
@@ -1387,7 +1389,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P254DT12H24M37S",
+   "timeInSpace": "P253DT12H37M23S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190244.jpeg"
   },
   {
@@ -1395,7 +1397,7 @@
    "agency": "CSA",
    "nationality": "Canadian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P83DT23H22M39S",
+   "timeInSpace": "P82DT23H35M32S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185947.jpeg"
   },
   {
@@ -1403,7 +1405,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P320DT9H46M6S",
+   "timeInSpace": "P319DT9H58M59S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185904.jpeg"
   },
   {
@@ -1411,7 +1413,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P518DT3H30M22S",
+   "timeInSpace": "P517DT3H43M15S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185922.jpeg"
   },
   {
@@ -1419,7 +1421,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P309DT57M29S",
+   "timeInSpace": "P308DT1H10M25S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185459.jpeg"
   },
   {
@@ -1427,7 +1429,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P83DT23H22M52S",
+   "timeInSpace": "P82DT23H35M49S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190723.jpeg"
   },
   {
@@ -1435,7 +1437,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P162DT23H45M16S",
+   "timeInSpace": "P161DT23H58M13S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190559.jpeg"
   },
   {
@@ -1443,7 +1445,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-05-24T15:08:36Z",
-   "timeInSpace": "P367DT22H5M25S",
+   "timeInSpace": "P366DT22H18M24S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185258.jpeg"
   },
   {
@@ -1451,7 +1453,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P83DT23H23M27S",
+   "timeInSpace": "P82DT23H36M32S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/sergey_teteryat_image_thumbnail_20260424073411.jpeg"
   },
   {
@@ -1459,7 +1461,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P29DT14H14M42S",
+   "timeInSpace": "P28DT14H27M48S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/wu_yi_official__image_thumbnail_20261124223451.jpeg"
   }
  ],
@@ -1575,7 +1577,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-13T15:56:04.695Z",
+  "at": "2026-12-24T13:45:23.734Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1610,7 +1612,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P507DT3H25M18S",
+     "inSpace": "P517DT3H43M15S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1622,7 +1624,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P151DT23H40M12S",
+     "inSpace": "P161DT23H58M13S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1634,7 +1636,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P72DT23H17M34S",
+     "inSpace": "P82DT23H35M32S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1646,7 +1648,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P72DT23H17M48S",
+     "inSpace": "P82DT23H35M49S",
      "evaTime": "P0D"
     },
     {
@@ -1655,10 +1657,10 @@
      "agency": "RFSA",
      "nationality": "Russian",
      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/sergey_teteryat_image_thumbnail_20260424073411.jpeg",
-     "age": 37,
+     "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P72DT23H18M22S",
+     "inSpace": "P82DT23H36M32S",
      "evaTime": "P0D"
     },
     {
@@ -1670,7 +1672,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P309DT9H41M2S",
+     "inSpace": "P319DT9H58M59S",
      "evaTime": "P0D"
     },
     {
@@ -1682,18 +1684,12 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P243DT12H19M32S",
+     "inSpace": "P253DT12H37M23S",
      "evaTime": "P0D"
     }
    ]
   },
   "ports": [
-   {
-    "name": "Harmony zenith",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
    {
     "name": "Node 2 forward",
     "vehicle": null,
@@ -1713,43 +1709,13 @@
     "since": null
    },
    {
-    "name": "Unity forward",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Zvezda",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Unity nadir",
-    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
-    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
-    "since": "2026-12-01T07:54:00Z"
-   },
-   {
-    "name": "Destiny forward",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Zvezda nadir",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Zvezda aft",
-    "vehicle": "Progress MS-34",
-    "mission": "Progress MS-34 (95P)",
-    "since": "2026-04-28T00:00:48Z"
-   },
-   {
-    "name": "Pirs nadir",
+    "name": "Unity forward",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1761,22 +1727,46 @@
     "since": null
    },
    {
-    "name": "Harmony forward",
-    "vehicle": "Crew Dragon Grace",
-    "mission": "Crew-13",
-    "since": "2026-10-01T23:05:00Z"
+    "name": "Zvezda",
+    "vehicle": null,
+    "mission": null,
+    "since": null
    },
    {
-    "name": "Poisk zenith",
-    "vehicle": "Progress MS-35",
-    "mission": "Progress MS-35 (96P)",
-    "since": "2026-09-19T13:44:20Z"
+    "name": "Destiny forward",
+    "vehicle": null,
+    "mission": null,
+    "since": null
    },
    {
     "name": "Nauka nadir",
     "vehicle": null,
     "mission": null,
     "since": null
+   },
+   {
+    "name": "Unity nadir",
+    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
+    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+    "since": "2026-12-01T07:54:00Z"
+   },
+   {
+    "name": "Pirs nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Harmony forward",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Zvezda aft",
+    "vehicle": "Progress MS-34",
+    "mission": "Progress MS-34 (95P)",
+    "since": "2026-04-28T00:00:48Z"
    },
    {
     "name": "Zarya nadir",
@@ -1791,6 +1781,18 @@
     "since": null
    },
    {
+    "name": "Poisk zenith",
+    "vehicle": "Progress MS-35",
+    "mission": "Progress MS-35 (96P)",
+    "since": "2026-09-19T13:44:20Z"
+   },
+   {
+    "name": "Harmony zenith",
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "since": "2026-12-21T12:08:00Z"
+   },
+   {
     "name": "Prichal nadir",
     "vehicle": "Soyuz MS-29",
     "mission": "Soyuz MS-29",
@@ -1798,6 +1800,14 @@
    }
   ],
   "traffic": [
+   {
+    "id": 649,
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "port": "Harmony zenith",
+    "docking": "2026-12-21T12:08:00Z",
+    "departure": null
+   },
    {
     "id": 648,
     "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
@@ -1828,7 +1838,7 @@
     "mission": "Crew-13",
     "port": "Harmony forward",
     "docking": "2026-10-01T23:05:00Z",
-    "departure": null
+    "departure": "2026-12-21T11:20:00Z"
    },
    {
     "id": 643,
@@ -1949,17 +1959,18 @@
     "port": "Harmony zenith",
     "docking": "2025-06-26T10:31:00Z",
     "departure": "2025-07-14T11:15:00Z"
-   },
-   {
-    "id": 622,
-    "vehicle": "Cargo Dragon C209",
-    "mission": "Dragon CRS-2 SpX-32",
-    "port": "Harmony zenith",
-    "docking": "2025-04-22T12:40:00Z",
-    "departure": "2025-05-23T16:05:00Z"
    }
   ],
   "stays": [
+   {
+    "id": 649,
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "station": "ISS",
+    "crewed": true,
+    "docking": "2026-12-21T12:08:00Z",
+    "departure": null
+   },
    {
     "id": 648,
     "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
@@ -2003,7 +2014,7 @@
     "station": "ISS",
     "crewed": true,
     "docking": "2026-10-01T23:05:00Z",
-    "departure": null
+    "departure": "2026-12-21T11:20:00Z"
    },
    {
     "id": 643,
@@ -2310,15 +2321,6 @@
     "crewed": true,
     "docking": "2024-09-11T19:32:05Z",
     "departure": "2025-04-19T21:57:33Z"
-   },
-   {
-    "id": 601,
-    "vehicle": "Progress MS-28",
-    "mission": "Progress MS-28 (89P)",
-    "station": "ISS",
-    "crewed": false,
-    "docking": "2024-08-17T05:56:14Z",
-    "departure": "2025-02-25T20:17:33Z"
    }
   ],
   "spacewalks": [
@@ -2479,7 +2481,7 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-24T15:10:49.910Z",
+  "at": "2026-12-24T06:05:27.671Z",
   "stats": {
    "total": 759,
    "successes": 744,
@@ -3737,7 +3739,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-24T15:11:01.692Z",
+  "at": "2026-12-24T13:45:33.720Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4142,7 +4144,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-24T15:11:30.717Z",
+  "at": "2026-12-24T13:45:38.911Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4655,7 +4657,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-24T15:11:38.904Z",
+  "at": "2026-12-24T13:45:46.618Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
