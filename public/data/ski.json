@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:52:56.701Z",
+ "updated": "2026-12-25T13:38:02.519Z",
  "season": 2027,
  "races": [
   {
@@ -942,9 +942,14 @@
    "discipline": "Downhill",
    "gender": "women",
    "start": "2027-01-15T10:00:00.000Z",
-   "approxTime": true,
+   "approxTime": false,
    "tz": "Europe/Rome",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-15T10:00:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -955,24 +960,15 @@
    "country": "SUI",
    "discipline": "Super G",
    "gender": "men",
-   "start": "2027-01-15T10:30:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-15T11:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Zurich",
-   "runs": [],
-   "cancelled": false
-  },
-  {
-   "raceid": "131724",
-   "eventid": "62946",
-   "category": "WC",
-   "place": "Wengen",
-   "country": "SUI",
-   "discipline": "Downhill",
-   "gender": "men",
-   "start": "2027-01-16T10:00:00.000Z",
-   "approxTime": true,
-   "tz": "Europe/Zurich",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-15T11:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -984,9 +980,33 @@
    "discipline": "Downhill",
    "gender": "women",
    "start": "2027-01-16T10:00:00.000Z",
-   "approxTime": true,
+   "approxTime": false,
    "tz": "Europe/Rome",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-16T10:00:00.000Z"
+    }
+   ],
+   "cancelled": false
+  },
+  {
+   "raceid": "131724",
+   "eventid": "62946",
+   "category": "WC",
+   "place": "Wengen",
+   "country": "SUI",
+   "discipline": "Downhill",
+   "gender": "men",
+   "start": "2027-01-16T11:30:00.000Z",
+   "approxTime": false,
+   "tz": "Europe/Zurich",
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-16T11:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -998,9 +1018,18 @@
    "discipline": "Slalom",
    "gender": "men",
    "start": "2027-01-17T09:00:00.000Z",
-   "approxTime": true,
+   "approxTime": false,
    "tz": "Europe/Zurich",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-17T09:00:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-17T12:00:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -1011,10 +1040,15 @@
    "country": "ITA",
    "discipline": "Super G",
    "gender": "women",
-   "start": "2027-01-17T10:30:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-17T10:15:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Rome",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-17T10:15:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {

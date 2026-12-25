@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T05:55:25.673Z",
- "llAt": "2026-12-25T05:55:25.673Z",
+ "updated": "2026-12-25T13:38:43.264Z",
+ "llAt": "2026-12-25T13:38:43.264Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1130,15 +1130,6 @@
  ],
  "llEvents": [
   {
-   "id": 1585,
-   "name": "US EVA-102",
-   "type": "EVA",
-   "date": "2026-12-24T12:00:00Z",
-   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
-   "location": "International Space Station",
-   "webcast": false
-  },
-  {
    "id": 1586,
    "name": "US EVA-103",
    "type": "EVA",
@@ -1152,7 +1143,7 @@
    "name": "Boeing Starliner-1 Docking",
    "type": "Docking",
    "date": "2027-01-31T00:00:00Z",
-   "description": "The Starliner-1 spacecraft will dock autonomously to the International Space Station, carrying four astronauts to the International Space Station.",
+   "description": "The Starliner-1 spacecraft will dock autonomously to the International Space Station.",
    "location": "International Space Station",
    "webcast": false
   },
@@ -1195,22 +1186,15 @@
  ],
  "events": [
   {
-   "id": 1585,
-   "name": "US EVA-102",
+   "id": "agenda:6goig0hiltkcstj2uekpc34ejj@google.com",
+   "name": "US spacewalk #103",
    "type": "EVA",
-   "date": "2026-12-24T12:00:00Z",
-   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 1st of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will exit the space station’s Quest airlock to begin work to replace the failed pump module. The spacewalkers will prepare the faulty pump for replacement by removing fluid connections and electrical cables, as well as install jumper cables. The crew then will prepare the spare for installation on the second spacewalk.",
-   "location": "International Space Station",
-   "webcast": false
-  },
-  {
-   "id": 1586,
-   "name": "US EVA-103",
-   "type": "EVA",
-   "date": "2026-12-27T12:30:00Z",
-   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
-   "location": "International Space Station",
-   "webcast": false
+   "date": "2026-12-27T12:30:00.000Z",
+   "description": "Menon, Kutryk\n\n- Completamento della rimozione dei connettori e cavi elettrici. \n- Rimozione della pompa difettosa del sistema di raffreddamento e stoccaggio temporaneo.\n- Installazione della pompa di ricambio\n\n\nLive:",
+   "location": "ISS",
+   "webcast": false,
+   "allDay": false,
+   "source": "AstronauticAgenda"
   },
   {
    "id": "agenda:4nb24gvdphmaqqmtna9p4tdot6@google.com",
@@ -1228,7 +1212,7 @@
    "name": "US spacewalk #104",
    "type": "EVA",
    "date": "2026-12-29T11:00:00.000Z",
-   "description": "?, ?\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
+   "description": "Menon, Kutryk\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
    "location": "ISS",
    "webcast": false,
    "allDay": true,
@@ -1575,7 +1559,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-25T00:11:10.086Z",
+  "at": "2026-12-25T13:38:23.022Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -3737,7 +3721,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-25T05:55:15.032Z",
+  "at": "2026-12-25T13:38:32.196Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4142,7 +4126,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-25T05:55:19.908Z",
+  "at": "2026-12-25T13:38:36.962Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4655,7 +4639,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-25T05:55:25.672Z",
+  "at": "2026-12-25T13:38:43.263Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
@@ -4821,9 +4805,9 @@
     "station": "ISS",
     "eva": 103,
     "crewed": null,
-    "date": "2026-12-26T11:00:00.000Z",
-    "allDay": true,
-    "description": "?, ?\n\n- Rimozione della pompa difettosa del sistema di raffreddamento e stoccaggio temporaneo.\n- Installazione della pompa di ricambio\n\n\nLive:",
+    "date": "2026-12-27T12:30:00.000Z",
+    "allDay": false,
+    "description": "Menon, Kutryk\n\n- Completamento della rimozione dei connettori e cavi elettrici. \n- Rimozione della pompa difettosa del sistema di raffreddamento e stoccaggio temporaneo.\n- Installazione della pompa di ricambio\n\n\nLive:",
     "location": "Quest"
    },
    {
@@ -4849,7 +4833,7 @@
     "crewed": null,
     "date": "2026-12-29T11:00:00.000Z",
     "allDay": true,
-    "description": "?, ?\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
+    "description": "Menon, Kutryk\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
     "location": "Quest"
    },
    {
