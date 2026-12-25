@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T19:58:19.562Z",
- "llAt": "2026-12-24T19:58:19.562Z",
+ "updated": "2026-12-25T00:11:16.079Z",
+ "llAt": "2026-12-25T00:11:16.079Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1575,7 +1575,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-24T13:45:23.734Z",
+  "at": "2026-12-25T00:11:10.086Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1610,7 +1610,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P517DT3H43M15S",
+     "inSpace": "P518DT3H30M22S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1622,7 +1622,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P161DT23H58M13S",
+     "inSpace": "P162DT23H45M16S",
      "evaTime": "P1DT9H39M"
     },
     {
@@ -1634,7 +1634,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P82DT23H35M32S",
+     "inSpace": "P83DT23H22M39S",
      "evaTime": "PT14H10M"
     },
     {
@@ -1646,7 +1646,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P82DT23H35M49S",
+     "inSpace": "P83DT23H22M52S",
      "evaTime": "P0D"
     },
     {
@@ -1658,7 +1658,7 @@
      "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P82DT23H36M32S",
+     "inSpace": "P83DT23H23M27S",
      "evaTime": "P0D"
     },
     {
@@ -1670,7 +1670,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P319DT9H58M59S",
+     "inSpace": "P320DT9H46M6S",
      "evaTime": "P0D"
     },
     {
@@ -1682,12 +1682,18 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P253DT12H37M23S",
+     "inSpace": "P254DT12H24M37S",
      "evaTime": "P0D"
     }
    ]
   },
   "ports": [
+   {
+    "name": "Harmony zenith",
+    "vehicle": "Crew Dragon Grace",
+    "mission": "Crew-13",
+    "since": "2026-12-21T12:08:00Z"
+   },
    {
     "name": "Node 2 forward",
     "vehicle": null,
@@ -1707,19 +1713,13 @@
     "since": null
    },
    {
-    "name": "Zvezda nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Unity forward",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Zvezda zenith",
+    "name": "Zvezda nadir",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1731,13 +1731,13 @@
     "since": null
    },
    {
-    "name": "Destiny forward",
+    "name": "Zvezda zenith",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Nauka nadir",
+    "name": "Destiny forward",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1749,13 +1749,13 @@
     "since": "2026-12-01T07:54:00Z"
    },
    {
-    "name": "Pirs nadir",
+    "name": "Nauka nadir",
     "vehicle": null,
     "mission": null,
     "since": null
    },
    {
-    "name": "Harmony forward",
+    "name": "Pirs nadir",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1765,6 +1765,18 @@
     "vehicle": "Progress MS-34",
     "mission": "Progress MS-34 (95P)",
     "since": "2026-04-28T00:00:48Z"
+   },
+   {
+    "name": "Harmony forward",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
+    "name": "Poisk zenith",
+    "vehicle": "Progress MS-35",
+    "mission": "Progress MS-35 (96P)",
+    "since": "2026-09-19T13:44:20Z"
    },
    {
     "name": "Zarya nadir",
@@ -1777,18 +1789,6 @@
     "vehicle": null,
     "mission": null,
     "since": null
-   },
-   {
-    "name": "Poisk zenith",
-    "vehicle": "Progress MS-35",
-    "mission": "Progress MS-35 (96P)",
-    "since": "2026-09-19T13:44:20Z"
-   },
-   {
-    "name": "Harmony zenith",
-    "vehicle": "Crew Dragon Grace",
-    "mission": "Crew-13",
-    "since": "2026-12-21T12:08:00Z"
    },
    {
     "name": "Prichal nadir",
@@ -2323,6 +2323,17 @@
   ],
   "spacewalks": [
    {
+    "id": 504,
+    "name": "Expedition 75 EVA 7",
+    "start": "2026-12-24T12:22:00Z",
+    "end": "2026-12-24T18:42:00Z",
+    "duration": "PT6H20M",
+    "crew": [
+     "Anil Menon",
+     "Joshua Kutryk"
+    ]
+   },
+   {
     "id": 503,
     "name": "Expedition 75 EVA 6",
     "start": "2026-11-05T13:36:00Z",
@@ -2463,17 +2474,6 @@
     "crew": [
      "Nick Hague",
      "Sunita Williams"
-    ]
-   },
-   {
-    "id": 476,
-    "name": "Expedition 71 EVA 2",
-    "start": "2024-06-24T12:46:00Z",
-    "end": "2024-06-24T13:17:00Z",
-    "duration": "PT31M",
-    "crew": [
-     "Tracy Caldwell Dyson",
-     "Michael Barratt"
     ]
    }
   ]
@@ -3586,6 +3586,12 @@
  },
  "news": [
   {
+   "title": "NASA Updates Spacewalk Dates to Replace Space Station Pump Module",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-24T23:53:35.000Z",
+   "url": "https://www.nasa.gov/blogs/general-blog/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/"
+  },
+  {
    "title": "Astronauts Complete First Spacewalk for Thermal Repairs",
    "source": "NASA · Space Station blog",
    "time": "2026-12-24T18:52:02.000Z",
@@ -3662,12 +3668,6 @@
    "source": "NASA · Space Station blog",
    "time": "2026-12-21T11:23:01.000Z",
    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/dragon-spacecraft-undocks-from-station-to-switch-ports/"
-  },
-  {
-   "title": "Crew Boards Dragon for Station Port Relocation",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-21T11:03:11.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-boards-dragon-for-station-port-relocation/"
   },
   {
    "title": "NASA, Boeing Programs Evaluate Starliner Readiness During Review for Starliner-1",
@@ -4655,7 +4655,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-24T19:58:19.561Z",
+  "at": "2026-12-25T00:11:16.078Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
