@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T13:38:43.264Z",
- "llAt": "2026-12-25T13:38:43.264Z",
+ "updated": "2026-12-25T19:48:28.117Z",
+ "llAt": "2026-12-25T19:48:28.117Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1139,6 +1139,33 @@
    "webcast": false
   },
   {
+   "id": 1587,
+   "name": "Artemis III SLS Wet Dress Rehearsal Rollout",
+   "type": "Rollout",
+   "date": "2026-12-28T11:00:00Z",
+   "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
+   "location": "Kennedy Space Center, FL, USA",
+   "webcast": false
+  },
+  {
+   "id": 1588,
+   "name": "Artemis III Wet Dress Rehearsal",
+   "type": "Wet Dress Rehearsal",
+   "date": "2027-01-06T12:00:00Z",
+   "description": "The Space Launch System (SLS) rocket for the Artemis III mission, without the payload section, will perform a Wet Dress Rehearsal to test newly redesigned, manufactured, and installed quick disconnect hardware that previously experienced hydrogen leaks during Artemis I and II missions. During the WDR, cryogenic propellants will be loaded into the roughly 733,000-gallon core stage tanks.\r\n\r\nThe tanking test will include practicing terminal count, the final 10 minutes of the countdown. The countdown will stop just after T-30 seconds, when the ground launch sequencer hands control over to the automated launch sequencer. Teams will then reset the clock to T-10 minutes and conduct a quick disconnect pressurization test of the ground support cryogenic lines, helping prevent any contaminants from entering the system.",
+   "location": "LC-39B, Kennedy Space Center, FL, USA",
+   "webcast": false
+  },
+  {
+   "id": 1589,
+   "name": "Artemis III Wet Dress Rehearsal Press Conference",
+   "type": "Press Event",
+   "date": "2027-01-07T18:00:00Z",
+   "description": "Following a fueling test of NASA’s SLS (Space Launch System) rocket at the launch pad for the Artemis III Moon mission, leaders will discuss initial results during a news conference.\r\n\r\nParticipants in the news conference include:\r\n\r\n- Jeremy Parsons, Artemis program manager\r\n- Nate Rychlik, Artemis III mission manager\r\n- John Blevins, SLS chief engineer\r\n- Charlie Blackwell-Thompson, Artemis launch director",
+   "location": "Kennedy Space Center",
+   "webcast": false
+  },
+  {
    "id": 365,
    "name": "Boeing Starliner-1 Docking",
    "type": "Docking",
@@ -1197,6 +1224,15 @@
    "source": "AstronauticAgenda"
   },
   {
+   "id": 1587,
+   "name": "Artemis III SLS Wet Dress Rehearsal Rollout",
+   "type": "Rollout",
+   "date": "2026-12-28T11:00:00Z",
+   "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
+   "location": "Kennedy Space Center, FL, USA",
+   "webcast": false
+  },
+  {
    "id": "agenda:4nb24gvdphmaqqmtna9p4tdot6@google.com",
    "name": "NASA Live: di SLS Artemis III verso il pad 39B al KSC",
    "type": "NASA broadcast",
@@ -1219,6 +1255,15 @@
    "source": "AstronauticAgenda"
   },
   {
+   "id": 1588,
+   "name": "Artemis III Wet Dress Rehearsal",
+   "type": "Wet Dress Rehearsal",
+   "date": "2027-01-06T12:00:00Z",
+   "description": "The Space Launch System (SLS) rocket for the Artemis III mission, without the payload section, will perform a Wet Dress Rehearsal to test newly redesigned, manufactured, and installed quick disconnect hardware that previously experienced hydrogen leaks during Artemis I and II missions. During the WDR, cryogenic propellants will be loaded into the roughly 733,000-gallon core stage tanks.\r\n\r\nThe tanking test will include practicing terminal count, the final 10 minutes of the countdown. The countdown will stop just after T-30 seconds, when the ground launch sequencer hands control over to the automated launch sequencer. Teams will then reset the clock to T-10 minutes and conduct a quick disconnect pressurization test of the ground support cryogenic lines, helping prevent any contaminants from entering the system.",
+   "location": "LC-39B, Kennedy Space Center, FL, USA",
+   "webcast": false
+  },
+  {
    "id": "agenda:4bs4hacmtpaamnvm19h73tbcp0@google.com",
    "name": "NASA Live: rifornimento di test di SLS Artemis III",
    "type": "NASA broadcast",
@@ -1230,15 +1275,13 @@
    "source": "AstronauticAgenda"
   },
   {
-   "id": "agenda:6fs8ibmfbcjcbn4ccu68rvt1vo@google.com",
-   "name": "NASA Live: conferenza sul test di rifornimento di SLS Artemis III",
-   "type": "NASA broadcast",
-   "date": "2027-01-07T18:00:00.000Z",
-   "description": "",
-   "location": "",
-   "webcast": true,
-   "allDay": false,
-   "source": "AstronauticAgenda"
+   "id": 1589,
+   "name": "Artemis III Wet Dress Rehearsal Press Conference",
+   "type": "Press Event",
+   "date": "2027-01-07T18:00:00Z",
+   "description": "Following a fueling test of NASA’s SLS (Space Launch System) rocket at the launch pad for the Artemis III Moon mission, leaders will discuss initial results during a news conference.\r\n\r\nParticipants in the news conference include:\r\n\r\n- Jeremy Parsons, Artemis program manager\r\n- Nate Rychlik, Artemis III mission manager\r\n- John Blevins, SLS chief engineer\r\n- Charlie Blackwell-Thompson, Artemis launch director",
+   "location": "Kennedy Space Center",
+   "webcast": false
   },
   {
    "id": "agenda:0v6jfobtr98i77c4krt5m8ei04@google.com",
@@ -1371,7 +1414,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P254DT12H24M37S",
+   "timeInSpace": "P255DT12H24M36S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190244.jpeg"
   },
   {
@@ -1379,7 +1422,7 @@
    "agency": "CSA",
    "nationality": "Canadian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P83DT23H22M39S",
+   "timeInSpace": "P84DT23H22M38S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185947.jpeg"
   },
   {
@@ -1387,7 +1430,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P320DT9H46M6S",
+   "timeInSpace": "P321DT9H46M5S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185904.jpeg"
   },
   {
@@ -1395,7 +1438,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P518DT3H30M22S",
+   "timeInSpace": "P519DT3H30M21S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185922.jpeg"
   },
   {
@@ -1403,7 +1446,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P309DT57M29S",
+   "timeInSpace": "P310DT57M29S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185459.jpeg"
   },
   {
@@ -1411,7 +1454,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P83DT23H22M52S",
+   "timeInSpace": "P84DT23H22M52S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190723.jpeg"
   },
   {
@@ -1419,7 +1462,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P162DT23H45M16S",
+   "timeInSpace": "P163DT23H45M16S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190559.jpeg"
   },
   {
@@ -1427,7 +1470,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-05-24T15:08:36Z",
-   "timeInSpace": "P367DT22H5M25S",
+   "timeInSpace": "P368DT22H5M24S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185258.jpeg"
   },
   {
@@ -1435,7 +1478,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P83DT23H23M27S",
+   "timeInSpace": "P84DT23H23M25S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/sergey_teteryat_image_thumbnail_20260424073411.jpeg"
   },
   {
@@ -1443,7 +1486,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P29DT14H14M42S",
+   "timeInSpace": "P30DT14H14M41S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/wu_yi_official__image_thumbnail_20261124223451.jpeg"
   }
  ],
@@ -2463,7 +2506,7 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-25T05:55:07.505Z",
+  "at": "2026-12-25T19:48:10.075Z",
   "stats": {
    "total": 759,
    "successes": 744,
@@ -3721,7 +3764,7 @@
   }
  ],
  "corps": {
-  "at": "2026-12-25T13:38:32.196Z",
+  "at": "2026-12-25T19:48:17.403Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4126,7 +4169,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-25T13:38:36.962Z",
+  "at": "2026-12-25T19:48:22.221Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4639,7 +4682,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-25T13:38:43.263Z",
+  "at": "2026-12-25T19:48:28.115Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
