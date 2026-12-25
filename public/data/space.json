@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T19:48:28.117Z",
- "llAt": "2026-12-25T19:48:28.117Z",
+ "updated": "2026-12-25T23:57:15.652Z",
+ "llAt": "2026-12-25T23:57:15.652Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1602,7 +1602,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-25T13:38:23.022Z",
+  "at": "2026-12-25T23:57:09.505Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1637,7 +1637,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P518DT3H30M22S",
+     "inSpace": "P519DT3H30M21S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1649,8 +1649,8 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P162DT23H45M16S",
-     "evaTime": "P1DT9H39M"
+     "inSpace": "P163DT23H45M16S",
+     "evaTime": "P1DT15H59M"
     },
     {
      "name": "Joshua Kutryk",
@@ -1661,8 +1661,8 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P83DT23H22M39S",
-     "evaTime": "PT14H10M"
+     "inSpace": "P84DT23H22M38S",
+     "evaTime": "PT20H30M"
     },
     {
      "name": "Luke Delaney",
@@ -1673,7 +1673,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P83DT23H22M52S",
+     "inSpace": "P84DT23H22M52S",
      "evaTime": "P0D"
     },
     {
@@ -1685,7 +1685,7 @@
      "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P83DT23H23M27S",
+     "inSpace": "P84DT23H23M25S",
      "evaTime": "P0D"
     },
     {
@@ -1697,7 +1697,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P320DT9H46M6S",
+     "inSpace": "P321DT9H46M5S",
      "evaTime": "P0D"
     },
     {
@@ -1709,7 +1709,7 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P254DT12H24M37S",
+     "inSpace": "P255DT12H24M36S",
      "evaTime": "P0D"
     }
    ]
@@ -1770,12 +1770,6 @@
     "since": null
    },
    {
-    "name": "Unity nadir",
-    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
-    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
-    "since": "2026-12-01T07:54:00Z"
-   },
-   {
     "name": "Nauka nadir",
     "vehicle": null,
     "mission": null,
@@ -1788,13 +1782,25 @@
     "since": null
    },
    {
+    "name": "Unity nadir",
+    "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
+    "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
+    "since": "2026-12-01T07:54:00Z"
+   },
+   {
+    "name": "Harmony forward",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
     "name": "Zvezda aft",
     "vehicle": "Progress MS-34",
     "mission": "Progress MS-34 (95P)",
     "since": "2026-04-28T00:00:48Z"
    },
    {
-    "name": "Harmony forward",
+    "name": "Zarya nadir",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1804,12 +1810,6 @@
     "vehicle": "Progress MS-35",
     "mission": "Progress MS-35 (96P)",
     "since": "2026-09-19T13:44:20Z"
-   },
-   {
-    "name": "Zarya nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
    },
    {
     "name": "Harmony nadir",
@@ -4682,7 +4682,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-25T19:48:28.115Z",
+  "at": "2026-12-25T23:57:15.651Z",
   "items": [
    {
     "id": "agenda:37fhqotias31aikv2iouu00hvj@google.com",
