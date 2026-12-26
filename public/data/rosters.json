@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T18:01:41.224Z",
+ "updated": "2026-12-26T21:43:47.872Z",
  "pats": {
-  "at": "2026-12-26T18:01:41.224Z",
+  "at": "2026-12-26T21:43:47.872Z",
   "team": "NE",
   "sport": "nfl",
   "season": 2026,
@@ -760,106 +760,6 @@
       "off": 0.5,
       "def": 0,
       "st": 0
-     }
-    ]
-   },
-   {
-    "espn": "4039505",
-    "name": "Reggie Gilliam",
-    "short": "R. Gilliam",
-    "jersey": "44",
-    "group": "offense",
-    "pos": "FB",
-    "posName": "Fullback",
-    "unit": "RB",
-    "age": 29,
-    "ht": "6' 1\"",
-    "wt": "255 lbs",
-    "exp": 7,
-    "college": "Toledo",
-    "from": "Columbus, OH",
-    "state": "OH",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4039505.png",
-    "status": "Active",
-    "injury": {
-     "status": "Out",
-     "detail": null
-    },
-    "stats": null,
-    "draft": {
-     "pick": null,
-     "club": null,
-     "year": 2020
-    },
-    "depthPos": "FB",
-    "season": {
-     "games": 4,
-     "receptions": 2,
-     "targets": 3,
-     "receiving_yards": 10,
-     "receiving_epa": 0.228,
-     "receiving_yards_after_catch": 10,
-     "target_share": 0.007,
-     "wopr": 0.011,
-     "def_tackles_solo": 3,
-     "def_tackle_assists": 1,
-     "fantasy_points_ppr": 3
-    },
-    "snaps": [
-     {
-      "wk": 1,
-      "off": 0.18,
-      "def": 0,
-      "st": 0.55
-     },
-     {
-      "wk": 2,
-      "off": 0.36,
-      "def": 0,
-      "st": 0.56
-     },
-     {
-      "wk": 3,
-      "off": 0.13,
-      "def": 0,
-      "st": 0.48
-     },
-     {
-      "wk": 4,
-      "off": 0.22,
-      "def": 0,
-      "st": 0.08
-     },
-     {
-      "wk": 10,
-      "off": 0.22,
-      "def": 0,
-      "st": 0.61
-     },
-     {
-      "wk": 12,
-      "off": 0.25,
-      "def": 0,
-      "st": 0.54
-     },
-     {
-      "wk": 13,
-      "off": 0.36,
-      "def": 0,
-      "st": 0.54
-     },
-     {
-      "wk": 14,
-      "off": 0.19,
-      "def": 0,
-      "st": 0.56
-     },
-     {
-      "wk": 15,
-      "off": 0.2,
-      "def": 0,
-      "st": 0.41
      }
     ]
    },
@@ -3321,7 +3221,10 @@
     "nation": null,
     "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4686772.png",
     "status": "Active",
-    "injury": null,
+    "injury": {
+     "status": "Questionable",
+     "detail": null
+    },
     "stats": null,
     "draft": {
      "pick": 17,
@@ -4053,6 +3956,36 @@
       "st": 0.11
      }
     ]
+   },
+   {
+    "espn": "4242996",
+    "name": "Arron Mosby",
+    "short": "A. Mosby",
+    "jersey": null,
+    "group": "defense",
+    "pos": "DE",
+    "posName": "Defensive End",
+    "unit": "DEF",
+    "age": 27,
+    "ht": "6' 3\"",
+    "wt": "250 lbs",
+    "exp": null,
+    "college": "Fresno State",
+    "from": "Sanger, CA",
+    "state": "CA",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4242996.png",
+    "status": "Active",
+    "injury": null,
+    "stats": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2022
+    },
+    "depthPos": "OLB",
+    "season": null,
+    "snaps": []
    },
    {
     "espn": "4428072",
@@ -5768,6 +5701,106 @@
     ]
    },
    {
+    "espn": "4039505",
+    "name": "Reggie Gilliam",
+    "short": "R. Gilliam",
+    "jersey": "44",
+    "group": "injuredReserveOrOut",
+    "pos": "FB",
+    "posName": "Fullback",
+    "unit": "RB",
+    "age": 29,
+    "ht": "6' 1\"",
+    "wt": "255 lbs",
+    "exp": 7,
+    "college": "Toledo",
+    "from": "Columbus, OH",
+    "state": "OH",
+    "nation": null,
+    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4039505.png",
+    "status": "Day-To-Day",
+    "injury": {
+     "status": "Injured Reserve",
+     "detail": null
+    },
+    "stats": null,
+    "draft": {
+     "pick": null,
+     "club": null,
+     "year": 2020
+    },
+    "depthPos": "FB",
+    "season": {
+     "games": 4,
+     "receptions": 2,
+     "targets": 3,
+     "receiving_yards": 10,
+     "receiving_epa": 0.228,
+     "receiving_yards_after_catch": 10,
+     "target_share": 0.007,
+     "wopr": 0.011,
+     "def_tackles_solo": 3,
+     "def_tackle_assists": 1,
+     "fantasy_points_ppr": 3
+    },
+    "snaps": [
+     {
+      "wk": 1,
+      "off": 0.18,
+      "def": 0,
+      "st": 0.55
+     },
+     {
+      "wk": 2,
+      "off": 0.36,
+      "def": 0,
+      "st": 0.56
+     },
+     {
+      "wk": 3,
+      "off": 0.13,
+      "def": 0,
+      "st": 0.48
+     },
+     {
+      "wk": 4,
+      "off": 0.22,
+      "def": 0,
+      "st": 0.08
+     },
+     {
+      "wk": 10,
+      "off": 0.22,
+      "def": 0,
+      "st": 0.61
+     },
+     {
+      "wk": 12,
+      "off": 0.25,
+      "def": 0,
+      "st": 0.54
+     },
+     {
+      "wk": 13,
+      "off": 0.36,
+      "def": 0,
+      "st": 0.54
+     },
+     {
+      "wk": 14,
+      "off": 0.19,
+      "def": 0,
+      "st": 0.56
+     },
+     {
+      "wk": 15,
+      "off": 0.2,
+      "def": 0,
+      "st": 0.41
+     }
+    ]
+   },
+   {
     "espn": "4432710",
     "name": "TreVeyon Henderson",
     "short": "T. Henderson",
@@ -6550,36 +6583,6 @@
     ]
    },
    {
-    "espn": "4242996",
-    "name": "Arron Mosby",
-    "short": "A. Mosby",
-    "jersey": null,
-    "group": "practiceSquad",
-    "pos": "DE",
-    "posName": "Defensive End",
-    "unit": "DEF",
-    "age": 27,
-    "ht": "6' 3\"",
-    "wt": "250 lbs",
-    "exp": null,
-    "college": "Fresno State",
-    "from": "Sanger, CA",
-    "state": "CA",
-    "nation": null,
-    "photo": "https://a.espncdn.com/i/headshots/nfl/players/full/4242996.png",
-    "status": "Practice Squad",
-    "injury": null,
-    "stats": null,
-    "draft": {
-     "pick": null,
-     "club": null,
-     "year": 2022
-    },
-    "depthPos": "OLB",
-    "season": null,
-    "snaps": []
-   },
-   {
     "espn": "5081728",
     "name": "Jeremiah Pharms Jr.",
     "short": "J. Pharms Jr.",
@@ -6787,6 +6790,7 @@
       "name": "Weakside Linebacker",
       "players": [
        "4688432",
+       "4242996",
        "3122793"
       ]
      },
@@ -7043,8 +7047,8 @@
       "pos": "FB",
       "name": "Fullback",
       "players": [
-       "4039505",
-       "4361100"
+       "4361100",
+       "4039505"
       ]
      }
     ]
@@ -10145,7 +10149,7 @@
   "cfbd": true
  },
  "dodgers": {
-  "at": "2026-12-26T18:01:41.224Z",
+  "at": "2026-12-26T21:43:47.872Z",
   "team": "LAD",
   "sport": "mlb",
   "season": 2026,
@@ -11466,7 +11470,7 @@
   ]
  },
  "milan": {
-  "at": "2026-12-26T18:01:41.224Z",
+  "at": "2026-12-26T21:43:47.872Z",
   "team": "MIL",
   "sport": "soccer",
   "season": 2026,
