@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T21:45:14.293Z",
- "llAt": "2026-12-26T21:45:14.293Z",
+ "updated": "2026-12-27T01:28:30.526Z",
+ "llAt": "2026-12-27T01:28:30.526Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -2506,20 +2506,20 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-26T18:02:27.299Z",
+  "at": "2026-12-27T01:28:23.786Z",
   "stats": {
-   "total": 759,
-   "successes": 744,
+   "total": 760,
+   "successes": 745,
    "failures": 15,
-   "streak": 244,
-   "landings": 703,
-   "landingAttempts": 732,
-   "landingStreak": 13,
+   "streak": 245,
+   "landings": 704,
+   "landingAttempts": 733,
+   "landingStreak": 14,
    "dragonReturns": 68,
-   "pending": 134
+   "pending": 133
   },
   "year": 2026,
-  "yearCount": 140,
+  "yearCount": 141,
   "byMonth": [
    {
     "Starlink": 9,
@@ -2599,7 +2599,7 @@
     "failed": 0
    },
    {
-    "Starlink": 0,
+    "Starlink": 1,
     "Customer": 7,
     "Dragon": 0,
     "Starship": 1,
@@ -2607,6 +2607,29 @@
    }
   ],
   "recent": [
+   {
+    "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+    "name": "Starlink Group 15-21",
+    "rocket": "Falcon 9",
+    "net": "2026-12-26T22:28:02Z",
+    "status": "Success",
+    "tbc": false,
+    "pad": "Space Launch Complex 4E",
+    "location": "Vandenberg SFB, CA, USA",
+    "orbit": "LEO",
+    "type": "Communications",
+    "kind": "Starlink",
+    "webcast": false,
+    "boosters": [
+     {
+      "serial": "B1095",
+      "flight": 10,
+      "turnaround": "P19DT6H38M2S",
+      "result": "landed",
+      "where": "OCISLY"
+     }
+    ]
+   },
    {
     "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
     "name": "Starlink Group 31-3 (Starship Flight 16)",
@@ -3287,29 +3310,6 @@
       "where": "OCISLY"
      }
     ]
-   },
-   {
-    "id": "d1471f9d-e9d0-4146-8e97-90863e48bfc8",
-    "name": "Starlink Group 15-27",
-    "rocket": "Falcon 9",
-    "net": "2026-09-20T01:47:00Z",
-    "status": "Success",
-    "tbc": false,
-    "pad": "Space Launch Complex 4E",
-    "location": "Vandenberg SFB, CA, USA",
-    "orbit": "LEO",
-    "type": "Communications",
-    "kind": "Starlink",
-    "webcast": false,
-    "boosters": [
-     {
-      "serial": "B1093",
-      "flight": 17,
-      "turnaround": "P42DT9H11M58S",
-      "result": "landed",
-      "where": "OCISLY"
-     }
-    ]
    }
   ],
   "upcoming": [
@@ -3317,8 +3317,8 @@
     "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
     "name": "Starlink Group 15-21",
     "rocket": "Falcon 9",
-    "net": "2026-12-26T20:07:45Z",
-    "status": "Go",
+    "net": "2026-12-26T22:28:02Z",
+    "status": "Success",
     "tbc": false,
     "pad": "Space Launch Complex 4E",
     "location": "Vandenberg SFB, CA, USA",
@@ -3613,6 +3613,12 @@
  },
  "news": [
   {
+   "title": "NASA “Go” For US Spacewalk 103 to Replace Pump Module",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-26T23:25:01.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/"
+  },
+  {
    "title": "NASA Updates Spacewalk Dates to Replace Space Station Pump Module",
    "source": "NASA · Space Station blog",
    "time": "2026-12-24T23:53:35.000Z",
@@ -3689,12 +3695,6 @@
    "source": "NASA · Space Station blog",
    "time": "2026-12-21T12:11:53.000Z",
    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-redocks-dragon-spacecraft-to-different-station-port/"
-  },
-  {
-   "title": "Dragon Spacecraft Undocks from Station to Switch Ports",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-21T11:23:01.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/21/dragon-spacecraft-undocks-from-station-to-switch-ports/"
   },
   {
    "title": "NASA, Boeing Programs Evaluate Starliner Readiness During Review for Starliner-1",
@@ -4682,7 +4682,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-26T21:45:14.291Z",
+  "at": "2026-12-27T01:28:30.525Z",
   "items": [
    {
     "id": "agenda:corm2dhp74ojeb9lc4om4b9kckpm2bb2c8pj8b9j6thjgdr46himacpj68@google.com",
