@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-27T16:06:52.829Z",
- "llAt": "2026-12-27T16:06:52.829Z",
+ "updated": "2026-12-27T20:38:45.108Z",
+ "llAt": "2026-12-27T20:38:45.108Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1136,7 +1136,7 @@
    "date": "2026-12-27T12:30:00Z",
    "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
    "location": "International Space Station",
-   "webcast": true
+   "webcast": false
   },
   {
    "id": 1587,
@@ -1145,6 +1145,15 @@
    "date": "2026-12-28T11:00:00Z",
    "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
    "location": "Kennedy Space Center, FL, USA",
+   "webcast": false
+  },
+  {
+   "id": 1590,
+   "name": "US EVA-104",
+   "type": "EVA",
+   "date": "2026-12-29T12:30:00Z",
+   "description": "Two astronauts will perform the 3rd of 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will continue installing the spare pump module, including connecting the fluid connectors to the new pump module. The crew also will store the failed pump in its permanent storage location on the space station.",
+   "location": "International Space Station",
    "webcast": false
   },
   {
@@ -1219,7 +1228,7 @@
    "date": "2026-12-27T12:30:00Z",
    "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
    "location": "International Space Station",
-   "webcast": true
+   "webcast": false
   },
   {
    "id": 1587,
@@ -1242,15 +1251,13 @@
    "source": "AstronauticAgenda"
   },
   {
-   "id": "agenda:1c28joa8fkvpbo64m8mha67el7@google.com",
-   "name": "US spacewalk #104",
+   "id": 1590,
+   "name": "US EVA-104",
    "type": "EVA",
-   "date": "2026-12-29T11:00:00.000Z",
-   "description": "Menon, Kutryk\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
-   "location": "ISS",
-   "webcast": false,
-   "allDay": true,
-   "source": "AstronauticAgenda"
+   "date": "2026-12-29T12:30:00Z",
+   "description": "Two astronauts will perform the 3rd of 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will continue installing the spare pump module, including connecting the fluid connectors to the new pump module. The crew also will store the failed pump in its permanent storage location on the space station.",
+   "location": "International Space Station",
+   "webcast": false
   },
   {
    "id": 1588,
@@ -1600,7 +1607,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-27T08:45:37.108Z",
+  "at": "2026-12-27T20:38:38.971Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1635,7 +1642,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P520DT3H25M43S",
+     "inSpace": "P521DT3H29M58S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1647,7 +1654,7 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P164DT23H40M38S",
+     "inSpace": "P165DT23H44M53S",
      "evaTime": "P1DT15H59M"
     },
     {
@@ -1659,7 +1666,7 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P85DT23H17M59S",
+     "inSpace": "P86DT23H22M14S",
      "evaTime": "PT20H30M"
     },
     {
@@ -1671,7 +1678,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P85DT23H18M14S",
+     "inSpace": "P86DT23H22M29S",
      "evaTime": "P0D"
     },
     {
@@ -1683,7 +1690,7 @@
      "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P85DT23H18M45S",
+     "inSpace": "P86DT23H23M10S",
      "evaTime": "P0D"
     },
     {
@@ -1695,7 +1702,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P322DT9H41M27S",
+     "inSpace": "P323DT9H45M42S",
      "evaTime": "P0D"
     },
     {
@@ -1707,7 +1714,7 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P256DT12H19M57S",
+     "inSpace": "P257DT12H24M12S",
      "evaTime": "P0D"
     }
    ]
@@ -1774,16 +1781,16 @@
     "since": null
    },
    {
-    "name": "Pirs nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Unity nadir",
     "vehicle": "Cygnus CRS NG-25 (S.S. James “Jim” A. Lovell)",
     "mission": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
     "since": "2026-12-01T07:54:00Z"
+   },
+   {
+    "name": "Pirs nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
    },
    {
     "name": "Harmony forward",
@@ -2348,6 +2355,17 @@
   ],
   "spacewalks": [
    {
+    "id": 505,
+    "name": "Expedition 75 EVA 8",
+    "start": "2026-12-27T12:14:00Z",
+    "end": "2026-12-27T18:23:00Z",
+    "duration": "PT6H9M",
+    "crew": [
+     "Anil Menon",
+     "Joshua Kutryk"
+    ]
+   },
+   {
     "id": 504,
     "name": "Expedition 75 EVA 7",
     "start": "2026-12-24T12:22:00Z",
@@ -2488,17 +2506,6 @@
     "crew": [
      "Sunita Williams",
      "Barry E. Wilmore"
-    ]
-   },
-   {
-    "id": 482,
-    "name": "Expedition 72 EVA 1",
-    "start": "2025-01-16T13:01:00Z",
-    "end": "2025-01-16T19:01:00Z",
-    "duration": "PT6H",
-    "crew": [
-     "Nick Hague",
-     "Sunita Williams"
     ]
    }
   ]
@@ -3611,6 +3618,12 @@
  },
  "news": [
   {
+   "title": "Astronauts Complete Second Spacewalk for Pump Module Replacement",
+   "source": "NASA · Space Station blog",
+   "time": "2026-12-27T18:56:46.000Z",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/"
+  },
+  {
    "title": "Second Spacewalk Begins to Replace Failed Pump Module",
    "source": "NASA · Space Station blog",
    "time": "2026-12-27T12:21:42.000Z",
@@ -3657,12 +3670,6 @@
    "source": "NASA · Artemis blog",
    "time": "2026-12-23T19:20:32.000Z",
    "url": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/"
-  },
-  {
-   "title": "Expedition 75 Crew Prepares for Christmas Eve Spacewalk",
-   "source": "NASA · Space Station blog",
-   "time": "2026-12-23T17:35:11.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/"
   },
   {
    "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
@@ -4680,7 +4687,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-27T16:06:52.828Z",
+  "at": "2026-12-27T20:38:45.107Z",
   "items": [
    {
     "id": "agenda:corm2dhp74ojeb9lc4om4b9kckpm2bb2c8pj8b9j6thjgdr46himacpj68@google.com",
