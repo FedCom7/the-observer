@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28T08:02:42.724Z",
- "llAt": "2026-12-28T08:02:42.724Z",
+ "updated": "2026-12-28T18:58:34.516Z",
+ "llAt": "2026-12-28T18:58:34.516Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1130,22 +1130,13 @@
  ],
  "llEvents": [
   {
-   "id": 1586,
-   "name": "US EVA-103",
-   "type": "EVA",
-   "date": "2026-12-27T12:30:00Z",
-   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
-   "location": "International Space Station",
-   "webcast": false
-  },
-  {
    "id": 1587,
    "name": "Artemis III SLS Wet Dress Rehearsal Rollout",
    "type": "Rollout",
    "date": "2026-12-28T11:00:00Z",
    "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
    "location": "Kennedy Space Center, FL, USA",
-   "webcast": false
+   "webcast": true
   },
   {
    "id": 1590,
@@ -1222,42 +1213,24 @@
  ],
  "events": [
   {
-   "id": 1586,
-   "name": "US EVA-103",
-   "type": "EVA",
-   "date": "2026-12-27T12:30:00Z",
-   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 2nd of up to 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will remove the failed pump module and temporarily stow the unit. The crew then will install the spare pump module by hooking up bolts and electrical connectors. If time permits, the crew also will store the failed pump in its permanent storage location on the space station.",
-   "location": "International Space Station",
-   "webcast": false
-  },
-  {
    "id": 1587,
    "name": "Artemis III SLS Wet Dress Rehearsal Rollout",
    "type": "Rollout",
    "date": "2026-12-28T11:00:00Z",
    "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
    "location": "Kennedy Space Center, FL, USA",
-   "webcast": false
+   "webcast": true
   },
   {
-   "id": "agenda:4nb24gvdphmaqqmtna9p4tdot6@google.com",
-   "name": "NASA Live: di SLS Artemis III verso il pad 39B al KSC",
-   "type": "NASA broadcast",
-   "date": "2026-12-28T11:00:00.000Z",
-   "description": "https://www.youtube.com/live/PhI1EBqEcmc?is=aeQ-s0xSD92TE-Hk",
-   "location": "",
-   "webcast": true,
+   "id": "agenda:1c28joa8fkvpbo64m8mha67el7@google.com",
+   "name": "US spacewalk #104",
+   "type": "EVA",
+   "date": "2026-12-29T12:30:00.000Z",
+   "description": "Menon, Kutryk\n\n- Completamento dell'installazione della pompa di ricambio: connessione linee dei fluidi.\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
+   "location": "ISS",
+   "webcast": false,
    "allDay": false,
    "source": "AstronauticAgenda"
-  },
-  {
-   "id": 1590,
-   "name": "US EVA-104",
-   "type": "EVA",
-   "date": "2026-12-29T12:30:00Z",
-   "description": "Two astronauts will perform the 3rd of 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will continue installing the spare pump module, including connecting the fluid connectors to the new pump module. The crew also will store the failed pump in its permanent storage location on the space station.",
-   "location": "International Space Station",
-   "webcast": false
   },
   {
    "id": 1588,
@@ -1419,7 +1392,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P257DT12H24M12S",
+   "timeInSpace": "P258DT12H32M37S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190244.jpeg"
   },
   {
@@ -1427,7 +1400,7 @@
    "agency": "CSA",
    "nationality": "Canadian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P86DT23H22M14S",
+   "timeInSpace": "P87DT23H30M41S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185947.jpeg"
   },
   {
@@ -1435,7 +1408,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P323DT9H45M42S",
+   "timeInSpace": "P324DT9H54M9S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185904.jpeg"
   },
   {
@@ -1443,7 +1416,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P521DT3H29M58S",
+   "timeInSpace": "P522DT3H38M25S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185922.jpeg"
   },
   {
@@ -1451,7 +1424,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P312DT57M5S",
+   "timeInSpace": "P313DT1H5M34S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185459.jpeg"
   },
   {
@@ -1459,7 +1432,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P86DT23H22M29S",
+   "timeInSpace": "P87DT23H31M",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190723.jpeg"
   },
   {
@@ -1467,7 +1440,7 @@
    "agency": "NASA",
    "nationality": "American",
    "lastFlight": "2026-07-14T14:47:43Z",
-   "timeInSpace": "P165DT23H44M53S",
+   "timeInSpace": "P166DT23H53M23S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305190559.jpeg"
   },
   {
@@ -1475,7 +1448,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-05-24T15:08:36Z",
-   "timeInSpace": "P370DT22H5M1S",
+   "timeInSpace": "P371DT22H13M30S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/255bauto255d__image_thumbnail_20240305185258.jpeg"
   },
   {
@@ -1483,7 +1456,7 @@
    "agency": "RFSA",
    "nationality": "Russian",
    "lastFlight": "2026-10-01T15:10:06Z",
-   "timeInSpace": "P86DT23H23M10S",
+   "timeInSpace": "P87DT23H31M35S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/sergey_teteryat_image_thumbnail_20260424073411.jpeg"
   },
   {
@@ -1491,7 +1464,7 @@
    "agency": "CNSA",
    "nationality": "Chinese",
    "lastFlight": "2026-11-25T00:18:52Z",
-   "timeInSpace": "P32DT14H14M26S",
+   "timeInSpace": "P33DT14H22M51S",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/wu_yi_official__image_thumbnail_20261124223451.jpeg"
   }
  ],
@@ -2511,7 +2484,7 @@
   ]
  },
  "spacex": {
-  "at": "2026-12-28T01:00:40.402Z",
+  "at": "2026-12-28T18:58:14.543Z",
   "stats": {
    "total": 760,
    "successes": 745,
@@ -3618,6 +3591,12 @@
  },
  "news": [
   {
+   "title": "Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
+   "source": "NASA · Artemis blog",
+   "time": "2026-12-28T12:38:40.000Z",
+   "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/"
+  },
+  {
    "title": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
    "source": "NASA · News releases",
    "time": "2026-12-28T05:05:00.000Z",
@@ -3760,16 +3739,10 @@
    "source": "NASA · Commercial Crew blog",
    "time": "2026-10-08T15:36:11.000Z",
    "url": "https://www.nasa.gov/blogs/spacestation/2026/10/08/nasas-spacex-crew-12-dragon-splashes-down-at-1134-a-m-edt/"
-  },
-  {
-   "title": "NASA’s SpaceX Crew-12: SpaceX Dragon Completes Deorbit Burn",
-   "source": "NASA · Commercial Crew blog",
-   "time": "2026-10-08T14:56:24.000Z",
-   "url": "https://www.nasa.gov/blogs/commercialcrew/2026/10/08/nasas-spacex-crew-12-spacex-dragon-completes-deorbit-burn/"
   }
  ],
  "corps": {
-  "at": "2026-12-28T08:02:30.954Z",
+  "at": "2026-12-28T18:58:24.825Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4174,7 +4147,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-28T08:02:36.066Z",
+  "at": "2026-12-28T18:58:30.098Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4387,10 +4360,10 @@
     "lane": "pad",
     "label": "Rollout to Launch Pad 39B",
     "note": null,
-    "status": "todo",
-    "date": null,
-    "title": null,
-    "url": null
+    "status": "done",
+    "date": "2026-12-28T12:38:40.000Z",
+    "title": "Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
+    "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/"
    },
    {
     "id": "wdr",
@@ -4535,6 +4508,11 @@
   ],
   "log": [
    {
+    "title": "Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
+    "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
+    "time": "2026-12-28T12:38:40.000Z"
+   },
+   {
     "title": "NASA Advances Artemis III Rocket Test Preparations, Spacecraft Build",
     "url": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
     "time": "2026-12-23T19:20:32.000Z"
@@ -4678,16 +4656,11 @@
     "title": "Final Artemis III SLS Booster Segments En Route to NASA Kennedy",
     "url": "https://www.nasa.gov/blogs/missions/2026/06/04/final-artemis-iii-sls-booster-segments-en-route-to-nasa-kennedy/",
     "time": "2026-06-04T16:53:48.000Z"
-   },
-   {
-    "title": "NASA to Announce Artemis III Crew, Provide Mission Progress Update",
-    "url": "https://www.nasa.gov/news-release/nasa-to-announce-artemis-iii-crew-provide-mission-progress-update/",
-    "time": "2026-05-26T21:33:04.000Z"
    }
   ]
  },
  "agenda": {
-  "at": "2026-12-28T08:02:42.723Z",
+  "at": "2026-12-28T18:58:34.515Z",
   "items": [
    {
     "id": "agenda:corm2dhp74ojeb9lc4om4b9kckpm2bb2c8pj8b9j6thjgdr46himacpj68@google.com",
@@ -4814,7 +4787,7 @@
     "station": "ISS",
     "eva": 102,
     "crewed": null,
-    "date": "2026-12-24T12:30:00.000Z",
+    "date": "2026-12-24T12:22:00.000Z",
     "allDay": false,
     "description": "Menon, Kutryk\n\n- Preparazione alla sostituzione della pompa difettosa del sistema di raffreddamento: rimozione dei collegamenti idraulici e cavi elettrici.\n\n\nLive:\nhttps://www.youtube.com/watch?v=0ZozwjqRTt4",
     "location": "Quest"
@@ -4840,7 +4813,7 @@
     "station": "ISS",
     "eva": 103,
     "crewed": null,
-    "date": "2026-12-27T12:30:00.000Z",
+    "date": "2026-12-27T12:14:00.000Z",
     "allDay": false,
     "description": "Menon, Kutryk\n\n- Completamento della rimozione dei connettori e cavi elettrici. \n- Rimozione della pompa difettosa del sistema di raffreddamento e stoccaggio temporaneo.\n- Installazione della pompa di ricambio\n\n\nLive:\nhttps://www.youtube.com/live/HTJjdMPllkQ?is=JX-3AjuVcgZ67__d",
     "location": "Quest"
@@ -4866,9 +4839,9 @@
     "station": "ISS",
     "eva": 104,
     "crewed": null,
-    "date": "2026-12-29T11:00:00.000Z",
-    "allDay": true,
-    "description": "Menon, Kutryk\n\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
+    "date": "2026-12-29T12:30:00.000Z",
+    "allDay": false,
+    "description": "Menon, Kutryk\n\n- Completamento dell'installazione della pompa di ricambio: connessione linee dei fluidi.\n- Stoccaggio della pompa difettosa e pulizia finale\n\n\nLive:",
     "location": "Quest"
    },
    {
