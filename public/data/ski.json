@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:51:05.631Z",
+ "updated": "2026-12-29T18:47:59.545Z",
  "season": 2027,
  "races": [
   {
@@ -736,7 +736,8 @@
      "start": "2026-12-29T12:00:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": false,
+   "results": []
   },
   {
    "raceid": "131839",
@@ -755,7 +756,8 @@
      "start": "2026-12-29T10:30:00.000Z"
     }
    ],
-   "cancelled": false
+   "cancelled": false,
+   "results": []
   },
   {
    "raceid": "131716",
@@ -941,10 +943,15 @@
    "country": "SUI",
    "discipline": "Super G",
    "gender": "men",
-   "start": "2027-01-14T10:30:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-14T11:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Zurich",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-14T11:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -1941,9 +1948,9 @@
     "name": "ODERMATT Marco",
     "nation": "SUI",
     "rank": 2,
-    "points": 624,
+    "points": 684,
     "DH": 280,
-    "SG": 80,
+    "SG": 140,
     "GS": 264,
     "SL": null
    },
@@ -1961,9 +1968,9 @@
     "name": "HAASER Raphael",
     "nation": "AUT",
     "rank": 4,
-    "points": 367,
+    "points": 467,
     "DH": 90,
-    "SG": 100,
+    "SG": 200,
     "GS": 177,
     "SL": null
    },
@@ -1971,9 +1978,9 @@
     "name": "SCHWARZ Marco",
     "nation": "AUT",
     "rank": 5,
-    "points": 291,
+    "points": 313,
     "DH": 100,
-    "SG": 50,
+    "SG": 72,
     "GS": 141,
     "SL": null
    },
@@ -2048,9 +2055,19 @@
     "SL": null
    },
    {
+    "name": "ROGENTIN Stefan",
+    "nation": "SUI",
+    "rank": 13,
+    "points": 186,
+    "DH": 77,
+    "SG": 109,
+    "GS": null,
+    "SL": null
+   },
+   {
     "name": "STURM Joshua",
     "nation": "AUT",
-    "rank": 13,
+    "rank": 14,
     "points": 181,
     "DH": null,
     "SG": null,
@@ -2058,9 +2075,19 @@
     "SL": 77
    },
    {
+    "name": "MONNEY Alexis",
+    "nation": "SUI",
+    "rank": 15,
+    "points": 176,
+    "DH": 114,
+    "SG": 62,
+    "GS": null,
+    "SL": null
+   },
+   {
     "name": "RADAMUS River",
     "nation": "USA",
-    "rank": 14,
+    "rank": 16,
     "points": 170,
     "DH": null,
     "SG": null,
@@ -2070,7 +2097,7 @@
    {
     "name": "NEF Tanguy",
     "nation": "SUI",
-    "rank": 15,
+    "rank": 17,
     "points": 168,
     "DH": null,
     "SG": null,
@@ -2080,7 +2107,7 @@
    {
     "name": "HALLBERG Eduard",
     "nation": "FIN",
-    "rank": 16,
+    "rank": 18,
     "points": 167,
     "DH": null,
     "SG": null,
@@ -2090,7 +2117,7 @@
    {
     "name": "AX SWARTZ Fabian",
     "nation": "SWE",
-    "rank": 17,
+    "rank": 19,
     "points": 164,
     "DH": null,
     "SG": null,
@@ -2098,9 +2125,19 @@
     "SL": 164
    },
    {
+    "name": "VON ALLMEN Franjo",
+    "nation": "SUI",
+    "rank": 20,
+    "points": 156,
+    "DH": 91,
+    "SG": 65,
+    "GS": null,
+    "SL": null
+   },
+   {
     "name": "GRAMMEL Anton",
     "nation": "GER",
-    "rank": 18,
+    "rank": 21,
     "points": 152,
     "DH": null,
     "SG": null,
@@ -2108,39 +2145,29 @@
     "SL": null
    },
    {
+    "name": "CASSE Mattia",
+    "nation": "ITA",
+    "rank": 22,
+    "points": 148,
+    "DH": 102,
+    "SG": 46,
+    "GS": null,
+    "SL": null
+   },
+   {
     "name": "ALEXANDER Cameron",
     "nation": "CAN",
-    "rank": 19,
-    "points": 136,
+    "rank": 23,
+    "points": 140,
     "DH": 136,
-    "SG": null,
-    "GS": null,
-    "SL": null
-   },
-   {
-    "name": "MONNEY Alexis",
-    "nation": "SUI",
-    "rank": 19,
-    "points": 136,
-    "DH": 114,
-    "SG": 22,
-    "GS": null,
-    "SL": null
-   },
-   {
-    "name": "VON ALLMEN Franjo",
-    "nation": "SUI",
-    "rank": 19,
-    "points": 136,
-    "DH": 91,
-    "SG": 45,
+    "SG": 4,
     "GS": null,
     "SL": null
    },
    {
     "name": "ANGUENOT Leo",
     "nation": "FRA",
-    "rank": 22,
+    "rank": 24,
     "points": 135,
     "DH": null,
     "SG": null,
@@ -2150,32 +2177,12 @@
    {
     "name": "PARIS Dominik",
     "nation": "ITA",
-    "rank": 23,
+    "rank": 25,
     "points": 132,
     "DH": 124,
     "SG": 8,
     "GS": null,
     "SL": null
-   },
-   {
-    "name": "SOLBERG Eirik Hystad",
-    "nation": "NOR",
-    "rank": 24,
-    "points": 124,
-    "DH": null,
-    "SG": null,
-    "GS": 44,
-    "SL": 80
-   },
-   {
-    "name": "HAUGAN Timon",
-    "nation": "NOR",
-    "rank": 25,
-    "points": 123,
-    "DH": null,
-    "SG": null,
-    "GS": 10,
-    "SL": 113
    }
   ],
   "women": [
@@ -2183,26 +2190,36 @@
     "name": "COLTURI Lara",
     "nation": "ALB",
     "rank": 1,
-    "points": 486,
+    "points": 526,
     "DH": null,
     "SG": null,
     "GS": 126,
-    "SL": 360
+    "SL": 400
    },
    {
     "name": "RAST Camille",
     "nation": "SUI",
     "rank": 2,
-    "points": 379,
+    "points": 403,
     "DH": null,
     "SG": null,
     "GS": 130,
-    "SL": 249
+    "SL": 273
+   },
+   {
+    "name": "LJUTIC Zrinka",
+    "nation": "CRO",
+    "rank": 3,
+    "points": 374,
+    "DH": null,
+    "SG": null,
+    "GS": 174,
+    "SL": 200
    },
    {
     "name": "AICHER Emma",
     "nation": "GER",
-    "rank": 3,
+    "rank": 4,
     "points": 340,
     "DH": 50,
     "SG": null,
@@ -2210,19 +2227,29 @@
     "SL": 218
    },
    {
-    "name": "LJUTIC Zrinka",
-    "nation": "CRO",
-    "rank": 4,
-    "points": 314,
+    "name": "SHIFFRIN Mikaela",
+    "nation": "USA",
+    "rank": 5,
+    "points": 331,
+    "DH": null,
+    "SG": 55,
+    "GS": 116,
+    "SL": 160
+   },
+   {
+    "name": "MOLTZAN Paula",
+    "nation": "USA",
+    "rank": 6,
+    "points": 316,
     "DH": null,
     "SG": null,
-    "GS": 174,
-    "SL": 140
+    "GS": 163,
+    "SL": 153
    },
    {
     "name": "ROBINSON Alice",
     "nation": "NZL",
-    "rank": 5,
+    "rank": 7,
     "points": 299,
     "DH": 13,
     "SG": 74,
@@ -2232,7 +2259,7 @@
    {
     "name": "GOGGIA Sofia",
     "nation": "ITA",
-    "rank": 6,
+    "rank": 8,
     "points": 294,
     "DH": 110,
     "SG": 160,
@@ -2242,7 +2269,7 @@
    {
     "name": "HUETTER Cornelia",
     "nation": "AUT",
-    "rank": 7,
+    "rank": 9,
     "points": 280,
     "DH": 200,
     "SG": 80,
@@ -2250,29 +2277,19 @@
     "SL": null
    },
    {
-    "name": "MOLTZAN Paula",
-    "nation": "USA",
-    "rank": 8,
-    "points": 236,
+    "name": "SWENN LARSSON Anna",
+    "nation": "SWE",
+    "rank": 10,
+    "points": 232,
     "DH": null,
     "SG": null,
-    "GS": 163,
-    "SL": 73
-   },
-   {
-    "name": "SHIFFRIN Mikaela",
-    "nation": "USA",
-    "rank": 9,
-    "points": 231,
-    "DH": null,
-    "SG": 55,
-    "GS": 116,
-    "SL": 60
+    "GS": null,
+    "SL": 232
    },
    {
     "name": "HECTOR Sara",
     "nation": "SWE",
-    "rank": 9,
+    "rank": 11,
     "points": 231,
     "DH": null,
     "SG": null,
@@ -2280,9 +2297,19 @@
     "SL": 145
    },
    {
+    "name": "TRUPPE Katharina",
+    "nation": "AUT",
+    "rank": 12,
+    "points": 206,
+    "DH": null,
+    "SG": null,
+    "GS": null,
+    "SL": 206
+   },
+   {
     "name": "BASSINO Marta",
     "nation": "ITA",
-    "rank": 11,
+    "rank": 13,
     "points": 203,
     "DH": 54,
     "SG": 116,
@@ -2290,39 +2317,29 @@
     "SL": null
    },
    {
-    "name": "SWENN LARSSON Anna",
-    "nation": "SWE",
-    "rank": 12,
-    "points": 182,
-    "DH": null,
-    "SG": null,
-    "GS": null,
-    "SL": 182
-   },
-   {
     "name": "HURT A J",
     "nation": "USA",
-    "rank": 13,
-    "points": 181,
+    "rank": 14,
+    "points": 195,
     "DH": null,
     "SG": 58,
     "GS": 28,
-    "SL": 95
+    "SL": 109
    },
    {
-    "name": "TRUPPE Katharina",
-    "nation": "AUT",
-    "rank": 14,
-    "points": 170,
+    "name": "DELLA MEA Lara",
+    "nation": "ITA",
+    "rank": 15,
+    "points": 188,
     "DH": null,
     "SG": null,
-    "GS": null,
-    "SL": 170
+    "GS": 59,
+    "SL": 129
    },
    {
     "name": "LEDECKA Ester",
     "nation": "CZE",
-    "rank": 15,
+    "rank": 16,
     "points": 159,
     "DH": 140,
     "SG": 19,
@@ -2332,7 +2349,7 @@
    {
     "name": "PIROVANO Laura",
     "nation": "ITA",
-    "rank": 16,
+    "rank": 17,
     "points": 157,
     "DH": 85,
     "SG": 72,
@@ -2342,7 +2359,7 @@
    {
     "name": "SUTER Corinne",
     "nation": "SUI",
-    "rank": 17,
+    "rank": 18,
     "points": 148,
     "DH": 60,
     "SG": 80,
@@ -2350,19 +2367,19 @@
     "SL": null
    },
    {
-    "name": "DELLA MEA Lara",
-    "nation": "ITA",
-    "rank": 18,
-    "points": 143,
+    "name": "CHEVRIER Marion",
+    "nation": "FRA",
+    "rank": 19,
+    "points": 144,
     "DH": null,
     "SG": null,
-    "GS": 59,
-    "SL": 84
+    "GS": null,
+    "SL": 144
    },
    {
     "name": "MACUGA Lauren",
     "nation": "USA",
-    "rank": 19,
+    "rank": 20,
     "points": 139,
     "DH": 33,
     "SG": 106,
@@ -2372,7 +2389,7 @@
    {
     "name": "RAEDLER Ariane",
     "nation": "AUT",
-    "rank": 20,
+    "rank": 21,
     "points": 136,
     "DH": 76,
     "SG": 60,
@@ -2382,22 +2399,12 @@
    {
     "name": "WILES Jacqueline",
     "nation": "USA",
-    "rank": 21,
+    "rank": 22,
     "points": 122,
     "DH": 62,
     "SG": 60,
     "GS": null,
     "SL": null
-   },
-   {
-    "name": "CHEVRIER Marion",
-    "nation": "FRA",
-    "rank": 21,
-    "points": 122,
-    "DH": null,
-    "SG": null,
-    "GS": null,
-    "SL": 122
    },
    {
     "name": "HAASER Ricarda",
