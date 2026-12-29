@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28T18:58:34.516Z",
- "llAt": "2026-12-28T18:58:34.516Z",
+ "updated": "2026-12-29T02:22:56.043Z",
+ "llAt": "2026-12-29T02:22:56.043Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1136,14 +1136,14 @@
    "date": "2026-12-28T11:00:00Z",
    "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
    "location": "Kennedy Space Center, FL, USA",
-   "webcast": true
+   "webcast": false
   },
   {
    "id": 1590,
    "name": "US EVA-104",
    "type": "EVA",
    "date": "2026-12-29T12:30:00Z",
-   "description": "Two astronauts will perform the 3rd of 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will continue installing the spare pump module, including connecting the fluid connectors to the new pump module. The crew also will store the failed pump in its permanent storage location on the space station.",
+   "description": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk will perform the 3rd of 3 EVAs to replace a pump module in the ISS port side’s cooling loop that failed on 21 December 2026. They will continue installing the spare pump module, including connecting the fluid connectors to the new pump module. The crew also will store the failed pump in its permanent storage location on the space station.",
    "location": "International Space Station",
    "webcast": false
   },
@@ -1219,7 +1219,7 @@
    "date": "2026-12-28T11:00:00Z",
    "description": "NASA will roll out their third fully stacked Space Launch System (SLS) rocket (without the payload section) to LC-39B of the Kennedy Space Center for a Wet Dress Rehearsal to be conducted in early January 2027. The rollout is expected to take up to 12 hours.",
    "location": "Kennedy Space Center, FL, USA",
-   "webcast": true
+   "webcast": false
   },
   {
    "id": "agenda:1c28joa8fkvpbo64m8mha67el7@google.com",
@@ -1580,7 +1580,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-28T08:02:22.401Z",
+  "at": "2026-12-29T02:22:36.100Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1615,7 +1615,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P521DT3H29M58S",
+     "inSpace": "P522DT3H38M25S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1627,8 +1627,8 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P165DT23H44M53S",
-     "evaTime": "P1DT15H59M"
+     "inSpace": "P166DT23H53M23S",
+     "evaTime": "P1DT22H8M"
     },
     {
      "name": "Joshua Kutryk",
@@ -1639,8 +1639,8 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P86DT23H22M14S",
-     "evaTime": "PT20H30M"
+     "inSpace": "P87DT23H30M41S",
+     "evaTime": "P1DT2H39M"
     },
     {
      "name": "Luke Delaney",
@@ -1651,7 +1651,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P86DT23H22M29S",
+     "inSpace": "P87DT23H31M",
      "evaTime": "P0D"
     },
     {
@@ -1663,7 +1663,7 @@
      "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P86DT23H23M10S",
+     "inSpace": "P87DT23H31M35S",
      "evaTime": "P0D"
     },
     {
@@ -1675,7 +1675,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P323DT9H45M42S",
+     "inSpace": "P324DT9H54M9S",
      "evaTime": "P0D"
     },
     {
@@ -1687,7 +1687,7 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P257DT12H24M12S",
+     "inSpace": "P258DT12H32M37S",
      "evaTime": "P0D"
     }
    ]
@@ -3591,6 +3591,18 @@
  },
  "news": [
   {
+   "title": "Artemis III SLS Short Stack Arrives at Pad for Tanking Test",
+   "source": "NASA · Artemis blog",
+   "time": "2026-12-28T22:54:45.000Z",
+   "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/"
+  },
+  {
+   "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+   "source": "NASA · News releases",
+   "time": "2026-12-28T20:58:44.000Z",
+   "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/"
+  },
+  {
    "title": "Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
    "source": "NASA · Artemis blog",
    "time": "2026-12-28T12:38:40.000Z",
@@ -3727,22 +3739,10 @@
    "source": "NASA · Artemis blog",
    "time": "2026-10-23T20:15:28.000Z",
    "url": "https://www.nasa.gov/blogs/missions/2026/10/23/nasa-shares-artemis-acceleration-plans-for-moon-missions/"
-  },
-  {
-   "title": "NASA Completes Artemis III Booster Stacking, Shares Status Update",
-   "source": "NASA · Artemis blog",
-   "time": "2026-10-13T18:44:03.000Z",
-   "url": "https://www.nasa.gov/blogs/missions/2026/10/13/nasa-completes-artemis-iii-booster-stacking-shares-status-update/"
-  },
-  {
-   "title": "NASA’s SpaceX Crew-12 Dragon Splashes Down at 11:34 a.m. EDT",
-   "source": "NASA · Commercial Crew blog",
-   "time": "2026-10-08T15:36:11.000Z",
-   "url": "https://www.nasa.gov/blogs/spacestation/2026/10/08/nasas-spacex-crew-12-dragon-splashes-down-at-1134-a-m-edt/"
   }
  ],
  "corps": {
-  "at": "2026-12-28T18:58:24.825Z",
+  "at": "2026-12-29T02:22:44.874Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4147,7 +4147,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-28T18:58:30.098Z",
+  "at": "2026-12-29T02:22:50.116Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4508,6 +4508,11 @@
   ],
   "log": [
    {
+    "title": "Artemis III SLS Short Stack Arrives at Pad for Tanking Test",
+    "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/",
+    "time": "2026-12-28T22:54:45.000Z"
+   },
+   {
     "title": "Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
     "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
     "time": "2026-12-28T12:38:40.000Z"
@@ -4651,16 +4656,11 @@
     "title": "NASA Marches Toward Artemis III Mission in 2027, Names Crew Members",
     "url": "https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/",
     "time": "2026-06-09T16:12:02.000Z"
-   },
-   {
-    "title": "Final Artemis III SLS Booster Segments En Route to NASA Kennedy",
-    "url": "https://www.nasa.gov/blogs/missions/2026/06/04/final-artemis-iii-sls-booster-segments-en-route-to-nasa-kennedy/",
-    "time": "2026-06-04T16:53:48.000Z"
    }
   ]
  },
  "agenda": {
-  "at": "2026-12-28T18:58:34.515Z",
+  "at": "2026-12-29T02:22:56.042Z",
   "items": [
    {
     "id": "agenda:corm2dhp74ojeb9lc4om4b9kckpm2bb2c8pj8b9j6thjgdr46himacpj68@google.com",
