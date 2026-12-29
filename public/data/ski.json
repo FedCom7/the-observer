@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:22:17.212Z",
+ "updated": "2026-12-29T10:51:05.631Z",
  "season": 2027,
  "races": [
   {
@@ -1073,10 +1073,42 @@
    "country": "ITA",
    "discipline": "Giant Slalom",
    "gender": "women",
-   "start": "2027-01-19T09:00:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-19T09:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Rome",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-19T09:30:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-19T12:30:00.000Z"
+    }
+   ],
+   "cancelled": false
+  },
+  {
+   "raceid": "135937",
+   "eventid": "62890",
+   "category": "WC",
+   "place": "Kronplatz",
+   "country": "ITA",
+   "discipline": "Giant Slalom",
+   "gender": "women",
+   "start": "2027-01-20T09:30:00.000Z",
+   "approxTime": false,
+   "tz": "Europe/Rome",
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-20T09:30:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-20T12:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {

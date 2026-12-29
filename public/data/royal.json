@@ -1,28 +1,7 @@
 {
- "updated": "2026-12-29T02:23:15.005Z",
- "diaryFetched": "2026-12-29T02:23:12.814Z",
+ "updated": "2026-12-29T10:52:02.204Z",
+ "diaryFetched": "2026-12-29T10:51:59.011Z",
  "events": [
-  {
-   "id": "royal:state-visit:2026-10-30:Antigua and Barbuda",
-   "passion": "royal",
-   "who": "The King",
-   "people": [
-    "king"
-   ],
-   "kind": "state-visit",
-   "title": "The King's state visit to Antigua and Barbuda",
-   "country": "Antigua and Barbuda",
-   "start": "2026-10-30T10:00:00.000Z",
-   "approxTime": true,
-   "weight": 2,
-   "link": "https://en.wikipedia.org/wiki/List_of_state_visits_made_by_Charles_III",
-   "source": "Wikipedia",
-   "loc": [
-    -61.955,
-    17.223
-   ],
-   "place": "Antigua and Barbuda"
-  },
   {
    "id": "royal:trip:2026-11-16:India",
    "passion": "royal",
@@ -1335,6 +1314,23 @@
    "locPrecise": false
   },
   {
+   "id": "royal:cc:2026-12-10:richard:1gzzxjz",
+   "people": [
+    "richard"
+   ],
+   "who": "The Duke of Gloucester",
+   "start": "2026-12-10T19:00:00.000Z",
+   "title": "Held a Reception at Windsor Castle to mark the signing of the Harmony Covenant",
+   "role": "His Majesty",
+   "detail": "His Majesty this evening held a Reception at Windsor Castle to mark the signing of the Harmony Covenant",
+   "residence": "Buckingham Palace",
+   "loc": [
+    -0.6044,
+    51.4857
+   ],
+   "locPrecise": true
+  },
+  {
    "id": "royal:cc:2026-12-10:edward:1s5436p",
    "people": [
     "edward"
@@ -1764,66 +1760,6 @@
     50.9015
    ],
    "locPrecise": false
-  },
-  {
-   "id": "royal:cc:2026-12-08:king:cud4qt",
-   "people": [
-    "king"
-   ],
-   "who": "The King",
-   "start": "2026-12-08T10:00:00.000Z",
-   "title": "Held an Investiture at Windsor Castle this morning",
-   "role": "The King",
-   "detail": "The King held an Investiture at Windsor Castle this morning",
-   "residence": "Windsor Castle",
-   "loc": [
-    -0.6071,
-    51.4827
-   ],
-   "locPrecise": true
-  },
-  {
-   "id": "royal:cc:2026-12-08:edward:26xrj6",
-   "people": [
-    "edward"
-   ],
-   "who": "The Duke of Edinburgh",
-   "start": "2026-12-08T10:00:00.000Z",
-   "title": "Officially opened Hampshire and Isle of Wight Air Ambulance Airbase",
-   "role": "The Duke of Edinburgh",
-   "detail": "The Duke of Edinburgh this morning officially opened Hampshire and Isle of Wight Air Ambulance Airbase, George Curl Way, Southampton, and was received by His Majesty’s Lord-Lieutenant of Hampshire (Mr Nigel Atkinson)",
-   "place": "George Curl Way, Southampton",
-   "residence": "St. James's Palace",
-   "loc": [
-    -1.4069,
-    50.9007
-   ],
-   "locPrecise": false
-  },
-  {
-   "id": "royal:cc:2026-12-08:sophie:1xjy1as",
-   "people": [
-    "sophie"
-   ],
-   "who": "The Duchess of Edinburgh",
-   "start": "2026-12-08T10:00:00.000Z",
-   "title": "Departed from Heathrow Airport",
-   "role": "The Duchess of Edinburgh",
-   "detail": "The Duchess of Edinburgh this morning departed from Heathrow Airport, London, for the United Arab Emirates and was received this evening upon arrival at Zayed International Airport, Abu Dhabi, by His Majesty’s Ambassador to the United Arab Emirates (Her Excellency Mrs. Geraldine McCafferty)",
-   "place": "Abu Dhabi, by His Majesty’s Ambassador to the United Arab Emirates (Her Excellency Mrs. Geraldine McCafferty)",
-   "residence": "St. James's Palace"
-  },
-  {
-   "id": "royal:cc:2026-12-08:kent:e4c4c7",
-   "people": [
-    "kent"
-   ],
-   "who": "The Duke of Kent",
-   "start": "2026-12-08T10:00:00.000Z",
-   "title": "Received Mr. David Burke upon relinquishing his appointment as Managing Director",
-   "role": "Patron, the London Philharmonic Orchestra",
-   "detail": "The Duke of Kent, Patron, the London Philharmonic Orchestra, this morning received Mr. David Burke upon relinquishing his appointment as Managing Director",
-   "residence": "Kensington Palace"
   }
  ],
  "roster": [
@@ -2161,16 +2097,16 @@
   "harry"
  ],
  "activity": {
-  "king": 11,
+  "king": 10,
   "queen": 4,
   "william": 9,
   "catherine": 1,
   "anne": 12,
-  "edward": 5,
-  "sophie": 9,
-  "richard": 5,
+  "edward": 4,
+  "sophie": 8,
+  "richard": 6,
   "birgitte": 2,
-  "kent": 2,
+  "kent": 1,
   "alexandra": 0
  },
  "whereabouts": {
