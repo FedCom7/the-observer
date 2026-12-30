@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-30T00:34:04.242Z",
- "llAt": "2026-12-30T00:34:04.242Z",
+ "updated": "2026-12-30T07:53:17.786Z",
+ "llAt": "2026-12-30T07:53:17.786Z",
  "llBlockedUntil": null,
  "crewed": [
   {
@@ -1560,7 +1560,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-29T18:48:17.037Z",
+  "at": "2026-12-30T07:52:56.674Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -2308,6 +2308,17 @@
   ],
   "spacewalks": [
    {
+    "id": 506,
+    "name": "Expedition 75 EVA 9",
+    "start": "2026-12-29T12:06:00Z",
+    "end": "2026-12-29T18:33:00Z",
+    "duration": "PT6H27M",
+    "crew": [
+     "Anil Menon",
+     "Joshua Kutryk"
+    ]
+   },
+   {
     "id": 505,
     "name": "Expedition 75 EVA 8",
     "start": "2026-12-27T12:14:00Z",
@@ -2448,17 +2459,6 @@
     "crew": [
      "Anne McClain",
      "Nichole Ayers"
-    ]
-   },
-   {
-    "id": 484,
-    "name": "Expedition 72 EVA 2",
-    "start": "2025-01-30T12:43:00Z",
-    "end": "2025-01-30T18:09:00Z",
-    "duration": "PT5H26M",
-    "crew": [
-     "Sunita Williams",
-     "Barry E. Wilmore"
     ]
    }
   ]
@@ -3625,12 +3625,6 @@
    "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/"
   },
   {
-   "title": "APOD: 2026 December 28 – Moon Corona, Halo, and Arcs over Manitoba",
-   "source": "NASA · News releases",
-   "time": "2026-12-28T05:05:00.000Z",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/"
-  },
-  {
    "title": "Astronauts Complete Second Spacewalk for Pump Module Replacement",
    "source": "NASA · Space Station blog",
    "time": "2026-12-27T18:56:46.000Z",
@@ -3719,10 +3713,16 @@
    "source": "NASA · Artemis",
    "time": "2026-12-08T22:09:10.000Z",
    "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/"
+  },
+  {
+   "title": "Artemis III Crew Inspects Orion",
+   "source": "NASA · Artemis",
+   "time": "2026-12-04T17:19:39.000Z",
+   "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/"
   }
  ],
  "corps": {
-  "at": "2026-12-29T18:48:26.503Z",
+  "at": "2026-12-30T07:53:06.506Z",
   "group": {
    "number": 24,
    "title": "NASA Astronaut Group 24",
@@ -4127,7 +4127,7 @@
   }
  },
  "artemisFlow": {
-  "at": "2026-12-29T18:48:32.057Z",
+  "at": "2026-12-30T07:53:11.406Z",
   "mission": "Artemis III",
   "capsules": {
    "Artemis I": {
@@ -4640,7 +4640,7 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-30T00:34:04.241Z",
+  "at": "2026-12-30T07:53:17.786Z",
   "items": [
    {
     "id": "agenda:corm2dhp74ojeb9lc4om4b9kckpm2bb2c8pj8b9j6thjgdr46himacpj68@google.com",
