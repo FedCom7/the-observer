@@ -1,13 +1,14 @@
 {
  "season": 2026,
  "ceremonyYear": 2027,
- "updated": "2026-12-31T18:41:01.424Z",
+ "updated": "2026-12-31T21:35:08.585Z",
  "status": {
   "calendar": "59 dates",
-  "radar": "18 headlines",
+  "radar": "20 headlines",
   "lafca-official": "fetch failed",
   "pga-official": "404 https://producersguild.org/pga-awards/",
   "adg-official": "fetch failed",
+  "spirit-official": "403 https://www.filmindependent.org/spirit-awards/",
   "odds": "21 categories (nominations)",
   "analysts": "Zauzmer none yet, 0 reads",
   "markets": "Polymarket 24 categories, Kalshi 6",
@@ -17291,7 +17292,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:38.806Z",
+    "fetched": "2026-12-31T21:34:56.238Z",
     "url": "https://www.thegotham.org/"
    },
    "news": []
@@ -17609,7 +17610,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:40.901Z",
+    "fetched": "2026-12-31T21:34:56.377Z",
     "url": "https://nationalboardofreview.org/"
    },
    "news": []
@@ -17870,7 +17871,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:42.225Z",
+    "fetched": "2026-12-31T21:34:56.735Z",
     "url": "https://www.nyfcc.com/"
    },
    "news": []
@@ -19177,7 +19178,7 @@
    },
    "template": null,
    "official": {
-    "fetched": "2026-12-31T08:31:44.573Z",
+    "fetched": "2026-12-31T21:34:57.194Z",
     "url": "https://www.criticschoice.com/"
    },
    "news": []
@@ -20300,7 +20301,25 @@
       ]
      }
     ],
-    "lineup": null
+    "lineup": null,
+    "dates": [
+     {
+      "award": "cca",
+      "kind": "nominations",
+      "title": "Critics Choice Association (CCA) Nominations Announced",
+      "date": "2026-12-04T16:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "cca",
+      "kind": "ceremony",
+      "title": "Critics Choice Association (CCA) Awards Ceremony",
+      "date": "2027-01-04T00:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     }
+    ]
    },
    "template": {
     "page": "31st Critics' Choice Awards",
@@ -20407,7 +20426,16 @@
    "news": [
     {
      "award": "cca",
-     "kind": "winners",
+     "kind": "news",
+     "title": "Critics Choice Awards Preview and Predictions!",
+     "url": "https://www.awardsdaily.com/2026/12/31/critics-choice-awards-preview-and-predictions-2/",
+     "source": "Awards Daily",
+     "time": "2026-12-31T18:43:48.000Z",
+     "date": null
+    },
+    {
+     "award": "cca",
+     "kind": "news",
      "title": "Get your printable 2027 Critics Choice Awards ballot; plus, how to watch Sunday’s ceremony, who’s hosting, who’s presenting, who’s predicted to win",
      "url": "https://www.goldderby.com/film/2026/how-to-watch-stream-critics-choice-awards-ceremony-live-pdf-ballot/",
      "source": "Gold Derby",
@@ -21282,7 +21310,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:46.228Z",
+    "fetched": "2026-12-31T21:34:57.319Z",
     "url": "https://goldenglobes.com/",
     "ceremony": {
      "date": "2027-01-11T01:00:00.000Z",
@@ -21357,24 +21385,52 @@
    },
    "template": {
     "page": "2025 National Society of Film Critics Awards",
-    "fetched": "2026-10-23T16:33:56.071Z",
+    "fetched": "2026-12-31T21:34:57.857Z",
     "categories": [
      {
-      "name": "Best Experimental Film",
-      "oscar": null
+      "name": "Best Picture",
+      "oscar": "picture"
      },
      {
-      "name": "Film Heritage Award",
-      "oscar": null
+      "name": "Best Director",
+      "oscar": "director"
      },
      {
-      "name": "Special Award for a Film Awaiting U.S. Distribution",
-      "oscar": null
+      "name": "Best Actor",
+      "oscar": "actor"
+     },
+     {
+      "name": "Best Actress",
+      "oscar": "actress"
+     },
+     {
+      "name": "Best Supporting Actor",
+      "oscar": "supActor"
+     },
+     {
+      "name": "Best Supporting Actress",
+      "oscar": "supActress"
+     },
+     {
+      "name": "Best Screenplay",
+      "oscar": "origScreenplay"
+     },
+     {
+      "name": "Best Cinematography",
+      "oscar": "cinematography"
+     },
+     {
+      "name": "Best Film Not in the English Language",
+      "oscar": "international"
+     },
+     {
+      "name": "Best Non-Fiction Film",
+      "oscar": "documentary"
      }
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:46.910Z",
+    "fetched": "2026-12-31T21:34:57.427Z",
     "url": "https://nationalsocietyoffilmcritics.com/"
    },
    "news": []
@@ -21531,7 +21587,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:49.839Z",
+    "fetched": "2026-12-31T21:34:58.380Z",
     "url": "https://www.dga.org/Awards/Annual.aspx",
     "nominations": {
      "date": "2027-01-07T17:00:00.000Z",
@@ -21637,7 +21693,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:54.428Z",
+    "fetched": "2026-12-31T21:34:58.641Z",
     "url": "https://americancinemaeditors.org/eddie-awards/"
    },
    "news": []
@@ -21757,7 +21813,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:55.045Z",
+    "fetched": "2026-12-31T21:34:58.805Z",
     "url": "https://awards.wga.org/"
    },
    "news": []
@@ -22356,7 +22412,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:31:57.138Z",
+    "fetched": "2026-12-31T21:34:59.296Z",
     "url": "https://www.castingsociety.com/"
    },
    "news": []
@@ -22858,7 +22914,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:32:00.187Z",
+    "fetched": "2026-12-31T21:35:00.566Z",
     "url": "https://www.local706.org/"
    },
    "news": [
@@ -23009,7 +23065,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:32:01.262Z",
+    "fetched": "2026-12-31T21:35:00.758Z",
     "url": "https://annieawards.org/"
    },
    "news": []
@@ -23395,7 +23451,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:32:03.944Z",
+    "fetched": "2026-12-31T21:35:01.864Z",
     "url": "https://www.costumedesignersguild.com/"
    },
    "news": [
@@ -23613,7 +23669,7 @@
    },
    "template": {
     "page": "Art Directors Guild Awards 2025",
-    "fetched": "2026-10-23T16:34:01.941Z",
+    "fetched": "2026-12-31T21:35:03.340Z",
     "categories": [
      {
       "name": "Excellence in Production Design for a Contemporary Film",
@@ -23669,7 +23725,26 @@
     "span": null,
     "wikiDate": null,
     "wikiAnnounced": null,
-    "categories": []
+    "categories": [],
+    "dates": [
+     {
+      "award": "sag",
+      "kind": "nominations",
+      "title": "Actor Awards (presented by SAG-AFTRA) Nominations Announced",
+      "date": "2027-01-06T14:00:00.000Z",
+      "approx": true,
+      "source": "Gold Derby"
+     },
+     {
+      "award": "sag",
+      "kind": "ceremony",
+      "title": "Actor Awards (SAG-AFTRA) ceremony",
+      "date": "2027-03-01T01:00:00.000Z",
+      "approx": true,
+      "source": "official site",
+      "url": "https://www.actorawards.org/"
+     }
+    ]
    },
    "template": {
     "page": "32nd Actor Awards",
@@ -23708,7 +23783,7 @@
    "news": [
     {
      "award": "sag",
-     "kind": "nominations",
+     "kind": "news",
      "title": "SAG Actor Awards: 4 locks and 1 slot left as ‘The Debut’ and ‘I Play Rocky’ battle for final Best Ensemble nomination",
      "url": "https://www.goldderby.com/film/2026/sag-actor-awards-the-debut-i-play-rocky-best-ensemble-noms/",
      "source": "Gold Derby",
@@ -23780,7 +23855,7 @@
    },
    "template": {
     "page": "Cinema Audio Society Awards 2025",
-    "fetched": "2026-10-23T16:34:03.009Z",
+    "fetched": "2026-12-31T21:35:04.089Z",
     "categories": [
      {
       "name": "Motion Pictures – Live Action",
@@ -23797,7 +23872,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:32:10.849Z",
+    "fetched": "2026-12-31T21:35:03.730Z",
     "url": "https://cinemaaudiosociety.org/cas-awards/"
    },
    "news": []
@@ -24642,7 +24717,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:32:12.984Z",
+    "fetched": "2026-12-31T21:35:04.764Z",
     "url": "https://www.mpse.org/",
     "ceremony": {
      "date": "2027-03-08T02:00:00.000Z",
@@ -24705,7 +24780,7 @@
    },
    "template": {
     "page": "2025 American Society of Cinematographers Awards",
-    "fetched": "2026-10-23T16:34:04.710Z",
+    "fetched": "2026-12-31T21:35:05.953Z",
     "categories": [
      {
       "name": "Theatrical Feature Film",
@@ -24714,15 +24789,11 @@
      {
       "name": "Spotlight Award",
       "oscar": null
-     },
-     {
-      "name": "Documentary Award",
-      "oscar": null
      }
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:32:14.706Z",
+    "fetched": "2026-12-31T21:35:05.603Z",
     "url": "https://theasc.com/asc-awards"
    },
    "news": []
@@ -24784,7 +24855,7 @@
    },
    "template": {
     "page": "USC Scripter Awards",
-    "fetched": "2026-10-23T16:34:05.189Z",
+    "fetched": "2026-12-31T21:35:06.711Z",
     "categories": [
      {
       "name": "Film Adaptation",
@@ -24793,7 +24864,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:32:16.549Z",
+    "fetched": "2026-12-31T21:35:06.310Z",
     "url": "https://scripter.usc.edu/",
     "ceremony": {
      "date": "2027-02-21T02:00:00.000Z",
@@ -25161,7 +25232,7 @@
     ]
    },
    "official": {
-    "fetched": "2026-12-31T08:45:42.824Z",
+    "fetched": "2026-12-31T21:35:06.876Z",
     "url": "https://thescl.com/scl-awards/"
    },
    "news": [
@@ -25320,6 +25391,15 @@
     {
      "award": "oscars",
      "kind": "news",
+     "title": "#OscarsSoWhite … again? The post-‘Sinners’ Oscar season falls short on diversity",
+     "url": "https://www.goldderby.com/film/2026/oscars-so-white-2027-diversity-analysis-explainer/",
+     "source": "Gold Derby",
+     "time": "2026-12-31T19:00:00.000Z",
+     "date": null
+    },
+    {
+     "award": "oscars",
+     "kind": "news",
      "title": "Here’s how ‘Digger’ can rebound at the Oscars",
      "url": "https://www.goldderby.com/film/2026/digger-rebound-oscars-tom-cruise-nominations/",
      "source": "Gold Derby",
@@ -25351,15 +25431,6 @@
      "url": "https://variety.com/2026/film/awards/if-i-had-an-oscar-ballot-2027-josephine-andrew-garfield-1236983888/",
      "source": "Variety",
      "time": "2026-12-23T19:15:00.000Z",
-     "date": null
-    },
-    {
-     "award": "oscars",
-     "kind": "nominations",
-     "title": "Lav Diaz, Brillante Mendoza Board Oscar-Shortlisted Filipino Short ‘Agapito’ as Executive Producers (EXCLUSIVE)",
-     "url": "https://variety.com/2026/film/awards/lav-diaz-brillante-mendoza-oscar-shortlisted-short-agapito-1236982851/",
-     "source": "Variety",
-     "time": "2026-12-23T16:00:00.000Z",
      "date": null
     }
    ]
@@ -68077,7 +68148,7 @@
   }
  },
  "markets": {
-  "updated": "2026-12-31T18:41:01.384Z",
+  "updated": "2026-12-31T21:35:08.511Z",
   "polymarket": {
    "picture": {
     "winner": [
@@ -68088,13 +68159,13 @@
      },
      {
       "name": "You Can See Everything",
-      "p": 0.372,
+      "p": 0.375,
       "vol": 334622
      },
      {
       "name": "La Bola Negra",
       "p": 0.055,
-      "vol": 198673
+      "vol": 198676
      },
      {
       "name": "Dune: Part Three",
@@ -68102,24 +68173,24 @@
       "vol": 175816
      },
      {
+      "name": "Digger",
+      "p": 0.012,
+      "vol": 123100
+     },
+     {
       "name": "Wild Horse Nine",
       "p": 0.011,
       "vol": 109225
      },
      {
-      "name": "Digger",
+      "name": "The Invite",
       "p": 0.009,
-      "vol": 121574
+      "vol": 86701
      },
      {
       "name": "Project Hail Mary",
       "p": 0.007,
       "vol": 102598
-     },
-     {
-      "name": "The Invite",
-      "p": 0.006,
-      "vol": 85500
      }
     ],
     "nom": [
@@ -68135,7 +68206,7 @@
      },
      {
       "name": "You Can See Everything",
-      "p": 0.971,
+      "p": 0.97,
       "vol": 62019
      },
      {
@@ -68144,34 +68215,34 @@
       "vol": 9739
      },
      {
-      "name": "The Invite",
-      "p": 0.96,
-      "vol": 33813
+      "name": "Project Hail Mary",
+      "p": 0.961,
+      "vol": 22189
      },
      {
-      "name": "Project Hail Mary",
-      "p": 0.958,
-      "vol": 22189
+      "name": "The Invite",
+      "p": 0.959,
+      "vol": 33813
      },
      {
       "name": "I Play Rocky",
       "p": 0.84,
-      "vol": 30927
+      "vol": 30982
      },
      {
       "name": "Possible Love",
-      "p": 0.735,
-      "vol": 2805
+      "p": 0.75,
+      "vol": 2880
      },
      {
       "name": "The Debut",
-      "p": 0.615,
+      "p": 0.61,
       "vol": 25911
      },
      {
       "name": "Elsinore",
-      "p": 0.395,
-      "vol": 22158
+      "p": 0.405,
+      "vol": 22177
      },
      {
       "name": "All of a Sudden",
@@ -68181,12 +68252,12 @@
      {
       "name": "Dune: Part Three",
       "p": 0.27,
-      "vol": 72838
+      "vol": 72928
      },
      {
       "name": "Digger",
-      "p": 0.22,
-      "vol": 49379
+      "p": 0.255,
+      "vol": 49466
      },
      {
       "name": "Obsession",
@@ -68195,8 +68266,8 @@
      },
      {
       "name": "Club Kid",
-      "p": 0.145,
-      "vol": 6587
+      "p": 0.13,
+      "vol": 6737
      }
     ]
    },
@@ -68204,8 +68275,8 @@
     "winner": [
      {
       "name": "Christopher Nolan",
-      "p": 0.775,
-      "vol": 61360
+      "p": 0.77,
+      "vol": 61367
      },
      {
       "name": "Lance Oppenheim or Nathan Fielder",
@@ -68223,6 +68294,11 @@
       "vol": 4633
      },
      {
+      "name": "Alejandro G. Iñárritu",
+      "p": 0.014,
+      "vol": 5888
+     },
+     {
       "name": "Denis Villeneuve",
       "p": 0.013,
       "vol": 43065
@@ -68236,13 +68312,13 @@
     "nom": [
      {
       "name": "Christopher Nolan",
-      "p": 0.983,
+      "p": 0.975,
       "vol": 2266
      },
      {
       "name": "Javier Ambrossi",
       "p": 0.94,
-      "vol": 3517
+      "vol": 3537
      },
      {
       "name": "Javier Calvo",
@@ -68256,18 +68332,13 @@
      },
      {
       "name": "Nathan Fielder",
-      "p": 0.804,
+      "p": 0.802,
       "vol": 13660
      },
      {
       "name": "Martin McDonagh",
-      "p": 0.555,
+      "p": 0.56,
       "vol": 16646
-     },
-     {
-      "name": "Ryusuke Hamaguchi",
-      "p": 0.23,
-      "vol": 6200
      },
      {
       "name": "Alejandro González Iñárritu",
@@ -68275,13 +68346,18 @@
       "vol": 6468
      },
      {
+      "name": "Ryusuke Hamaguchi",
+      "p": 0.2,
+      "vol": 6200
+     },
+     {
       "name": "Mike Leigh",
-      "p": 0.172,
-      "vol": 3820
+      "p": 0.168,
+      "vol": 3840
      },
      {
       "name": "Phil Lord",
-      "p": 0.137,
+      "p": 0.134,
       "vol": 3545
      },
      {
@@ -68295,14 +68371,14 @@
       "vol": 18783
      },
      {
-      "name": "Jesse Eisenberg",
-      "p": 0.089,
-      "vol": 5920
+      "name": "Cristian Mungiu",
+      "p": 0.079,
+      "vol": 5401
      },
      {
-      "name": "Cristian Mungiu",
-      "p": 0.071,
-      "vol": 5401
+      "name": "Jesse Eisenberg",
+      "p": 0.076,
+      "vol": 5920
      },
      {
       "name": "Paweł Pawlikowski",
@@ -68311,380 +68387,11 @@
      }
     ]
    },
-   "actor": {
-    "winner": [
-     {
-      "name": "John Malkovich",
-      "p": 0.59,
-      "vol": 79968
-     },
-     {
-      "name": "Andrew Scott",
-      "p": 0.26,
-      "vol": 51158
-     },
-     {
-      "name": "Matt Damon",
-      "p": 0.09,
-      "vol": 64969
-     },
-     {
-      "name": "Tom Cruise",
-      "p": 0.044,
-      "vol": 42899
-     },
-     {
-      "name": "Anthony Ippolito",
-      "p": 0.021,
-      "vol": 22757
-     },
-     {
-      "name": "Ryan Gosling",
-      "p": 0.007,
-      "vol": 18232
-     },
-     {
-      "name": "Yura Borisov",
-      "p": 0.005,
-      "vol": 11744
-     }
-    ],
-    "nom": [
-     {
-      "name": "John Malkovich",
-      "p": 0.977,
-      "vol": 21612
-     },
-     {
-      "name": "Andrew Scott",
-      "p": 0.975,
-      "vol": 24004
-     },
-     {
-      "name": "Matt Damon",
-      "p": 0.966,
-      "vol": 18065
-     },
-     {
-      "name": "Anthony Ippolito",
-      "p": 0.82,
-      "vol": 35931
-     },
-     {
-      "name": "John Turturro",
-      "p": 0.48,
-      "vol": 22183
-     },
-     {
-      "name": "Tom Cruise",
-      "p": 0.32,
-      "vol": 78409
-     },
-     {
-      "name": "Ryan Gosling",
-      "p": 0.285,
-      "vol": 36796
-     },
-     {
-      "name": "Robert Pattinson",
-      "p": 0.125,
-      "vol": 29023
-     },
-     {
-      "name": "Yura Borisov",
-      "p": 0.06,
-      "vol": 2347
-     },
-     {
-      "name": "Sebastian Stan",
-      "p": 0.053,
-      "vol": 15557
-     },
-     {
-      "name": "Robert Aramayo",
-      "p": 0.027,
-      "vol": 11330
-     },
-     {
-      "name": "Sam Rockwell",
-      "p": 0.026,
-      "vol": 11064
-     },
-     {
-      "name": "Jaafar Jackson",
-      "p": 0.025,
-      "vol": 23789
-     },
-     {
-      "name": "Timothée Chalamet",
-      "p": 0.021,
-      "vol": 41190
-     },
-     {
-      "name": "Brad Pitt",
-      "p": 0.015,
-      "vol": 6476
-     }
-    ]
-   },
-   "documentary": {
-    "winner": [
-     {
-      "name": "You Can See Everything",
-      "p": 0.735,
-      "vol": 38997
-     },
-     {
-      "name": "NAZA",
-      "p": 0.17,
-      "vol": 12076
-     },
-     {
-      "name": "Once Upon a Time in Harlem",
-      "p": 0.071,
-      "vol": 8834
-     },
-     {
-      "name": "American Doctor",
-      "p": 0.024,
-      "vol": 13123
-     }
-    ],
-    "nom": [
-     {
-      "name": "NAZA",
-      "p": 0.823,
-      "vol": 6380
-     },
-     {
-      "name": "Once Upon a Time in Harlem",
-      "p": 0.82,
-      "vol": 7860
-     },
-     {
-      "name": "You Can See Everything",
-      "p": 0.75,
-      "vol": 50521
-     },
-     {
-      "name": "American Doctor",
-      "p": 0.665,
-      "vol": 5407
-     },
-     {
-      "name": "One in a Million",
-      "p": 0.22,
-      "vol": 11339
-     },
-     {
-      "name": "14th",
-      "p": 0.08,
-      "vol": 3551
-     },
-     {
-      "name": "Musk",
-      "p": 0.06,
-      "vol": 4073
-     }
-    ]
-   },
-   "editing": {
-    "winner": [
-     {
-      "name": "You Can See Everything",
-      "p": 0.7,
-      "vol": 5926
-     },
-     {
-      "name": "The Odyssey",
-      "p": 0.21,
-      "vol": 7612
-     },
-     {
-      "name": "The Black Ball",
-      "p": 0.053,
-      "vol": 5350
-     },
-     {
-      "name": "Dune: Part Three",
-      "p": 0.018,
-      "vol": 5247
-     }
-    ],
-    "nom": [
-     {
-      "name": "The Odyssey",
-      "p": 0.953,
-      "vol": 3201
-     },
-     {
-      "name": "The Black Ball",
-      "p": 0.923,
-      "vol": 2497
-     },
-     {
-      "name": "You Can See Everything",
-      "p": 0.9,
-      "vol": 14761
-     },
-     {
-      "name": "Project Hail Mary",
-      "p": 0.63,
-      "vol": 12709
-     },
-     {
-      "name": "Wild Horse Nine",
-      "p": 0.57,
-      "vol": 4311
-     },
-     {
-      "name": "Dune: Part Three",
-      "p": 0.305,
-      "vol": 10540
-     },
-     {
-      "name": "The Invite",
-      "p": 0.241,
-      "vol": 4452
-     },
-     {
-      "name": "Digger",
-      "p": 0.125,
-      "vol": 9298
-     },
-     {
-      "name": "Elsinore",
-      "p": 0.11,
-      "vol": 11145
-     },
-     {
-      "name": "The Debut",
-      "p": 0.097,
-      "vol": 9675
-     },
-     {
-      "name": "Fjord",
-      "p": 0.09,
-      "vol": 6432
-     },
-     {
-      "name": "Club Kid",
-      "p": 0.08,
-      "vol": 15441
-     },
-     {
-      "name": "Ink",
-      "p": 0.014,
-      "vol": 9158
-     }
-    ]
-   },
-   "actress": {
-    "nom": [
-     {
-      "name": "Julianne Moore",
-      "p": 0.98,
-      "vol": 2841
-     },
-     {
-      "name": "Olivia Wilde",
-      "p": 0.945,
-      "vol": 8189
-     },
-     {
-      "name": "Inde Navarrette",
-      "p": 0.87,
-      "vol": 10286
-     },
-     {
-      "name": "Sandra Hüller",
-      "p": 0.7,
-      "vol": 11538
-     },
-     {
-      "name": "Emily Blunt",
-      "p": 0.259,
-      "vol": 8854
-     },
-     {
-      "name": "Virginie Efira",
-      "p": 0.2,
-      "vol": 6168
-     },
-     {
-      "name": "Renate Reinsve",
-      "p": 0.095,
-      "vol": 8458
-     },
-     {
-      "name": "Ruth Madeley",
-      "p": 0.05,
-      "vol": 4201
-     },
-     {
-      "name": "Zendaya",
-      "p": 0.036,
-      "vol": 8766
-     },
-     {
-      "name": "Rosalind Eleazar",
-      "p": 0.033,
-      "vol": 9780
-     },
-     {
-      "name": "Penélope Cruz",
-      "p": 0.033,
-      "vol": 2483
-     },
-     {
-      "name": "Natalie Portman",
-      "p": 0.03,
-      "vol": 1001
-     },
-     {
-      "name": "Dakota Johnson",
-      "p": 0.029,
-      "vol": 810
-     },
-     {
-      "name": "Mikey Madison",
-      "p": 0.026,
-      "vol": 1134
-     },
-     {
-      "name": "Shailene Woodley",
-      "p": 0.026,
-      "vol": 463
-     }
-    ],
-    "winner": [
-     {
-      "name": "Julianne Moore",
-      "p": 0.865,
-      "vol": 145229
-     },
-     {
-      "name": "Inde Navarrette",
-      "p": 0.085,
-      "vol": 41818
-     },
-     {
-      "name": "Olivia Wilde",
-      "p": 0.018,
-      "vol": 6174
-     },
-     {
-      "name": "Sandra Hüller",
-      "p": 0.013,
-      "vol": 11040
-     }
-    ]
-   },
    "adaptScreenplay": {
     "nom": [
      {
       "name": "The Invite",
-      "p": 0.971,
+      "p": 0.972,
       "vol": 2350
      },
      {
@@ -68693,49 +68400,54 @@
       "vol": 4858
      },
      {
+      "name": "The Odyssey",
+      "p": 0.911,
+      "vol": 1787
+     },
+     {
       "name": "Project Hail Mary",
       "p": 0.91,
       "vol": 8043
      },
      {
-      "name": "The Odyssey",
-      "p": 0.904,
-      "vol": 1787
-     },
-     {
       "name": "All of a Sudden",
-      "p": 0.86,
+      "p": 0.875,
       "vol": 4307
      },
      {
-      "name": "Dune: Part Three",
-      "p": 0.125,
-      "vol": 5707
-     },
-     {
       "name": "The Further Mis-Adventures of Cliff Booth",
-      "p": 0.102,
+      "p": 0.111,
       "vol": 10504
      },
      {
+      "name": "Dune: Part Three",
+      "p": 0.095,
+      "vol": 5867
+     },
+     {
+      "name": "Saturn Return",
+      "p": 0.066,
+      "vol": 49
+     },
+     {
       "name": "Wildwood",
-      "p": 0.058,
+      "p": 0.064,
       "vol": 2359
      },
      {
       "name": "Cry to Heaven",
-      "p": 0.03,
+      "p": 0.043,
       "vol": 1830
      },
      {
-      "name": "Saturn Return",
-      "p": 0.03,
-      "vol": 49
+      "name": "The Whisper Man",
+      "p": 0.036,
+      "vol": 6822
      },
      {
-      "name": "The Whisper Man",
+      "name": "Ink",
       "p": 0.029,
-      "vol": 6822
+      "vol": 3836
      },
      {
       "name": "The Social Reckoning",
@@ -68751,17 +68463,12 @@
       "name": "Clarissa",
       "p": 0.025,
       "vol": 3641
-     },
-     {
-      "name": "Ink",
-      "p": 0.018,
-      "vol": 3836
      }
     ],
     "winner": [
      {
       "name": "The Invite",
-      "p": 0.585,
+      "p": 0.58,
       "vol": 8494
      },
      {
@@ -68801,114 +68508,377 @@
      }
     ]
    },
-   "costume": {
+   "actor": {
     "winner": [
      {
-      "name": "The Odyssey",
-      "p": 0.715,
-      "vol": 17083
+      "name": "John Malkovich",
+      "p": 0.597,
+      "vol": 80020
      },
      {
-      "name": "I Love Boosters",
-      "p": 0.163,
-      "vol": 1193
+      "name": "Andrew Scott",
+      "p": 0.26,
+      "vol": 51158
      },
      {
-      "name": "Dune: Part Three",
-      "p": 0.122,
-      "vol": 1581
+      "name": "Matt Damon",
+      "p": 0.09,
+      "vol": 64969
      },
      {
-      "name": "Werwulf",
+      "name": "Tom Cruise",
       "p": 0.045,
-      "vol": 1265
+      "vol": 42899
+     },
+     {
+      "name": "Anthony Ippolito",
+      "p": 0.021,
+      "vol": 22757
+     },
+     {
+      "name": "Ryan Gosling",
+      "p": 0.007,
+      "vol": 18232
+     },
+     {
+      "name": "Yura Borisov",
+      "p": 0.005,
+      "vol": 11744
+     }
+    ],
+    "nom": [
+     {
+      "name": "John Malkovich",
+      "p": 0.977,
+      "vol": 21612
+     },
+     {
+      "name": "Andrew Scott",
+      "p": 0.975,
+      "vol": 24004
+     },
+     {
+      "name": "Matt Damon",
+      "p": 0.97,
+      "vol": 18065
+     },
+     {
+      "name": "Anthony Ippolito",
+      "p": 0.82,
+      "vol": 35931
+     },
+     {
+      "name": "John Turturro",
+      "p": 0.48,
+      "vol": 22183
+     },
+     {
+      "name": "Tom Cruise",
+      "p": 0.33,
+      "vol": 78424
+     },
+     {
+      "name": "Ryan Gosling",
+      "p": 0.285,
+      "vol": 36796
+     },
+     {
+      "name": "Robert Pattinson",
+      "p": 0.12,
+      "vol": 29023
+     },
+     {
+      "name": "Yura Borisov",
+      "p": 0.056,
+      "vol": 2347
+     },
+     {
+      "name": "Sebastian Stan",
+      "p": 0.052,
+      "vol": 15557
+     },
+     {
+      "name": "Jaafar Jackson",
+      "p": 0.028,
+      "vol": 23789
+     },
+     {
+      "name": "Robert Aramayo",
+      "p": 0.027,
+      "vol": 11330
+     },
+     {
+      "name": "Sam Rockwell",
+      "p": 0.026,
+      "vol": 11064
+     },
+     {
+      "name": "Timothée Chalamet",
+      "p": 0.019,
+      "vol": 41190
+     },
+     {
+      "name": "Brad Pitt",
+      "p": 0.015,
+      "vol": 6476
+     }
+    ]
+   },
+   "editing": {
+    "winner": [
+     {
+      "name": "You Can See Everything",
+      "p": 0.699,
+      "vol": 5926
+     },
+     {
+      "name": "The Odyssey",
+      "p": 0.21,
+      "vol": 7622
      },
      {
       "name": "The Black Ball",
-      "p": 0.038,
-      "vol": 2138
+      "p": 0.053,
+      "vol": 5350
      },
      {
-      "name": "Sense and Sensibility",
-      "p": 0.01,
-      "vol": 2227
-     },
-     {
-      "name": "The Further Mis-Adventures of Cliff Booth",
-      "p": 0.006,
-      "vol": 636
-     },
-     {
-      "name": "Wuthering Heights",
-      "p": 0.005,
-      "vol": 571
-     },
-     {
-      "name": "Michael",
-      "p": 0.005,
-      "vol": 595
+      "name": "Dune: Part Three",
+      "p": 0.018,
+      "vol": 5247
      }
     ],
     "nom": [
      {
       "name": "The Odyssey",
-      "p": 0.94,
-      "vol": 10047
+      "p": 0.953,
+      "vol": 3201
      },
      {
       "name": "The Black Ball",
-      "p": 0.884,
-      "vol": 5050
+      "p": 0.923,
+      "vol": 2497
      },
      {
-      "name": "Dune: Part Three",
-      "p": 0.845,
-      "vol": 2408
+      "name": "You Can See Everything",
+      "p": 0.901,
+      "vol": 14761
      },
      {
-      "name": "I Love Boosters",
-      "p": 0.595,
-      "vol": 14891
-     },
-     {
-      "name": "Michael",
-      "p": 0.33,
-      "vol": 13414
-     },
-     {
-      "name": "Wuthering Heights",
-      "p": 0.23,
-      "vol": 6208
-     },
-     {
-      "name": "Sense and Sensibility",
-      "p": 0.16,
-      "vol": 4137
-     },
-     {
-      "name": "Digger",
-      "p": 0.155,
-      "vol": 8817
-     },
-     {
-      "name": "Werwulf",
-      "p": 0.145,
-      "vol": 2485
-     },
-     {
-      "name": "The Further Mis-Adventures of Cliff Booth",
-      "p": 0.12,
-      "vol": 6304
-     },
-     {
-      "name": "The Devil Wears Prada 2",
-      "p": 0.115,
-      "vol": 5270
+      "name": "Project Hail Mary",
+      "p": 0.63,
+      "vol": 12709
      },
      {
       "name": "Wild Horse Nine",
-      "p": 0.105,
-      "vol": 18692
+      "p": 0.57,
+      "vol": 4311
+     },
+     {
+      "name": "Dune: Part Three",
+      "p": 0.305,
+      "vol": 10540
+     },
+     {
+      "name": "The Invite",
+      "p": 0.24,
+      "vol": 4452
+     },
+     {
+      "name": "Digger",
+      "p": 0.125,
+      "vol": 9298
+     },
+     {
+      "name": "Elsinore",
+      "p": 0.11,
+      "vol": 11145
+     },
+     {
+      "name": "The Debut",
+      "p": 0.1,
+      "vol": 9675
+     },
+     {
+      "name": "Fjord",
+      "p": 0.09,
+      "vol": 6432
+     },
+     {
+      "name": "Club Kid",
+      "p": 0.075,
+      "vol": 15441
+     },
+     {
+      "name": "Ink",
+      "p": 0.014,
+      "vol": 9158
+     }
+    ]
+   },
+   "actress": {
+    "nom": [
+     {
+      "name": "Julianne Moore",
+      "p": 0.981,
+      "vol": 2841
+     },
+     {
+      "name": "Olivia Wilde",
+      "p": 0.944,
+      "vol": 8189
+     },
+     {
+      "name": "Inde Navarrette",
+      "p": 0.87,
+      "vol": 10286
+     },
+     {
+      "name": "Sandra Hüller",
+      "p": 0.7,
+      "vol": 11538
+     },
+     {
+      "name": "Emily Blunt",
+      "p": 0.259,
+      "vol": 8854
+     },
+     {
+      "name": "Virginie Efira",
+      "p": 0.2,
+      "vol": 6168
+     },
+     {
+      "name": "Renate Reinsve",
+      "p": 0.095,
+      "vol": 8458
+     },
+     {
+      "name": "Ruth Madeley",
+      "p": 0.05,
+      "vol": 4201
+     },
+     {
+      "name": "Zendaya",
+      "p": 0.04,
+      "vol": 8766
+     },
+     {
+      "name": "Penélope Cruz",
+      "p": 0.039,
+      "vol": 2483
+     },
+     {
+      "name": "Rosalind Eleazar",
+      "p": 0.033,
+      "vol": 9780
+     },
+     {
+      "name": "Natalie Portman",
+      "p": 0.031,
+      "vol": 1001
+     },
+     {
+      "name": "Dakota Johnson",
+      "p": 0.029,
+      "vol": 810
+     },
+     {
+      "name": "Anne Hathaway",
+      "p": 0.026,
+      "vol": 3650
+     },
+     {
+      "name": "Shailene Woodley",
+      "p": 0.026,
+      "vol": 463
+     }
+    ],
+    "winner": [
+     {
+      "name": "Julianne Moore",
+      "p": 0.865,
+      "vol": 145229
+     },
+     {
+      "name": "Inde Navarrette",
+      "p": 0.085,
+      "vol": 41818
+     },
+     {
+      "name": "Olivia Wilde",
+      "p": 0.018,
+      "vol": 6174
+     },
+     {
+      "name": "Sandra Hüller",
+      "p": 0.013,
+      "vol": 11040
+     }
+    ]
+   },
+   "documentary": {
+    "winner": [
+     {
+      "name": "You Can See Everything",
+      "p": 0.735,
+      "vol": 39033
+     },
+     {
+      "name": "NAZA",
+      "p": 0.165,
+      "vol": 12076
+     },
+     {
+      "name": "Once Upon a Time in Harlem",
+      "p": 0.071,
+      "vol": 8834
+     },
+     {
+      "name": "American Doctor",
+      "p": 0.015,
+      "vol": 13123
+     },
+     {
+      "name": "Musk",
+      "p": 0.007,
+      "vol": 1152
+     }
+    ],
+    "nom": [
+     {
+      "name": "NAZA",
+      "p": 0.826,
+      "vol": 6380
+     },
+     {
+      "name": "Once Upon a Time in Harlem",
+      "p": 0.825,
+      "vol": 7860
+     },
+     {
+      "name": "You Can See Everything",
+      "p": 0.75,
+      "vol": 50521
+     },
+     {
+      "name": "American Doctor",
+      "p": 0.665,
+      "vol": 5407
+     },
+     {
+      "name": "One in a Million",
+      "p": 0.22,
+      "vol": 11339
+     },
+     {
+      "name": "14th",
+      "p": 0.08,
+      "vol": 3551
+     },
+     {
+      "name": "Musk",
+      "p": 0.06,
+      "vol": 4073
      }
     ]
    },
@@ -68916,23 +68886,23 @@
     "winner": [
      {
       "name": "Wildwood",
-      "p": 0.91,
-      "vol": 61983
+      "p": 0.895,
+      "vol": 62276
      },
      {
       "name": "Hoppers",
-      "p": 0.035,
+      "p": 0.036,
       "vol": 3422
-     },
-     {
-      "name": "Toy Story 5",
-      "p": 0.029,
-      "vol": 17819
      },
      {
       "name": "Ray Gunn",
       "p": 0.029,
       "vol": 4579
+     },
+     {
+      "name": "Toy Story 5",
+      "p": 0.028,
+      "vol": 17819
      },
      {
       "name": "Tangles",
@@ -68958,7 +68928,7 @@
      },
      {
       "name": "Toy Story 5",
-      "p": 0.841,
+      "p": 0.833,
       "vol": 5011
      },
      {
@@ -68978,23 +68948,260 @@
      },
      {
       "name": "Hoppers",
-      "p": 0.305,
+      "p": 0.3,
       "vol": 5478
      },
      {
       "name": "Forgotten Island",
-      "p": 0.081,
+      "p": 0.079,
       "vol": 21688
      },
      {
       "name": "Shaun the Sheep: The Beast of Mossy Bottom",
-      "p": 0.038,
+      "p": 0.048,
       "vol": 3643
      },
      {
       "name": "Minions & Monsters",
-      "p": 0.025,
+      "p": 0.022,
       "vol": 9866
+     }
+    ]
+   },
+   "costume": {
+    "winner": [
+     {
+      "name": "The Odyssey",
+      "p": 0.695,
+      "vol": 17083
+     },
+     {
+      "name": "I Love Boosters",
+      "p": 0.159,
+      "vol": 1208
+     },
+     {
+      "name": "Dune: Part Three",
+      "p": 0.126,
+      "vol": 1581
+     },
+     {
+      "name": "Werwulf",
+      "p": 0.045,
+      "vol": 1265
+     },
+     {
+      "name": "The Black Ball",
+      "p": 0.039,
+      "vol": 2263
+     },
+     {
+      "name": "Sense and Sensibility",
+      "p": 0.01,
+      "vol": 2227
+     },
+     {
+      "name": "The Further Mis-Adventures of Cliff Booth",
+      "p": 0.006,
+      "vol": 636
+     },
+     {
+      "name": "Wuthering Heights",
+      "p": 0.005,
+      "vol": 571
+     },
+     {
+      "name": "Michael",
+      "p": 0.005,
+      "vol": 595
+     }
+    ],
+    "nom": [
+     {
+      "name": "The Odyssey",
+      "p": 0.945,
+      "vol": 10047
+     },
+     {
+      "name": "The Black Ball",
+      "p": 0.883,
+      "vol": 5050
+     },
+     {
+      "name": "Dune: Part Three",
+      "p": 0.845,
+      "vol": 2408
+     },
+     {
+      "name": "I Love Boosters",
+      "p": 0.595,
+      "vol": 14891
+     },
+     {
+      "name": "Michael",
+      "p": 0.329,
+      "vol": 13414
+     },
+     {
+      "name": "Wuthering Heights",
+      "p": 0.23,
+      "vol": 6208
+     },
+     {
+      "name": "Sense and Sensibility",
+      "p": 0.16,
+      "vol": 4137
+     },
+     {
+      "name": "Digger",
+      "p": 0.155,
+      "vol": 8817
+     },
+     {
+      "name": "Werwulf",
+      "p": 0.135,
+      "vol": 2485
+     },
+     {
+      "name": "The Further Mis-Adventures of Cliff Booth",
+      "p": 0.12,
+      "vol": 6304
+     },
+     {
+      "name": "The Devil Wears Prada 2",
+      "p": 0.11,
+      "vol": 5270
+     },
+     {
+      "name": "Wild Horse Nine",
+      "p": 0.105,
+      "vol": 18692
+     }
+    ]
+   },
+   "supActress": {
+    "winner": [
+     {
+      "name": "Amanda Seyfried",
+      "p": 0.325,
+      "vol": 20239
+     },
+     {
+      "name": "Penélope Cruz",
+      "p": 0.245,
+      "vol": 4984
+     },
+     {
+      "name": "Anne Hathaway",
+      "p": 0.205,
+      "vol": 51552
+     },
+     {
+      "name": "Samantha Morton",
+      "p": 0.165,
+      "vol": 2179
+     },
+     {
+      "name": "Tao Okamoto",
+      "p": 0.043,
+      "vol": 4637
+     },
+     {
+      "name": "Sandra Hüller",
+      "p": 0.023,
+      "vol": 1470
+     },
+     {
+      "name": "Inde Navarrette",
+      "p": 0.01,
+      "vol": 1804
+     },
+     {
+      "name": "Kate O'Flynn",
+      "p": 0.009,
+      "vol": 1338
+     },
+     {
+      "name": "Gemma Chan",
+      "p": 0.005,
+      "vol": 1137
+     }
+    ],
+    "nom": [
+     {
+      "name": "Penélope Cruz",
+      "p": 0.957,
+      "vol": 7972
+     },
+     {
+      "name": "Samantha Morton",
+      "p": 0.91,
+      "vol": 5512
+     },
+     {
+      "name": "Amanda Seyfried",
+      "p": 0.795,
+      "vol": 54552
+     },
+     {
+      "name": "Anne Hathaway",
+      "p": 0.78,
+      "vol": 12419
+     },
+     {
+      "name": "Sophie Okonedo",
+      "p": 0.54,
+      "vol": 200
+     },
+     {
+      "name": "Tao Okamoto",
+      "p": 0.4,
+      "vol": 2460
+     },
+     {
+      "name": "Sandra Hüller",
+      "p": 0.18,
+      "vol": 1856
+     },
+     {
+      "name": "Kate O'Flynn",
+      "p": 0.13,
+      "vol": 7091
+     },
+     {
+      "name": "Merritt Wever",
+      "p": 0.075,
+      "vol": 4089
+     },
+     {
+      "name": "Olivia Colman",
+      "p": 0.044,
+      "vol": 7737
+     },
+     {
+      "name": "Isabella Rossellini",
+      "p": 0.044,
+      "vol": 280
+     },
+     {
+      "name": "Margaret Qualley",
+      "p": 0.04,
+      "vol": 675
+     },
+     {
+      "name": "Zendaya",
+      "p": 0.037,
+      "vol": 8082
+     },
+     {
+      "name": "Gemma Chan",
+      "p": 0.027,
+      "vol": 3475
+     },
+     {
+      "name": "Mariana di Girolamo",
+      "p": 0.026,
+      "vol": 15731
      }
     ]
    },
@@ -69002,12 +69209,12 @@
     "winner": [
      {
       "name": "The Odyssey",
-      "p": 0.645,
+      "p": 0.635,
       "vol": 15443
      },
      {
       "name": "La Bola Negra",
-      "p": 0.176,
+      "p": 0.178,
       "vol": 3844
      },
      {
@@ -69039,17 +69246,17 @@
     "nom": [
      {
       "name": "The Odyssey",
-      "p": 0.91,
+      "p": 0.914,
       "vol": 6479
      },
      {
       "name": "The Black Ball",
-      "p": 0.905,
+      "p": 0.9,
       "vol": 3577
      },
      {
       "name": "Wild Horse Nine",
-      "p": 0.775,
+      "p": 0.77,
       "vol": 1610
      },
      {
@@ -69059,225 +69266,88 @@
      },
      {
       "name": "The Debut",
-      "p": 0.195,
+      "p": 0.21,
       "vol": 12746
      },
      {
       "name": "Fjord",
-      "p": 0.17,
+      "p": 0.163,
       "vol": 3001
      },
      {
       "name": "Clarissa",
-      "p": 0.066,
+      "p": 0.071,
       "vol": 636
      }
     ]
    },
-   "supActress": {
+   "makeup": {
     "winner": [
      {
-      "name": "Amanda Seyfried",
-      "p": 0.34,
-      "vol": 20225
+      "name": "Wicker",
+      "p": 0.323,
+      "vol": 2273
      },
      {
-      "name": "Penélope Cruz",
-      "p": 0.245,
-      "vol": 4984
+      "name": "Digger",
+      "p": 0.275,
+      "vol": 8306
      },
      {
-      "name": "Anne Hathaway",
-      "p": 0.205,
-      "vol": 51552
+      "name": "The Odyssey",
+      "p": 0.19,
+      "vol": 6694
      },
      {
-      "name": "Samantha Morton",
+      "name": "Werwulf",
       "p": 0.174,
-      "vol": 2159
+      "vol": 33223
      },
      {
-      "name": "Tao Okamoto",
-      "p": 0.043,
-      "vol": 4637
+      "name": "Michael",
+      "p": 0.05,
+      "vol": 1442
      },
      {
-      "name": "Sandra Hüller",
-      "p": 0.02,
-      "vol": 1470
-     },
-     {
-      "name": "Inde Navarrette",
-      "p": 0.01,
-      "vol": 1804
-     },
-     {
-      "name": "Kate O'Flynn",
-      "p": 0.009,
-      "vol": 1338
-     },
-     {
-      "name": "Gemma Chan",
-      "p": 0.005,
-      "vol": 1137
+      "name": "Dune: Part Three",
+      "p": 0.034,
+      "vol": 7501
      }
     ],
     "nom": [
      {
-      "name": "Penélope Cruz",
-      "p": 0.956,
-      "vol": 7972
+      "name": "Wicker",
+      "p": 0.945,
+      "vol": 8274
      },
      {
-      "name": "Samantha Morton",
-      "p": 0.905,
-      "vol": 5512
+      "name": "Digger",
+      "p": 0.865,
+      "vol": 4592
      },
      {
-      "name": "Amanda Seyfried",
-      "p": 0.795,
-      "vol": 54552
+      "name": "The Odyssey",
+      "p": 0.835,
+      "vol": 6349
      },
      {
-      "name": "Anne Hathaway",
-      "p": 0.78,
-      "vol": 12419
+      "name": "Michael",
+      "p": 0.68,
+      "vol": 5872
      },
      {
-      "name": "Sophie Okonedo",
+      "name": "Dune: Part Three",
+      "p": 0.605,
+      "vol": 4279
+     },
+     {
+      "name": "Werwulf",
       "p": 0.55,
-      "vol": 200
-     },
-     {
-      "name": "Tao Okamoto",
-      "p": 0.395,
-      "vol": 2460
-     },
-     {
-      "name": "Sandra Hüller",
-      "p": 0.16,
-      "vol": 1856
-     },
-     {
-      "name": "Kate O'Flynn",
-      "p": 0.115,
-      "vol": 7091
-     },
-     {
-      "name": "Merritt Wever",
-      "p": 0.075,
-      "vol": 4089
-     },
-     {
-      "name": "Olivia Colman",
-      "p": 0.052,
-      "vol": 7737
-     },
-     {
-      "name": "Isabella Rossellini",
-      "p": 0.044,
-      "vol": 280
-     },
-     {
-      "name": "Margaret Qualley",
-      "p": 0.041,
-      "vol": 675
-     },
-     {
-      "name": "Zendaya",
-      "p": 0.035,
-      "vol": 8082
-     },
-     {
-      "name": "Betty Gilpin",
-      "p": 0.03,
-      "vol": 2049
-     },
-     {
-      "name": "Gemma Chan",
-      "p": 0.027,
-      "vol": 3475
+      "vol": 10000
      }
     ]
    },
    "origScreenplay": {
-    "nom": [
-     {
-      "name": "The Debut",
-      "p": 0.977,
-      "vol": 3840
-     },
-     {
-      "name": "Wild Horse Nine",
-      "p": 0.966,
-      "vol": 2709
-     },
-     {
-      "name": "Club Kid",
-      "p": 0.59,
-      "vol": 10554
-     },
-     {
-      "name": "Obsession",
-      "p": 0.51,
-      "vol": 30441
-     },
-     {
-      "name": "Elsinore",
-      "p": 0.215,
-      "vol": 6572
-     },
-     {
-      "name": "Digger",
-      "p": 0.175,
-      "vol": 19253
-     },
-     {
-      "name": "Teenage Sex and Death at Camp Miasma",
-      "p": 0.161,
-      "vol": 6506
-     },
-     {
-      "name": "Fjord",
-      "p": 0.06,
-      "vol": 5008
-     },
-     {
-      "name": "Behemoth!",
-      "p": 0.052,
-      "vol": 7717
-     },
-     {
-      "name": "The Invite",
-      "p": 0.038,
-      "vol": 1297
-     },
-     {
-      "name": "Fatherland",
-      "p": 0.036,
-      "vol": 901
-     },
-     {
-      "name": "Josephine",
-      "p": 0.026,
-      "vol": 1356
-     },
-     {
-      "name": "The Drama",
-      "p": 0.025,
-      "vol": 12245
-     },
-     {
-      "name": "The Further Mis-Adventures of Cliff Booth",
-      "p": 0.025,
-      "vol": 937
-     },
-     {
-      "name": "The Black Ball",
-      "p": 0.024,
-      "vol": 4368
-     }
-    ],
     "winner": [
      {
       "name": "Wild Horse Nine",
@@ -69286,13 +69356,18 @@
      },
      {
       "name": "The Debut",
-      "p": 0.165,
+      "p": 0.166,
       "vol": 5630
      },
      {
       "name": "Obsession",
       "p": 0.064,
       "vol": 2407
+     },
+     {
+      "name": "Club Kid",
+      "p": 0.022,
+      "vol": 1693
      },
      {
       "name": "The Invite",
@@ -69305,13 +69380,8 @@
       "vol": 563
      },
      {
-      "name": "Club Kid",
-      "p": 0.018,
-      "vol": 1693
-     },
-     {
       "name": "Digger",
-      "p": 0.011,
+      "p": 0.013,
       "vol": 3888
      },
      {
@@ -69344,6 +69414,154 @@
       "p": 0.005,
       "vol": 328
      }
+    ],
+    "nom": [
+     {
+      "name": "The Debut",
+      "p": 0.977,
+      "vol": 3840
+     },
+     {
+      "name": "Wild Horse Nine",
+      "p": 0.966,
+      "vol": 2709
+     },
+     {
+      "name": "Club Kid",
+      "p": 0.585,
+      "vol": 10554
+     },
+     {
+      "name": "Obsession",
+      "p": 0.52,
+      "vol": 30475
+     },
+     {
+      "name": "Elsinore",
+      "p": 0.215,
+      "vol": 6572
+     },
+     {
+      "name": "Digger",
+      "p": 0.175,
+      "vol": 19253
+     },
+     {
+      "name": "Teenage Sex and Death at Camp Miasma",
+      "p": 0.161,
+      "vol": 6506
+     },
+     {
+      "name": "Fjord",
+      "p": 0.06,
+      "vol": 5008
+     },
+     {
+      "name": "Behemoth!",
+      "p": 0.041,
+      "vol": 7717
+     },
+     {
+      "name": "The Invite",
+      "p": 0.037,
+      "vol": 1297
+     },
+     {
+      "name": "Fatherland",
+      "p": 0.035,
+      "vol": 901
+     },
+     {
+      "name": "Josephine",
+      "p": 0.028,
+      "vol": 1356
+     },
+     {
+      "name": "The Drama",
+      "p": 0.024,
+      "vol": 12245
+     },
+     {
+      "name": "The Further Mis-Adventures of Cliff Booth",
+      "p": 0.024,
+      "vol": 937
+     },
+     {
+      "name": "The Black Ball",
+      "p": 0.019,
+      "vol": 4368
+     }
+    ]
+   },
+   "cinematography": {
+    "winner": [
+     {
+      "name": "The Odyssey",
+      "p": 0.76,
+      "vol": 17531
+     },
+     {
+      "name": "Dune: Part Three",
+      "p": 0.105,
+      "vol": 9636
+     },
+     {
+      "name": "Fatherland",
+      "p": 0.072,
+      "vol": 909
+     },
+     {
+      "name": "Project Hail Mary",
+      "p": 0.021,
+      "vol": 4373
+     },
+     {
+      "name": "Digger",
+      "p": 0.018,
+      "vol": 1531
+     },
+     {
+      "name": "Werwulf",
+      "p": 0.006,
+      "vol": 1311
+     }
+    ],
+    "nom": [
+     {
+      "name": "The Odyssey",
+      "p": 0.969,
+      "vol": 5555
+     },
+     {
+      "name": "Project Hail Mary",
+      "p": 0.72,
+      "vol": 5235
+     },
+     {
+      "name": "Dune: Part Three",
+      "p": 0.66,
+      "vol": 5558
+     },
+     {
+      "name": "Fatherland",
+      "p": 0.64,
+      "vol": 3733
+     },
+     {
+      "name": "Digger",
+      "p": 0.455,
+      "vol": 10521
+     },
+     {
+      "name": "Werwulf",
+      "p": 0.225,
+      "vol": 24970
+     },
+     {
+      "name": "The Further Mis-Adventures of Cliff Booth",
+      "p": 0.026,
+      "vol": 3639
+     }
     ]
    },
    "supActor": {
@@ -69355,7 +69573,7 @@
      },
      {
       "name": "Andrew Garfield",
-      "p": 0.29,
+      "p": 0.285,
       "vol": 15642
      },
      {
@@ -69398,7 +69616,7 @@
      {
       "name": "Sam Rockwell",
       "p": 0.89,
-      "vol": 5155
+      "vol": 5186
      },
      {
       "name": "Andrew Garfield",
@@ -69407,7 +69625,7 @@
      },
      {
       "name": "John Leguizamo",
-      "p": 0.845,
+      "p": 0.84,
       "vol": 5833
      },
      {
@@ -69427,17 +69645,17 @@
      },
      {
       "name": "Steve Buscemi",
-      "p": 0.086,
+      "p": 0.089,
       "vol": 3917
      },
      {
       "name": "Antonio Banderas",
-      "p": 0.071,
+      "p": 0.07,
       "vol": 1492
      },
      {
       "name": "John Goodman",
-      "p": 0.044,
+      "p": 0.038,
       "vol": 12707
      },
      {
@@ -69451,90 +69669,19 @@
       "vol": 2329
      },
      {
-      "name": "Jeremy Strong",
-      "p": 0.031,
-      "vol": 4660
-     },
-     {
       "name": "Colman Domingo",
       "p": 0.028,
       "vol": 5384
      },
      {
       "name": "Miles Teller",
-      "p": 0.022,
+      "p": 0.028,
       "vol": 425
-     }
-    ]
-   },
-   "cinematography": {
-    "winner": [
-     {
-      "name": "The Odyssey",
-      "p": 0.76,
-      "vol": 17531
      },
      {
-      "name": "Dune: Part Three",
-      "p": 0.105,
-      "vol": 9636
-     },
-     {
-      "name": "Fatherland",
-      "p": 0.042,
-      "vol": 909
-     },
-     {
-      "name": "Project Hail Mary",
-      "p": 0.021,
-      "vol": 4373
-     },
-     {
-      "name": "Digger",
-      "p": 0.018,
-      "vol": 1531
-     },
-     {
-      "name": "Werwulf",
-      "p": 0.006,
-      "vol": 1311
-     }
-    ],
-    "nom": [
-     {
-      "name": "The Odyssey",
-      "p": 0.968,
-      "vol": 5555
-     },
-     {
-      "name": "Project Hail Mary",
-      "p": 0.71,
-      "vol": 5235
-     },
-     {
-      "name": "Dune: Part Three",
-      "p": 0.66,
-      "vol": 5558
-     },
-     {
-      "name": "Fatherland",
-      "p": 0.635,
-      "vol": 3733
-     },
-     {
-      "name": "Digger",
-      "p": 0.455,
-      "vol": 10521
-     },
-     {
-      "name": "Werwulf",
-      "p": 0.225,
-      "vol": 24970
-     },
-     {
-      "name": "The Further Mis-Adventures of Cliff Booth",
-      "p": 0.027,
-      "vol": 3639
+      "name": "Jeremy Strong",
+      "p": 0.026,
+      "vol": 4660
      }
     ]
    },
@@ -69594,7 +69741,7 @@
      },
      {
       "name": "When I'm Home - The Odyssey",
-      "p": 0.545,
+      "p": 0.56,
       "vol": 7483
      },
      {
@@ -69604,7 +69751,7 @@
      },
      {
       "name": "Your God is Sleeping - Behemoth!",
-      "p": 0.22,
+      "p": 0.224,
       "vol": 8273
      },
      {
@@ -69619,77 +69766,11 @@
      }
     ]
    },
-   "makeup": {
-    "nom": [
-     {
-      "name": "Wicker",
-      "p": 0.945,
-      "vol": 8274
-     },
-     {
-      "name": "Digger",
-      "p": 0.87,
-      "vol": 4592
-     },
-     {
-      "name": "The Odyssey",
-      "p": 0.835,
-      "vol": 6349
-     },
-     {
-      "name": "Michael",
-      "p": 0.7,
-      "vol": 5829
-     },
-     {
-      "name": "Dune: Part Three",
-      "p": 0.605,
-      "vol": 4279
-     },
-     {
-      "name": "Werwulf",
-      "p": 0.55,
-      "vol": 10000
-     }
-    ],
-    "winner": [
-     {
-      "name": "Wicker",
-      "p": 0.318,
-      "vol": 2273
-     },
-     {
-      "name": "Digger",
-      "p": 0.275,
-      "vol": 8306
-     },
-     {
-      "name": "The Odyssey",
-      "p": 0.24,
-      "vol": 6402
-     },
-     {
-      "name": "Werwulf",
-      "p": 0.174,
-      "vol": 33223
-     },
-     {
-      "name": "Michael",
-      "p": 0.05,
-      "vol": 1442
-     },
-     {
-      "name": "Dune: Part Three",
-      "p": 0.034,
-      "vol": 7501
-     }
-    ]
-   },
    "vfx": {
     "nom": [
      {
       "name": "Dune: Part Three",
-      "p": 0.96,
+      "p": 0.952,
       "vol": 3796
      },
      {
@@ -69698,14 +69779,14 @@
       "vol": 2858
      },
      {
-      "name": "Godzilla Minus Zero",
-      "p": 0.855,
-      "vol": 11738
+      "name": "The Odyssey",
+      "p": 0.86,
+      "vol": 3442
      },
      {
-      "name": "The Odyssey",
-      "p": 0.85,
-      "vol": 3442
+      "name": "Godzilla Minus Zero",
+      "p": 0.854,
+      "vol": 11738
      },
      {
       "name": "Spider-Man: Brand New Day",
@@ -69726,7 +69807,7 @@
      },
      {
       "name": "The Odyssey",
-      "p": 0.03,
+      "p": 0.025,
       "vol": 2736
      },
      {
@@ -69745,7 +69826,7 @@
      },
      {
       "name": "Project Hail Mary",
-      "p": 0.088,
+      "p": 0.087,
       "vol": 1579
      },
      {
@@ -69772,7 +69853,7 @@
     "nom": [
      {
       "name": "The Odyssey",
-      "p": 0.967,
+      "p": 0.968,
       "vol": 1319
      },
      {
@@ -69787,7 +69868,7 @@
      },
      {
       "name": "Disclosure Day",
-      "p": 0.72,
+      "p": 0.73,
       "vol": 8902
      },
      {
@@ -69797,7 +69878,7 @@
      },
      {
       "name": "Dune: Part Three",
-      "p": 0.54,
+      "p": 0.545,
       "vol": 13283
      },
      {
@@ -69811,7 +69892,7 @@
     "winner": [
      {
       "name": "The Odyssey",
-      "p": 0.49,
+      "p": 0.495,
       "vol": 5519
      },
      {
@@ -69841,19 +69922,19 @@
      },
      {
       "name": "Behemoth!",
-      "p": 0.007,
+      "p": 0.006,
       "vol": 170
      }
     ],
     "nom": [
      {
       "name": "The Odyssey",
-      "p": 0.941,
+      "p": 0.938,
       "vol": 7593
      },
      {
       "name": "Dune: Part Three",
-      "p": 0.87,
+      "p": 0.865,
       "vol": 9837
      },
      {
@@ -69887,18 +69968,18 @@
     "nom": [
      {
       "name": "The Black Ball",
-      "p": 0.973,
+      "p": 0.975,
       "vol": 6375
-     },
-     {
-      "name": "All of a Sudden",
-      "p": 0.921,
-      "vol": 1782
      },
      {
       "name": "Possible Love",
       "p": 0.918,
       "vol": 7795
+     },
+     {
+      "name": "All of a Sudden",
+      "p": 0.917,
+      "vol": 1782
      },
      {
       "name": "Fjord",
@@ -69912,7 +69993,7 @@
      },
      {
       "name": "Minotaur",
-      "p": 0.46,
+      "p": 0.45,
       "vol": 21772
      },
      {
@@ -69922,7 +70003,7 @@
      },
      {
       "name": "Coward",
-      "p": 0.044,
+      "p": 0.052,
       "vol": 10406
      },
      {
@@ -69934,22 +70015,22 @@
     "winner": [
      {
       "name": "La Bola Negra",
-      "p": 0.735,
+      "p": 0.725,
       "vol": 35650
      },
      {
       "name": "Possible Love",
-      "p": 0.188,
+      "p": 0.19,
       "vol": 3881
      },
      {
       "name": "All of a Sudden",
-      "p": 0.06,
+      "p": 0.059,
       "vol": 2383
      },
      {
       "name": "Minotaur",
-      "p": 0.051,
+      "p": 0.05,
       "vol": 3146
      },
      {
@@ -69968,17 +70049,17 @@
     "winner": [
      {
       "name": "The Baddest Speechwriter of All",
-      "p": 0.427,
+      "p": 0.423,
       "vol": 5349
      },
      {
       "name": "The Tuners",
-      "p": 0.07,
+      "p": 0.105,
       "vol": 11754
      },
      {
       "name": "Listen",
-      "p": 0.063,
+      "p": 0.064,
       "vol": 265
      },
      {
@@ -69987,14 +70068,14 @@
       "vol": 12703
      },
      {
-      "name": "One Last Order",
-      "p": 0.055,
-      "vol": 180
-     },
-     {
       "name": "Water Cooler",
       "p": 0.051,
       "vol": 332
+     },
+     {
+      "name": "One Last Order",
+      "p": 0.045,
+      "vol": 180
      }
     ],
     "nom": [
@@ -70005,12 +70086,12 @@
      },
      {
       "name": "The Baddest Speechwriter of All",
-      "p": 0.625,
+      "p": 0.61,
       "vol": 1208
      },
      {
       "name": "One Last Order",
-      "p": 0.58,
+      "p": 0.55,
       "vol": 4549
      },
      {
@@ -70020,29 +70101,13 @@
      },
      {
       "name": "Listen",
-      "p": 0.285,
+      "p": 0.275,
       "vol": 8169
      },
      {
       "name": "The Tuners",
-      "p": 0.175,
+      "p": 0.17,
       "vol": 8938
-     }
-    ]
-   },
-   "liveShort": {
-    "winner": [
-     {
-      "name": "Agapito",
-      "p": 0.205,
-      "vol": 5118
-     }
-    ],
-    "nom": [
-     {
-      "name": "Agapito",
-      "p": 0.31,
-      "vol": 7302
      }
     ]
    },
@@ -70050,12 +70115,12 @@
     "winner": [
      {
       "name": "The Odyssey",
-      "p": 0.75,
+      "p": 0.745,
       "vol": 10112
      },
      {
       "name": "Dune: Part Three",
-      "p": 0.155,
+      "p": 0.15,
       "vol": 3885
      },
      {
@@ -70142,6 +70207,22 @@
      }
     ]
    },
+   "liveShort": {
+    "winner": [
+     {
+      "name": "Agapito",
+      "p": 0.205,
+      "vol": 5118
+     }
+    ],
+    "nom": [
+     {
+      "name": "Agapito",
+      "p": 0.38,
+      "vol": 7302
+     }
+    ]
+   },
    "animShort": {
     "winner": [
      {
@@ -70151,7 +70232,7 @@
      },
      {
       "name": "Saba",
-      "p": 0.137,
+      "p": 0.132,
       "vol": 2766
      },
      {
@@ -70166,7 +70247,7 @@
      },
      {
       "name": "Please",
-      "p": 0.072,
+      "p": 0.028,
       "vol": 3085
      }
     ],
@@ -70178,22 +70259,22 @@
      },
      {
       "name": "Saba",
-      "p": 0.6,
+      "p": 0.595,
       "vol": 6395
      },
      {
       "name": "Paper Trail",
-      "p": 0.515,
+      "p": 0.53,
       "vol": 5807
      },
      {
       "name": "God is Shy",
-      "p": 0.485,
+      "p": 0.5,
       "vol": 6835
      },
      {
       "name": "Because Today is Saturday",
-      "p": 0.32,
+      "p": 0.34,
       "vol": 3122
      }
     ]
@@ -70204,7 +70285,7 @@
     "winner": [
      {
       "name": "The Odyssey",
-      "p": 0.51
+      "p": 0.5
      },
      {
       "name": "You Can See Everything",
@@ -70213,10 +70294,6 @@
      {
       "name": "The Black Ball",
       "p": 0.06
-     },
-     {
-      "name": "The Invite",
-      "p": 0.03
      },
      {
       "name": "Digger",
@@ -70251,6 +70328,10 @@
       "p": 0.01
      },
      {
+      "name": "The Invite",
+      "p": 0.01
+     },
+     {
       "name": "Elsinore",
       "p": 0.01
      },
@@ -70273,10 +70354,6 @@
       "p": 0.97
      },
      {
-      "name": "The Black Ball",
-      "p": 0.97
-     },
-     {
       "name": "The Invite",
       "p": 0.97
      },
@@ -70286,15 +70363,19 @@
      },
      {
       "name": "Project Hail Mary",
+      "p": 0.96
+     },
+     {
+      "name": "The Black Ball",
       "p": 0.95
      },
      {
       "name": "I Play Rocky",
-      "p": 0.86
+      "p": 0.83
      },
      {
       "name": "Possible Love",
-      "p": 0.76
+      "p": 0.78
      },
      {
       "name": "The Debut",
@@ -70310,11 +70391,11 @@
      },
      {
       "name": "Dune: Part Three",
-      "p": 0.29
+      "p": 0.27
      },
      {
       "name": "Digger",
-      "p": 0.22
+      "p": 0.24
      },
      {
       "name": "Obsession",
@@ -70322,7 +70403,7 @@
      },
      {
       "name": "Club Kid",
-      "p": 0.15
+      "p": 0.13
      }
     ]
    },
@@ -70330,7 +70411,7 @@
     "winner": [
      {
       "name": "Christopher Nolan",
-      "p": 0.78
+      "p": 0.77
      },
      {
       "name": "Nathan Fielder",
@@ -70394,11 +70475,11 @@
     "winner": [
      {
       "name": "John Malkovich",
-      "p": 0.58
+      "p": 0.57
      },
      {
       "name": "Andrew Scott",
-      "p": 0.26
+      "p": 0.27
      },
      {
       "name": "Matt Damon",
@@ -70406,11 +70487,15 @@
      },
      {
       "name": "Tom Cruise",
-      "p": 0.06
+      "p": 0.05
      },
      {
       "name": "Anthony Ippolito",
       "p": 0.03
+     },
+     {
+      "name": "Robert Pattinson",
+      "p": 0.02
      },
      {
       "name": "Yura Borisov",
@@ -70418,10 +70503,6 @@
      },
      {
       "name": "Timothée Chalamet",
-      "p": 0.01
-     },
-     {
-      "name": "Robert Pattinson",
       "p": 0.01
      },
      {
@@ -70462,7 +70543,7 @@
      },
      {
       "name": "Inde Navarrette",
-      "p": 0.08
+      "p": 0.1
      },
      {
       "name": "Jeon Do-yeon",
@@ -70526,7 +70607,7 @@
      },
      {
       "name": "Andrew Garfield",
-      "p": 0.3
+      "p": 0.27
      },
      {
       "name": "John Leguizamo",
@@ -70586,7 +70667,7 @@
     "winner": [
      {
       "name": "Amanda Seyfried",
-      "p": 0.31
+      "p": 0.3
      },
      {
       "name": "Penélope Cruz",
@@ -70594,7 +70675,7 @@
      },
      {
       "name": "Samantha Morton",
-      "p": 0.21
+      "p": 0.2
      },
      {
       "name": "Anne Hathaway",
@@ -70602,7 +70683,7 @@
      },
      {
       "name": "Sophie Okonedo",
-      "p": 0.05
+      "p": 0.06
      },
      {
       "name": "Tao Okamoto",
@@ -71368,13 +71449,13 @@
       "d": "2026-12-31",
       "v": {
        "The Odyssey": 0.525,
-       "You Can See Everything": 0.372,
+       "You Can See Everything": 0.375,
        "La Bola Negra": 0.055,
        "Dune: Part Three": 0.013,
+       "Digger": 0.012,
        "Wild Horse Nine": 0.011,
-       "Digger": 0.009,
-       "Project Hail Mary": 0.007,
-       "The Invite": 0.006
+       "The Invite": 0.009,
+       "Project Hail Mary": 0.007
       }
      }
     ],
@@ -72950,9 +73031,10 @@
       "d": "2026-12-31",
       "v": {
        "You Can See Everything": 0.735,
-       "NAZA": 0.17,
+       "NAZA": 0.165,
        "Once Upon a Time in Harlem": 0.071,
-       "American Doctor": 0.024
+       "American Doctor": 0.015,
+       "Musk": 0.007
       }
      }
     ],
@@ -73714,7 +73796,7 @@
      {
       "d": "2026-12-31",
       "v": {
-       "You Can See Everything": 0.7,
+       "You Can See Everything": 0.699,
        "The Odyssey": 0.21,
        "The Black Ball": 0.053,
        "Dune: Part Three": 0.018
@@ -74549,9 +74631,9 @@
      {
       "d": "2026-12-31",
       "v": {
-       "Wicker": 0.318,
+       "Wicker": 0.323,
        "Digger": 0.275,
-       "The Odyssey": 0.24,
+       "The Odyssey": 0.19,
        "Werwulf": 0.174,
        "Michael": 0.05,
        "Dune: Part Three": 0.034
@@ -75968,7 +76050,7 @@
       "d": "2026-12-31",
       "v": {
        "The Odyssey": 0.72,
-       "Project Hail Mary": 0.088,
+       "Project Hail Mary": 0.087,
        "Dune: Part Three": 0.086,
        "La Bola Negra": 0.074,
        "Disclosure Day": 0.033,
@@ -76628,8 +76710,8 @@
      {
       "d": "2026-12-31",
       "v": {
-       "The Odyssey": 0.75,
-       "Dune: Part Three": 0.155,
+       "The Odyssey": 0.745,
+       "Dune: Part Three": 0.15,
        "Digger": 0.101,
        "Werwulf": 0.041,
        "The Black Ball": 0.032,
@@ -77528,12 +77610,12 @@
       "d": "2026-12-31",
       "v": {
        "Wild Horse Nine": 0.725,
-       "The Debut": 0.165,
+       "The Debut": 0.166,
        "Obsession": 0.064,
+       "Club Kid": 0.022,
        "The Invite": 0.022,
        "The Drama": 0.02,
-       "Club Kid": 0.018,
-       "Digger": 0.011,
+       "Digger": 0.013,
        "Josephine": 0.011,
        "Teenage Sex and Death at Camp Miasma": 0.01,
        "Fjord": 0.009
@@ -78401,10 +78483,10 @@
      {
       "d": "2026-12-31",
       "v": {
-       "John Malkovich": 0.59,
+       "John Malkovich": 0.597,
        "Andrew Scott": 0.26,
        "Matt Damon": 0.09,
-       "Tom Cruise": 0.044,
+       "Tom Cruise": 0.045,
        "Anthony Ippolito": 0.021,
        "Ryan Gosling": 0.007,
        "Yura Borisov": 0.005
@@ -79225,7 +79307,7 @@
       "d": "2026-12-31",
       "v": {
        "Paul Giamatti": 0.495,
-       "Andrew Garfield": 0.29,
+       "Andrew Garfield": 0.285,
        "John Leguizamo": 0.126,
        "Guitarricadelafuente": 0.052,
        "Sam Rockwell": 0.035,
@@ -80102,11 +80184,11 @@
      {
       "d": "2026-12-31",
       "v": {
-       "The Odyssey": 0.715,
-       "I Love Boosters": 0.163,
-       "Dune: Part Three": 0.122,
+       "The Odyssey": 0.695,
+       "I Love Boosters": 0.159,
+       "Dune: Part Three": 0.126,
        "Werwulf": 0.045,
-       "The Black Ball": 0.038,
+       "The Black Ball": 0.039,
        "Sense and Sensibility": 0.01,
        "The Further Mis-Adventures of Cliff Booth": 0.006,
        "Wuthering Heights": 0.005,
@@ -80966,7 +81048,7 @@
      {
       "d": "2026-12-31",
       "v": {
-       "The Invite": 0.585,
+       "The Invite": 0.58,
        "La Bola Negra": 0.175,
        "The Odyssey": 0.12,
        "All of a Sudden": 0.043,
@@ -82511,10 +82593,10 @@
       "d": "2026-12-31",
       "v": {
        "Paper Trail": 0.249,
-       "Saba": 0.137,
+       "Saba": 0.132,
        "Because Today is Saturday": 0.12,
        "God is Shy": 0.082,
-       "Please": 0.072
+       "Please": 0.028
       }
      }
     ],
@@ -83341,12 +83423,12 @@
      {
       "d": "2026-12-31",
       "v": {
-       "Amanda Seyfried": 0.34,
+       "Amanda Seyfried": 0.325,
        "Penélope Cruz": 0.245,
        "Anne Hathaway": 0.205,
-       "Samantha Morton": 0.174,
+       "Samantha Morton": 0.165,
        "Tao Okamoto": 0.043,
-       "Sandra Hüller": 0.02,
+       "Sandra Hüller": 0.023,
        "Inde Navarrette": 0.01,
        "Kate O'Flynn": 0.009,
        "Gemma Chan": 0.005
@@ -84130,10 +84212,11 @@
      {
       "d": "2026-12-31",
       "v": {
-       "Christopher Nolan": 0.775,
+       "Christopher Nolan": 0.77,
        "Lance Oppenheim or Nathan Fielder": 0.16,
        "Javier Calvo or Javier Ambrossi": 0.025,
        "Martin McDonagh": 0.015,
+       "Alejandro G. Iñárritu": 0.014,
        "Denis Villeneuve": 0.013,
        "Olivia Wilde": 0.011
       }
@@ -84834,10 +84917,10 @@
      {
       "d": "2026-12-31",
       "v": {
-       "Wildwood": 0.91,
-       "Hoppers": 0.035,
-       "Toy Story 5": 0.029,
+       "Wildwood": 0.895,
+       "Hoppers": 0.036,
        "Ray Gunn": 0.029,
+       "Toy Story 5": 0.028,
        "Tangles": 0.012,
        "Forgotten Island": 0.008,
        "Iron Boy": 0.005
@@ -85634,8 +85717,8 @@
      {
       "d": "2026-12-31",
       "v": {
-       "The Odyssey": 0.645,
-       "La Bola Negra": 0.176,
+       "The Odyssey": 0.635,
+       "La Bola Negra": 0.178,
        "Being Heumann": 0.068,
        "Wild Horse Nine": 0.043,
        "The Debut": 0.015,
@@ -86512,13 +86595,13 @@
      {
       "d": "2026-12-31",
       "v": {
-       "The Odyssey": 0.49,
+       "The Odyssey": 0.495,
        "Dune: Part Three": 0.355,
        "Project Hail Mary": 0.092,
        "Michael": 0.025,
        "Disclosure Day": 0.019,
        "Digger": 0.011,
-       "Behemoth!": 0.007
+       "Behemoth!": 0.006
       }
      }
     ],
@@ -87351,12 +87434,12 @@
      {
       "d": "2026-12-31",
       "v": {
-       "The Baddest Speechwriter of All": 0.427,
-       "The Tuners": 0.07,
-       "Listen": 0.063,
+       "The Baddest Speechwriter of All": 0.423,
+       "The Tuners": 0.105,
+       "Listen": 0.064,
        "A Derailment": 0.057,
-       "One Last Order": 0.055,
-       "Water Cooler": 0.051
+       "Water Cooler": 0.051,
+       "One Last Order": 0.045
       }
      }
     ],
@@ -88073,10 +88156,10 @@
      {
       "d": "2026-12-31",
       "v": {
-       "La Bola Negra": 0.735,
-       "Possible Love": 0.188,
-       "All of a Sudden": 0.06,
-       "Minotaur": 0.051,
+       "La Bola Negra": 0.725,
+       "Possible Love": 0.19,
+       "All of a Sudden": 0.059,
+       "Minotaur": 0.05,
        "Fjord": 0.036,
        "Fatherland": 0.026
       }
@@ -88714,7 +88797,7 @@
       "v": {
        "The Odyssey": 0.76,
        "Dune: Part Three": 0.105,
-       "Fatherland": 0.042,
+       "Fatherland": 0.072,
        "Project Hail Mary": 0.021,
        "Digger": 0.018,
        "Werwulf": 0.006
@@ -89303,7 +89386,7 @@
       "v": {
        "Dune: Part Three": 0.69,
        "Project Hail Mary": 0.26,
-       "The Odyssey": 0.03,
+       "The Odyssey": 0.025,
        "Godzilla Minus Zero": 0.022
       }
      }
@@ -90199,16 +90282,16 @@
      {
       "d": "2026-12-31",
       "v": {
-       "The Odyssey": 0.51,
+       "The Odyssey": 0.5,
        "You Can See Everything": 0.38,
        "The Black Ball": 0.06,
-       "The Invite": 0.03,
        "Digger": 0.02,
        "Possible Love": 0.01,
        "Mr. Irrelevant": 0.01,
        "I Play Rocky": 0.01,
        "Tender Loving Care": 0.01,
-       "Primetime": 0.01
+       "Primetime": 0.01,
+       "Being Heumann": 0.01
       }
      }
     ],
@@ -91146,7 +91229,7 @@
      {
       "d": "2026-12-31",
       "v": {
-       "Christopher Nolan": 0.78,
+       "Christopher Nolan": 0.77,
        "Nathan Fielder": 0.17,
        "Andrew Haigh": 0.04,
        "Javier Calvo and Javier Ambrossi": 0.03,
@@ -92048,14 +92131,14 @@
      {
       "d": "2026-12-31",
       "v": {
-       "John Malkovich": 0.58,
-       "Andrew Scott": 0.26,
+       "John Malkovich": 0.57,
+       "Andrew Scott": 0.27,
        "Matt Damon": 0.09,
-       "Tom Cruise": 0.06,
+       "Tom Cruise": 0.05,
        "Anthony Ippolito": 0.03,
+       "Robert Pattinson": 0.02,
        "Yura Borisov": 0.01,
        "Timothée Chalamet": 0.01,
-       "Robert Pattinson": 0.01,
        "Tom Holland": 0.01,
        "Pedro Pascal": 0.01
       }
@@ -92951,7 +93034,7 @@
       "d": "2026-12-31",
       "v": {
        "Julianne Moore": 0.89,
-       "Inde Navarrette": 0.08,
+       "Inde Navarrette": 0.1,
        "Jeon Do-yeon": 0.03,
        "Zendaya": 0.01,
        "Marion Bailey": 0.01,
@@ -93852,11 +93935,11 @@
      {
       "d": "2026-12-31",
       "v": {
-       "Amanda Seyfried": 0.31,
+       "Amanda Seyfried": 0.3,
        "Penélope Cruz": 0.27,
-       "Samantha Morton": 0.21,
+       "Samantha Morton": 0.2,
        "Anne Hathaway": 0.18,
-       "Sophie Okonedo": 0.05,
+       "Sophie Okonedo": 0.06,
        "Tao Okamoto": 0.03,
        "Kate O'Flynn": 0.01,
        "Zendaya": 0.01,
@@ -94755,7 +94838,7 @@
       "d": "2026-12-31",
       "v": {
        "Paul Giamatti": 0.5,
-       "Andrew Garfield": 0.3,
+       "Andrew Garfield": 0.27,
        "John Leguizamo": 0.13,
        "Guitarricadelafuente": 0.04,
        "Sam Rockwell": 0.03,
@@ -94777,8 +94860,26 @@
  },
  "radar": [
   {
+   "award": "oscars",
+   "kind": "news",
+   "title": "#OscarsSoWhite … again? The post-‘Sinners’ Oscar season falls short on diversity",
+   "url": "https://www.goldderby.com/film/2026/oscars-so-white-2027-diversity-analysis-explainer/",
+   "source": "Gold Derby",
+   "time": "2026-12-31T19:00:00.000Z",
+   "date": null
+  },
+  {
+   "award": "cca",
+   "kind": "news",
+   "title": "Critics Choice Awards Preview and Predictions!",
+   "url": "https://www.awardsdaily.com/2026/12/31/critics-choice-awards-preview-and-predictions-2/",
+   "source": "Awards Daily",
+   "time": "2026-12-31T18:43:48.000Z",
+   "date": null
+  },
+  {
    "award": "sag",
-   "kind": "nominations",
+   "kind": "news",
    "title": "SAG Actor Awards: 4 locks and 1 slot left as ‘The Debut’ and ‘I Play Rocky’ battle for final Best Ensemble nomination",
    "url": "https://www.goldderby.com/film/2026/sag-actor-awards-the-debut-i-play-rocky-best-ensemble-noms/",
    "source": "Gold Derby",
@@ -94805,7 +94906,7 @@
   },
   {
    "award": "cca",
-   "kind": "winners",
+   "kind": "news",
    "title": "Get your printable 2027 Critics Choice Awards ballot; plus, how to watch Sunday’s ceremony, who’s hosting, who’s presenting, who’s predicted to win",
    "url": "https://www.goldderby.com/film/2026/how-to-watch-stream-critics-choice-awards-ceremony-live-pdf-ballot/",
    "source": "Gold Derby",
@@ -94877,7 +94978,7 @@
   },
   {
    "award": "oscars",
-   "kind": "nominations",
+   "kind": "news",
    "title": "Lav Diaz, Brillante Mendoza Board Oscar-Shortlisted Filipino Short ‘Agapito’ as Executive Producers (EXCLUSIVE)",
    "url": "https://variety.com/2026/film/awards/lav-diaz-brillante-mendoza-oscar-shortlisted-short-agapito-1236982851/",
    "source": "Variety",
@@ -94895,7 +94996,7 @@
   },
   {
    "award": "oscars",
-   "kind": "nominations",
+   "kind": "news",
    "title": "Inside SAG’s Oscar-Predicting Power: 2,500 Anonymous Nominators, 122,000 Eligible Voters and an Elections Firm Counting the Ballots",
    "url": "https://variety.com/2026/film/awards/sag-actor-awards-voting-best-acting-oscar-predictor-1236981733/",
    "source": "Variety",
