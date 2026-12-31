@@ -85,6 +85,10 @@ function split(text, past) {
   return { role: tidy(role), action: rest[0] ?? '', rest: rest.slice(1).filter(x => !/^(?:to|in celebration|in honour|and|with|accompanied|which|where|for|as)\b/i.test(x)) };
 }
 
+/** The last two parts of a line are the place, unless they name who was there to receive them. */
+const PERSON = /\(|\)|Lord[- ]Lieutenant|Sheriff|\b(?:Chief|Commander|Officer|Marshal|General|Colonel|received|Mr|Mrs|Ms|Dr|Sir)\b/;
+const placeOf = rest => rest.filter(x => !PERSON.test(x)).slice(-2).join(', ') || undefined;
+
 /** Candidate search strings for a venue, most specific first. */
 function venueQueries(action, rest) {
   const cleaned = rest.map(x => x.replace(/^and\s+(?:was|were)\s+received by.*$/i, '').replace(/\band (?:subsequently|later)\b.*$/i, '').replace(/\(.*?\)/g, '').trim()).filter(Boolean)
@@ -208,7 +212,7 @@ export async function collectDiary() {
       const id = `royal:diary:${key(r.date)}:${people.join('+')}:${hash(r.text)}`;
       events.push({
         id, passion: 'royal', kind: 'engagement', who: names.join(' & '), people,
-        title: titleCase(action), role, detail: tidy(r.text), place: rest.slice(-2).join(', ') || undefined,
+        title: titleCase(action), role, detail: tidy(r.text), place: placeOf(rest),
         start: iso(start), approxTime: true, dayOnly: true, weight: people.some(p => PRIMARY.includes(p)) ? 2 : 1,
         ...(where ? { loc: jitter(where.loc, id), locPrecise: where.precise } : {}),
         link: 'https://www.royal.uk/media-centre/future-engagements', source: 'The Royal Diary (royal.uk)',
@@ -219,6 +223,9 @@ export async function collectDiary() {
   await saveGeo();
   return events;
 }
+
+/** What is left of a paragraph cut at its first comma ("His Majesty, escorted by…"): it continues the entry before, it is not an engagement. */
+export const FRAGMENT = /^(?:(?:(?:His|Her|Their) Majest(?:y|ies)|(?:His|Her|Their) Royal Highness(?:es)?|The (?:King|Queen))(?: and (?:The )?(?:King|Queen))?|[A-Za-z]+)$/i;
 
 const WHEN = { morning: 10, afternoon: 14, evening: 19 };
 
@@ -244,6 +251,7 @@ export async function collectCircular({ pages = 6 } = {}) {
       if (!who.length || /\b(?:was|were) represented\b|\bwas present\b|\bwere present\b|\bheld a Council\b|\bhad an audience\b|\bwas received by\b.*upon/i.test(text)) continue;
       if (/^The (?:King|Queen)[^,]*? (?:this )?(?:morning|afternoon|evening) (?:received|was present)/.test(text)) continue;
       const { role, action, rest } = split(text, true);
+      if (FRAGMENT.test(action.trim())) continue;
       const hour = WHEN[(text.match(/\b(morning|afternoon|evening)\b/) ?? [])[1]] ?? 12;
       const start = zoned(r.date.y, r.date.m, r.date.d, hour, 0, LONDON);
       done.push({ r, who, text, role, action, rest, start });
@@ -256,7 +264,7 @@ export async function collectCircular({ pages = 6 } = {}) {
     const id = `royal:cc:${key(x.r.date)}:${x.who.join('+')}:${hash(x.text)}`;
     recent.push({
       id, people: x.who, who: x.who.map(i => PEOPLE.find(p => p.id === i).title).join(' & '), start: iso(x.start),
-      title: titleCase(x.action), role: x.role, detail: x.text, place: x.rest.slice(-2).join(', ') || undefined, residence: x.r.residence,
+      title: titleCase(x.action), role: x.role, detail: x.text, place: placeOf(x.rest), residence: x.r.residence,
       ...(where ? { loc: jitter(where.loc, id), locPrecise: where.precise } : {}),
     });
   }

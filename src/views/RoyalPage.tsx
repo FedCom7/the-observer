@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { HomeTop, NewsCard, Rank, Src, cut, flow, headTo, ink3, line } from '../components/cards';
 import { useWidth } from '../components/charts';
 import { Tbc } from '../components/common';
 import { RoyalMap, type Pin } from '../components/RoyalMap';
 import { Hero } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
-import { CeremoniesScreen, FamilyScreen, PatronagesScreen, ROYAL_TABS, TravelsScreen, WorkloadScreen, useRoyalArchive } from './RoyalScreens';
+import { CeremoniesScreen, FamilyScreen, LongestReigns, ModernHistory, PatronagesScreen, ROYAL, ROYAL_TABS, ReignBand, RoyalHistoryScreen, TravelsScreen, TripsPerYear, WorkloadScreen, first, sum, useRoyalArchive } from './RoyalScreens';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import type { RoyalEvent, RoyalPerson, RoyalWhere } from '../sources/royal';
@@ -28,7 +29,7 @@ export function RoyalPage() {
   const [who, setWho] = useState('all');
   const [all, setAll] = useState(false);
   const [tab, setTab] = useTab(ROYAL_TABS);
-  const archive = useRoyalArchive(tab === 'workload' || tab === 'travels' || tab === 'patronages');
+  const archive = useRoyalArchive();
   if (!royal) return <Hero id="royal" dek="Loading the royal diary…" />;
 
   const roster = royal.roster ?? [];
@@ -42,10 +43,10 @@ export function RoyalPage() {
   const next = diary.find(e => (e.weight ?? 1) >= 2 || e.kind !== 'engagement') ?? diary[0];
   const nextBig = diary.find(e => (e.weight ?? 1) >= 3);
   const today = events.filter(e => e.kind === 'engagement' && sameDay(e.t, now));
-  const dates = upcoming.filter(e => e.kind === 'birthday' || e.kind === 'anniversary').slice(0, 7);
+  const dates = upcoming.filter(e => e.kind === 'birthday' || e.kind === 'anniversary').slice(0, 12);
   const recent = (royal.recent ?? []).map(r => ({ ...r, t: Date.parse(r.start) })).filter(r => mine(r.people));
   const abroad = events.filter(e => (e.kind === 'trip' || e.kind === 'state-visit') && e.t <= now && now - e.t < 5 * DAY);
-  const myNews = news.filter(n => n.passion === 'royal').slice(0, 10);
+  const myNews = news.filter(n => n.passion === 'royal').slice(0, 14);
 
   const shownDiary = diary.filter(e => mine(e.people) && (all || e.t - now < 45 * DAY));
   const months = new Map<string, typeof shownDiary>();
@@ -57,147 +58,153 @@ export function RoyalPage() {
     ...recent.filter(r => r.loc).map(r => ({ id: r.id, t: r.t, who: r.who, title: r.title, place: r.place, loc: r.loc!, done: true, rough: r.locPrecise === false })),
   ];
   const mostActive = Math.max(1, ...Object.values(royal.activity ?? {}));
-  const names = (ids: string[]) => ids.map(i => byId.get(i)?.name.split(',')[0] ?? i);
+
+  const Head = headTo(setTab);
+  const king = byId.get('king');
+  const reign = Math.floor((now - Date.UTC(2022, 8, 8)) / (365.25 * DAY));
+  const nextCard = (
+    <section className="ocard s-next" data-first>
+      <div className="lab">Next big occasion</div>
+      {nextBig ? (
+        <>
+          <h3>{nextBig.title}<Tbc e={nextBig} /></h3>
+          <div className="when">{dayLong(nextBig.t)}{nextBig.place ? ` · ${nextBig.place}` : ''}</div>
+          <div className="s-cd">{countdown(nextBig.t - now)}<small>T-minus</small></div>
+        </>
+      ) : <div>Nothing announced.</div>}
+    </section>
+  );
+  const alerts = royal.alerts.length > 0 && (
+    <section className="ocard" data-full style={{ boxShadow: 'inset 3px 0 0 #ff453a, var(--o-shadow)' }}>
+      <div className="lab" style={{ color: '#ff6a60' }}>● Extraordinary news</div>
+      <div className="onews">{royal.alerts.map(a => <a key={a.url} className="r" href={a.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(a.time))} · {a.source}</time><p>{a.title}</p></a>)}</div>
+    </section>
+  );
+  const datesCard = (head: ReactNode, shown: number) => (
+    <section className="ocard">
+      {head}
+      <div className="olist">{dates.map((e, i) => <div key={e.id} data-more={i >= shown || undefined} className="r" style={{ gridTemplateColumns: '78px minmax(0, 1fr) auto' }}><time>{dayShort(e.t)}</time><div><b>{e.title}</b></div><span className="x">{inDays(e.t, now)}</span></div>)}</div>
+    </section>
+  );
+  const travels = (head: ReactNode) => (
+    <section className="ocard" data-full>
+      {head}
+      <TravelChart events={events.filter(e => e.kind === 'trip' || e.kind === 'state-visit' || e.kind === 'state-visit-in')} now={now} />
+      <Src>State visits and official trips, two months back and the year ahead, as announced · Wikipedia</Src>
+    </section>
+  );
+  const todayCard = (head: ReactNode, coming: number) => (
+    <section className="ocard">
+      {head}
+      {today.map(e => <div key={e.id} style={{ marginBottom: 8, fontSize: 13 }}><b>{e.who}</b> <small style={{ color: ROYAL }}>today</small><br /><span style={{ color: 'var(--o-ink2)' }}>{e.title}{e.place ? ` · ${e.place}` : ''}</span></div>)}
+      {!today.length && <p className="dek">No engagement in the Royal Diary today. The King and Queen’s days are often added at short notice.</p>}
+      {abroad.map(e => <div key={e.id} style={{ marginBottom: 8, fontSize: 13 }}><b>{e.who}</b><br /><span style={{ color: 'var(--o-ink2)' }}>Abroad: {e.title} · since {dayShort(e.t)}</span></div>)}
+      <div className="olist">{diary.filter(e => !today.includes(e)).slice(0, 14).map((e, i) => <div key={e.id} data-more={i >= coming || undefined} className="r" style={{ gridTemplateColumns: '78px minmax(0, 1fr)' }}><time>{dayShort(e.t)}</time><div><b style={{ display: 'block', ...cut }}>{e.title}</b><small>{e.who}{e.place ? ` · ${e.place}` : ''}</small></div></div>)}</div>
+    </section>
+  );
+  const palace = (royal.news ?? []).filter(n => n.image).slice(0, 4);
 
   return (
     <>
       <Hero id="royal" dek={next ? `Next: ${next.title}${next.who !== 'The Royal Family' ? ` (${next.who})` : ''}, ${dayLong(next.t)}.${nextBig && nextBig !== next ? ` The next big occasion is ${nextBig.title.replace(/ \(.*\)$/, '')} on ${dayShort(nextBig.t)}.` : ''}` : 'No engagements announced.'} />
       <ScreenTabs tabs={ROYAL_TABS} tab={tab} set={setTab} label="Royal Family screens" />
-      {tab !== 'now' ? (tab === 'family' ? <FamilyScreen royal={royal} now={now} />
+      {tab === 'family' ? <FamilyScreen royal={royal} now={now} />
         : tab === 'ceremonies' ? <CeremoniesScreen royal={royal} now={now} />
-        : !archive ? <section className="ocard"><p className="dek">Loading…</p></section>
-        : tab === 'workload' ? <WorkloadScreen royal={royal} a={archive} />
-        : tab === 'travels' ? <TravelsScreen a={archive} now={now} />
-        : <PatronagesScreen royal={royal} a={archive} />) : <>
-
-      {royal.alerts.length > 0 && (
-        <section className="ocard" style={{ boxShadow: 'inset 3px 0 0 #ff453a, var(--o-shadow)' }}>
-          <div className="lab" style={{ color: '#ff453a' }}>● Extraordinary news</div>
-          <div className="onews">{royal.alerts.map(a => <a key={a.url} className="r" href={a.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(a.time))} · {a.source}</time><p>{a.title}</p></a>)}</div>
-        </section>
-      )}
-
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">Next big occasion</div>
-          {nextBig ? (
-            <>
-              <h3>{nextBig.title}<Tbc e={nextBig} /></h3>
-              <div className="when">{dayLong(nextBig.t)}{nextBig.place ? ` · ${nextBig.place}` : ''} · {KIND_LABEL[nextBig.kind]}</div>
-              <div className="s-cd">{countdown(nextBig.t - now)}<small>T-minus</small></div>
-            </>
-          ) : <div>Nothing announced.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">Today in the diary</div>
-          {today.length ? today.map(e => <div key={e.id} style={{ marginBottom: 8 }}><b>{e.who}</b><br /><span style={{ color: 'var(--o-ink2)' }}>{e.title}{e.place ? ` · ${e.place}` : ''}</span></div>)
-            : <div style={{ color: 'var(--o-ink2)' }}>No engagement in the Royal Diary today.{abroad.length ? '' : ' The King and Queen’s days are often added at short notice.'}</div>}
-          {abroad.map(e => <div key={e.id} style={{ marginTop: 8 }}><b>{e.who}</b><br /><span style={{ color: 'var(--o-ink2)' }}>Abroad: {e.title} · since {dayShort(e.t)}</span></div>)}
-        </div>
-        <div className="ocard">
-          <div className="lab">Next dates to remember</div>
-          {dates.slice(0, 4).map(e => <div key={e.id} style={{ marginBottom: 6 }}><b>{e.title}</b><br /><span style={{ color: 'var(--o-ink2)' }}>{dayShort(e.t)} · {inDays(e.t, now)}</span></div>)}
-        </div>
-      </section>
-
-      <section className="ocard">
-        <h2>Where the royals are</h2>
-        <p className="dek">Every engagement in the official Royal Diary (published up to eight weeks ahead), the state visits and trips, and what the Court Circular says they did in the last weeks.</p>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '0 0 12px' }}>
-          <Chip on={who === 'all'} onClick={() => setWho('all')}>Everyone</Chip>
-          {working.map(p => <Chip key={p.id} on={who === p.id} onClick={() => setWho(p.id)}>{p.title.replace(/^The /, '')}</Chip>)}
-        </div>
-        <RoyalMap pins={pins} now={now} />
-        <div className="osrc">Sources: The Royal Diary and the Court Circular (royal.uk), Wikipedia, the Palace and the organisers. Locations come from OpenStreetMap.</div>
-      </section>
-
-      <section className="s-two">
-        <div className="ocard">
-          <div className="lab">The diary · London to Rome time</div>
-          <p className="dek" style={{ fontSize: 14 }}>The Royal Diary gives the day and the place, not the hour. {royal.diaryFetched ? `Read from royal.uk ${dayShort(Date.parse(royal.diaryFetched))}.` : ''} <a href={ROYAL_DIARY} target="_blank" rel="noreferrer">Official diary</a></p>
-          {[...months.entries()].map(([m, list]) => (
-            <div key={m} style={{ marginBottom: 14 }}>
-              <div className="lab" style={{ marginTop: 8 }}>{m}</div>
-              <div className="olist">{list.map(e => <DiaryRow key={e.id} e={e} now={now} />)}</div>
-            </div>
-          ))}
-          {!shownDiary.length && <div style={{ color: 'var(--o-ink2)' }}>Nothing announced{who !== 'all' ? ` for ${byId.get(who)?.title}` : ''} yet.</div>}
-          {!all && diary.filter(e => mine(e.people)).length > shownDiary.length && <button className="btn" onClick={() => setAll(true)} style={{ color: 'var(--o-ink)', borderColor: 'var(--o-line)' }}>Show everything announced</button>}
-        </div>
-
-        <div style={{ display: 'grid', gap: 18, minWidth: 0 }}>
-          <div className="ocard">
-            <div className="lab">The working royals · where they are</div>
-            <p className="dek" style={{ fontSize: 14 }}>Where each of them is today or was last seen (Court Circular), and how many engagements they did in the last three weeks.</p>
-            <div className="olist">
-              {working.map(p => <Person key={p.id} p={p} n={royal.activity?.[p.id] ?? 0} max={mostActive} now={now} where={royal.whereabouts?.[p.id]} today={today.filter(e => e.people?.includes(p.id))} />)}
-            </div>
-            {retired.length > 0 && (
-              <p className="dek" style={{ fontSize: 13, marginTop: 10 }}>Stepped back from public life: {retired.map(p => `${p.title} (${p.role.split(';')[1]?.trim() ?? p.role})`).join(' · ')}.</p>
-            )}
-            {royal.succession && (
-              <p className="dek" style={{ fontSize: 13, marginTop: 6 }}>Line of succession: {royal.succession.map((id, i) => `${i + 1} ${names([id])[0]}`).join(' · ')}.</p>
-            )}
-          </div>
-
-          <div className="ocard">
-            <div className="lab">Birthdays and anniversaries</div>
-            <div className="olist">
-              {dates.map(e => {
-                const p = e.people?.length === 1 ? byId.get(e.people[0]) : undefined;
-                return <div key={e.id} className="r" style={{ gridTemplateColumns: '78px 1fr auto' }}><time>{dayShort(e.t)}</time><div><b>{e.title}</b>{p && <small>{p.role}</small>}</div><span className="x">{inDays(e.t, now)}</span></div>;
-              })}
-            </div>
-          </div>
-
-          <div className="ocard">
-            <div className="lab">Done recently · Court Circular</div>
-            <div className="olist">
-              {recent.slice(0, 14).map(r => (
-                <div key={r.id} className="r" style={{ gridTemplateColumns: '64px 1fr' }}>
-                  <time>{dayShort(r.t)}</time>
-                  <div><b>{r.who.replace(/The /g, '')}</b><small style={{ color: 'var(--o-ink2)' }}>{r.title}{r.place ? ` · ${r.place}` : ''}</small></div>
-                </div>
-              ))}
-              {!recent.length && <div style={{ color: 'var(--o-ink2)' }}>Nothing recorded.</div>}
-            </div>
-            <div className="osrc"><a href={COURT_CIRCULAR} target="_blank" rel="noreferrer">Court Circular on royal.uk</a></div>
-          </div>
-
+        : tab === 'history' ? <RoyalHistoryScreen now={now} />
+        : tab === 'workload' || tab === 'travels' || tab === 'patronages' ? (!archive ? <section className="ocard"><p className="dek">Loading…</p></section>
+          : tab === 'workload' ? <WorkloadScreen royal={royal} a={archive} />
+          : tab === 'travels' ? <TravelsScreen a={archive} now={now} />
+          : <PatronagesScreen royal={royal} a={archive} />)
+        : tab === 'now' ? <>
+          {alerts}
+          {nextCard}
+          {todayCard(<h2>In the diary</h2>, 3)}
+          {datesCard(<h2>Birthdays and anniversaries</h2>, 5)}
           {(royal.press?.length ?? 0) > 0 && (
-            <div className="ocard">
-              <div className="lab">Announced in the press</div>
-              <p className="dek" style={{ fontSize: 14 }}>Visits and engagements reported ahead of time. Dates and times are in the articles.</p>
+            <section className="ocard">
+              <h2>Announced in the press</h2>
               <div className="onews">{royal.press!.map(a => <a key={a.url} className="r" href={a.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(a.time))} · {a.source}</time><p>{a.title}</p></a>)}</div>
-            </div>
+            </section>
           )}
-          <div className="ocard">
-            <div className="lab">How the ceremonial dates are set</div>
-            <div className="olist">
-              {[...new Map(events.filter(e => e.kind === 'ceremony' && e.source?.startsWith('Rule')).map(e => [e.title, e])).values()].map(e => (
-                <div key={e.id} className="r" style={{ gridTemplateColumns: '1fr' }}><div><b>{e.title}</b><small>{e.source?.replace(/^Rule: /, '')}</small></div></div>
-              ))}
+          <NewsCard news={myNews} now={now} shown={4} head={<h2>From the wire</h2>} />
+          <section className="ocard" data-full>
+            <h2>Where the royals are</h2>
+            <p className="dek">Every engagement in the official Royal Diary (published up to eight weeks ahead), the state visits and trips, and what the Court Circular says they did in the last weeks.</p>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '0 0 12px' }}>
+              <Chip on={who === 'all'} onClick={() => setWho('all')}>Everyone</Chip>
+              {working.map(p => <Chip key={p.id} on={who === p.id} onClick={() => setWho(p.id)}>{p.title.replace(/^The /, '')}</Chip>)}
             </div>
-          </div>
-          <div className="ocard">
-            <div className="lab">From the wire</div>
-            <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-          </div>
-        </div>
-      </section>
-
-      <section className="ocard">
-        <h2>Royal travels</h2>
-        <p className="dek">State visits and official trips abroad over the last two months and the year ahead, as announced. Hover a dot for the trip.</p>
-        <TravelChart events={events.filter(e => e.kind === 'trip' || e.kind === 'state-visit' || e.kind === 'state-visit-in')} now={now} />
-        <div className="osrc">Source: Wikipedia lists of state visits and official overseas trips</div>
-      </section>
-      </>}
+            <div className="tm-pair" style={{ gap: 24 }}>
+              <div><RoyalMap pins={pins} now={now} /></div>
+              <div>
+                <div className="lab">Done recently · Court Circular</div>
+                <div className="olist">{recent.slice(0, 9).map(r => (
+                  <div key={r.id} className="r" style={{ gridTemplateColumns: '78px minmax(0, 1fr)' }}>
+                    <time>{dayShort(r.t)}</time>
+                    <div><b>{r.who.replace(/The /g, '')}</b><small style={{ color: 'var(--o-ink2)' }}>{r.title}{cleanPlace(r.place) ? ` · ${cleanPlace(r.place)}` : ''}</small></div>
+                  </div>
+                ))}{!recent.length && <div style={{ color: 'var(--o-ink2)' }}>Nothing recorded.</div>}</div>
+              </div>
+            </div>
+            <Src>Sources: The Royal Diary and the <a href={COURT_CIRCULAR} target="_blank" rel="noreferrer">Court Circular</a> (royal.uk), Wikipedia. Locations from OpenStreetMap.</Src>
+          </section>
+          <section className="ocard" data-full>
+            <h2>The diary</h2>
+            <p className="dek">The Royal Diary gives the day and the place, not the hour. {royal.diaryFetched ? `Read from royal.uk ${dayShort(Date.parse(royal.diaryFetched))}. ` : ''}<a href={ROYAL_DIARY} target="_blank" rel="noreferrer">Official diary</a></p>
+            <div style={flow(400)}>{[...months.entries()].map(([m, list]) => <div key={m}>
+              <div className="lab" style={{ marginTop: 8 }}>{m}</div>
+              <div className="olist">{list.map(e => <div key={e.id} style={{ breakInside: 'avoid' }}><DiaryRow e={e} now={now} /></div>)}</div>
+            </div>)}</div>
+            {!shownDiary.length && <div style={{ color: 'var(--o-ink2)' }}>Nothing announced{who !== 'all' ? ` for ${byId.get(who)?.title}` : ''} yet.</div>}
+            {!all && diary.filter(e => mine(e.people)).length > shownDiary.length && <button className="btn" onClick={() => setAll(true)} style={{ color: 'var(--o-ink)', borderColor: 'var(--o-line)', marginTop: 8 }}>Show everything announced</button>}
+          </section>
+          <section className="ocard" data-full>
+            <h2>The working royals, one by one</h2>
+            <p className="dek">Where each of them is today or was last seen (Court Circular), and how many engagements they did in the last three weeks.</p>
+            <div style={flow(400)}>{working.map(p => <div key={p.id} className="olist" style={{ breakInside: 'avoid' }}><Person p={p} n={royal.activity?.[p.id] ?? 0} max={mostActive} now={now} where={royal.whereabouts?.[p.id]} today={today.filter(e => e.people?.includes(p.id))} /></div>)}</div>
+            {retired.length > 0 && <p className="dek" style={{ fontSize: 13, marginTop: 10 }}>No longer full-time: {retired.map(p => `${p.title} (${p.role.split(';')[1]?.trim() ?? p.role})`).join(' · ')}.</p>}
+          </section>
+          {travels(<h2>Royal travels</h2>)}
+        </> : <>
+          {alerts}
+          <HomeTop title="The Royal Family" facts={[
+            ['Sovereign', king?.name ?? 'King Charles III'],
+            ['On the throne since', '8 September 2022'],
+            ['Heir', byId.get('william')?.name ?? '–'],
+            ['Next big occasion', nextBig ? `${nextBig.title.replace(/ \(.*\)$/, '').replace(/ at the .*$/, '')}, ${dayShort(nextBig.t)}` : '–'],
+          ]} honours={[
+            [reign, 'years of Charles III'],
+            [working.length, 'working royals'],
+            ...(archive?.since ? [[archive.total, `engagements since ${dayShort(Date.parse(archive.since)).split(' ').slice(1).join(' ')}`] as [number, string]] : []),
+          ]} />
+          {nextCard}
+          {todayCard(<Head to="now" label="Now">In the diary</Head>, 3)}
+          {archive && <section className="ocard">
+            <Head to="workload" label="Workload">Who works the most</Head>
+            <Rank first="190px" last="36px" color={ROYAL} shown={9} rows={Object.keys(archive.kinds).sort((x, y) => sum(archive.kinds[y]) - sum(archive.kinds[x])).map(id => ({ k: id, label: first(byId.get(id)) || id, v: sum(archive.kinds[id]) }))} />
+            <Src>Engagements in the Court Circular{archive.since ? ` since ${dayShort(Date.parse(archive.since))}` : ''}</Src>
+          </section>}
+          <section className="ocard">
+            <Head to="family" label="Family & succession">The line of succession</Head>
+            {(royal.succession ?? []).map((id, i) => { const p = byId.get(id); return p && <div key={id} style={{ ...line, gridTemplateColumns: '18px 34px minmax(0, 1fr) auto' }}><b style={{ color: ROYAL }}>{i + 1}</b>{p.photo ? <img src={p.photo} alt="" loading="lazy" style={{ width: 34, height: 34, objectFit: 'cover', objectPosition: 'top', borderRadius: '50%' }} /> : <span style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--o-grid)', display: 'grid', placeItems: 'center', fontWeight: 700, color: 'var(--o-ink2)' }}>{p.name.replace(/^(King|Queen|Prince|Princess) /, '')[0]}</span>}<span style={cut}>{p.name}</span><small style={ink3}>{ageOn(p.born, now)}</small></div>; })}
+          </section>
+          {datesCard(<Head to="now" label="Now">Birthdays and anniversaries</Head>, 5)}
+          <LongestReigns now={now} shown={8} head={<Head to="history" label="History">The longest reigns</Head>} />
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          {palace.length > 0 && <section className="ocard" data-full>
+            <h2>From the Palace</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 14 }}>{palace.map(n => <a key={n.url} href={n.url} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}><img src={n.image!} alt={n.alt ?? ''} loading="lazy" style={{ width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 8, background: 'var(--o-grid)' }} /><small style={{ ...ink3, display: 'block', margin: '6px 0 2px' }}>{dayShort(Date.parse(n.date))}</small><b style={{ fontSize: 13.5, lineHeight: 1.35 }}>{n.title}</b></a>)}</div>
+            <Src>Source: royal.uk</Src>
+          </section>}
+          {archive && <TripsPerYear a={archive} who="king" head={<Head to="travels" label="Travels">The King’s travels, year by year</Head>} />}
+          <ReignBand now={now} head={<Head to="history" label="History">A thousand years of sovereigns</Head>} />
+          <ModernHistory head={<Head to="history" label="History">From Elizabeth II to Charles III</Head>} />
+        </>}
     </>
   );
 }
 
-const Chip = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) => (
+const Chip = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) => (
   <button className="btn" aria-pressed={on} onClick={onClick} style={{ color: 'var(--o-ink)', background: on ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>{children}</button>
 );
 

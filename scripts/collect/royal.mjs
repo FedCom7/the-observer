@@ -143,13 +143,17 @@ function ceremonies() {
 // Only real announcements about the British royal family: an event word plus a senior royal's name.
 const ALERTS = /\b(announce[sd]?|confirm(?:s|ed)?|to marry|will marry|are engaged|is engaged|announce\w* (?:their |his |her )?engagement|has died|dies aged|died|funeral (?:will|to be|date)|state funeral|lying in state|gives birth|has given birth|is born|welcomes? (?:a )?baby|christening will|abdicat)/i;
 const SENIOR = /\b(King Charles|the King|Queen Camilla|Prince William|Princess of Wales|Kate|Catherine|Prince George|Princess Charlotte|Prince Louis|Prince Harry|Meghan|Duchess of Sussex|Princess Anne|Princess Royal|Prince Edward|Duke of Edinburgh|Duchess of Edinburgh|Beatrice|Eugenie|Zara Tindall|Peter Phillips|Lady Louise|Duke of Kent|Duke of Gloucester)\b/;
-const GOSSIP = /\b(revisit|throwback|anniversary|years ago|look back|remember|rehearsal|R-rating|movie|film|series)\b/i;
+// "The King" of another country is not ours, unless a British royal is named too
+const FOREIGN = /\b(Norway|Harald|Haakon|Mette-Marit|Zarzuela|Spain|Spanish|Felipe|Letizia|Leonor|Denmark|Danish|Frederik|Sweden|Swedish|Carl XVI|Dutch|Willem|M[aá]xima|Belgi\w+|Philippe|Jordan|Abdullah|Saudi|Salman|Bahrain|Thai\w*|Malaysia\w*|Morocc\w+|Monaco|Bhutan|Tonga|Prince Edward (?:Island|County))\b/i;
+const NAMED = /\b(King Charles|Queen Camilla|Prince William|Princess of Wales|Prince of Wales|Kate|Catherine|Princess Anne|Princess Royal|Duke of|Duchess of|Beatrice|Eugenie|Harry|Meghan)\b/;
+const ours = t => SENIOR.test(t) && (NAMED.test(t) || (!FOREIGN.test(t) && /\b(UK|British|Britain|London|Royal|Palace|Windsor)\b/i.test(t) || !/\bthe King\b/.test(t) && !FOREIGN.test(t)));
+const GOSSIP = /\b(Queen Elizabeth news|revisit|throwback|anniversary|years ago|look back|remember|rehearsal|R-rating|movie|film|series)\b/i;
 
 async function alerts() {
   const q = encodeURIComponent('(royal OR king OR prince OR princess) (wedding OR funeral OR engaged OR "royal baby" OR christening OR coronation OR "state funeral") when:7d');
   const xml = await get(`https://news.google.com/rss/search?q=${q}&hl=en-GB&gl=GB&ceid=GB:en`, { browser: true });
   return parseFeed(xml)
-    .filter(i => ALERTS.test(i.title) && SENIOR.test(i.title) && !GOSSIP.test(i.title))
+    .filter(i => ALERTS.test(i.title) && ours(i.title) && !GOSSIP.test(i.title))
     .slice(0, 8)
     .map(i => ({ title: i.title.replace(/\s[-–—]\s[^-–—]+$/, ''), source: (i.title.match(/\s[-–—]\s([^-–—]+)$/) ?? [])[1] ?? 'Google News', time: new Date(i.time).toISOString(), url: i.link }));
 }
@@ -162,7 +166,7 @@ async function pressAnnouncements() {
   const xml = await get(`https://news.google.com/rss/search?q=${q}&hl=en-GB&gl=GB&ceid=GB:en`, { browser: true });
   const seen = new Set();
   return parseFeed(xml)
-    .filter(i => UPCOMING.test(i.title) && SENIOR.test(i.title) && !GOSSIP.test(i.title) && !/Harry|Meghan|Sussex/.test(i.title))
+    .filter(i => UPCOMING.test(i.title) && ours(i.title) && !GOSSIP.test(i.title) && !/Harry|Meghan|Sussex/.test(i.title))
     .map(i => ({ title: i.title.replace(/\s[-–—]\s[^-–—]+$/, ''), source: (i.title.match(/\s[-–—]\s([^-–—]+)$/) ?? [])[1] ?? 'Google News', time: new Date(i.time).toISOString(), url: i.link }))
     .filter(i => (seen.has(i.title) ? false : (seen.add(i.title), true)))
     .slice(0, 10);

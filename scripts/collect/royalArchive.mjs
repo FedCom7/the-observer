@@ -4,6 +4,7 @@
 // and state visit in Wikipedia's lists.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { parseDate, wikitext } from './lib.mjs';
+import { FRAGMENT } from './royalDiary.mjs';
 import { PEOPLE } from './royalPeople.mjs';
 
 const DATA = new URL('../../public/data/', import.meta.url);
@@ -28,7 +29,7 @@ function patronage(role) {
   const m = role?.match(/^(Royal Patron|Patron|President|Colonel-in-Chief|Colonel|Commodore-in-Chief|Air Commodore-in-Chief|Commandant-in-Chief|Captain General|Royal Colonel|Chancellor|Grand Prior|Grand Master|Chairman|Chair|Honorary Air Commodore|Royal Honorary Colonel|Commodore|Admiral|Ambassador|Founder|Vice-Patron|Royal Fellow|Master|Commander-in-Chief|Deputy Colonel-in-Chief)\b,?\s*(.*)$/i);
   if (!m) return null;
   const org = m[2].replace(/,?\s*(afterwards|this (morning|afternoon|evening)|today).*$/i, '').replace(/^the /, 'The ').trim();
-  return org ? { title: m[1], org } : null;
+  return org && !/^and\b/i.test(org) ? { title: m[1], org } : null;
 }
 
 const LISTS = [
@@ -39,6 +40,8 @@ const LISTS = [
   { page: 'List of official overseas trips made by Catherine, Princess of Wales', who: 'catherine', kind: 'Overseas trip' },
 ];
 const clean = s => s.replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, '').replace(/\{\{nowrap\|([^}]+)\}\}/g, '$1').replace(/\{\{[^}]*\}\}/g, '').replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, '$1').replace(/'''?/g, '').trim();
+// The lists name the same country in different ways
+const COUNTRY = { US: 'United States', USA: 'United States', 'United States of America': 'United States', 'The Netherlands': 'Netherlands', 'The Bahamas': 'Bahamas', 'The Gambia': 'Gambia', 'Republic of Korea': 'South Korea', 'Republic of South Africa': 'South Africa' };
 const DATE_RE = /\d{1,2}(?:\s*[–-]\s*\d{1,2})?\s+[A-Z][a-z]+(?:\s*[–-]\s*\d{1,2}\s+[A-Z][a-z]+)?\s+(19|20)\d\d/;
 
 /** Every row of the travel lists, whatever the year. */
@@ -54,7 +57,7 @@ async function trips() {
       if (!dateCell || !flag) continue;
       const d = parseDate(dateCell.match(DATE_RE)[0]);
       if (!d?.y) continue;
-      const country = flag[1].trim();
+      const country = COUNTRY[flag[1].trim()] ?? flag[1].trim();
       const place = cells.find((c, i) => i > cells.indexOf(dateCell) && c && !c.includes(country) && c.length < 50 && !/^\d+$/.test(c) && !DATE_RE.test(c)) ?? '';
       out.push({ who: l.who, kind: l.kind, date: `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`, country, place: l.kind === 'Overseas trip' ? place.replace(/,.*$/, '') : '' });
     }
@@ -85,7 +88,7 @@ export async function collectRoyalArchive() {
   }
   // Read the whole archive back
   const all = [];
-  for (const f of (await readdir(dir)).filter(x => x.endsWith('.json')).sort()) all.push(...JSON.parse(await readFile(new URL(f, dir), 'utf8')));
+  for (const f of (await readdir(dir)).filter(x => x.endsWith('.json')).sort()) all.push(...JSON.parse(await readFile(new URL(f, dir), 'utf8')).filter(e => !FRAGMENT.test(e.title.trim())));
   const since = all[0]?.start ?? null;
   // Per person and week, per kind, per place
   const people = PEOPLE.filter(p => p.diary).map(p => p.id);
