@@ -10,13 +10,13 @@ import { CyclingMap } from './CyclingPage';
 import { useLanes, type LanePlan } from '../components/lanes';
 
 /** Passions whose events happen in many places: the terminal keeps the map for them. */
-const MAP_PASSIONS: Partial<Record<PassionId, 'atl' | 'world'>> = { space: 'world', cicl: 'world', sci: 'atl', more: 'world' };
+const MAP_PASSIONS: Partial<Record<PassionId, 'atl' | 'world'>> = { space: 'world', cicl: 'world', sci: 'atl' };
 
 /** Sections already reorganised: the year strip stays on their first screen, the others keep only their own subject. */
-const REORGANISED = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'elez']);
+const REORGANISED = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'more', 'elez']);
 
 /** Sections whose cards fill balanced columns, with no holes. Milan: the places the user chose for the first screen. */
-const LANES = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar']);
+const LANES = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'more']);
 const PLAN: LanePlan = {
   when: '.tm-3',
   pins: [['.s-next, .s-last, .tm-1', [0, 0, 0]], ['.tm-2, .tm-7', [1, 1, 1]], ['.tm-3', [2, 1, 1]], ['.tm-5', [2, 1, null]], ['.tm-4', [3, 2, null]]],
