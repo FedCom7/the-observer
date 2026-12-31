@@ -55,10 +55,16 @@ function calendar(w, year) {
   if (month < 0) return null;
   let days = null;
   const sports = [];
+  let sport = '';
   for (const row of c.split(/\n\|-[^\n]*/)) {
     const cells = [...row.matchAll(/^<!--(\d+)-->\s*[|!](.*)$/gm)].map(m => ({ day: Number(m[1]), v: m[2] }));
     if (!cells.length) continue;
-    const name = [...row.matchAll(/\[\[[^\]|]+ at the \d{4} \w+ Olympics\|([^\]]+)\]\]/g)].pop()?.[1] ?? unwiki(row.split('\n')[0]).replace(/^\d+px\S*\s*/, '');
+    // A sport with several disciplines has one row each: only the first one names the sport
+    const link = [...row.matchAll(/\[\[[^\]|]+ at the \d{4} \w+ Olympics\|([^\]]+)\]\]/g)].pop()?.[1];
+    const discipline = unwiki(row.match(/\[\[File:[^\]]*\]\]\s*([^\n]*)/)?.[1]).replace(/[{}]/g, '').trim();
+    if (link) sport = link;
+    const name = !discipline || !sport ? link ?? discipline : link && !/rowspan/.test(row.split(/<!--\d+-->/)[0]) ? link
+      : /^(slalom|sprint|dressage|eventing|jumping|artistic|rhythmic|trampoline|freestyle|greco-roman|trampolining)$/i.test(discipline) ? `${sport}, ${discipline.toLowerCase()}` : discipline;
     if (!name || /ceremon/i.test(name)) continue;
     if (!days) {
       // Days are numbered within the month; a smaller number means the next month began

@@ -1,17 +1,22 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { OlympicsPast } from '../components/Archives';
-import { PointsBars } from '../components/charts';
+import { HomeTop, NewsCard, Rank, Src, flow, headTo, ink3, line } from '../components/cards';
+import { Score } from '../components/common';
 import { ScreenTabs, useTab } from '../components/tabs';
-import { HistoryScreen as OlyHistoryScreen, HowScreen as OlyHowScreen, ItalyScreen as OlyItalyScreen, OLY_TABS, PowerScreen as OlyPowerScreen, useOlyHistory } from './OlympicsScreens';
+import { HistoryScreen as OlyHistoryScreen, HowScreen as OlyHowScreen, ItalyBars, ItalyScreen as OlyItalyScreen, MEDAL, MedalLegend, MedalRows, OLY_TABS, PowerScreen as OlyPowerScreen, byGold, tot, useOlyHistory } from './OlympicsScreens';
 import { Hero, ocol } from '../components/sheet';
 import { useData } from '../core/store';
 import { DAY, countdown, dayShort, fmt } from '../core/time';
 import { NOC, type Calendar, type Edition, type Games, type Medalist } from '../sources/olympics';
 
-const MEDAL = { gold: '#d4a62a', silver: '#a7adb4', bronze: '#b4744a' };
 const gamesName = (g: Games) => `${g.host?.split(',')[0] ?? ''} ${g.year}`.trim();
 const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 const span = (g: Games) => (g.opening && g.closing ? `${dayShort(Date.parse(g.opening))} – ${dayShort(Date.parse(g.closing))} ${g.year}` : `${g.year}`);
+type Last = NonNullable<Edition['last']>;
+const italyOf = (l: Last | null) => l?.medals?.rows.find(r => r.code === 'ITA');
+/** The qualifying events still ahead, soonest first. */
+const qualifiers = (e: Edition, now: number) => e.qualification.flatMap(q => (q.timeline ?? []).map(t => ({ ...t, sport: q.sport }))).filter(t => Date.parse(t.start) > now - 7 * DAY)
+  .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 
 /** Olympic Games, summer and winter: the next Games, Italy's places, qualification, the last Games. */
 export function OlympicsPage() {
@@ -22,60 +27,94 @@ export function OlympicsPage() {
   if (!olympics) return <Hero id="oly" dek="Loading…" />;
   const editions = [olympics.summer, olympics.winter].sort((a, b) => Date.parse(a.next.opening ?? '9999') - Date.parse(b.next.opening ?? '9999'));
   const focus = season ? olympics[season] : editions[0];
-  const myNews = news.filter(n => n.passion === 'oly').slice(0, 8);
+  const lasts = [olympics.summer.last, olympics.winter.last].filter((l): l is Last => !!l).sort((a, b) => b.year - a.year || (a.season === 'Summer' ? -1 : 1));
+  const latest = lasts[0];
+  const myNews = news.filter(n => n.passion === 'oly').slice(0, 14);
   const days = (g: Games) => (g.opening ? Math.ceil((Date.parse(g.opening) - now) / DAY) : null);
+  const Head = headTo(setTab);
+  const quotas = olympics.summer.italy;
+  const lastItaly = (head: ReactNode) => (
+    <section className="ocard">
+      {head}
+      {lasts.map(l => { const it = italyOf(l); return it ? (
+        <div key={l.season} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr) auto' }}><span><b>{gamesName(l)}</b><br /><small style={ink3}>{ord(it.rank)} in the medal table</small></span><Score as="span"><b style={{ fontSize: 18 }}>{it.total}</b> <small style={ink3}>medals, {it.gold} gold</small></Score></div>
+      ) : null; })}
+    </section>
+  );
+  const upcoming = (head: ReactNode, shown: number) => { const list = qualifiers(focus, now); return list.length > 0 && (
+    <section className="ocard">
+      {head}
+      {list.slice(0, 16).map((t, i) => <div key={t.sport + t.event} data-more={i >= shown || undefined} style={{ ...line, gridTemplateColumns: '92px minmax(0, 1fr)', alignItems: 'start' }}><span style={ink3}>{dayShort(Date.parse(t.start))}<br /><small>{t.start.slice(0, 4)}</small></span><span><b>{t.event}</b><br /><small style={ink3}>{t.sport} · {t.place}</small></span></div>)}
+    </section>
+  ); };
+
+  const home = () => {
+    if (!oh?.italy) return <section className="ocard" data-full><p className="dek">Loading…</p></section>;
+    const it = oh.italy, all = [...oh.allTime].sort((a, b) => byGold(a.total, b.total)), me = all.findIndex(r => r.code === 'ITA'), sum = all[me]?.total;
+    const golds = latest?.italy?.medalists.filter(m => m.medal === 'gold') ?? [];
+    const best = [...it.summer.map(g => ({ ...g, s: 'Summer' })), ...it.winter.map(g => ({ ...g, s: 'Winter' }))].sort(byGold);
+    const sports = [...it.summerSports, ...it.winterSports].sort(byGold);
+    return (
+      <>
+        <HomeTop title="Olympic Games" facts={[
+          ...editions.map(e => [`Next ${e.next.season} Games`, gamesName(e.next)] as [string, ReactNode]),
+          ...(quotas ? [[`Italy for ${gamesName(olympics.summer.next)}`, `${quotas.total} athletes qualified`] as [string, ReactNode]] : []),
+          ...(latest ? [['Last Games', gamesName(latest)] as [string, ReactNode]] : []),
+        ]} honours={sum ? [[sum.gold, 'golds of Italy'], [tot(sum), 'medals of Italy'], [ord(me + 1), 'in the all-time table']] : []} />
+        {editions.map((e, i) => <GamesCard key={e.next.season} e={e} now={now} first={!i} />)}
+        {lastItaly(<Head to="italy" label="Italy">Italy at the last Games</Head>)}
+        {latest?.medals && <section className="ocard"><Head to="now" label="Now">{`Medal table, ${gamesName(latest)}`}</Head><Score as="div"><MedalRows shown={8} me="ITA" rows={latest.medals.rows.slice(0, 14).map(r => ({ k: r.code, label: `${r.rank}. ${NOC[r.code] ?? r.code}`, ...r }))} /></Score></section>}
+        {golds.length > 0 && <section className="ocard"><Head to="now" label="Now">{`Italy's golds, ${gamesName(latest)}`}</Head>{golds.map((m, i) => <div key={m.event + m.name} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr)' }}><Score as="span"><b>{m.name}</b><br /><small style={ink3}>{m.sport} · {m.event}</small></Score></div>)}</section>}
+        {upcoming(<Head to="now" label="Now">{`Qualifiers for ${gamesName(focus.next)}`}</Head>, 4)}
+        <section className="ocard"><Head to="power" label="Power">Where Italy is strong</Head><MedalRows shown={9} rows={sports.slice(0, 20).map(x => ({ k: x.sport, label: x.sport, ...x }))} /><Src>Gold, silver and bronze of all time</Src></section>
+        <section className="ocard"><Head to="italy" label="Italy">Italy's best Games</Head><Rank shown={6} last="90px" color={MEDAL.gold} rows={best.slice(0, 12).map(g => ({ k: `${g.s}${g.year}`, label: `${g.s} ${g.year}`, v: g.gold, text: <>{g.gold} <small style={{ ...ink3, fontWeight: 400 }}>of {tot(g)}</small></> }))} /><Src>Golds, of all the medals won</Src></section>
+        <section className="ocard"><Head to="history" label="All-time">Golds of all time</Head><Rank shown={8} color={MEDAL.gold} last="48px" rows={all.slice(0, 16).map((r, i) => ({ k: r.code, label: `${i + 1}. ${NOC[r.code] ?? r.code}`, v: r.total.gold, color: r.code === 'ITA' ? '#3f8fe0' : undefined }))} /></section>
+        <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+        <section className="ocard" data-full>
+          <Head to="italy" label="Italy">Italy's medals at every Games</Head>
+          <div className="tm-pair"><div><div className="lab">Summer</div><ItalyBars games={it.summer} season="summer" /></div><div><div className="lab">Winter</div><ItalyBars games={it.winter} season="winter" /></div></div>
+          <MedalLegend />
+        </section>
+      </>
+    );
+  };
 
   return (
     <>
-      <Hero id="oly" dek={<>{editions.map(e => e.next).map(g => `${gamesName(g)}: ${span(g)}${days(g) !== null && days(g)! > 0 ? `, in ${days(g)} days` : ''}`).join(' · ')}. {olympics.summer.italy ? `Italy has ${olympics.summer.italy.total} athletes qualified for ${gamesName(olympics.summer.next)} so far.` : ''}</>} />
+      <Hero id="oly" dek={<>{editions.map(e => e.next).map(g => `${gamesName(g)}: ${span(g)}${days(g) !== null && days(g)! > 0 ? `, in ${days(g)!.toLocaleString('en-GB')} days` : ''}`).join(' · ')}.</>} />
       <ScreenTabs tabs={OLY_TABS} tab={tab} set={setTab} label="Olympic screens" />
-      {tab !== 'now' ? (tab === 'how' ? <OlyHowScreen /> : !oh ? <section className="ocard"><p className="dek">Loading…</p></section>
-        : tab === 'power' ? <OlyPowerScreen h={oh} /> : tab === 'italy' ? <OlyItalyScreen h={oh} /> : <><OlympicsPast /><OlyHistoryScreen h={oh} /></>) : <>
-
-      <section className="s-top">
-        {editions.map(e => <GamesCard key={e.next.season} e={e} now={now} />)}
-        <div className="ocard">
-          <div className="lab">Italy at the last Games</div>
-          <div className="kpis" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            {[olympics.summer.last, olympics.winter.last].map(l => {
-              const it = l?.medals?.rows.find(r => r.code === 'ITA');
-              return l && it ? <div key={l.season} className="kpi"><b>{it.total}</b><span>{gamesName(l)} · {it.gold} gold · {ord(it.rank)} in the table</span></div> : null;
+      {tab === 'how' ? <OlyHowScreen /> : tab === 'home' ? home()
+        : tab !== 'now' ? (!oh ? <section className="ocard" data-full><p className="dek">Loading…</p></section> : tab === 'power' ? <OlyPowerScreen h={oh} /> : tab === 'italy' ? <OlyItalyScreen h={oh} /> : <><OlyHistoryScreen h={oh} /><OlympicsPast /></>)
+        : <>
+          {editions.map((e, i) => <GamesCard key={e.next.season} e={e} now={now} first={!i} />)}
+          {lastItaly(<h2>Italy at the last Games</h2>)}
+          <NewsCard news={myNews} now={now} shown={5} head={<h2>From the wire</h2>} />
+          {upcoming(<h2>Next qualifying events</h2>, 5)}
+          <nav className="ocard" data-full style={{ display: 'flex', gap: 6, flexWrap: 'wrap', padding: '10px 12px' }} aria-label="Olympic Games editions">
+            {(['summer', 'winter'] as const).map(s => {
+              const on = focus === olympics[s];
+              return <button key={s} className="btn" aria-pressed={on} onClick={() => setSeason(s)} style={{ color: 'var(--o-ink)', background: on ? 'var(--o-accent-soft)' : 'transparent', borderColor: on ? 'var(--o-accent)' : 'var(--o-line)', fontSize: 12.5, letterSpacing: '.04em' }}>{s === 'summer' ? 'Summer' : 'Winter'}: {gamesName(olympics[s].next)}{olympics[s].last ? ` and ${gamesName(olympics[s].last!)}` : ''}</button>;
             })}
-          </div>
-        </div>
-      </section>
-
-      <nav className="ocard" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', padding: '10px 12px', gridColumn: '1 / -1' }} aria-label="Olympic Games editions">
-        {(['summer', 'winter'] as const).map(s => {
-          const on = focus === olympics[s];
-          return <button key={s} className="btn" aria-pressed={on} onClick={() => setSeason(s)} style={{ color: 'var(--o-ink)', background: on ? 'var(--o-accent-soft)' : 'transparent', borderColor: on ? 'var(--o-accent)' : 'var(--o-line)', fontSize: 12.5, letterSpacing: '.04em' }}>{gamesName(olympics[s].next)} · {s === 'summer' ? 'Summer' : 'Winter'}</button>;
-        })}
-      </nav>
-
-      <ItalyQuotas e={focus} />
-      <QualificationTable e={focus} now={now} />
-      {focus.next.calendar && <CalendarGrid g={focus.next} cal={focus.next.calendar} />}
-      {focus.last && <LastGames e={focus} />}
-
-      <section className="ocard">
-        <div className="lab">From the wire</div>
-        <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-      </section>
-      </>}
+          </nav>
+          <ItalyQuotas e={focus} />
+          <QualificationTable e={focus} now={now} />
+          {focus.next.calendar && <CalendarGrid g={focus.next} cal={focus.next.calendar} />}
+          {focus.last && <LastGames e={focus} />}
+        </>}
     </>
   );
 }
 
-function GamesCard({ e, now }: { e: Edition; now: number }) {
+function GamesCard({ e, now, first }: { e: Edition; now: number; first?: boolean }) {
   const g = e.next;
   const t = g.openingTime ? Date.parse(g.openingTime) : g.opening ? Date.parse(g.opening) : null;
   return (
-    <div className="ocard s-next">
+    <section className="ocard s-next" data-first={first || undefined}>
       <div className="lab">{g.season} Olympics</div>
       <h3>{gamesName(g)}</h3>
       <div className="when">{span(g)}{g.events ? ` · ${g.events}` : ''}</div>
       {t && <div className="s-cd" style={{ fontSize: 30 }}>{t > now ? countdown(t - now) : 'Under way'}<small>to the opening ceremony</small></div>}
-    </div>
+    </section>
   );
 }
 
@@ -83,17 +122,18 @@ function ItalyQuotas({ e }: { e: Edition }) {
   const it = e.italy;
   const g = e.next;
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>Italy at {gamesName(g)}</h2>
       {it && it.competitors.length ? (
         <>
           <p className="dek">{it.total} athletes qualified in {it.competitors.length} sports so far. Places are won by the country, sport by sport, at the qualifying events; names come later, with the national selections.</p>
-          <div className="s-two">
-            <div style={{ minWidth: 0 }}><PointsBars rows={[...it.competitors].sort((a, b) => b.total - a.total).map(c => ({ name: c.sport, value: c.total, sub: [c.men && `${c.men} ${c.men === 1 ? 'man' : 'men'}`, c.women && `${c.women} ${c.women === 1 ? 'woman' : 'women'}`].filter(Boolean).join(' · ') }))} color={ocol('oly')} unit="athletes" labelWidth={130} /></div>
-            <div className="olist">
-              {Object.entries(it.how).map(([sport, text]) => <div key={sport} className="r" style={{ gridTemplateColumns: '1fr' }}><div><b>{sport}</b><small>{text}</small></div></div>)}
+          {[...it.competitors].sort((a, b) => b.total - a.total).map((c, _, all) => (
+            <div key={c.sport} className="oly-q" style={{ ...line, gridTemplateColumns: 'minmax(90px, 130px) minmax(0, 1fr) minmax(0, 2.6fr)', gap: 16 }}>
+              <span><b>{c.sport}</b><br /><small style={ink3}>{[c.men && `${c.men} ${c.men === 1 ? 'man' : 'men'}`, c.women && `${c.women} ${c.women === 1 ? 'woman' : 'women'}`].filter(Boolean).join(' · ') || `${c.total} athletes`}</small></span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ height: 10, borderRadius: 2, background: ocol('oly'), width: `${(c.total / all[0].total) * 85}%`, minWidth: 3 }} /><b>{c.total}</b></span>
+              <small style={{ color: 'var(--o-ink2)', lineHeight: 1.5 }}>{it.how[c.sport]}</small>
             </div>
-          </div>
+          ))}
         </>
       ) : <p className="dek">No places won yet: qualification for the {g.season.toLowerCase()} Games mostly runs in the two seasons before them.</p>}
       <div className="osrc">Source: Wikipedia, "Italy at the {g.year} {g.season} Olympics"</div>
@@ -104,19 +144,17 @@ function ItalyQuotas({ e }: { e: Edition }) {
 function QualificationTable({ e, now }: { e: Edition; now: number }) {
   const g = e.next;
   if (!e.qualification.length) return null;
-  const open = e.qualification.filter(q => q.page);
-  const upcoming = open.flatMap(q => (q.timeline ?? []).map(t => ({ ...t, sport: q.sport }))).filter(t => Date.parse(t.start) > now - 7 * DAY)
-    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).slice(0, 12);
+  const upcoming = qualifiers(e, now).slice(0, 12);
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>Qualification in the key sports</h2>
-      <p className="dek">Nations with places so far and Italy's share, sport by sport. Sports without a number have not handed out places yet (or the official list is not published).</p>
-      <div className="s-two">
+      <p className="dek">Nations with places so far and Italy's share, sport by sport. Sports without a number have no official list of places yet.</p>
+      <div className="tm-pair">
         <table className="otable">
           <thead><tr><th>Sport</th><th className="n">Nations</th><th className="n">Places</th><th className="n">Italy</th></tr></thead>
           <tbody>{e.qualification.map(q => (
             <tr key={q.sport} className={q.italy ? 'me' : ''}><td>{q.sport}</td>
-              {q.page ? <><td className="n">{q.nations || '–'}</td><td className="n">{q.places || '–'}</td><td className="n">{q.italy || '–'}</td></> : <td colSpan={3} className="n" style={{ color: 'var(--o-ink3)' }}>not started</td>}
+              {q.page ? <><td className="n">{q.nations || '–'}</td><td className="n">{q.places || '–'}</td><td className="n">{q.italy || '–'}</td></> : <td colSpan={3} className="n" style={{ color: 'var(--o-ink3)' }}>no list yet</td>}
             </tr>
           ))}</tbody>
         </table>
@@ -144,13 +182,13 @@ function CalendarGrid({ g, cal }: { g: Games; cal: Calendar }) {
   const totals = cal.days.map((_, i) => cal.sports.reduce((n, s) => n + (s.marks[i] ?? 0), 0));
   const max = Math.max(1, ...totals);
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>{gamesName(g)} · the programme</h2>
       <p className="dek">Competition days by sport. Shaded: competition; numbers: gold medal events that day. Bars at the bottom: medal events per day.</p>
       <div style={{ overflowX: 'auto' }}>
         <table className="otable" style={{ fontSize: 11.5, minWidth: 760, tableLayout: 'fixed' }}>
           <thead>
-            <tr><th style={{ width: 150 }} />{cal.days.map(d => <th key={d} className="n" style={{ textAlign: 'center', padding: '4px 0', fontSize: 10 }}>{fmt(Date.parse(d), { weekday: 'narrow' })}<br />{Number(d.slice(8, 10))}</th>)}<th className="n" style={{ width: 34 }}>Golds</th></tr>
+            <tr><th style={{ width: 150 }} />{cal.days.map(d => <th key={d} className="n" style={{ textAlign: 'center', padding: '4px 0', fontSize: 10 }}>{fmt(Date.parse(d), { weekday: 'narrow' })}<br />{Number(d.slice(8, 10))}</th>)}<th className="n" style={{ width: 48 }}>Golds</th></tr>
           </thead>
           <tbody>
             {cal.sports.map(s => (
@@ -187,10 +225,10 @@ function LastGames({ e }: { e: Edition }) {
   medalists.forEach(m => bySport.set(m.sport, [...(bySport.get(m.sport) ?? []), m]));
   const sports = [...bySport.entries()].sort((a, b) => b[1].length - a[1].length);
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>{gamesName(l)}, how it went</h2>
       <p className="dek">{l.medals ? `${l.medals.nations} nations won medals. ` : ''}{ita ? `Italy finished ${ord(ita.rank)} with ${ita.gold} gold, ${ita.silver} silver and ${ita.bronze} bronze.` : ''}</p>
-      <div className="s-two">
+      <div className="tm-pair">
         <table className="otable">
           <thead><tr><th>#</th><th>Nation</th><th className="n" style={{ color: MEDAL.gold }}>G</th><th className="n" style={{ color: MEDAL.silver }}>S</th><th className="n" style={{ color: MEDAL.bronze }}>B</th><th className="n">Tot</th></tr></thead>
           <tbody>{[...top, ...(ita && !top.includes(ita) ? [ita] : [])].map(r => (
@@ -205,11 +243,11 @@ function LastGames({ e }: { e: Edition }) {
       {medalists.some(m => m.medal === 'gold') && (
         <>
           <div className="lab" style={{ marginTop: 16 }}>Italy's gold medals</div>
-          <div className="olist">
+          <div style={flow(400)}>
             {medalists.filter(m => m.medal === 'gold').map(m => (
-              <div key={m.event + m.name} className="r" style={{ gridTemplateColumns: '84px 1fr' }}>
-                <time>{m.date ? dayShort(Date.parse(m.date)) : ''}</time>
-                <div><b>{m.name}</b><small>{m.sport} · {m.event}</small></div>
+              <div key={m.event + m.name} style={{ ...line, gridTemplateColumns: '84px minmax(0, 1fr)', alignItems: 'start', breakInside: 'avoid' }}>
+                <span style={ink3}>{m.date ? dayShort(Date.parse(m.date)) : ''}</span>
+                <span><b>{m.name}</b><br /><small style={ink3}>{m.sport} · {m.event}</small></span>
               </div>
             ))}
           </div>

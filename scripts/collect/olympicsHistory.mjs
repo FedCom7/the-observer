@@ -20,11 +20,12 @@ function gamesRows(w, season) {
 
 function sportRows(w, season) {
   const i = w.indexOf(`=== Medals by ${season} sport ===`);
-  const table = w.slice(w.indexOf('{|', i), w.indexOf('\n|}', i));
-  return table.split(/\n\|-[^\n]*/).slice(1).map(r => {
-    const sport = r.match(/\{\{GamesSport\|([^|}]+)/)?.[1];
-    const c = r.split('||').map(x => x.trim());
-    return sport && c.length >= 5 ? { sport, gold: n(c[1]), silver: n(c[2]), bronze: n(c[3]), total: n(c[4]) } : null;
+  if (i < 0) return [];
+  const next = w.indexOf('\n==', i + 10), block = w.slice(i, next < 0 ? undefined : next);
+  // "| gold_1 = 50 | silver_1 = 49 | bronze_1 = 36 | name_1 = {{GamesSport|Fencing|Format=d}}", one line per sport
+  return block.split('\n').map(l => {
+    const sport = l.match(/name_\d+\s*=\s*\{\{GamesSport\|([^|}]+)/)?.[1], v = k => n(l.match(new RegExp(`${k}_\\d+\\s*=\\s*([^|]*)`))?.[1]);
+    return sport ? { sport, gold: v('gold'), silver: v('silver'), bronze: v('bronze'), total: v('gold') + v('silver') + v('bronze') } : null;
   }).filter(Boolean);
 }
 
@@ -46,7 +47,7 @@ function allTime(w) {
 export async function collectOlympicsHistory() {
   let prev = null;
   try { prev = JSON.parse(await readFile(new URL('../../public/data/olympics-history.json', import.meta.url), 'utf8')); } catch { /* first run */ }
-  if (prev?.italy?.summer?.length && Date.now() - Date.parse(prev.updated) < 7 * 86400e3) return prev;
+  if (prev?.italy?.summer?.length && prev.italy.summerSports?.length && Date.now() - Date.parse(prev.updated) < 7 * 86400e3) return prev;
   const [it, at] = await Promise.all([wikitext('Italy at the Olympics'), wikitext('All-time Olympic Games medal table')]);
   return {
     updated: new Date().toISOString(),
