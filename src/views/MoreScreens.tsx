@@ -87,7 +87,7 @@ export function MotoGPScreen({ s: current, more }: { s: MoreSeason; more: MoreDa
       <section className="ocard" data-full>
         <h2>The manufacturers</h2>
         <p className="dek">Points of all of each make's riders (sprints included), wins, and the best finish of its bikes in every Grand Prix. Blue among the best.</p>
-        <PercentileGrid rows={makeRows} cols={cols} initial="total" />
+        <PercentileGrid head="Make" rows={makeRows} cols={cols} initial="total" />
       </section>
       <section className="ocard" data-full>
         <h2>The riders</h2>

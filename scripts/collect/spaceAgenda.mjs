@@ -17,6 +17,20 @@ const KINDS = [
   [/^(nasa live|astronauticast|diretta)\b:?\s*/i, 'broadcast', ''],
   [/^(flyby|bepicolombo|solar orbiter|arrivo di|europa clipper|lucy|juice|psyche|parker)/i, 'deep', ''],
 ];
+/** The titles that stay whole (probes, broadcasts), in English: the calendar repeats the same few phrases. */
+const ENGLISH = [
+  [/^Flyby di (.+?) con l'asteroide (.+?) e il suo satellite (.+)$/i, '$1 flyby of asteroid $2 and its satellite $3'],
+  [/^Flyby di (.+?) con l'asteroide (.+)$/i, '$1 flyby of asteroid $2'],
+  [/^Flyby della Terra da parte di (.+)$/i, '$1 Earth flyby'], [/^Flyby della Luna da parte di (.+)$/i, '$1 Moon flyby'],
+  [/^Flyby #(\d+) (.+?) - Sole$/i, '$2 Sun flyby #$1'], [/^(.+?) - flyby (\S+) (#\d+)$/i, '$1 $2 flyby $3'],
+  [/raggiunge la sua orbita finale/i, 'reaches its final orbit'], [/rilascia (\S+) nella sua orbita finale/i, 'releases $1 into its final orbit'],
+  [/si libera dello scudo solare di (\S+)/i, 'drops the sunshield of $1'], [/inizia la missione scientifica/i, 'science mission begins'],
+  [/conferenza sul test di rifornimento di/i, 'press conference on the test fuelling of'], [/rifornimento di test di/i, 'test fuelling of'],
+  [/(rilascio delle )?prime immagini dal(la)?/i, 'first images from the'], [/conferenza stampa/i, 'press conference'],
+  [/trasferimento di|rollout di/i, 'rollout of'], [/^(NASA Live: )di (.+) verso il pad (\S+) al KSC/i, '$1rollout of $2 to pad $3'], [/ verso il pad (\S+)( al KSC)?/i, ' to pad $1'],
+  [/\bcapsula\b/i, 'capsule'], [/\bVenere\b/g, 'Venus'], [/\bTerra\b/g, 'Earth'], [/\bLuna\b/g, 'Moon'], [/\bGiove\b/g, 'Jupiter'], [/\bMercurio\b/g, 'Mercury'], [/\bMarte\b/g, 'Mars'],
+];
+const english = s => ENGLISH.reduce((a, [re, to]) => a.replace(re, to), s);
 const SKIP = /^(lancio|contatto ariss|fine sessione|inizio sessione|evento di prova)/i;
 
 const unescape = s => s.replace(/\\n/g, '\n').replace(/\\([,;\\])/g, '$1').trim();
@@ -58,7 +72,7 @@ export async function collectAgenda() {
     items.push({
       id: `agenda:${(field('UID')?.[2] ?? summary).trim()}`,
       kind: kind[1],
-      name: kind[1] === 'eva' ? `${/russ|rs\b/i.test(rest) ? 'Russian' : 'US'} spacewalk${eva ? ` #${eva}` : ''}` : kind[2] ? `${kind[2]} · ${v ?? rest}` : summary,
+      name: kind[1] === 'eva' ? `${/russ|rs\b/i.test(rest) ? 'Russian' : 'US'} spacewalk${eva ? ` #${eva}` : ''}` : english(kind[2] ? `${kind[2]} · ${v ?? rest}` : summary),
       vehicle: v, station, eva: eva ? Number(eva) : null,
       // "Starliner-1 (senza equipaggio)": the title says when a crew vehicle flies empty
       crewed: v ? /soyuz ms|crew-|shenzhou|starliner|axiom|ax-\d/i.test(v) && !/senza equipaggio|uncrewed/i.test(summary) : null,
@@ -90,7 +104,7 @@ export function mergeEvents(ll, agenda, now = Date.now()) {
       // "Docking" also sits inside "Undocking": test the undock words first
       const kindOf = e => (/undock|unberth|depart|release/i.test(`${e.type} ${e.name}`) ? 'undock' : /dock|berth|arriv/i.test(`${e.type} ${e.name}`) ? 'dock' : /landing|splash|reentry/i.test(`${e.type} ${e.name}`) ? 'landing' : '');
       clash = out.findIndex(e => key(e.name).includes(key(a.vehicle)) && kindOf(e) === a.kind);
-    } else if (a.kind === 'broadcast') clash = out.findIndex(e => /press|briefing|conference|broadcast/i.test(`${e.type} ${e.name}`) && Math.abs(Date.parse(e.date) - t) < 3 * 3600e3);
+    } else if (a.kind === 'broadcast') clash = out.findIndex(e => { const gap = Math.abs(Date.parse(e.date) - t); return gap < 20 * 60e3 || (/press|briefing|conference|broadcast/i.test(`${e.type} ${e.name}`) && gap < 3 * 3600e3); });
     const ev = { id: a.id, name: a.name, type: TYPE[a.kind], date: a.date, description: a.description, location: a.station ?? a.location, webcast: a.kind === 'broadcast', allDay: a.allDay, source: 'AstronauticAgenda' };
     if (clash < 0) { out.push(ev); continue; }
     if (a.kind === 'broadcast') continue;

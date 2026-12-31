@@ -12,7 +12,7 @@ const num = s => (s == null || s === '' || s === '---' ? null : Number(String(s)
 const DISC = { Overall: 'ALL', Downhill: 'DH', 'Super G': 'SG', 'Super-G': 'SG', 'Giant Slalom': 'GS', Slalom: 'SL', 'Alpine Combined': 'AC', Combined: 'AC', Parallel: 'PAR' };
 
 /** Complete result of one race: rank, bib, name, skis, year, nation, run times, total, gap, cup points. */
-async function raceResult(raceid, discipline) {
+export async function raceResult(raceid, discipline) {
   const twoRun = /slalom/i.test(discipline) && !/parallel/i.test(discipline);
   const html = await get(`${FIS}/general/results.html?sectorcode=AL&raceid=${raceid}`, { browser: true });
   const body = html.slice(html.indexOf('id="events-info-results"'));
@@ -20,7 +20,7 @@ async function raceResult(raceid, discipline) {
   for (const r of body.split('class="table-row"').slice(1)) {
     const p = flat(r).split('|').map(x => x.trim()).filter(Boolean);
     // rank | bib | FIS code | NAME | skis | year | NATION | run 1 | run 2 | total | gap | FIS points | cup points
-    const fisAt = p.findIndex(x => /^\d{6,8}$/.test(x));
+    const fisAt = p.findIndex(x => /^\d{4,8}$/.test(x)); // Austrians have five figures
     const natAt = p.findIndex((x, i) => i > fisAt + 1 && /^[A-Z]{3}$/.test(x));
     if (fisAt < 1 || natAt < 0) continue;
     const rankCell = fisAt >= 2 && /^\d+$/.test(p[fisAt - 2]) ? +p[fisAt - 2] : null;
@@ -100,10 +100,11 @@ export async function collectSkiSeason() {
     const file = `${r.raceid}.json`;
     let x = null;
     if (have.has(file)) try { x = JSON.parse(await readFile(new URL(file, dir), 'utf8')); } catch { /* reread */ }
-    if (!x || (!x.final && now - Date.parse(r.start) > 3 * 3600e3)) {
+    // v 2: the files read before had left out the skiers with a five-figure FIS code
+    if (!x || x.v !== 2 || (!x.final && now - Date.parse(r.start) > 3 * 3600e3)) {
       try {
         const rows = await raceResult(r.raceid, r.discipline);
-        x = { ...r, rows, final: rows.length > 0 && now - Date.parse(r.start) > 30 * 3600e3 };
+        x = { ...r, v: 2, rows, final: rows.length > 0 && now - Date.parse(r.start) > 30 * 3600e3 };
         await writeFile(new URL(file, dir), JSON.stringify(x));
       } catch { if (!x) continue; }
     }
@@ -118,9 +119,7 @@ export async function collectSkiSeason() {
     standings[s] = {
       men: await safe(() => cup(s, 'WC', 'M'), old?.men ?? []),
       women: await safe(() => cup(s, 'WC', 'W'), old?.women ?? []),
-      nations: await safe(() => cup(s, 'NC', 'A'), old?.nations ?? []),
-      nationsMen: await safe(() => cup(s, 'NC', 'M'), old?.nationsMen ?? []),
-      nationsWomen: await safe(() => cup(s, 'NC', 'W'), old?.nationsWomen ?? []),
+      nations: await safe(() => cup(s, 'NC-WC', 'A'), old?.nations ?? []),
     };
   }
   const history = prev?.history?.men?.length && now - Date.parse(prev.history.at ?? 0) < 7 * 86400e3 ? prev.history : {

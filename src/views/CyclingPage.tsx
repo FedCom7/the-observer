@@ -1,15 +1,15 @@
-import { useMemo, useState } from 'react';
-import { CyclingPast } from '../components/Archives';
-import { useWidth } from '../components/charts';
+import { useMemo, useState, type ReactNode } from 'react';
+import { HomeTop, NewsCard, Rank, Src, headTo, tally } from '../components/cards';
+import { useGrow, useWidth } from '../components/charts';
 import { Score } from '../components/common';
 import { Hero } from '../components/sheet';
 import { DEFAULT_COLORS, Jersey } from '../components/Jersey';
 import { Theatre } from '../components/Theatre';
-import { setCyView, useCyView } from '../core/cyclingView';
+import { ScreenTabs, usePick, useTab } from '../components/tabs';
 import { useData } from '../core/store';
-import type { PassionId } from '../core/types';
 import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
-import { SECTIONS, TAG_LABEL, cyclingFocus, cyclingRoute, sectionOf, type CyNationals, type CyTab, type CyRace, type CyRank, type CyRankings, type CyStage, type CyTeamList } from '../sources/cycling';
+import { CY_TABS, SECTIONS, TAG_LABEL, cyclingRoute, sectionOf, type CyNationals, type CyRace, type CyRank, type CyRankings, type CyStage, type CyTeamList } from '../sources/cycling';
+import { HistoryScreen, useCyclingHistory, winsOf } from './CyclingHistory';
 
 // Rows of the season chart, each with its own series color
 const GROUPS: { key: string; label: string; color: string; test: (r: CyRace) => boolean }[] = [
@@ -25,7 +25,9 @@ const groupOf = (r: CyRace) => GROUPS.find(g => g.test(r)) ?? GROUPS[GROUPS.leng
 const STAGE_COLOR = (type: string) => (/time.?trial|ITT|TTT|crono/i.test(type) ? 'var(--oc-tech)' : /mountain|montagna|alta/i.test(type) ? 'var(--o-s2)' : /hill|collin|medium|uphill/i.test(type) ? 'var(--o-s4)' : 'var(--o-s1)');
 const STAGE_KIND = (type: string) => (/time.?trial|ITT|TTT|crono/i.test(type) ? 'Time trial' : /mountain|montagna|alta/i.test(type) ? 'Mountain' : /hill|collin|medium|uphill/i.test(type) ? 'Hilly' : 'Flat');
 const rider = (x: CyRank | null | undefined) => x?.rider ?? x?.team ?? '–';
-const teamCase = (t: string) => t.replace(/\b([A-Z]{4,})\b/g, w => w[0] + w.slice(1).toLowerCase());
+/** The name of each team as Wikipedia writes it, filled in by teamsOf: organisers write them in capitals. */
+const CANON = new Map<string, string>();
+const teamCase = (t: string) => CANON.get(teamKey(t)) ?? t.replace(/\b([A-Z]{4,})\b/g, w => w[0] + w.slice(1).toLowerCase());
 /** "Falset . Costa Daurada" is the town and its region. */
 const town = (t: string) => t.split(/\s+[-.]\s+|\.\s*/)[0].trim();
 const at = (iso: string, approx: boolean) => `${approx ? '≈ ' : ''}${hhmm(Date.parse(iso))}`;
@@ -33,12 +35,12 @@ const at = (iso: string, approx: boolean) => `${approx ? '≈ ' : ''}${hhmm(Date
 const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 /** "Isaac del Toro", "I. DEL TORO" and "Isaac DEL TORO" are one key. */
 const riderKey = (n: string) => { const [first, ...rest] = norm(n).replace(/\./g, ' ').split(/\s+/).filter(Boolean); return (first?.[0] ?? '') + rest.join(''); };
-const teamKey = (t: string) => norm(t).replace(/[^a-z0-9]/g, '');
+const teamKey = (t: string) => { const k = norm(t).replace(/\b(team|pro|cycling)\b/g, '').replace(/[^a-z0-9]/g, ''); return /ineos/.test(k) ? 'ineos' : k; };
 
 /** Team of every rider seen in start lists and official rankings of the season. */
 function teamsOf(races: CyRace[]) {
   const by = new Map<string, string>();
-  const add = (x?: { rider?: string | null; team?: string | null } | null) => { if (x?.rider && x.team) by.set(riderKey(x.rider), x.team); };
+  const add = (x?: { rider?: string | null; team?: string | null } | null) => { if (x?.team && /[a-z]{3}/.test(x.team)) CANON.set(teamKey(x.team), x.team); if (x?.rider && x.team) by.set(riderKey(x.rider), x.team); };
   for (const r of races) {
     r.startlist?.forEach(t => t.riders.forEach(x => by.set(riderKey(x.rider), t.team)));
     const rk = r.rankings;
@@ -73,131 +75,154 @@ function jerseyHolders(r: CyRace) {
 const NATIONS = ['BEL', 'ITA', 'FRA', 'NED', 'ESP', 'SLO', 'DEN', 'GBR', 'GER', 'SUI', 'NOR', 'USA', 'AUS', 'COL', 'POR', 'AUT'];
 const NAT_NAME: Record<string, string> = { BEL: 'Belgium', ITA: 'Italy', FRA: 'France', NED: 'Netherlands', ESP: 'Spain', SLO: 'Slovenia', DEN: 'Denmark', GBR: 'Great Britain', GER: 'Germany', SUI: 'Switzerland', NOR: 'Norway', USA: 'United States', AUS: 'Australia', COL: 'Colombia', POR: 'Portugal', AUT: 'Austria' };
 
-/** Road cycling: the season on one screen, then the Grand Tours one by one and the other races grouped. */
+/** Road cycling: Home sums up the season and its history, Now is the calendar, then a screen for each group of races. */
 export function CyclingPage() {
   const { cycling, news, now } = useData();
-  const view = useCyView();
-  const { live, tab, grands, grand } = cyclingFocus(cycling, now, view);
-  const years = [...new Set(cycling?.races.map(r => r.year) ?? [])].sort();
-  const thisYear = new Date(now).getUTCFullYear();
-  const season = view.year, setSeason = (y: number) => setCyView({ year: y });
+  const [tab, setTab] = useTab(CY_TABS);
+  const [pick, setPick] = usePick('race');
+  const [yearPick, setYear] = usePick('year');
+  const h = useCyclingHistory();
   const teamOf = useMemo(() => teamsOf(cycling?.races ?? []), [cycling]);
   if (!cycling) return <Hero id="cicl" dek="Loading the UCI calendar…" />;
-  const year = season ?? thisYear;
-  const races = cycling.races;
-  const upcoming = races.filter(r => Date.parse(r.end) > now).sort((a, b) => a.start.localeCompare(b.start));
+  const Head = headTo(setTab);
+  const races = [...cycling.races].sort((a, b) => a.start.localeCompare(b.start));
+  const years = [...new Set(races.map(r => r.year))].sort();
+  const over = (r: CyRace) => Date.parse(r.end) < now;
+  // Until the first race of the year is run, the season to look back on is the last one
+  const last = [...races].reverse().find(over)?.year ?? years[0];
+  const year = years.includes(Number(yearPick)) ? Number(yearPick) : last;
+  const live = races.find(r => Date.parse(r.start) <= now && Date.parse(r.end) > now);
+  const upcoming = races.filter(r => !over(r));
   const next = upcoming.find(r => Date.parse(r.start) > now);
   const nextMonument = upcoming.find(r => r.tag === 'monument' && Date.parse(r.start) > now);
   const nextGrand = upcoming.find(r => r.tag === 'grand');
-  const inSeason = races.filter(r => r.year === year);
-  const myNews = news.filter(n => n.passion === 'cicl').slice(0, 8);
-  const gYear = grand?.year ?? year;
+  const inSeason = races.filter(r => r.year === year), done = races.filter(r => r.year === last);
+  const grands = races.filter(r => r.tag === 'grand');
+  const grand = grands.find(r => r.id === pick && r.year === year) ?? (live?.tag === 'grand' ? live : undefined) ?? [...grands].reverse().find(r => r.year === year && Date.parse(r.start) <= now) ?? grands.find(r => r.year === year);
+  const myNews = news.filter(n => n.passion === 'cicl').slice(0, 16);
   const section = SECTIONS.find(s => s.key === tab);
+  const stats = seasonStats(inSeason, now, teamOf), lastStats = seasonStats(done, now, teamOf);
+  const openGrand = (r: CyRace) => { setTab('grand'); setPick(r.id); };
+  const btn = (on: boolean) => ({ color: 'var(--o-ink)', background: on ? 'var(--o-accent-soft)' : 'transparent', borderColor: on ? 'var(--o-accent)' : 'var(--o-line)', textTransform: 'none', letterSpacing: 0 }) as const;
+  const nextCard = <div className="ocard s-next" data-first><div className="lab">{live ? 'Racing now' : 'Next race'}</div>{(live ?? next) ? <NextCard r={(live ?? next)!} now={now} /> : <div>No race scheduled.</div>}</div>;
+  const ahead = (
+    <div className="ocard">
+      <div className="lab">Next Monument</div>
+      {nextMonument ? <BigCard r={nextMonument} now={now} /> : <div>None on the calendar yet.</div>}
+      <div className="lab" style={{ marginTop: 16 }}>Next Grand Tour</div>
+      {nextGrand ? <BigCard r={nextGrand} now={now} /> : <div>None on the calendar yet.</div>}
+    </div>
+  );
+  const top = (k: 'grands' | 'monuments') => (h ? winsOf(h.rows, k)[0] : undefined);
+  const champ = (tag: 'worlds' | 'euros', re: RegExp) => races.filter(r => r.tag === tag).flatMap(r => (r.events ?? []).filter(e => re.test(e.title) && e.winner && Date.parse(e.start) < now)).at(-1)?.winner;
+  const chart = (rs: CyRace[], y: number, head: ReactNode) => (
+    <section className="ocard" data-full key={y}>
+      {head}
+      <p className="dek">Every men's WorldTour race plus the World and European Championships. One-day races are dots, stage races are bars; races already run are faded, with the winner on hover.</p>
+      <SeasonChart races={rs} year={y} now={now} />
+      <Src>Source: UCI calendar · winners from the organisers and Wikipedia</Src>
+    </section>
+  );
+  const comingYear = years.find(y => y > last && races.some(r => r.year === y && !over(r)));
 
   return (
     <>
       <Hero id="cicl" dek={tab === 'grand' && grand
-        ? <>{grand.name} {grand.year}: {Date.parse(grand.end) < now ? 'the race is over' : Date.parse(grand.start) <= now ? 'under way' : `starts ${dayLong(Date.parse(grand.start))}`}.</>
+        ? <>{grand.name} {grand.year}: {over(grand) ? 'the race is over' : Date.parse(grand.start) <= now ? 'under way' : `starts ${dayLong(Date.parse(grand.start))}`}.</>
         : section ? <>{section.label}, {year}.</>
-        : tab === 'past' ? <>The great races, year by year.</>
+        : tab === 'history' ? <>The great races, year by year.</>
         : <>
           {live ? `${live.name} is under way. ` : next ? `Next: ${next.name}, ${dayLong(Date.parse(next.start))}. ` : ''}
           {nextMonument && `The next Monument, ${nextMonument.name}, is in ${Math.ceil((Date.parse(nextMonument.start) - now) / DAY)} days`}
           {nextGrand && `; the ${nextGrand.name} ${Date.parse(nextGrand.start) > now ? `starts in ${Math.ceil((Date.parse(nextGrand.start) - now) / DAY)} days` : 'is on'}.`}
         </>} />
+      <ScreenTabs tabs={CY_TABS} tab={tab} set={setTab} label="Cycling screens" />
+      {tab !== 'home' && tab !== 'history' && (
+        <nav className="ocard" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', padding: '8px 12px' }} aria-label="Season and race">
+          {years.map(y => <button key={y} className="btn" aria-pressed={y === year} onClick={() => setYear(String(y))} style={btn(y === year)}>{y}</button>)}
+          {tab === 'grand' && <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginLeft: 10 }}>{grands.filter(g => g.year === year).map(g => <button key={g.id} className="btn" aria-pressed={g.id === grand?.id} onClick={() => setPick(g.id)} style={btn(g.id === grand?.id)}>{g.name}</button>)}</span>}
+        </nav>
+      )}
 
-      <nav className="ocard cy-nav" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', padding: '10px 12px', gridColumn: '1 / -1' }} aria-label="Cycling screens">
-        {([['season', 'Season'], ...SECTIONS.map(s => [s.key, s.label]), ['past', 'Past editions']] as [CyTab, string][]).map(([k, label]) => <button key={k} className="btn" aria-pressed={tab === k} onClick={() => setCyView({ tab: k })} style={{ color: 'var(--o-ink)', background: tab === k ? 'var(--o-accent-soft)' : 'transparent', borderColor: tab === k ? 'var(--o-accent)' : 'var(--o-line)', fontSize: 12.5, letterSpacing: '.04em' }}>{label}{live && sectionOf(live) === k ? ' ●' : ''}</button>)}
-        <span style={{ marginLeft: 'auto', display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          {tab === 'grand' && [...new Set(grands.map(g => g.name))].map(n => {
-            const g = grands.find(x => x.name === n && x.year === gYear) ?? grands.find(x => x.name === n)!;
-            return <button key={n} className="btn" aria-pressed={g.id === grand?.id} onClick={() => setCyView({ pick: g.id })} style={{ color: 'var(--o-ink)', background: g.id === grand?.id ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)', textTransform: 'none', letterSpacing: 0 }}>{n}</button>;
-          })}
-          {tab !== 'past' && years.map(y => <button key={y} className="btn" aria-pressed={y === (tab === 'grand' ? gYear : year)} onClick={() => { setSeason(y); if (tab === 'grand' && grand) setCyView({ pick: grands.find(g => g.name === grand.name && g.year === y)?.id ?? grand.id }); }} style={{ color: 'var(--o-ink)', background: y === (tab === 'grand' ? gYear : year) ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>{y}</button>)}
-        </span>
-      </nav>
-
-      {tab === 'past' ? <CyclingPast />
+      {tab === 'history' ? <HistoryScreen h={h} />
         : tab === 'grand' ? (grand && <RaceScreen r={grand} now={now} teamOf={teamOf} />)
-        : section ? <SectionScreen races={inSeason.filter(r => sectionOf(r) === tab)} now={now} teamOf={teamOf} />
-        : <>
-          <section className="s-top">
-            <div className="ocard s-next">
-              <div className="lab">{live ? 'Racing now' : 'Next race'}</div>
-              {(live ?? next) ? <NextCard r={(live ?? next)!} now={now} /> : <div>No race scheduled.</div>}
-            </div>
-            <div className="ocard">
-              <div className="lab">Next Monument</div>
-              {nextMonument ? <BigCard r={nextMonument} now={now} /> : <div>None left this season.</div>}
-            </div>
-            <div className="ocard">
-              <div className="lab">Next Grand Tour</div>
-              {nextGrand ? <BigCard r={nextGrand} now={now} /> : <div>None scheduled yet.</div>}
+        : section ? <SectionScreen races={inSeason.filter(r => sectionOf(r) === tab)} year={year} now={now} teamOf={teamOf} />
+        : tab === 'now' ? <>
+          {nextCard}
+          {ahead}
+          {stats && <NumbersCard s={stats} year={year} head={<h2>{year} in numbers</h2>} />}
+          {stats && <TeamsCard s={stats} head={<h2>Which teams won the most</h2>} />}
+          {stats && <RidersCard s={stats} head={<h2>Most wins</h2>} />}
+          <NewsCard news={myNews} now={now} shown={5} head={<h2>From the wire</h2>} />
+          <GrandTiles races={inSeason} now={now} open={openGrand} head={<h2>Grand Tours, {year}</h2>} />
+          {chart(inSeason, year, <h2>The {year} season at a glance</h2>)}
+          <section className="ocard" data-full>
+            <div className="tm-pair" style={{ gap: 24, alignItems: 'stretch' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <div className="map f1-map" style={{ minHeight: 420 }}><Theatre key={year} open={() => {}} only="cicl" initial="world" /></div>
+                {comingYear && comingYear !== year && <div><h2>The {comingYear} season ahead</h2><SeasonChart races={races.filter(r => r.year === comingYear)} year={comingYear} now={now} /></div>}
+              </div>
+              <ClassicsTable races={inSeason} now={now} year={year} />
             </div>
           </section>
-
-          <section className="ocard">
-            <h2>The {year} season at a glance</h2>
-            <p className="dek">Every men's WorldTour race plus the World and European Championships. One-day races are dots, stage races are bars; races already run are faded, with the winner on hover.</p>
-            <SeasonChart races={inSeason} year={year} now={now} />
-            <div className="osrc">Source: UCI calendar · winners from the organisers and Wikipedia</div>
-          </section>
-
-          <Recap races={inSeason} now={now} teamOf={teamOf} />
-
           <JerseyWearers races={races} nationals={cycling.nationals ?? null} now={now} teamOf={teamOf} />
-
-          {inSeason.some(r => Date.parse(r.end) < now) && <section className="ocard cy-1">
-            <h2>Winners, {year}</h2>
-            <table className="otable">
-              <thead><tr><th>Date</th><th>Race</th><th>Winner</th></tr></thead>
-              <tbody>{inSeason.filter(r => Date.parse(r.end) < now && (r.winner || r.events?.some(e => e.winner))).flatMap(r => r.kind === 'champs'
-                ? (r.events ?? []).filter(e => e.winner).map(e => <tr key={r.id + e.title}><td>{dayShort(Date.parse(e.start))}</td><td><i className="cy-dot" style={{ background: groupOf(r).color }} />{r.name.replace('Championships', 'Champs')} · {e.title.replace("Men's ", '')}</td><td><Score>{e.winner}</Score></td></tr>)
-                : [<tr key={r.id} style={{ fontWeight: r.tier === 3 ? 600 : 400 }}><td>{dayShort(Date.parse(r.start))}</td><td><i className="cy-dot" style={{ background: groupOf(r).color }} />{r.name}</td><td><Score>{r.winner}</Score></td></tr>],
-              )}</tbody>
-            </table>
-            <div className="osrc">Sources: Wikipedia, official results of ASO races</div>
-          </section>}
-
-          <div className="ocard cy-1">
-            <div className="lab">From the wire</div>
-            <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-          </div>
+          <WinnersCard races={inSeason} now={now} year={year} />
+        </> : <>
+          <HomeTop title="Road cycling" facts={[
+            ['World champion', <Score key="w">{champ('worlds', /road race/i) ?? '–'}</Score>],
+            ['European champion', <Score key="e">{champ('euros', /road race/i) ?? '–'}</Score>],
+            ['Next Monument', nextMonument ? `${nextMonument.name}, ${dayShort(Date.parse(nextMonument.start))}` : '–'],
+            ['Next Grand Tour', nextGrand ? `${nextGrand.name}, ${dayShort(Date.parse(nextGrand.start))}` : '–'],
+          ]} honours={[
+            ...(lastStats ? [[lastStats.done, `races of ${last} run`] as [ReactNode, string]] : []),
+            ...(top('grands') ? [[top('grands')!.n, `Grand Tours won by ${top('grands')!.name}, the record`] as [ReactNode, string]] : []),
+            ...(top('monuments') ? [[top('monuments')!.n, `Monuments won by ${top('monuments')!.name}, the record`] as [ReactNode, string]] : []),
+          ]} />
+          {nextCard}
+          {ahead}
+          <GrandTiles races={done} now={now} open={openGrand} head={<Head to="grand" label="Grand Tours">Grand Tours, {last}</Head>} />
+          <section className="ocard">
+            <Head to="monument" label="Monuments">Monuments, {last}</Head>
+            <WinnerRows races={done.filter(r => r.tag === 'monument' && over(r))} />
+          </section>
+          {lastStats && <RidersCard s={lastStats} head={<Head to="now" label="Now">Most wins in {last}</Head>} />}
+          {lastStats && <TeamsCard s={lastStats} head={<Head to="now" label="Now">Teams with most wins</Head>} />}
+          {h && <section className="ocard"><Head to="history" label="History">Most Grand Tours ever</Head><Rank first="140px" last="24px" color={GROUPS[1].color} shown={6} rows={winsOf(h.rows, 'grands').slice(0, 14).map(w => ({ k: w.name, label: w.name, v: w.n, title: w.detail }))} /></section>}
+          {h && <section className="ocard"><Head to="history" label="History">Most Monuments ever</Head><Rank first="140px" last="24px" color={GROUPS[0].color} shown={6} rows={winsOf(h.rows, 'monuments').slice(0, 14).map(w => ({ k: w.name, label: w.name, v: w.n, title: w.detail }))} /></section>}
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          {chart(comingYear ? races.filter(r => r.year === comingYear) : done, comingYear ?? last, <Head to="now" label="Now">{comingYear ? `The ${comingYear} season ahead` : `The ${last} season at a glance`}</Head>)}
+          <JerseyWearers races={races} nationals={cycling.nationals ?? null} now={now} teamOf={teamOf} />
         </>}
     </>
   );
 }
 
-/** The map above the page: the season's races, the route of the Grand Tour on show, or the races of the open group. */
-export function CyclingMap({ open }: { open: (p: PassionId) => void }) {
-  const { cycling, now } = useData();
-  const view = useCyView();
-  const { all, tab, grand } = cyclingFocus(cycling, now, view);
-  const route = useMemo(() => cyclingRoute(grand), [grand]);
-  const year = view.year ?? new Date(now).getUTCFullYear();
-  const keep = useMemo(() => new Set(all.filter(r => r.year === year && sectionOf(r) === tab).map(r => r.id)), [all, tab, year]);
-  if (tab === 'grand' && route.length) return <Theatre key={grand!.id} open={open} only="cicl" initial="world" fit route={route} />;
-  return <Theatre key={`${tab}${year}`} open={open} only="cicl" initial="world" keep={tab === 'season' || tab === 'grand' || tab === 'past' ? undefined : keep} />;
+/** Every race of a group on one line: date, race, winner. */
+function WinnerRows({ races, podium }: { races: CyRace[]; podium?: boolean }) {
+  return (
+    <table className="otable"><tbody>{races.map(r => (
+      <tr key={r.id}>
+        <td style={{ whiteSpace: 'nowrap' }}>{dayShort(Date.parse(r.start))}</td>
+        <td><i className="cy-dot" style={{ background: groupOf(r).color }} />{r.name}</td>
+        <td>{r.kind === 'champs' ? <Score>{(r.events ?? []).filter(e => e.winner).map(e => e.winner).join(' · ') || '–'}</Score> : <><Score>{podiumOf(r)[0]?.rider ?? r.winner ?? '–'}</Score>{podium && podiumOf(r).length > 1 && <><br /><small style={{ color: 'var(--o-ink3)' }}><Score>{podiumOf(r).slice(1, 3).map(x => `${x.pos}. ${surname(x.rider)}`).join(' · ')}</Score></small></>}</>}</td>
+      </tr>
+    ))}</tbody></table>
+  );
 }
 
-/** A group of races on one screen: the race under way in full, a card for every race run, what comes next, who wins most. */
-function SectionScreen({ races, now, teamOf }: { races: CyRace[]; now: number; teamOf: (rider: string) => string | undefined }) {
+/** A group of races on one screen: the race under way in full, a card for every race run, what comes next, who wins most, the map. */
+function SectionScreen({ races, year, now, teamOf }: { races: CyRace[]; year: number; now: number; teamOf: (rider: string) => string | undefined }) {
   const done = races.filter(r => Date.parse(r.end) < now);
   const ahead = races.filter(r => Date.parse(r.start) > now);
   const live = races.find(r => Date.parse(r.start) <= now && Date.parse(r.end) > now - DAY);
-  const wins = new Map<string, number>();
-  for (const r of done) if (r.winner) wins.set(r.winner, (wins.get(r.winner) ?? 0) + 1);
-  const top = [...wins].sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const byTeam = new Map<string, { name: string; n: number }>();
-  for (const r of done) { const t = r.winner ? teamOf(r.winner) : undefined; if (t) byTeam.set(teamKey(t), { name: t, n: (byTeam.get(teamKey(t))?.n ?? 0) + 1 }); }
-  const topTeams = [...byTeam.values()].sort((a, b) => b.n - a.n).slice(0, 6);
+  const wins = tally(done.map(r => r.winner)), teams = tally(done.map(r => (r.winner && teamOf(r.winner) ? teamCase(teamOf(r.winner)!) : null)));
+  const keep = new Set(races.map(r => r.id));
   return (
     <>
       {live && <RaceScreen r={live} now={now} teamOf={teamOf} />}
-      {races.length === 0 && <section className="ocard cy-1"><p className="dek">No race in this group.</p></section>}
-      {done.filter(r => r !== live).map(r => <RaceCard key={r.id} r={r} teamOf={teamOf} />)}
+      {races.length === 0 && <section className="ocard"><p className="dek">No race in this group.</p></section>}
       {ahead.length > 0 && (
-        <div className="ocard cy-1">
+        <div className="ocard" data-first>
           <div className="lab">Still to come</div>
           <NextCard r={ahead[0]} now={now} />
           {ahead.length > 1 && (
@@ -207,17 +232,26 @@ function SectionScreen({ races, now, teamOf }: { races: CyRace[]; now: number; t
           )}
         </div>
       )}
-      {top.length > 0 && (
-        <div className="ocard cy-1">
-          <div className="lab">Most wins in this group</div>
-          <table className="otable"><tbody>{top.map(([n, c]) => <tr key={n}><td><Score>{n}</Score>{teamOf(n) && <><br /><small style={{ color: 'var(--o-ink3)' }}>{teamCase(teamOf(n)!)}</small></>}</td><td className="n">{c}</td></tr>)}</tbody></table>
+      {done.filter(r => r !== live).map(r => <RaceCard key={r.id} r={r} teamOf={teamOf} />)}
+      {wins.length > 0 && (
+        <div className="ocard">
+          <h2>Most wins in this group</h2>
+          <Rank first="150px" last="24px" shown={6} rows={wins.map(([n, c]) => ({ k: n, label: <Score>{n}</Score>, v: c, title: teamOf(n) ? teamCase(teamOf(n)!) : undefined }))} />
         </div>
       )}
-      {topTeams.length > 0 && (
-        <div className="ocard cy-1">
-          <div className="lab">Wins by team</div>
-          <table className="otable"><tbody>{topTeams.map(t => <tr key={t.name}><td>{teamCase(t.name)}</td><td className="n">{t.n}</td></tr>)}</tbody></table>
+      {teams.length > 0 && (
+        <div className="ocard">
+          <h2>Wins by team</h2>
+          <Rank first="190px" last="24px" shown={6} color="var(--o-s3)" rows={teams.map(([n, c]) => ({ k: n, label: n, v: c }))} />
         </div>
+      )}
+      {races.length > 0 && (
+        <section className="ocard" data-full>
+          <div className="tm-pair" style={{ gap: 24, alignItems: 'stretch' }}>
+            <div className="map f1-map" style={{ minHeight: 300 }}><Theatre key={`${races[0].id}${year}`} open={() => {}} only="cicl" initial="world" keep={keep} /></div>
+            <div><h2>Where and when, {year}</h2><WinnerRows races={races} podium={races.length < 12} /></div>
+          </div>
+        </section>
       )}
     </>
   );
@@ -232,7 +266,7 @@ function RaceCard({ r, teamOf }: { r: CyRace; teamOf: (rider: string) => string 
   if (r.kind === 'champs') {
     const color = r.tag === 'worlds' ? 'rainbow' : 'european';
     return (
-      <section className="ocard cy-1">
+      <section className="ocard">
         {head}
         {(r.events ?? []).map(e => <div key={e.title} className="cy-champ big" style={{ marginTop: 8 }}><Jersey color={color} size={30} /><div><small>{e.title}</small><Score as="b">{e.winner ?? '–'}</Score>{e.winner && teamOf(e.winner) && <span>{teamCase(teamOf(e.winner)!)}</span>}</div></div>)}
         {links}
@@ -246,7 +280,7 @@ function RaceCard({ r, teamOf }: { r: CyRace; teamOf: (rider: string) => string 
     const rows = fromWiki.length ? fromWiki : r.rankings?.result ?? [];
     const n = r.tag === 'monument' ? 10 : r.tier >= 2 ? 5 : 3;
     return (
-      <section className="ocard cy-1">
+      <section className="ocard">
         {head}
         {rows.length ? <ResultList rows={rows.slice(0, n)} /> : <Score as="b">{r.winner ?? '–'}</Score>}
         {links}
@@ -261,7 +295,7 @@ function RaceCard({ r, teamOf }: { r: CyRace; teamOf: (rider: string) => string 
   for (const s of wk?.stages ?? []) if (s.winner) stageWins.set(s.winner, (stageWins.get(s.winner) ?? 0) + 1);
   const bestStages = [...stageWins].sort((a, b) => b[1] - a[1]).filter(([, c]) => c > 1).slice(0, 3);
   return (
-    <section className="ocard cy-1">
+    <section className="ocard">
       {head}
       <table className="otable"><tbody>{pod.map(x => (
         <tr key={x.pos}>
@@ -305,9 +339,10 @@ function RaceScreen({ r, now, teamOf }: { r: CyRace; now: number; teamOf: (rider
   const leaders = new Map((wk?.leaders ?? []).map(l => [l.stage, l]));
   const results = rk?.result ?? r.podium;
   const wTeam = r.winner ? teamOf(r.winner) : undefined;
+  const route = useMemo(() => cyclingRoute(r), [r]);
   return (
     <>
-      <section className="ocard cy-1">
+      <section className="ocard">
         <div className="lab">{r.tag ? TAG_LABEL[r.tag] : `UCI ${r.cls}`} · {r.country}</div>
         <h2 style={{ fontSize: 20 }}>{r.name} {r.year}</h2>
         <div className="when">{r.kind === 'one-day' ? dayLong(start) : `${dayShort(start)} – ${dayShort(end)}`}{racing.length ? ` · ${racing.length} stages · ${Math.round(km).toLocaleString('en-US')} km` : ''}</div>
@@ -317,14 +352,16 @@ function RaceScreen({ r, now, teamOf }: { r: CyRace; now: number; teamOf: (rider
       </section>
 
       {rk?.history?.length ? <GcCards r={r} rk={rk} now={now} /> : results?.length ? (
-        <section className="ocard cy-1"><h2>{r.name}: result</h2><RankList title={rk?.final ? 'Final' : 'Top places'} rows={results.slice(0, 10)} mode="time" /></section>
-      ) : state !== 'ahead' ? <section className="ocard cy-1"><h2>{r.name}</h2><p className="dek">Rankings appear here after the first stage{r.winner ? `; winner ${r.winner}` : ''}.</p></section> : null}
+        <section className="ocard"><h2>{r.name}: result</h2><RankList title={rk?.final ? 'Final' : 'Top places'} rows={results.slice(0, 10)} mode="time" /></section>
+      ) : state !== 'ahead' ? <section className="ocard"><h2>{r.name}</h2><p className="dek">Rankings appear here after the first stage{r.winner ? `; winner ${r.winner}` : ''}.</p></section> : null}
 
       {r.kind === 'stage' && state !== 'ahead' && <JerseyCards r={r} />}
 
       {racing.length > 0 && (
-        <section className="ocard cy-1">
-          <h2>Stages</h2>
+        <section className="ocard" data-full>
+          <div className="tm-pair" style={{ gap: 24, alignItems: 'stretch' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}><div className="map f1-map" style={{ minHeight: 420 }}><Theatre key={r.id} open={() => {}} only="cicl" initial="world" fit route={route} /></div><RouteSection r={r} now={now} /></div>
+          <div><h2>Stages</h2>
           <table className="otable">
             <thead><tr><th>#</th><th>Day</th><th>Route</th><th className="n">km</th><th>Winner</th>{leaders.size > 0 && <th>Leader</th>}</tr></thead>
             <tbody>{racing.map(s => {
@@ -335,13 +372,14 @@ function RaceScreen({ r, now, teamOf }: { r: CyRace; now: number; teamOf: (rider
             })}</tbody>
           </table>
           <div className="osrc">Source: {[r.source, wk && 'Wikipedia'].filter(Boolean).join(', ') || 'organiser'}</div>
+          </div>
+          </div>
         </section>
       )}
 
-      {r.stages?.length ? <RouteSection r={r} now={now} /> : null}
 
       {r.startlist?.length ? (
-        <section className="ocard cy-1">
+        <section className="ocard" data-full>
           <h2>Start list</h2>
           <p className="dek">{r.startlist.length} teams, {r.startlist.reduce((n, t) => n + t.riders.length, 0)} riders, from {r.source}.</p>
           <StartList teams={r.startlist} />
@@ -361,7 +399,7 @@ function JerseyCards({ r }: { r: CyRace }) {
   return (
     <>
       {holders.length > 0 && (
-        <section className="ocard cy-1">
+        <section className="ocard">
           <h2>{final ? 'Jersey winners' : 'Who wears the jerseys'}</h2>
           <div className="cy-champs">
             {holders.map(j => (
@@ -374,7 +412,7 @@ function JerseyCards({ r }: { r: CyRace }) {
         </section>
       )}
       {lead.length > 1 && (
-        <section className="ocard cy-1">
+        <section className="ocard">
           <h2>Who wore the jerseys, stage by stage</h2>
           <p className="dek">Each band is one rider's spell in the jersey; hover for the stages.</p>
           {(['gc', 'points', 'mountains', 'youth'] as const).filter(k => lead.some(l => l[k])).map(k => <JerseyStrip key={k} r={r} k={k} />)}
@@ -382,7 +420,7 @@ function JerseyCards({ r }: { r: CyRace }) {
         </section>
       )}
       {classes.length > 0 && (
-        <section className="ocard cy-1">
+        <section className="ocard">
           <h2>Other classifications</h2>
           {classes.map(c => (
             <div key={c.k} style={{ marginBottom: 10 }}>
@@ -422,91 +460,118 @@ function JerseyStrip({ r, k }: { r: CyRace; k: 'gc' | 'points' | 'mountains' | '
   );
 }
 
-/** The season in review: how many races, who and which team won the most, the Grand Tour podiums. */
-function Recap({ races, now, teamOf }: { races: CyRace[]; now: number; teamOf: (rider: string) => string | undefined }) {
-  const done = races.filter(r => r.kind !== 'champs' && Date.parse(r.end) < now);
-  if (!done.length) return null;
-  const riders = new Map<string, { races: number; stages: number }>();
-  const teams = new Map<string, { name: string; races: number; stages: number }>();
+interface Wins { name: string; races: number; stages: number }
+interface Stats { done: number; total: number; distinct: number; riders: (Wins & { team?: string })[]; teams: Wins[] }
+/** The season in review: how many races, which riders and teams won the most. */
+function seasonStats(races: CyRace[], now: number, teamOf: (rider: string) => string | undefined): Stats | null {
+  const run = races.filter(r => r.kind !== 'champs' && Date.parse(r.end) < now);
+  if (!run.length) return null;
+  const riders = new Map<string, Wins>(), teams = new Map<string, Wins>();
+  const add = (m: Map<string, Wins>, key: string, name: string, k: 'races' | 'stages') => { const x = m.get(key) ?? { name, races: 0, stages: 0 }; x[k]++; m.set(key, x); };
   const bump = (n: string | null | undefined, k: 'races' | 'stages') => {
     if (!n) return;
-    riders.set(n, { ...(riders.get(n) ?? { races: 0, stages: 0 }), [k]: (riders.get(n)?.[k] ?? 0) + 1 });
+    add(riders, riderKey(n), n, k);
     const t = teamOf(n);
-    if (t) { const key = teamKey(t); teams.set(key, { name: t, races: 0, stages: 0, ...teams.get(key), [k]: (teams.get(key)?.[k] ?? 0) + 1 }); }
+    if (t) add(teams, teamKey(t), teamCase(t), k);
   };
-  for (const r of done) { bump(r.winner, 'races'); r.rankings?.history?.forEach(h => bump(h.winner?.rider, 'stages')); }
-  const rank = <T extends { races: number; stages: number }>(m: Map<string, T>) => [...m].sort((a, b) => b[1].races - a[1].races || b[1].stages - a[1].stages);
-  const topRiders = rank(riders).slice(0, 8), topTeams = rank(teams).slice(0, 8);
-  const grands = races.filter(r => r.tag === 'grand' && Date.parse(r.end) < now);
-  const classics = races.filter(r => (sectionOf(r) === 'monument' || sectionOf(r) === 'classic') && Date.parse(r.end) < now);
-  const year = races[0]?.year;
-  const total = races.filter(r => r.kind !== 'champs').length;
-  const distinct = new Set(done.map(r => r.winner).filter(Boolean)).size;
+  for (const r of run) {
+    bump(r.winner, 'races');
+    const official = r.rankings?.history ?? [];
+    if (official.length) official.forEach(h => bump(h.winner?.rider, 'stages'));
+    else r.wiki?.stages?.forEach(st => bump(st.winner, 'stages'));
+  }
+  const rank = (m: Map<string, Wins>) => [...m.values()].sort((a, b) => b.races - a.races || b.stages - a.stages);
+  return { done: run.length, total: races.filter(r => r.kind !== 'champs').length, distinct: new Set(run.map(r => r.winner).filter(Boolean)).size, riders: rank(riders).map(x => ({ ...x, team: teamOf(x.name) })), teams: rank(teams) };
+}
+
+function NumbersCard({ s, year, head }: { s: Stats; year: number; head: ReactNode }) {
   return (
-    <>
-      <section className="ocard cy-1">
-        <h2>{year} in numbers</h2>
-        <div className="kpis" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', margin: '4px 0 0' }}>
-          <div className="kpi"><b>{done.length}<small> / {total}</small></b><span>races run</span></div>
-          <div className="kpi"><b>{distinct}</b><span>different winners</span></div>
-          {topRiders[0] && <div className="kpi"><Score as="b">{topRiders[0][0].split(' ').slice(-1)[0]}</Score><span>{topRiders[0][1].races} wins</span></div>}
-          {topTeams[0] && <div className="kpi"><Score as="b">{teamCase(topTeams[0][1].name)}</Score><span>{topTeams[0][1].races} wins</span></div>}
+    <section className="ocard">
+      {head}
+      <div className="kpis" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', margin: '4px 0 0' }} aria-label={`${year}`}>
+        <div className="kpi"><b>{s.done}<small> / {s.total}</small></b><span>races run</span></div>
+        <div className="kpi"><b>{s.distinct}</b><span>different winners</span></div>
+        {s.riders[0] && <div className="kpi"><Score as="b">{surname(s.riders[0].name)}</Score><span>{s.riders[0].races} wins</span></div>}
+        {s.teams[0] && <div className="kpi"><Score as="b"><span style={{ fontSize: 15, color: 'var(--o-ink)' }}>{s.teams[0].name}</span></Score><span>{s.teams[0].races} wins</span></div>}
+      </div>
+    </section>
+  );
+}
+const WinTable = ({ rows, shown, what }: { rows: (Wins & { team?: string })[]; shown: number; what: string }) => (
+  <table className="otable">
+    <thead><tr><th>{what}</th><th className="n">Races</th><th className="n">Stages</th></tr></thead>
+    <tbody>{rows.slice(0, 16).map((v, i) => <tr key={v.name} data-more={i >= shown || undefined}><td><Score>{v.name}</Score>{v.team && <><br /><small style={{ color: 'var(--o-ink3)' }}>{teamCase(v.team)}</small></>}</td><td className="n">{v.races || '–'}</td><td className="n">{v.stages || '–'}</td></tr>)}</tbody>
+  </table>
+);
+const TeamsCard = ({ s, head }: { s: Stats; head: ReactNode }) => <section className="ocard">{head}<WinTable what="Team" rows={s.teams} shown={7} /></section>;
+const RidersCard = ({ s, head }: { s: Stats; head: ReactNode }) => <section className="ocard">{head}<WinTable what="Rider" rows={s.riders} shown={6} /><div className="osrc">Overall wins of WorldTour races, then stage wins where the results are published.</div></section>;
+
+/** Podium and jerseys of the season's Grand Tours; a tile opens the whole race. */
+function GrandTiles({ races, now, open, head }: { races: CyRace[]; now: number; open: (r: CyRace) => void; head: ReactNode }) {
+  const grands = races.filter(r => r.tag === 'grand' && Date.parse(r.end) < now);
+  if (!grands.length) return null;
+  return (
+    <section className="ocard" data-full>
+      {head}
+      <p className="dek">Podium and jersey winners. Click one for the whole race.</p>
+      <div className="cy-grid" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(230px, 1fr))` }}>
+        {grands.map(r => {
+          const gc = r.wiki?.podium.length ? r.wiki.podium : (r.rankings?.gc ?? []).slice(0, 3);
+          return (
+            <div key={r.id} role="button" tabIndex={0} className="cy-tile" onClick={() => open(r)} onKeyDown={e => e.key === 'Enter' && open(r)} style={{ borderTopColor: groupOf(r).color, cursor: 'pointer' }}>
+              <small>{r.name}</small>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '2px 14px' }}>
+                <div>{gc.length ? gc.map(x => <div key={x.pos} className="cy-jr">{x.pos === 1 ? <Jersey color={jerseyColor(r, 'gc')} size={18} /> : <span className="cy-pos">{x.pos}</span>}<Score>{x.rider}</Score></div>) : <Score as="b">{r.winner ?? '–'}</Score>}</div>
+                <div>{jerseyHolders(r).filter(j => j.key !== 'gc' && j.key !== 'team' && j.rider).map(j => <div key={j.key} className="cy-jr small"><Jersey color={jerseyColor(r, j.key)} size={15} title={CLASS_LABEL[j.key]} /><Score>{j.rider}</Score></div>)}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function ClassicsTable({ races, now, year }: { races: CyRace[]; now: number; year: number }) {
+  const rows = races.filter(r => sectionOf(r) === 'monument' || sectionOf(r) === 'classic');
+  return (
+    <div>
+      <h2>Classics, {year}</h2>
+      <p className="dek">The Monuments, in bold, and the major one-day races: winner and podium.</p>
+      <table className="otable">
+        <tbody>{rows.map(r => {
+          const pod = podiumOf(r), run = Date.parse(r.end) < now;
+          return (
+            <tr key={r.id} style={{ fontWeight: r.tier === 3 ? 600 : 400 }}>
+              <td style={{ whiteSpace: 'nowrap' }}>{dayShort(Date.parse(r.start))}</td>
+              <td><i className="cy-dot" style={{ background: groupOf(r).color }} />{r.name}</td>
+              <td>{run ? <><Score>{pod[0]?.rider ?? r.winner ?? '–'}</Score>{pod.length > 1 && <><br /><small style={{ color: 'var(--o-ink3)', fontWeight: 400 }}><Score>{pod.slice(1, 3).map(x => `${x.pos}. ${surname(x.rider)}`).join(' · ')}</Score></small></>}</> : <span style={{ color: 'var(--o-ink3)' }}>in {Math.ceil((Date.parse(r.start) - now) / DAY)} days</span>}</td>
+            </tr>
+          );
+        })}</tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Every winner of the season, in columns. */
+function WinnersCard({ races, now, year }: { races: CyRace[]; now: number; year: number }) {
+  const rows = races.filter(r => Date.parse(r.end) < now).flatMap(r => (r.kind === 'champs'
+    ? (r.events ?? []).filter(e => e.winner).map(e => ({ k: r.id + e.title, r, at: e.start, name: `${r.name.replace('Championships', 'Champs')} · ${e.title.replace("Men's ", '')}`, who: e.winner! }))
+    : r.winner ? [{ k: r.id, r, at: r.start, name: r.name, who: r.winner }] : []));
+  if (!rows.length) return null;
+  return (
+    <section className="ocard" data-full>
+      <h2>Every winner of {year}</h2>
+      <div style={{ columns: '340px auto', columnGap: 28 }}>{rows.map(x => (
+        <div key={x.k} style={{ display: 'grid', gridTemplateColumns: '78px minmax(0, 1.2fr) minmax(0, 1fr)', gap: 8, padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, breakInside: 'avoid', fontWeight: x.r.tier === 3 ? 600 : 400 }}>
+          <span style={{ color: 'var(--o-ink3)', fontWeight: 400 }}>{dayShort(Date.parse(x.at))}</span>
+          <span><i className="cy-dot" style={{ background: groupOf(x.r).color }} />{x.name}</span>
+          <Score>{x.who}</Score>
         </div>
-      </section>
-
-      <section className="ocard cy-1">
-        <h2>Which teams are going well</h2>
-        <p className="dek">Race wins and stage wins of the season, by the winner's team.</p>
-        <table className="otable">
-          <thead><tr><th>Team</th><th className="n">Race wins</th><th className="n">Stage wins</th></tr></thead>
-          <tbody>{topTeams.map(([k, v]) => <tr key={k}><td>{teamCase(v.name)}</td><td className="n">{v.races || '–'}</td><td className="n">{v.stages || '–'}</td></tr>)}</tbody>
-        </table>
-      </section>
-
-      <section className="ocard cy-1">
-        <h2>Most wins</h2>
-        <table className="otable">
-          <thead><tr><th>Rider</th><th className="n">Race wins</th><th className="n">Stage wins</th></tr></thead>
-          <tbody>{topRiders.map(([n, v]) => <tr key={n}><td><Score>{n}</Score>{teamOf(n) && <><br /><small style={{ color: 'var(--o-ink3)' }}>{teamCase(teamOf(n)!)}</small></>}</td><td className="n">{v.races || '–'}</td><td className="n">{v.stages || '–'}</td></tr>)}</tbody>
-        </table>
-        <div className="osrc">Stage wins are counted for the races with official stage results.</div>
-      </section>
-
-      {(grands.length > 0 || classics.length > 0) && (
-        <section className="ocard cy-1">
-          <h2>Grand Tours, {year}</h2>
-          <p className="dek">Podium and jersey winners. Click one for the whole race.</p>
-          <div className="cy-grid">
-            {grands.map(r => {
-              const gc = r.wiki?.podium.length ? r.wiki.podium : (r.rankings?.gc ?? []).slice(0, 3);
-              return (
-                <div key={r.id} role="button" tabIndex={0} className="cy-tile" onClick={() => setCyView({ tab: 'grand', pick: r.id })} onKeyDown={e => e.key === 'Enter' && setCyView({ tab: 'grand', pick: r.id })} style={{ borderTopColor: groupOf(r).color, cursor: 'pointer' }}>
-                  <small>{r.name}</small>
-                  {gc.length ? gc.map(x => <div key={x.pos} className="cy-jr">{x.pos === 1 ? <Jersey color={jerseyColor(r, 'gc')} size={18} /> : <span className="cy-pos">{x.pos}</span>}<Score>{x.rider}</Score></div>) : <Score as="b">{r.winner ?? '–'}</Score>}
-                  {jerseyHolders(r).filter(j => j.key !== 'gc' && j.key !== 'team' && j.rider).map(j => <div key={j.key} className="cy-jr small"><Jersey color={jerseyColor(r, j.key)} size={15} title={CLASS_LABEL[j.key]} /><Score>{j.rider}</Score></div>)}
-                </div>
-              );
-            })}
-          </div>
-          {classics.length > 0 && <>
-          <h2 style={{ marginTop: 18 }}>Classics, {year}</h2>
-          <p className="dek">The Monuments and the major one-day races: winner and podium.</p>
-          <table className="otable">
-            <tbody>{classics.map(r => {
-              const pod = podiumOf(r);
-              return (
-                <tr key={r.id} style={{ fontWeight: r.tier === 3 ? 600 : 400 }}>
-                  <td>{dayShort(Date.parse(r.start))}</td>
-                  <td><i className="cy-dot" style={{ background: groupOf(r).color }} />{r.name}</td>
-                  <td><Score>{pod[0]?.rider ?? r.winner ?? '–'}</Score>{pod.length > 1 && <><br /><small style={{ color: 'var(--o-ink3)', fontWeight: 400 }}><Score>{pod.slice(1, 3).map(x => `${x.pos}. ${surname(x.rider)}`).join(' · ')}</Score></small></>}</td>
-                </tr>
-              );
-            })}</tbody>
-          </table>
-          </>}
-        </section>
-      )}
-    </>
+      ))}</div>
+      <Src>Sources: Wikipedia, official results of ASO races</Src>
+    </section>
   );
 }
 
@@ -538,10 +603,10 @@ function JerseyWearers({ races, nationals, now, teamOf }: { races: CyRace[]; nat
   const nat = NATIONS.map(n => nationals?.rows.find(r => r.nat === n)).filter((x): x is CyNationals['rows'][number] => !!x?.rr);
   if (!champs.length && !nat.length) return null;
   return (
-    <section className="ocard cy-1">
+    <section className="ocard" data-full>
       <h2>Who wears the special jerseys</h2>
       <p className="dek">The rainbow and European jerseys until the next championships, and the national champions' jerseys{nationals ? ` (${nationals.year})` : ''}.</p>
-      <div className="cy-champs">
+      <div className="cy-champs" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
         {champs.map(c => (
           <div key={c.label + c.sub} className="cy-champ big">
             <Jersey color={c.color} size={34} title={`${c.label}, ${c.sub}`} />
@@ -640,13 +705,13 @@ function SeasonChart({ races, year, now }: { races: CyRace[]; year: number; now:
   );
 }
 
-function RankList({ title, rows, mode = 'gap' }: { title: string; rows: CyRank[]; mode?: 'gap' | 'points' | 'time' }) {
+function RankList({ title, rows, mode = 'gap', shown = rows.length }: { title: string; rows: CyRank[]; shown?: number; mode?: 'gap' | 'points' | 'time' }) {
   return (
     <div style={{ minWidth: 0 }}>
       <div className="lab">{title}</div>
       <table className="otable">
-        <tbody>{rows.map(x => (
-          <tr key={x.pos + rider(x)}>
+        <tbody>{rows.map((x, i) => (
+          <tr key={x.pos + rider(x)} data-more={i >= shown || undefined}>
             <td>{x.pos}</td>
             <td><Score><b>{rider(x)}</b></Score>{x.rider && <><br /><small style={{ color: 'var(--o-ink3)' }}>{teamCase(x.team)}</small></>}</td>
             <td className="n"><Score>{mode === 'points' ? `${x.points} pts` : x.pos === 1 || mode === 'time' ? x.time : x.gap ? fmtGap(x.gap) : 's.t.'}</Score></td>
@@ -664,13 +729,13 @@ function GcCards({ r, rk, now }: { r: CyRace; rk: CyRankings; now: number }) {
   const colors = ['var(--o-s1)', 'var(--o-s2)', 'var(--o-s3)', 'var(--o-s4)', 'var(--oc-tech)'];
   return (
     <>
-      <section className="ocard cy-1">
+      <section className="ocard" data-wide>
         <h2>{running ? `General classification after stage ${rk.stage}` : 'How the race was won'}</h2>
         <p className="dek">{rk.source === 'Wikipedia' ? 'Rankings from Wikipedia' : `Official rankings from ${r.source}`}. The chart follows the top five: their gap to the leader of the day after every stage, in minutes.</p>
         <GapChart stages={h.map(s => s.stage)} series={finalTop.map((name, i) => ({ name, color: colors[i], values: h.map(s => { const row = s.gc.find(g => g.rider === name); return row?.gapS != null ? row.gapS / 60 : null; }) }))} />
       </section>
-      <section className="ocard cy-1">
-        <RankList title="General classification" rows={(rk.gc ?? []).slice(0, 10)} />
+      <section className="ocard">
+        <RankList title="General classification" rows={(rk.gc ?? []).slice(0, 20)} shown={10} />
       </section>
     </>
   );
@@ -680,7 +745,7 @@ function GcCards({ r, rk, now }: { r: CyRace; rk: CyRankings; now: number }) {
 function GapChart({ stages, series }: { stages: number[]; series: { name: string; color: string; values: (number | null)[] }[] }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
-  const H = 260, l = 34, r = 110, t = 12, b = 24, n = stages.length;
+  const grow = useGrow(ref), H = 260 + grow, l = 34, r = 110, t = 12, b = 24, n = stages.length;
   const max = Math.max(1, ...series.flatMap(s => s.values.filter((v): v is number => v != null)));
   const cap = Math.min(max, 15); // beyond 15 minutes the race for the podium is no longer readable
   const step = cap > 8 ? 5 : cap > 3 ? 2 : 1;
@@ -690,7 +755,7 @@ function GapChart({ stages, series }: { stages: number[]; series: { name: string
   const ends = series.map(s => ({ s, v: s.values[n - 1] })).filter(e => e.v != null).map(e => ({ ...e, yy: y(e.v!) })).sort((a, c) => a.yy - c.yy);
   for (let k = 1; k < ends.length; k++) if (ends[k].yy - ends[k - 1].yy < 13) ends[k].yy = ends[k - 1].yy + 13;
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }}
       onPointerMove={ev => { const box = ev.currentTarget.getBoundingClientRect(); const i = Math.round(((ev.clientX - box.left - l) / (W - l - r)) * (n - 1)); setHover(i >= 0 && i < n ? i : null); }}
       onPointerLeave={() => setHover(null)}>
       <div className="olegend">{series.map(s => <span key={s.name}><i style={{ background: s.color }} />{s.name}</span>)}</div>
@@ -727,7 +792,7 @@ function RouteSection({ r, now }: { r: CyRace; now: number }) {
   const nextStage = stages.find(s => !s.rest && Date.parse(s.start) > now - 5 * 3600e3);
   const kinds = [...new Set(stages.filter(s => !s.rest).map(s => STAGE_KIND(s.type)))];
   return (
-    <section className="ocard cy-1">
+    <div>
       <h2>The {r.name} {r.year} route</h2>
       <p className="dek">Distance of every stage, colored by terrain{r.stages?.some(s => !s.approx) ? '; official first start and last arrival from the organiser' : ''}. Hover a bar for the details.</p>
       <div className="olegend">{kinds.map(k => <span key={k}><i style={{ background: STAGE_COLOR(k), height: 10 }} />{k}</span>)}</div>
@@ -749,6 +814,6 @@ function RouteSection({ r, now }: { r: CyRace; now: number }) {
       </div>
       {nextStage && <p className="dek" style={{ marginTop: 10 }}>Next: <b>stage {nextStage.num}</b>, {dayLong(Date.parse(nextStage.start))}, {nextStage.from} → {nextStage.to} ({nextStage.km} km, {nextStage.type.toLowerCase()}) · {nextStage.approx ? `≈ ${hhmm(Date.parse(nextStage.start))}` : `first start ${hhmm(Date.parse(nextStage.start))}`} Rome</p>}
       <div className="osrc">Source: {r.source ?? 'organiser'}</div>
-    </section>
+    </div>
   );
 }

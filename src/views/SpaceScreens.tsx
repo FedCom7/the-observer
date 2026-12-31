@@ -1,8 +1,8 @@
-import { useSearchParams } from 'react-router-dom';
-import { PointsBars, useWidth } from '../components/charts';
+import { Rank } from '../components/cards';
+import { PointsBars, useGrow, useWidth } from '../components/charts';
 import { Tbc } from '../components/common';
 import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
-import type { ArtemisFlow, AstronautClass, CrewSeat, Launch, OrbitMission, SpaceData, SpacexData, SpacexKind, StationEvent } from '../sources/spaceData';
+import type { ArtemisFlow, AstronautClass, CrewSeat, IssData, Launch, OrbitMission, SpaceData, SpacexData, SpacexKind, StationEvent } from '../sources/spaceData';
 
 export const STATUS: Record<string, { label: string; color: string }> = {
   Go: { label: 'Go for launch', color: 'var(--oc-out)' }, TBD: { label: 'Date TBD', color: 'var(--o-ink3)' }, TBC: { label: 'To be confirmed', color: 'var(--oc-usa)' },
@@ -10,24 +10,8 @@ export const STATUS: Record<string, { label: string; color: string }> = {
 };
 export const pill = (s: string) => STATUS[s] ?? { label: s, color: 'var(--o-ink3)' };
 
-export type SpaceTab = 'overview' | 'artemis' | 'iss' | 'spacex' | 'class';
-export const TABS: [SpaceTab, string][] = [['overview', 'Overview'], ['artemis', 'Artemis'], ['iss', 'ISS'], ['spacex', 'SpaceX'], ['class', 'Astronaut class']];
-
-/** The open Space screen lives in the URL (?tab=iss), so the terminal can drop its map off the overview. */
-export function useSpaceTab(): [SpaceTab, (t: SpaceTab) => void] {
-  const [params, setParams] = useSearchParams();
-  const tab = (TABS.find(([k]) => k === params.get('tab'))?.[0] ?? 'overview') as SpaceTab;
-  const set = (t: SpaceTab) => setParams(p => { if (t === 'overview') p.delete('tab'); else p.set('tab', t); return p; }, { replace: true });
-  return [tab, set];
-}
-
-export function SpaceTabs({ tab, set }: { tab: SpaceTab; set: (t: SpaceTab) => void }) {
-  return (
-    <nav className="ocard sp-tabs" aria-label="Spaceflight screens">
-      {TABS.map(([k, label]) => <button key={k} className="btn" aria-pressed={tab === k} onClick={() => set(k)}>{label}</button>)}
-    </nav>
-  );
-}
+export const SPACE_TABS = [['home', 'Home'], ['now', 'Now'], ['artemis', 'Artemis'], ['iss', 'ISS'], ['spacex', 'SpaceX'], ['class', 'Astronaut class'], ['history', 'History']] as const;
+export type SpaceTab = typeof SPACE_TABS[number][0];
 
 /** "P190DT23H9M10S" → days (Launch Library durations). */
 export function isoDays(d: string | null | undefined): number | null {
@@ -47,11 +31,12 @@ export function netLabel(l: Pick<Launch, 'net' | 'precision' | 'tbc'>) {
   if (/^month/i.test(p)) return new Date(t).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const q = p.match(/quarter\s*(\d)/i); if (q) return `Q${q[1]} ${y}`;
   const h = p.match(/half\s*(\d)/i); if (h) return `H${h[1]} ${y}`;
-  if (/^year/i.test(p) || (l.tbc && /^tbc|tbd/i.test(p))) return String(y);
+  // No precision and years away: the day is only a placeholder
+  if (/^year/i.test(p) || (l.tbc && (/^tbc|tbd/i.test(p) || (!p && t > Date.now() + 730 * DAY)))) return String(y);
   return `${dayShort(t)} ${y}`;
 }
 /** An event's time in Rome, or "time TBC" when the source gave only the day. */
-export const evTime = (e: Pick<StationEvent, 'date' | 'allDay'>) => (e.allDay ? 'time TBC' : `${hhmm(Date.parse(e.date))}`);
+export const evTime = (e: Pick<StationEvent, 'date' | 'allDay'>) => (e.allDay || Date.parse(e.date) % DAY === 0 ? 'time TBC' : `${hhmm(Date.parse(e.date))}`);
 const daysSince = (iso: string, now: number) => Math.floor((now - Date.parse(iso)) / DAY);
 const initials = (n: string) => n.split(' ').map(x => x[0]).slice(0, 2).join('');
 /** China's station: left out of every screen (not followed). */
@@ -96,12 +81,12 @@ function CrewRow({ crew }: { crew: CrewSeat[] }) {
   );
 }
 
-function EventList({ events, now, empty }: { events: StationEvent[]; now: number; empty: string }) {
+export function EventList({ events, now, empty, shown = events.length }: { events: StationEvent[]; now: number; empty: string; shown?: number }) {
   if (!events.length) return <div className="sp-empty">{empty}</div>;
   return (
     <div className="olist">
-      {events.map(e => (
-        <div key={e.id} className="r">
+      {events.map((e, i) => (
+        <div key={e.id} className="r" data-more={i >= shown || undefined}>
           <time>{dayShort(Date.parse(e.date))}<small>{evTime(e)}</small></time>
           <div><b>{e.name}</b><small>{e.type}{e.location ? ` · ${e.location}` : ''}</small></div>
           <span className="x">{Date.parse(e.date) > now ? `in ${countdown(Date.parse(e.date) - now)}` : 'under way'}</span>
@@ -111,9 +96,9 @@ function EventList({ events, now, empty }: { events: StationEvent[]; now: number
   );
 }
 
-function NewsList({ items, max = 10 }: { items: { title: string; source: string; time: string; url: string }[]; max?: number }) {
+export function NewsList({ items, max = 20, shown = 5 }: { items: { title: string; source: string; time: string; url: string }[]; max?: number; shown?: number }) {
   if (!items.length) return <div className="sp-empty">No recent stories.</div>;
-  return <div className="onews">{items.slice(0, max).map(n => <a key={n.url} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(n.time))} · {n.source}</time><p>{n.title}</p></a>)}</div>;
+  return <div className="onews">{items.slice(0, max).map((n, i) => <a key={n.url} data-more={i >= shown || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(n.time))} · {n.source}</time><p>{n.title}</p></a>)}</div>;
 }
 
 /* ───────────────────────── Artemis ───────────────────────── */
@@ -131,7 +116,7 @@ export function ArtemisScreen({ space, now }: { space: SpaceData; now: number })
   return (
     <>
       <section className="s-top sp-two">
-        <div className="ocard">
+        <div className="ocard" data-first>
           <div className="lab">Next Artemis flight</div>
           {next ? (
             <div className="sp-feature">
@@ -141,7 +126,7 @@ export function ArtemisScreen({ space, now }: { space: SpaceData; now: number })
                 <div className="when">{next.rocket} · {next.pad}</div>
                 {capsuleOf(next.mission)?.orion && <div className="when">Capsule: <b>{capsuleOf(next.mission)!.orion}</b>{capsuleOf(next.mission)!.name ? <> · <i>{capsuleOf(next.mission)!.name}</i></> : ' · not named yet'}</div>}
                 <div className="when">{next.tbc ? `No earlier than ${netLabel(next)}` : dayLong(Date.parse(next.net))} · <span style={{ color: pill(next.status).color }}>{pill(next.status).label}</span></div>
-                <div className="s-cd" style={{ fontSize: 30 }}>{countdown(Date.parse(next.net) - now)}<small>{next.tbc ? 'to the earliest date' : 'T-minus'}</small></div>
+                <div className="s-cd" style={{ fontSize: 30 }}>{countdown(Date.parse(next.net) - now)}<small>{next.tbc ? 'to the end of the window' : 'T-minus'}</small></div>
               </div>
             </div>
           ) : <div className="sp-empty">No Artemis flight on the manifest.</div>}
@@ -155,15 +140,22 @@ export function ArtemisScreen({ space, now }: { space: SpaceData; now: number })
             <div className="kpi"><b>{flights.length - flown.length}</b><span>Planned</span></div>
             <div className="kpi"><b>{flown.filter(l => l.crew?.length).reduce((n, l) => n + (l.crew?.length ?? 0), 0) || '–'}</b><span>Crew flown</span></div>
           </div>
-          <div className="lab" style={{ marginTop: 16 }}>Coming up</div>
-          <EventList events={events.slice(0, 5)} now={now} empty="No Artemis events on the calendar." />
+          <Rank rows={byStep(space.artemisFlow)} first="140px" last="48px" />
+        </div>
+        <div className="ocard">
+          <h2>Coming up</h2>
+          <EventList events={events} shown={4} now={now} empty="No Artemis events on the calendar." />
+        </div>
+        <div className="ocard">
+          <h2>Artemis news from NASA</h2>
+          <NewsList items={news} />
         </div>
       </section>
 
       {space.artemisFlow && next && <RoadToLaunch flow={space.artemisFlow} launch={next} lander={(space.starship?.upcoming ?? []).find(l => /hls/i.test(l.mission)) ?? null} now={now} />}
 
       {flights.length > 0 && (
-        <section className="ocard">
+        <section className="ocard" data-full>
           <h2>Every Artemis flight</h2>
           <p className="dek">Flown missions filled, planned ones hollow. Dates past Artemis III are NASA targets, not schedules.</p>
           <Timeline items={flights} now={now} />
@@ -184,10 +176,6 @@ export function ArtemisScreen({ space, now }: { space: SpaceData; now: number })
         </section>
       )}
 
-      <section className="ocard">
-        <div className="lab">Artemis news from NASA</div>
-        <NewsList items={news} max={12} />
-      </section>
     </>
   );
 }
@@ -199,6 +187,9 @@ const LANES: { id: ArtemisFlow['steps'][number]['lane']; label: string; color: s
   { id: 'crew', label: 'Crew and lander', color: 'var(--o-s3)' },
   { id: 'traditions', label: 'Crew traditions', color: 'var(--oc-cul)' },
 ];
+
+/** Steps of the campaign done so far, lane by lane. */
+export const byStep = (f?: ArtemisFlow | null) => (f ? LANES.map(l => { const own = f.steps.filter(s => s.lane === l.id), done = own.filter(s => s.status === 'done').length; return { k: l.id, label: l.label, v: own.length ? done / own.length : 0, text: `${done}/${own.length}`, color: l.color, title: `${l.label}: ${done} of ${own.length} steps to ${f.mission} reported done` }; }) : []);
 
 /** Every step from hardware arriving at Kennedy to liftoff, marked from NASA's own reports. */
 function RoadToLaunch({ flow, launch, lander, now }: { flow: ArtemisFlow; launch: Launch; lander: Launch | null; now: number }) {
@@ -216,7 +207,7 @@ function RoadToLaunch({ flow, launch, lander, now }: { flow: ArtemisFlow; launch
   const H = 26 + LANES.length * 16 + 22;
   const nextUp = flow.steps.find(s => s.status === 'todo');
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>Road to launch · {flow.mission}</h2>
       <p className="dek">
         {done} of {flow.steps.length} steps reported done by NASA{active.length ? `, ${active.length} under way` : ''}. Launch no earlier than {netLabel(launch)}.
@@ -274,7 +265,19 @@ function RoadToLaunch({ flow, launch, lander, now }: { flow: ArtemisFlow; launch
 
 /* ───────────────────────── ISS ───────────────────────── */
 
-const CREWED_SINCE = Date.UTC(2000, 10, 2); // Expedition 1 arrived on 2 November 2000
+type Stay = { id: number; vehicle: string; mission: string; docking: string; departure: string | null };
+/** A spacecraft that leaves a port to dock again at another within two days has only been moved. */
+const movedTo = <T extends Stay>(s: T, all: T[]) => (s.departure ? all.find(o => o.id !== s.id && o.vehicle === s.vehicle && o.mission === s.mission && Date.parse(o.docking) >= Date.parse(s.departure!) && Date.parse(o.docking) - Date.parse(s.departure!) < 2 * DAY) : undefined);
+const movedFrom = <T extends Stay>(s: T, all: T[]) => all.find(o => movedTo(o, all)?.id === s.id);
+function movements(traffic: IssData['traffic']) {
+  return traffic.flatMap(t => {
+    const from = movedFrom(t, traffic), out = [{ k: `${t.id}a`, at: t.docking, vehicle: t.vehicle, port: from ? `${from.port} → ${t.port}` : t.port, what: from ? 'Moved' : 'Arrived' }];
+    if (t.departure && !movedTo(t, traffic)) out.push({ k: `${t.id}d`, at: t.departure, vehicle: t.vehicle, port: t.port, what: 'Left' });
+    return out;
+  }).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+}
+
+export const CREWED_SINCE = Date.UTC(2000, 10, 2); // Expedition 1 arrived on 2 November 2000
 
 /** The International Space Station: expedition and crew, who is docked where, traffic and spacewalks. */
 export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
@@ -293,10 +296,12 @@ export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
   const hoursYear = walksYear.reduce((h, w) => h + (isoDays(w.duration) ?? 0) * 24, 0);
   const occupied = iss.ports.filter(p => p.vehicle);
   const free = iss.ports.filter(p => !p.vehicle);
+  // Days at the station, not at the port: a relocation does not start the count again
+  const since = (p: typeof iss.ports[number]) => { let s = iss.traffic.find(t => t.vehicle === p.vehicle && t.docking === p.since); for (let f = s && movedFrom(s, iss.traffic); f; f = movedFrom(f, iss.traffic)) s = f; return s?.docking ?? p.since!; };
   return (
     <>
       <section className="s-top">
-        <div className="ocard">
+        <div className="ocard" data-first>
           <div className="lab">On board now</div>
           {exp ? (
             <div className="sp-feature">
@@ -327,7 +332,7 @@ export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
           {ops[0] ? (
             <>
               <h3 style={{ margin: 0, fontSize: 18 }}>{ops[0].name}</h3>
-              <div className="when">{ops[0].type} · {dayLong(Date.parse(ops[0].date))} · {ops[0].allDay ? 'time TBC' : `${hhmm(Date.parse(ops[0].date))} Rome`}</div>
+              <div className="when">{ops[0].type} · {dayLong(Date.parse(ops[0].date))} · {evTime(ops[0]).replace(/^(\d.*)$/, '$1 Rome')}</div>
               <div className="s-cd" style={{ fontSize: 30 }}>{countdown(Date.parse(ops[0].date) - now)}</div>
             </>
           ) : <div className="sp-empty">Nothing scheduled.</div>}
@@ -336,12 +341,19 @@ export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
 
       {exp && (
         <section className="ocard">
+          <h2>Days in space, career</h2>
+          <Rank first="130px" last="44px" color="var(--oc-spa)" rows={exp.crew.map(c => ({ k: c.name, label: c.name, v: Math.max(c.lastFlight ? daysSince(c.lastFlight, now) : 0, Math.round((isoDays(c.inSpace) ?? 0) + Math.max(0, now - Date.parse(iss.at)) / DAY)), title: `${c.name} · ${c.agency}` })).sort((a, b) => b.v - a.v)} />
+        </section>
+      )}
+
+      {exp && (
+        <section className="ocard" data-full>
           <h2>The crew of {exp.name}</h2>
           <p className="dek">Days on this flight, and each person's career totals in space and on spacewalks.</p>
           <div className="sp-people">
             {exp.crew.map(c => {
               // The career total was read with the station's page: add the days since, everyone here is still in orbit
-              const read = isoDays(c.inSpace), career = read == null ? null : read + Math.max(0, now - Date.parse(space.iss?.at ?? '') || 0) / DAY;
+              const read = isoDays(c.inSpace), career = read == null ? null : Math.max(c.lastFlight ? daysSince(c.lastFlight, now) : 0, read + Math.max(0, now - Date.parse(space.iss?.at ?? '') || 0) / DAY);
               const eva = isoDays(c.evaTime);
               return (
                 <div key={c.name} className="sp-person">
@@ -369,7 +381,7 @@ export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
           <table className="otable">
             <thead><tr><th>Port</th><th>Vehicle</th><th className="n">Docked</th></tr></thead>
             <tbody>
-              {occupied.map(p => <tr key={p.name}><td>{p.name}</td><td><b>{p.vehicle}</b>{p.mission && p.mission !== p.vehicle ? <><br /><small style={{ color: 'var(--o-ink3)' }}>{p.mission}</small></> : null}</td><td className="n">{p.since ? `${daysSince(p.since, now)} d` : ''}</td></tr>)}
+              {occupied.map(p => <tr key={p.name}><td>{p.name}</td><td><b>{p.vehicle}</b>{p.mission && p.mission !== p.vehicle ? <><br /><small style={{ color: 'var(--o-ink3)' }}>{p.mission}</small></> : null}</td><td className="n">{p.since ? `${daysSince(since(p), now)} d` : ''}</td></tr>)}
             </tbody>
           </table>
           <div className="sp-ports">{free.map(p => <span key={p.name}>{p.name}</span>)}</div>
@@ -377,17 +389,16 @@ export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
         </div>
         <div className="ocard">
           <div className="lab">Traffic · coming up</div>
-          <EventList events={trafficEvents.slice(0, 6)} now={now} empty="No arrivals or departures scheduled." />
-          <div className="lab" style={{ marginTop: 16 }}>Traffic · recent arrivals and departures</div>
+          <EventList events={trafficEvents} shown={5} now={now} empty="No arrivals or departures scheduled." />
+        </div>
+        <div className="ocard">
+          <div className="lab">Traffic · recent arrivals and departures</div>
           <div className="olist">
-            {iss.traffic.flatMap(t => [
-              ...(t.departure ? [{ k: `${t.id}d`, at: t.departure, what: 'Undocked', t }] : []),
-              { k: `${t.id}a`, at: t.docking, what: 'Docked', t },
-            ]).filter(x => Date.parse(x.at) < now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 10).map(x => (
-              <div key={x.k} className="r">
+            {movements(iss.traffic).filter(x => Date.parse(x.at) < now).map((x, i) => (
+              <div key={x.k} className="r" data-more={i >= 7 || undefined}>
                 <time>{dayShort(Date.parse(x.at))}<small>{new Date(x.at).getUTCFullYear()}</small></time>
-                <div><b>{x.t.vehicle}</b><small>{x.what} · {x.t.port}</small></div>
-                <span className="x" style={{ color: x.what === 'Docked' ? 'var(--oc-spa)' : 'var(--o-ink3)' }}>{x.what === 'Docked' ? 'Arrived' : 'Left'}</span>
+                <div><b>{x.vehicle}</b><small>{x.port}</small></div>
+                <span className="x" style={{ color: x.what === 'Arrived' ? 'var(--oc-spa)' : 'var(--o-ink3)' }}>{x.what}</span>
               </div>
             ))}
           </div>
@@ -406,13 +417,13 @@ export function IssScreen({ space, now }: { space: SpaceData; now: number }) {
           <table className="otable">
             <thead><tr><th>Date</th><th>Spacewalk</th><th className="n">Duration</th></tr></thead>
             <tbody>
-              {iss.spacewalks.map(w => <tr key={w.id}><td>{dayShort(Date.parse(w.start))}<br /><small style={{ color: 'var(--o-ink3)' }}>{new Date(w.start).getUTCFullYear()}</small></td><td><b>{w.name}</b><br /><small style={{ color: 'var(--o-ink3)' }}>{w.crew.join(', ')}</small></td><td className="n">{hm(w.duration)}</td></tr>)}
+              {iss.spacewalks.map((w, i) => <tr key={w.id} data-more={i >= 5 || undefined}><td>{dayShort(Date.parse(w.start))}<br /><small style={{ color: 'var(--o-ink3)' }}>{new Date(w.start).getUTCFullYear()}</small></td><td><b>{w.name}</b><br /><small style={{ color: 'var(--o-ink3)' }}>{w.crew.join(', ')}</small></td><td className="n">{hm(w.duration)}</td></tr>)}
             </tbody>
           </table>
         </div>
         <div className="ocard">
           <div className="lab">From the Space Station and Commercial Crew blogs</div>
-          <NewsList items={news} max={10} />
+          <NewsList items={news} />
         </div>
       </section>
     </>
@@ -426,9 +437,9 @@ const KINDS: SpacexKind[] = ['Starlink', 'Customer', 'Dragon', 'Starship'];
 const LANDING: Record<string, { label: string; color: string }> = { landed: { label: 'Landed', color: 'var(--oc-out)' }, lost: { label: 'Lost', color: 'var(--oc-mil)' }, pending: { label: '…', color: 'var(--o-ink3)' }, expended: { label: 'Expended', color: 'var(--o-ink3)' } };
 
 /** Launches per month this year, stacked by kind. */
-function MonthBars({ d, now }: { d: SpacexData; now: number }) {
+export function MonthBars({ d, now }: { d: SpacexData; now: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
-  const H = 170, top = 14, bottom = 22, l = 26;
+  const grow = useGrow(ref), H = 170 + grow, top = 14, bottom = 22, l = 26;
   const curMonth = new Date(now).getUTCFullYear() === d.year ? new Date(now).getUTCMonth() : 11;
   const totals = d.byMonth.map(m => KINDS.reduce((n, k) => n + m[k], 0));
   const max = Math.max(4, ...totals);
@@ -436,7 +447,7 @@ function MonthBars({ d, now }: { d: SpacexData; now: number }) {
   const y = (v: number) => top + (H - top - bottom) * (1 - v / max);
   const ticks = [0, Math.round(max / 2), max];
   return (
-    <div ref={ref} className="ochart">
+    <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`SpaceX launches per month in ${d.year}`}>
         {ticks.map(t => <g key={t}><line x1={l} x2={W} y1={y(t)} y2={y(t)} stroke="var(--o-grid)" /><text x={l - 6} y={y(t) + 4} textAnchor="end">{t}</text></g>)}
         {d.byMonth.map((m, i) => {
@@ -462,6 +473,9 @@ function MonthBars({ d, now }: { d: SpacexData; now: number }) {
 }
 
 /** Everything SpaceX: records, the year's cadence, the next launches, boosters, Starship and Dragon. */
+/** "Starlink Group 31-1 (Starship Flight 14)" → "Flight 14". */
+const flightName = (m: string) => { const n = m.match(/(?:Flight Test|Flight) (\d+)/i); return n ? `Flight ${n[1]}` : m.replace(/^Starship\s*/i, ''); };
+
 export function SpacexScreen({ space, now }: { space: SpaceData; now: number }) {
   const d = space.spacex;
   const starship = space.starship;
@@ -476,7 +490,7 @@ export function SpacexScreen({ space, now }: { space: SpaceData; now: number }) 
   return (
     <>
       <section className="s-top">
-        <div className="ocard s-next">
+        <div className="ocard s-next" data-first>
           <div className="lab">Next SpaceX launch</div>
           {next ? (
             <>
@@ -526,8 +540,8 @@ export function SpacexScreen({ space, now }: { space: SpaceData; now: number }) 
         <div className="ocard">
           <div className="lab">Next launches</div>
           <div className="olist">
-            {up.slice(0, 12).map(l => (
-              <div key={l.id} className="r">
+            {up.map((l, i) => (
+              <div key={l.id} className="r" data-more={i >= 6 || undefined}>
                 <time>{dayShort(Date.parse(l.net))}<small>{l.tbc ? 'TBC' : hhmm(Date.parse(l.net))}</small></time>
                 <div><b>{l.name}</b> <span className="tbc" style={{ color: KIND_COLOR[l.kind], borderColor: 'currentColor' }}>{l.kind.toUpperCase()}</span><small>{l.rocket} · {l.location}</small></div>
                 <span className="x" style={{ color: pill(l.status).color }}>{pill(l.status).label}<br /><small style={{ color: 'var(--o-ink3)' }}>in {countdown(Date.parse(l.net) - now)}</small></span>
@@ -542,12 +556,12 @@ export function SpacexScreen({ space, now }: { space: SpaceData; now: number }) 
         </div>
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div className="lab">Recent launches</div>
         <table className="otable">
           <thead><tr><th>Date</th><th>Mission</th><th>Rocket</th><th>Orbit</th><th>Booster</th><th>Landing</th></tr></thead>
           <tbody>
-            {d.recent.slice(0, 20).map(l => (
+            {d.recent.map(l => (
               <tr key={l.id}>
                 <td>{dayShort(Date.parse(l.net))}</td>
                 <td><b>{l.name}</b>{l.status !== 'Success' && <span style={{ color: pill(l.status).color }}> · {pill(l.status).label}</span>}</td>
@@ -570,14 +584,14 @@ export function SpacexScreen({ space, now }: { space: SpaceData; now: number }) 
               {[...starship!.previous].reverse().map(l => (
                 <div key={l.id} title={`${l.mission} · ${dayShort(Date.parse(l.net))} · ${pill(l.status).label}`}>
                   <span style={{ background: pill(l.status).color }} />
-                  <small>{l.mission.replace(/^Starship\s*/i, '').replace(/Integrated Flight Test/i, 'IFT').replace(/Flight Test/i, 'FT')}</small>
+                  <small>{flightName(l.mission)}</small>
                   <small className="d">{dayShort(Date.parse(l.net))}</small>
                 </div>
               ))}
               {starship!.upcoming.map(l => (
                 <div key={l.id}>
                   <span className="next" />
-                  <small>{l.mission.replace(/^Starship\s*/i, '')}</small>
+                  <small>{flightName(l.mission)}</small>
                   <small className="d">{l.tbc ? 'TBC' : dayShort(Date.parse(l.net))}</small>
                 </div>
               ))}
@@ -635,7 +649,8 @@ function ClassSection({ c, now }: { c: AstronautClass; now: number }) {
   const assigned = c.members.filter(m => m.assignment);
 
   return (
-    <section className="ocard ac">
+    <>
+    <section className="ocard ac" data-full>
       <div className="ac-head">
         <div>
           <div className="lab">The next astronauts · {c.group.title}</div>
@@ -667,16 +682,48 @@ function ClassSection({ c, now }: { c: AstronautClass; now: number }) {
         ))}
       </ol>
 
-      {c.training.length > 0 && (
-        <>
-          <div className="lab" style={{ marginTop: 18 }}>Training NASA has shown so far</div>
-          <div className="ac-chips">
-            {c.training.map(t => <a key={t.topic} href={t.url} target="_blank" rel="noreferrer" title={`Latest: ${t.title}`}><b>{t.topic}</b><small>{dayShort(Date.parse(t.last))} · {t.count}×</small></a>)}
-          </div>
-        </>
-      )}
+    </section>
 
-      <div className="lab" style={{ marginTop: 18 }}>The class{flown.length ? ` · ${flown.length} already flown to space` : ''}</div>
+    {c.training.length > 0 && (
+      <section className="ocard">
+        <h2>Training NASA has shown</h2>
+        <Rank rows={c.training.map(t => ({ k: t.topic, label: <a href={t.url} target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>{t.topic}</a>, v: t.count, title: `Latest, ${dayShort(Date.parse(t.last))}: ${t.title}` }))} first="120px" last="24px" color="var(--oc-spa)" />
+        <div className="osrc">Stories on nasa.gov by subject; each name opens the latest one.</div>
+      </section>
+    )}
+
+    <section className="ocard">
+      <h2>Class news from NASA</h2>
+      <div className="onews">{c.news.map((n, i) => (
+        <a key={n.url} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer">
+          <time>{dayShort(Date.parse(n.time))} {new Date(n.time).getUTCFullYear()}{n.who.length > 0 && n.who.length < (c.group.size ?? 99) ? ` · ${n.who.join(', ')}` : ''}</time>
+          <p>{n.title}</p>
+        </a>
+      ))}</div>
+    </section>
+
+    <section className="ocard">
+          <h2>Next selection</h2>
+          {c.next ? (
+            <div className="ac-next open">
+              <b>NASA is taking applications</b>
+              <a href={c.next.url} target="_blank" rel="noreferrer">{c.next.title}</a>
+              <small>{c.next.time ? `Announced ${dayMonthYear(c.next.time)}` : ''}{c.next.closes ? ` · closes ${dayMonthYear(c.next.closes)} (${countdown(Date.parse(c.next.closes) - now)})` : ''}</small>
+            </div>
+          ) : (
+            <div className="ac-next">
+              <b>No call open</b>
+              <small>NASA usually opens applications for the next class when the current one graduates (the Platypi call opened the day Group 23 graduated, March 2024). {d.expectedGraduation ? `Watch for it around ${monthYear(d.expectedGraduation)}.` : ''} This panel lights up when nasa.gov announces it.</small>
+            </div>
+          )}
+          <div className="lab" style={{ marginTop: 14 }}>What NASA asks for</div>
+          <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: 'var(--o-ink2)' }}>
+            <li>US citizenship</li><li>A master's degree in science, engineering, mathematics or medicine, or test pilot school</li><li>Three years of professional experience, or 1,000 hours in command of jets</li><li>Passing the long-duration flight physical</li>
+          </ul>
+    </section>
+
+    <section className="ocard" data-full>
+      <div className="lab">The class{flown.length ? ` · ${flown.length} already flown to space` : ''}</div>
       <div className="ac-grid">
         {c.members.map(m => (
           <a key={m.name} className="ac-person" href={m.url} target="_blank" rel="noreferrer">
@@ -694,33 +741,8 @@ function ClassSection({ c, now }: { c: AstronautClass; now: number }) {
         ))}
       </div>
 
-      <div className="ac-two">
-        <div>
-          <div className="lab">Class news from NASA</div>
-          <div className="onews">{c.news.slice(0, 8).map(n => (
-            <a key={n.url} className="r" href={n.url} target="_blank" rel="noreferrer">
-              <time>{dayShort(Date.parse(n.time))} {new Date(n.time).getUTCFullYear()}{n.who.length > 0 && n.who.length < (c.group.size ?? 99) ? ` · ${n.who.join(', ')}` : ''}</time>
-              <p>{n.title}</p>
-            </a>
-          ))}</div>
-        </div>
-        <div>
-          <div className="lab">Next selection</div>
-          {c.next ? (
-            <div className="ac-next open">
-              <b>NASA is taking applications</b>
-              <a href={c.next.url} target="_blank" rel="noreferrer">{c.next.title}</a>
-              <small>{c.next.time ? `Announced ${dayMonthYear(c.next.time)}` : ''}{c.next.closes ? ` · closes ${dayMonthYear(c.next.closes)} (${countdown(Date.parse(c.next.closes) - now)})` : ''}</small>
-            </div>
-          ) : (
-            <div className="ac-next">
-              <b>No call open</b>
-              <small>NASA usually opens applications for the next class when the current one graduates (the Platypi call opened the day Group 23 graduated, March 2024). {d.expectedGraduation ? `Watch for it around ${monthYear(d.expectedGraduation)}.` : ''} This panel lights up when nasa.gov announces it.</small>
-            </div>
-          )}
-        </div>
-      </div>
     </section>
+    </>
   );
 }
 
@@ -794,7 +816,10 @@ export function MissionGantt({ space, now }: { space: SpaceData; now: number }) 
   const from = now - 220 * DAY, to = now + 280 * DAY;
   const bars: Bar[] = [];
   for (const s of space.iss?.stays ?? []) {
-    const start = Date.parse(s.docking), end = s.departure ? Date.parse(s.departure) : null;
+    // Moved to another port: one stay, drawn once from the first docking
+    if (movedTo(s, space.iss!.stays!)) continue;
+    let first = s; for (let f = movedFrom(first, space.iss!.stays!); f; f = movedFrom(f, space.iss!.stays!)) first = f;
+    const start = Date.parse(first.docking), end = s.departure ? Date.parse(s.departure) : null;
     // Stations only: Launch Library's docking list also has satellite pairs such as SpaDeX
     if ((end ?? now) < from || s.station !== 'ISS') continue;
     bars.push({ key: `st${s.id}`, label: s.vehicle.replace(/\s*\(.*\)$/, ''), sub: s.mission, group: s.station, start, end, expected: start + typical(`${s.vehicle} ${s.mission}`) * DAY, crewed: s.crewed, planned: false, tbc: false });

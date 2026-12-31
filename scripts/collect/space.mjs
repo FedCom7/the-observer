@@ -12,7 +12,7 @@ import { collectAgenda, mergeEvents } from './spaceAgenda.mjs';
 
 const LL = 'https://ll.thespacedevs.com/2.3.0';
 
-const launch = (l, past = false) => ({
+const launch = (l, past = false, crewed = null) => ({
   id: l.id,
   name: l.name,
   mission: l.mission?.name ?? l.name.split('|').pop().trim(),
@@ -25,7 +25,8 @@ const launch = (l, past = false) => ({
   tbc: (l.net_precision?.id ?? 0) >= 6 || ['TBD', 'TBC'].includes(l.status?.abbrev),
   status: l.status?.abbrev ?? '',
   statusName: l.status?.name ?? '',
-  crewed: /crew|axiom|shenzhou|soyuz ms|artemis i{2,}|starliner|polaris|fram/i.test(l.name) || l.mission?.type === 'Human Exploration',
+  // Launch Library files Artemis I, the lander's demo and a station's own launch under "Human Exploration" too
+  crewed: crewed ?? ((/crew|axiom|shenzhou|soyuz ms|artemis (?!i\b)[ivx]+|starliner|polaris|fram/i.test(l.name) || l.mission?.type === 'Human Exploration') && !/^starship|artemis i\b/i.test(l.name)),
   starship: /starship/i.test(l.name),
   artemis: /artemis/i.test(l.name),
   orbit: l.mission?.orbit?.abbrev ?? '',
@@ -98,7 +99,7 @@ export async function collectSpace() {
   };
 
   // One request each, in sequence (8 Launch Library requests per run)
-  const crewed = await section('crewed', async () => (await ll('/launches/upcoming/?is_crewed=true&limit=10&mode=normal')).results.map(l => launch(l)));
+  const crewed = await section('crewed', async () => (await ll('/launches/upcoming/?is_crewed=true&limit=10&mode=normal')).results.map(l => launch(l, false, true)));
   const starship = await section('starship', async () => {
     const [up, past] = [await ll('/launches/upcoming/?search=Starship&limit=4&mode=normal'), await ll('/launches/previous/?search=Starship&limit=12&mode=normal')];
     return { upcoming: up.results.map(l => launch(l)), previous: past.results.map(l => launch(l, true)) };

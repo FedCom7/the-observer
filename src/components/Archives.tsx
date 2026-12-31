@@ -102,7 +102,7 @@ export function CyclingPast() {
   const [race, setRace] = useState(CYCLING[0]);
   return (
     <>
-      <section className="ocard arc"><Chips label="Race" items={CYCLING.map(r => ({ k: r, label: r.replace('UCI Road World Championships – Men\'s road race', 'World Championship') }))} value={race} set={setRace} /></section>
+      <section className="ocard arc" data-full><Chips label="Race" items={CYCLING.map(r => ({ k: r, label: r.replace('UCI Road World Championships – Men\'s road race', 'World Championship') }))} value={race} set={setRace} /></section>
       <WikiArchive key={race} title={`${race.replace('UCI Road World Championships – Men\'s road race', 'World Championship')}, past editions`} intro="Stages, teams and classifications." editions={yearly(2005, NOW, y => `${y} ${race}`)} />
     </>
   );

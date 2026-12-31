@@ -5,6 +5,7 @@
 // - results (top 10) of finished races, World Cup standings (overall and per discipline)
 import { readFile } from 'node:fs/promises';
 import { decode, get, iso, zoned } from './lib.mjs';
+import { raceResult } from './skiSeason.mjs';
 
 const FIS = 'https://www.fis-ski.com/DB';
 const DAY = 86400e3;
@@ -69,17 +70,7 @@ async function eventDetails(ev) {
 }
 
 /** Top ten of a finished race. */
-async function results(raceid) {
-  const html = await get(`${FIS}/general/results.html?sectorcode=AL&raceid=${raceid}`, { browser: true });
-  const body = html.slice(html.indexOf('id="events-info-results"'));
-  return body.split('class="table-row"').slice(1, 11).map(r => {
-    const p = text(r).split(' | ').filter(x => x && x !== '-->');
-    // rank | bib | fis code | NAME | year | NAT | time | diff ...
-    const nat = p.find(x => /^[A-Z]{3}$/.test(x)) ?? '';
-    const natAt = p.indexOf(nat);
-    return { rank: Number(p[0]) || null, name: p[3] ?? '', nation: nat, time: p[natAt + 1] ?? '', gap: p[natAt + 2] ?? '' };
-  }).filter(x => x.rank);
-}
+const results = async r => (await raceResult(r.raceid, r.discipline)).filter(x => x.rank).slice(0, 10).map(({ rank, name, nation, time, gap }) => ({ rank, name, nation, time: time ?? '', gap: gap ?? '' }));
 
 /** World Cup standings: overall plus per-discipline points, for one gender. */
 async function standings(s, gender) {
@@ -116,7 +107,7 @@ export async function collectSki() {
     const old = prevRaces.get(r.raceid);
     if (old?.results?.length) { r.results = old.results; continue; }
     if (t < now - 3 * 3600e3 && t > now - 10 * DAY && !r.cancelled) {
-      try { r.results = await results(r.raceid); } catch { /* not yet */ }
+      try { r.results = await results(r); } catch { /* not yet */ }
     }
   }
   races.sort((a, b) => Date.parse(a.start) - Date.parse(b.start));

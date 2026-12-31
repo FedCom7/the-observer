@@ -120,7 +120,7 @@ export interface GridRow { id: string; label: ReactNode; values: Record<string, 
  * Teams × metrics, each cell coloured by rank (blue = among the best, orange = among
  * the worst). Click a column to sort by it.
  */
-export function PercentileGrid({ rows, cols, initial, tight = false }: { rows: GridRow[]; cols: GridCol[]; initial?: string; /** short numbers in many columns, or a narrow card */ tight?: boolean }) {
+export function PercentileGrid({ rows, cols, initial, tight = false, head = 'Team' }: { head?: string; rows: GridRow[]; cols: GridCol[]; initial?: string; /** short numbers in many columns, or a narrow card */ tight?: boolean }) {
   const [sort, setSort] = useState(initial ?? cols[0]?.key ?? '');
   const rk = Object.fromEntries(cols.map(c => [c.key, ranks(Object.fromEntries(rows.map(r => [r.id, r.values[c.key]])), c.low)]));
   const n = rows.length;
@@ -132,7 +132,7 @@ export function PercentileGrid({ rows, cols, initial, tight = false }: { rows: G
       <table className={`otable stick1${tight ? ' snug' : ''}`} style={{ fontSize: tight ? 11.5 : 12, minWidth: 140 + cols.length * (tight ? 44 : 58) }}>
         <thead>
           {groups.some(g => g.g) && <tr><th style={{ border: 0 }} />{groups.map((g, i) => <th key={i} colSpan={g.span} style={{ textAlign: 'center', borderBottom: g.g ? '1px solid var(--o-line)' : 0 }}>{g.g}</th>)}</tr>}
-          <tr><th>Team</th>{cols.map(c => <th key={c.key} className="n" title={c.title} style={{ cursor: 'pointer', color: sort === c.key ? 'var(--o-ink)' : undefined, whiteSpace: 'nowrap' }} onClick={() => setSort(c.key)}>{c.label}{sort === c.key ? ' ↓' : ''}</th>)}</tr>
+          <tr><th>{head}</th>{cols.map(c => <th key={c.key} className="n" title={c.title} style={{ cursor: 'pointer', color: sort === c.key ? 'var(--o-ink)' : undefined, whiteSpace: 'nowrap' }} onClick={() => setSort(c.key)}>{c.label}{sort === c.key ? ' ↓' : ''}</th>)}</tr>
         </thead>
         <tbody>
           {sorted.map(r => (

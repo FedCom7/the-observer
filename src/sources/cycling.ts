@@ -68,21 +68,12 @@ export function cyclingEvents(d: CyclingData): ObsEvent[] {
 
 /** The screens of the cycling page: the season, then the races grouped as in the season chart. */
 export type CySection = 'monument' | 'grand' | 'classic' | 'week' | 'other';
-export type CyTab = 'season' | 'past' | CySection;
 export const SECTIONS: { key: CySection; label: string }[] = [
   { key: 'grand', label: 'Grand Tours' }, { key: 'monument', label: 'Monuments' }, { key: 'classic', label: 'Major classics' }, { key: 'week', label: 'Week-long tours' }, { key: 'other', label: 'Other races' },
 ];
+export const CY_TABS = [['home', 'Home'], ['now', 'Now'], ['grand', 'Grand Tours'], ['monument', 'Monuments'], ['classic', 'Major classics'], ['week', 'Week-long tours'], ['other', 'Other races'], ['history', 'History']] as const;
+export type CyTab = typeof CY_TABS[number][0];
 export const sectionOf = (r: CyRace): CySection => r.tag === 'monument' ? 'monument' : r.tag === 'grand' ? 'grand' : r.kind === 'champs' ? 'other' : !r.tag && r.tier === 2 && r.kind === 'one-day' ? 'classic' : !r.tag && r.tier === 2 ? 'week' : 'other';
-
-/** Screen and races of the page: the tab opened (by default the one of the race under way), the races of a year, the Grand Tour on show. */
-export function cyclingFocus(d: CyclingData | null | undefined, now: number, view: { tab: CyTab | null; pick: string | null }) {
-  const all = [...(d?.races ?? [])].sort((a, b) => a.start.localeCompare(b.start));
-  const live = all.find(r => Date.parse(r.start) <= now && Date.parse(r.end) > now - 24 * 3600e3);
-  const tab: CyTab = view.tab ?? (live ? sectionOf(live) : 'season');
-  const grands = all.filter(r => r.tag === 'grand');
-  const grand = grands.find(r => r.id === view.pick) ?? (live?.tag === 'grand' ? live : undefined) ?? [...grands].reverse().find(r => Date.parse(r.start) <= now) ?? grands[0];
-  return { all, live, tab, grands, grand };
-}
 
 /** Stops of a race for the map: every stage start and the finish, else the race's own spot. */
 export function cyclingRoute(r: CyRace | undefined): { label: string; loc: [number, number]; n?: string }[] {

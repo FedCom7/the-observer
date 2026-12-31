@@ -103,7 +103,7 @@
    "tbc": true,
    "status": "TBD",
    "statusName": "To Be Determined",
-   "crewed": false,
+   "crewed": true,
    "starship": false,
    "artemis": false,
    "orbit": "LEO",
@@ -193,7 +193,7 @@
     "tbc": true,
     "status": "TBD",
     "statusName": "To Be Determined",
-    "crewed": true,
+    "crewed": false,
     "starship": true,
     "artemis": false,
     "orbit": "LEO",
@@ -251,7 +251,7 @@
     "tbc": true,
     "status": "TBD",
     "statusName": "To Be Determined",
-    "crewed": true,
+    "crewed": false,
     "starship": true,
     "artemis": false,
     "orbit": "LEO",
@@ -633,7 +633,7 @@
    "tbc": false,
    "status": "Success",
    "statusName": "Launch Successful",
-   "crewed": true,
+   "crewed": false,
    "starship": false,
    "artemis": true,
    "orbit": "LO",
@@ -828,7 +828,7 @@
    "tbc": true,
    "status": "TBD",
    "statusName": "To Be Determined",
-   "crewed": false,
+   "crewed": true,
    "starship": false,
    "artemis": true,
    "orbit": "",
@@ -857,7 +857,7 @@
    "tbc": true,
    "status": "TBD",
    "statusName": "To Be Determined",
-   "crewed": false,
+   "crewed": true,
    "starship": false,
    "artemis": true,
    "orbit": "",
@@ -1202,17 +1202,6 @@
    "description": "The Space Launch System (SLS) rocket for the Artemis III mission, without the payload section, will perform a Wet Dress Rehearsal to test newly redesigned, manufactured, and installed quick disconnect hardware that previously experienced hydrogen leaks during Artemis I and II missions. During the WDR, cryogenic propellants will be loaded into the roughly 733,000-gallon core stage tanks.\r\n\r\nThe tanking test will include practicing terminal count, the final 10 minutes of the countdown. The countdown will stop just after T-30 seconds, when the ground launch sequencer hands control over to the automated launch sequencer. Teams will then reset the clock to T-10 minutes and conduct a quick disconnect pressurization test of the ground support cryogenic lines, helping prevent any contaminants from entering the system.",
    "location": "LC-39B, Kennedy Space Center, FL, USA",
    "webcast": false
-  },
-  {
-   "id": "agenda:4bs4hacmtpaamnvm19h73tbcp0@google.com",
-   "name": "NASA Live: rifornimento di test di SLS Artemis III",
-   "type": "NASA broadcast",
-   "date": "2027-01-06T12:00:00.000Z",
-   "description": "",
-   "location": "",
-   "webcast": true,
-   "allDay": false,
-   "source": "AstronauticAgenda"
   },
   {
    "id": 1589,
@@ -4623,12 +4612,12 @@
   ]
  },
  "agenda": {
-  "at": "2026-12-31T18:41:02.865Z",
+  "at": "2026-12-31T19:01:19.413Z",
   "items": [
    {
     "id": "agenda:corm2dhp74ojeb9lc4om4b9kckpm2bb2c8pj8b9j6thjgdr46himacpj68@google.com",
     "kind": "deep",
-    "name": "Flyby #30 Parker Solar Probe - Sole",
+    "name": "Parker Solar Probe Sun flyby #30",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4641,7 +4630,7 @@
    {
     "id": "agenda:6cesapkj1dnogohuqdt50hnec9@google.com",
     "kind": "deep",
-    "name": "Flyby della Terra da parte di Europa Clipper",
+    "name": "Europa Clipper Earth flyby",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4654,7 +4643,7 @@
    {
     "id": "agenda:6lgj0opnchj34b9hcgsm2b9kc4sm6bb16pij6b9lckq62o9n71j66p1i60@google.com",
     "kind": "landing",
-    "name": "Reentry · capsula Winnebago-7",
+    "name": "Reentry · capsule Winnebago-7",
     "vehicle": "capsula Winnebago-7",
     "station": "ISS",
     "eva": null,
@@ -4667,7 +4656,7 @@
    {
     "id": "agenda:2sg05i1qr3rq70vfc9m8oqn2ki@google.com",
     "kind": "broadcast",
-    "name": "NASA Live: Rilascio delle prime immagini dal Nancy Grace Roman Space Telescope",
+    "name": "NASA Live: first images from the Nancy Grace Roman Space Telescope",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4680,7 +4669,7 @@
    {
     "id": "agenda:75qm7e8u1car7q341h3jq7l7gd@google.com",
     "kind": "deep",
-    "name": "BepiColombo: MPO rilascia Mio nella sua orbita finale",
+    "name": "BepiColombo: MPO releases Mio into its final orbit",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4693,7 +4682,7 @@
    {
     "id": "agenda:10gg2oa7t0f31t7jvvh4usur0h@google.com",
     "kind": "deep",
-    "name": "BepiColombo: MPO si libera dello scudo solare di Mio",
+    "name": "BepiColombo: MPO drops the sunshield of Mio",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4758,7 +4747,7 @@
    {
     "id": "agenda:0qhtqii6hm71autpf12jh63r5l@google.com",
     "kind": "deep",
-    "name": "Solar Orbiter - flyby Venere #5",
+    "name": "Solar Orbiter Venus flyby #5",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4784,7 +4773,7 @@
    {
     "id": "agenda:4nb24gvdphmaqqmtna9p4tdot6@google.com",
     "kind": "broadcast",
-    "name": "NASA Live: di SLS Artemis III verso il pad 39B al KSC",
+    "name": "NASA Live: rollout of SLS Artemis III to pad 39B",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4810,7 +4799,7 @@
    {
     "id": "agenda:4bs4hacmtpaamnvm19h73tbcp0@google.com",
     "kind": "broadcast",
-    "name": "NASA Live: rifornimento di test di SLS Artemis III",
+    "name": "NASA Live: test fuelling of SLS Artemis III",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4823,7 +4812,7 @@
    {
     "id": "agenda:6fs8ibmfbcjcbn4ccu68rvt1vo@google.com",
     "kind": "broadcast",
-    "name": "NASA Live: conferenza sul test di rifornimento di SLS Artemis III",
+    "name": "NASA Live: press conference on the test fuelling of SLS Artemis III",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4836,7 +4825,7 @@
    {
     "id": "agenda:2uk1ce3damgmu5epo7q9sppvma@google.com",
     "kind": "broadcast",
-    "name": "NASA Live: Prime immagini dal Nancy Grace Roman Space Telescope",
+    "name": "NASA Live: first images from the Nancy Grace Roman Space Telescope",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4875,7 +4864,7 @@
    {
     "id": "agenda:0b8uueav0b5gj4rm4n3g82t13v@google.com",
     "kind": "deep",
-    "name": "BepiColombo: MPO raggiunge la sua orbita finale",
+    "name": "BepiColombo: MPO reaches its final orbit",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4914,7 +4903,7 @@
    {
     "id": "agenda:4iiqt81can4cc9hgu971i3djn9@google.com",
     "kind": "deep",
-    "name": "BepiColombo: inizia la missione scientifica",
+    "name": "BepiColombo: science mission begins",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4953,7 +4942,7 @@
    {
     "id": "agenda:1jl4qqsloeol4ini8tk1qqi3ar@google.com",
     "kind": "deep",
-    "name": "Flyby di Lucy con l'asteroide (3548) Eurybates e il suo satellite Queta",
+    "name": "Lucy flyby of asteroid (3548) Eurybates and its satellite Queta",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -4979,7 +4968,7 @@
    {
     "id": "agenda:3c6r59bud7gia81fn42d6rkkuj@google.com",
     "kind": "deep",
-    "name": "Flyby di Lucy con l'asteroide (15094) Polymele",
+    "name": "Lucy flyby of asteroid (15094) Polymele",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -5005,7 +4994,7 @@
    {
     "id": "agenda:1h1dom1v854q0lgk47r5mm5fvg@google.com",
     "kind": "deep",
-    "name": "Solar Orbiter - flyby Venere #6",
+    "name": "Solar Orbiter Venus flyby #6",
     "vehicle": null,
     "station": null,
     "eva": null,
@@ -5018,7 +5007,7 @@
    {
     "id": "agenda:052na32uqh8ebv2hph003u7st8@google.com",
     "kind": "deep",
-    "name": "Flyby di Lucy con l'asteroide (11351) Leucus",
+    "name": "Lucy flyby of asteroid (11351) Leucus",
     "vehicle": null,
     "station": null,
     "eva": null,

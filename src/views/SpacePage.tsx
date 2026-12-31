@@ -1,14 +1,19 @@
+import { HomeTop, Rank, Src, headTo } from '../components/cards';
 import { Tbc } from '../components/common';
 import { Hero } from '../components/sheet';
+import { ScreenTabs, useTab } from '../components/tabs';
+import { Theatre } from '../components/Theatre';
 import { useData } from '../core/store';
-import { countdown, dayLong, dayShort, hhmm } from '../core/time';
+import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
 import type { Launch, SpaceData } from '../sources/spaceData';
-import { ArtemisScreen, ClassScreen, DeepSpace, IssScreen, isTiangong, MissionGantt, OrbitMissions, Patch, SpaceTabs, SpacexScreen, classProgress, evTime, netLabel, pill, useSpaceTab, type SpaceTab } from './SpaceScreens';
+import { CrewedByYear, HistoryScreen, Milestones, useSpaceHistory } from './SpaceHistory';
+import { ArtemisScreen, byStep, ClassScreen, CREWED_SINCE, DeepSpace, EventList, IssScreen, isTiangong, MissionGantt, MonthBars, NewsList, OrbitMissions, Patch, SPACE_TABS, SpacexScreen, classProgress, evTime, netLabel, pill } from './SpaceScreens';
 
-/** Human spaceflight: a recap of what is up and what is next, with a screen each for Artemis, the ISS, SpaceX and the astronaut class. */
+/** Human spaceflight: Home sums everything up; a screen each for what is coming, Artemis, the ISS, SpaceX, the astronaut class and the history. */
 export function SpacePage() {
   const { space, now } = useData();
-  const [tab, setTab] = useSpaceTab();
+  const [tab, setTab] = useTab(SPACE_TABS);
+  const h = useSpaceHistory();
   if (!space) return <Hero id="space" dek="Loading spaceflight data…" />;
   const manifest = new Map<string, Launch>();
   [...(space.crewed ?? []), ...(space.starship?.upcoming ?? []), ...(space.artemis ?? []).filter(l => !l.past)].forEach(l => manifest.set(l.id, l));
@@ -17,16 +22,124 @@ export function SpacePage() {
   const nextStarship = upcoming.find(l => l.starship);
   const people = space.people ?? [];
   const dataMissing = !space.crewed && !space.people;
+  const Head = headTo(setTab);
+
+  const events = (space.events ?? []).filter(e => Date.parse(e.date) > now - 3 * 3600e3 && !isTiangong(`${e.name} ${e.location} ${e.description}`));
+  // Station operations: no press conferences, nothing about Artemis or Starship
+  const ops = events.filter(e => !/press|conference|briefing|broadcast|artemis|starship/i.test(`${e.type} ${e.name}`));
+  const onIss = people.filter(p => !/CNSA|CMSA/.test(p.agency));
+  // Missions in orbit, newest launch first
+  const missions = [...(space.missions ?? [])].filter(m => !isTiangong(`${m.destination} ${m.name}`)).sort((a, b) => Date.parse(b.launched) - Date.parse(a.launched));
+  const artemisNext = (space.artemis ?? []).find(l => !l.past);
+  const iss = space.iss, exp = iss?.expedition, sx = space.spacex, sxNext = sx?.upcoming.find(l => Date.parse(l.net) > now);
+  const corps = space.corps, cp = corps ? classProgress(corps, now) : null;
+  const news = space.news ?? [];
+
+  const nextLaunch = <NextLaunch next={upcoming[0]} now={now} />;
+  const inOrbit = (head: React.ReactNode) => (
+    <div className="ocard">
+      {head}
+      <div className="kpis">
+        <div className="kpi"><b>{people.length || '–'}</b><span>People in space</span></div>
+        <div className="kpi"><b>{onIss.length || '–'}</b><span>On the ISS</span></div>
+        <div className="kpi"><b>{people.length - onIss.length}</b><span>On China's station</span></div>
+      </div>
+      {missions.length > 0 && <OrbitMissions missions={missions} now={now} />}
+    </div>
+  );
 
   return (
     <>
       <Hero id="space" dek={dataMissing ? 'Launch data is being refreshed; NASA news is below.' : `${people.length} people are in orbit right now.${nextCrewed ? ` Next crewed launch: ${nextCrewed.mission}, ${nextCrewed.tbc ? `expected ${netLabel(nextCrewed)}` : dayLong(Date.parse(nextCrewed.net))}.` : ''}${nextStarship ? ` Next Starship flight ${nextStarship.tbc ? 'expected' : 'set for'} ${nextStarship.tbc ? netLabel(nextStarship) : dayShort(Date.parse(nextStarship.net))}.` : ''}`} />
-      <SpaceTabs tab={tab} set={setTab} />
+      <ScreenTabs tabs={SPACE_TABS} tab={tab} set={setTab} label="Spaceflight screens" />
       {tab === 'artemis' ? <ArtemisScreen space={space} now={now} />
         : tab === 'iss' ? <IssScreen space={space} now={now} />
         : tab === 'spacex' ? <SpacexScreen space={space} now={now} />
         : tab === 'class' ? <ClassScreen space={space} now={now} />
-        : <Overview space={space} upcoming={upcoming} now={now} open={setTab} />}
+        : tab === 'history' ? <HistoryScreen h={h} />
+        : tab === 'now' ? <>
+          {nextLaunch}
+          {inOrbit(<h2>In orbit now</h2>)}
+          <NextAtStation ops={ops} now={now} shown={3} />
+          <ManifestCard upcoming={upcoming} />
+          <div className="ocard"><h2>On the calendar</h2><EventList events={events} shown={5} now={now} empty="Nothing scheduled." /></div>
+          <div className="ocard"><h2>From NASA</h2><NewsList items={news} shown={5} /></div>
+          <section className="ocard" data-full>
+            <h2>Missions in space, past and planned</h2>
+            <p className="dek">Every vehicle at the ISS, with Artemis and the crewed flights to come. Solid bars are time already spent; dashed bars are planned or usual stays, ending at the planned undocking where AstronauticAgenda gives one.</p>
+            <MissionGantt space={space} now={now} />
+          </section>
+          <section className="ocard" data-full>
+            <div className="tm-pair" style={{ gap: 24, alignItems: 'stretch' }}>
+              <div className="map f1-map" style={{ minHeight: 420 }}><Theatre open={() => {}} only="space" initial="world" /></div>
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <h2>Beyond Earth orbit</h2>
+                <DeepSpace space={space} now={now} />
+                <Src>Probes and flybys, from AstronauticAgenda. On the map: the station's path and the next launch sites.</Src>
+              </div>
+            </div>
+          </section>
+        </> : <>
+          <HomeTop title="Human Spaceflight" facts={[
+            ['First human in space', 'Yuri Gagarin, 12 April 1961'],
+            ['ISS crewed since', '2 November 2000'],
+            ['Next crewed launch', nextCrewed ? `${nextCrewed.mission}, ${nextCrewed.tbc ? netLabel(nextCrewed) : dayShort(Date.parse(nextCrewed.net))}` : '–'],
+            ['Next to the Moon', artemisNext ? `${artemisNext.mission}, ${netLabel(artemisNext)}` : '–'],
+          ]} honours={[[people.length || '–', 'people in space now'], ...(h ? [[h.crewed.length, 'crewed launches since 1961'] as [number, string]] : []), [Math.floor((now - CREWED_SINCE) / DAY).toLocaleString('en-US'), 'days the ISS has never been empty'], ...(sx ? [[sx.stats.total, 'SpaceX launches'] as [number, string]] : [])]} />
+          {nextLaunch}
+          {inOrbit(<Head to="now" label="Now">In orbit now</Head>)}
+          <section className="ocard">
+            <Head to="artemis" label="Artemis">Artemis, back to the Moon</Head>
+            {artemisNext && (
+              <div className="sp-rc">
+                <Patch src={artemisNext.patch} name={artemisNext.mission} size={64} />
+                <div>
+                  <b>{artemisNext.mission}</b>
+                  <small>{artemisNext.tbc ? 'No earlier than ' : ''}{netLabel(artemisNext)}</small>
+                  <small>{artemisNext.crew?.map(c => c.name).join(', ')}</small>
+                </div>
+              </div>
+            )}
+            <div style={{ marginTop: 10 }}><Rank rows={byStep(space.artemisFlow)} first="140px" last="48px" /></div>
+            <Src>Steps to launch that NASA has reported done</Src>
+          </section>
+          <section className="ocard">
+            <Head to="iss" label="ISS">International Space Station</Head>
+            <div className="sp-rc">
+              <Patch src={exp?.patch} name={exp?.name ?? 'ISS'} size={64} />
+              <div>
+                <b>{exp?.name ?? 'ISS'}</b>
+                <small>Commander: {exp?.crew.find(c => /commander/i.test(c.role))?.name ?? '–'}</small>
+                <small>{iss ? `${iss.station.onboard ?? onIss.length} aboard · ${iss.station.docked ?? '–'} vehicles docked` : `${onIss.length} aboard`}</small>
+              </div>
+            </div>
+            <div className="olist" style={{ marginTop: 8 }}>{ops.slice(0, 8).map((e, i) => <div key={e.id} className="r" data-more={i >= 3 || undefined} style={{ gridTemplateColumns: '78px 1fr' }}><time>{dayShort(Date.parse(e.date))}<small>{evTime(e)}</small></time><div><b>{e.name}</b><small>{e.type}</small></div></div>)}</div>
+          </section>
+          {sx && (
+            <section className="ocard">
+              <Head to="spacex" label="SpaceX">SpaceX in {sx.year}</Head>
+              <p className="dek">{sx.yearCount} launches, {sx.stats.streak} successes in a row.{sxNext ? ` Next: ${sxNext.name} on ${sxNext.rocket}, ${sxNext.tbc ? netLabel({ precision: null, ...sxNext }) : `in ${countdown(Date.parse(sxNext.net) - now)}`}.` : ''}</p>
+              <MonthBars d={sx} now={now} />
+            </section>
+          )}
+          {corps && cp && (
+            <section className="ocard">
+              <Head to="class" label="Astronaut class">The next astronauts</Head>
+              <div className="sp-rc">
+                <div className="sp-big">{Math.round(cp.pct * 100)}%<small>of training</small></div>
+                <div>
+                  <b>{corps.group.nickname ?? corps.group.title}</b>
+                  <small>{corps.members.length} candidates · {corps.status === 'graduated' ? 'graduated' : cp.month ? `month ${cp.month} of ~24` : corps.status}</small>
+                  <span className="bar"><i style={{ width: `${cp.pct * 100}%` }} /></span>
+                </div>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>{corps.members.map(m => m.image && <img key={m.name} className="sp-face" src={m.image} alt={m.name} title={m.name} loading="lazy" style={{ width: 40, height: 40 }} />)}</div>
+            </section>
+          )}
+          <section className="ocard"><Head to="now" label="Now">Headlines</Head><NewsList items={news} shown={4} /></section>
+          {h && <CrewedByYear h={h} full head={<Head to="history" label="History">Sixty-five years of crewed launches</Head>} />}
+          <Milestones head={<Head to="history" label="History">Milestones</Head>} />
+        </>}
     </>
   );
 }
@@ -34,158 +147,56 @@ export function SpacePage() {
 // Launch Library's full agency names, shortened for one line
 const shortAgency = (p: string) => p.replace(/National Aeronautics and Space Administration/i, 'NASA').replace(/.*\(ROSCOSMOS\).*/i, 'Roscosmos').replace(/China Aerospace Science and Technology Corporation/i, 'CASC');
 
-function Overview({ space, upcoming, now, open }: { space: SpaceData; upcoming: Launch[]; now: number; open: (t: SpaceTab) => void }) {
-  const next = upcoming[0];
-  const events = (space.events ?? []).filter(e => Date.parse(e.date) > now - 3 * 3600e3 && !isTiangong(`${e.name} ${e.location} ${e.description}`));
-  // Operations first (docking, spacewalk, splashdown); press conferences only in the list
-  const ops = events.filter(e => !/press|conference|briefing|broadcast/i.test(`${e.type} ${e.name}`));
-  const people = space.people ?? [];
-  const onIss = people.filter(p => !/CNSA|CMSA/.test(p.agency));
-  // Missions in orbit, newest launch first
-  const missions = [...(space.missions ?? [])].filter(m => !isTiangong(`${m.destination} ${m.name}`)).sort((a, b) => Date.parse(b.launched) - Date.parse(a.launched));
-
-  // Recap figures for the four screens
-  const artemisNext = (space.artemis ?? []).find(l => !l.past);
-  const artemisLast = [...(space.artemis ?? [])].reverse().find(l => l.past);
-  const exp = space.iss?.expedition;
-  const issNext = ops.find(e => !/tiangong|tianhe|shenzhou|tianzhou|artemis|starship/i.test(`${e.name} ${e.location}`));
-  const sx = space.spacex;
-  const sxNext = sx?.upcoming.find(l => Date.parse(l.net) > now);
-  const corps = space.corps;
-  const cp = corps ? classProgress(corps, now) : null;
-
+function NextLaunch({ next, now }: { next?: Launch; now: number }) {
   return (
-    <>
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">Next launch</div>
-          {next ? (
-            <>
-              <h3>{next.mission}<Tbc e={next} /></h3>
-              <div className="when">{next.rocket} · {shortAgency(next.provider)} · {next.pad}</div>
-              <div className="when">{dayLong(Date.parse(next.net))} · {next.tbc ? 'time TBC' : `${hhmm(Date.parse(next.net))} Rome`} · <span style={{ color: pill(next.status).color }}>{pill(next.status).label}</span></div>
-              <div className="s-cd">{countdown(Date.parse(next.net) - now)}<small>T-minus</small></div>
-            </>
-          ) : <div>Waiting for the launch schedule.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">In orbit now</div>
-          <div className="kpis">
-            <div className="kpi"><b>{people.length || '–'}</b><span>People</span></div>
-            <div className="kpi"><b>{onIss.length || '–'}</b><span>ISS</span></div>
-            <div className="kpi"><b>{missions.length || '–'}</b><span>Missions</span></div>
-          </div>
-          {missions.length > 0 && <OrbitMissions missions={missions} now={now} />}
-        </div>
-        <div className="ocard">
-          <div className="lab">Next at the stations</div>
-          {ops[0] ? (
-            <>
-              <h3 style={{ margin: 0, fontSize: 18 }}>{ops[0].name}</h3>
-              <div className="when">{ops[0].type} · {dayLong(Date.parse(ops[0].date))} · {ops[0].allDay ? 'time TBC' : `${hhmm(Date.parse(ops[0].date))} Rome`}</div>
-              <div className="s-cd" style={{ fontSize: 30 }}>{countdown(Date.parse(ops[0].date) - now)}</div>
-            </>
-          ) : <div>No docking, spacewalk or splashdown scheduled.</div>}
-          {events.length > 1 && (
-            <div className="olist" style={{ marginTop: 12 }}>{events.slice(1, 5).map(e => <div key={e.id} className="r" style={{ gridTemplateColumns: '78px 1fr' }}><time>{dayShort(Date.parse(e.date))}<small>{evTime(e)}</small></time><div><b>{e.name}</b><small>{e.type}</small></div></div>)}</div>
-          )}
-        </div>
-      </section>
+    <div className="ocard s-next" data-first>
+      <div className="lab">Next launch</div>
+      {next ? (
+        <>
+          <h3>{next.mission}<Tbc e={next} /></h3>
+          <div className="when">{next.rocket} · {shortAgency(next.provider)} · {next.pad}</div>
+          <div className="when">{next.tbc ? `Expected ${netLabel(next)}` : `${dayLong(Date.parse(next.net))} · ${hhmm(Date.parse(next.net))} Rome`} · <span style={{ color: pill(next.status).color }}>{pill(next.status).label}</span></div>
+          <div className="s-cd">{countdown(Date.parse(next.net) - now)}<small>{next.tbc ? 'to the end of the window' : 'T-minus'}</small></div>
+        </>
+      ) : <div>Waiting for the launch schedule.</div>}
+    </div>
+  );
+}
 
-      {/* One card per screen: the headline figure and a way in */}
-      <section className="sp-recap">
-        <button className="ocard" onClick={() => open('artemis')}>
-          <div className="lab">Artemis</div>
-          <div className="sp-rc">
-            <Patch src={artemisNext?.patch ?? artemisLast?.patch} name={artemisNext?.mission ?? 'Artemis'} size={56} />
+function NextAtStation({ ops, now, shown }: { ops: NonNullable<SpaceData['events']>; now: number; shown: number }) {
+  return (
+    <div className="ocard">
+      <div className="lab">Next at the station</div>
+      {ops[0] ? (
+        <>
+          <h3 style={{ margin: 0, fontSize: 18 }}>{ops[0].name}</h3>
+          <div className="when">{ops[0].type} · {dayLong(Date.parse(ops[0].date))} · {evTime(ops[0]).replace(/^(\d.*)$/, '$1 Rome')}</div>
+          <div className="s-cd" style={{ fontSize: 30 }}>{countdown(Date.parse(ops[0].date) - now)}</div>
+        </>
+      ) : <div>No docking, spacewalk or splashdown scheduled.</div>}
+      {ops.length > 1 && <div className="olist" style={{ marginTop: 12 }}>{ops.slice(1).map((e, i) => <div key={e.id} className="r" data-more={i >= shown || undefined} style={{ gridTemplateColumns: '78px 1fr' }}><time>{dayShort(Date.parse(e.date))}<small>{evTime(e)}</small></time><div><b>{e.name}</b><small>{e.type}</small></div></div>)}</div>}
+    </div>
+  );
+}
+
+function ManifestCard({ upcoming }: { upcoming: Launch[] }) {
+  return (
+    <div className="ocard">
+      <h2>Launch manifest</h2>
+      <p className="dek">Crewed flights, Starship and Artemis, in Rome time. "TBC" means the provider has only given a month or a window.</p>
+      <div className="olist">
+        {upcoming.map((l, i) => (
+          <div key={l.id} className="r" data-more={i >= 6 || undefined}>
+            <time>{l.tbc ? netLabel(l) : dayShort(Date.parse(l.net))}<small>{l.tbc ? 'TBC' : hhmm(Date.parse(l.net))}</small></time>
             <div>
-              <b>{artemisNext ? artemisNext.mission : 'No flight planned'}</b>
-              <small>{artemisNext ? `${artemisNext.tbc ? 'No earlier than ' : ''}${netLabel(artemisNext)}` : ''}</small>
-              <small>{artemisLast ? `Last flown: ${artemisLast.mission}, ${dayShort(Date.parse(artemisLast.net))} ${new Date(artemisLast.net).getUTCFullYear()}` : ''}</small>
+              <b>{l.mission}</b> {l.crewed && <span className="tbc">CREW</span>}{l.starship && <span className="tbc">STARSHIP</span>}{l.artemis && <span className="tbc">ARTEMIS</span>}
+              <small>{l.rocket} · {shortAgency(l.provider)}</small>
             </div>
+            <span className="x" style={{ color: pill(l.status).color }}>{pill(l.status).label}</span>
           </div>
-          <span className="go">Timeline, crews, news →</span>
-        </button>
-        <button className="ocard" onClick={() => open('iss')}>
-          <div className="lab">International Space Station</div>
-          <div className="sp-rc">
-            <Patch src={exp?.patch} name={exp?.name ?? 'ISS'} size={56} />
-            <div>
-              <b>{exp?.name ?? 'ISS'}</b>
-              <small>{space.iss ? `${space.iss.station.onboard ?? onIss.length} aboard · ${space.iss.station.docked ?? '–'} vehicles docked` : `${onIss.length} aboard`}</small>
-              <small>{issNext ? `Next: ${issNext.name}, ${dayShort(Date.parse(issNext.date))}` : 'Nothing scheduled'}</small>
-            </div>
-          </div>
-          <span className="go">Crew, ports, traffic, spacewalks →</span>
-        </button>
-        <button className="ocard" onClick={() => open('spacex')}>
-          <div className="lab">SpaceX</div>
-          {sx ? (
-            <div className="sp-rc">
-              <div className="sp-big">{sx.yearCount}<small>launches in {sx.year}</small></div>
-              <div>
-                <b>{sxNext ? sxNext.name : '–'}</b>
-                <small>{sxNext ? `${sxNext.rocket} · ${sxNext.tbc ? `NET ${netLabel({ precision: null, ...sxNext })}` : `in ${countdown(Date.parse(sxNext.net) - now)}`}` : ''}</small>
-                <small>{sx.stats.streak} successes in a row</small>
-              </div>
-            </div>
-          ) : <div className="sp-rc"><small>Refreshing…</small></div>}
-          <span className="go">Cadence, boosters, Starship, Dragon →</span>
-        </button>
-        <button className="ocard" onClick={() => open('class')}>
-          <div className="lab">Astronaut class</div>
-          {corps && cp ? (
-            <div className="sp-rc">
-              <div className="sp-big">{Math.round(cp.pct * 100)}%<small>of training</small></div>
-              <div>
-                <b>{corps.group.nickname ?? corps.group.title}</b>
-                <small>{corps.members.length} candidates · {corps.status === 'graduated' ? 'graduated' : cp.month ? `month ${cp.month} of ~24` : corps.status}</small>
-                <span className="bar"><i style={{ width: `${cp.pct * 100}%` }} /></span>
-              </div>
-            </div>
-          ) : <div className="sp-rc"><small>Refreshing…</small></div>}
-          <span className="go">Journey, candidates, training →</span>
-        </button>
-      </section>
-
-      {/* The timeline three parts wide, the manifest beside it */}
-      <section className="ocard sp-wide">
-        <div className="ocard">
-          <h2>Missions in space, past and planned</h2>
-          <p className="dek">Every vehicle at the ISS, with Artemis and the crewed flights to come. Solid bars are time already spent; dashed bars are planned or usual stays, ending at the planned undocking where AstronauticAgenda gives one.</p>
-          <MissionGantt space={space} now={now} />
-        </div>
-        <div className="ocard">
-          <h2>Launch manifest</h2>
-          <p className="dek">Crewed flights, Starship and Artemis, in Rome time. "TBC" means the provider has only given a month or a window.</p>
-          <div className="olist">
-            {upcoming.slice(0, 10).map(l => (
-              <div key={l.id} className="r">
-                <time>{l.tbc ? netLabel(l) : dayShort(Date.parse(l.net))}<small>{l.tbc ? 'TBC' : hhmm(Date.parse(l.net))}</small></time>
-                <div>
-                  <b>{l.mission}</b> {l.crewed && <span className="tbc">CREW</span>}{l.starship && <span className="tbc">STARSHIP</span>}{l.artemis && <span className="tbc">ARTEMIS</span>}
-                  <small>{l.rocket} · {shortAgency(l.provider)}</small>
-                </div>
-                <span className="x" style={{ color: pill(l.status).color }}>{pill(l.status).label}<br />{!l.tbc && <small style={{ color: 'var(--o-ink3)' }}>in {countdown(Date.parse(l.net) - now)}</small>}</span>
-              </div>
-            ))}
-            {!upcoming.length && <div style={{ color: 'var(--o-ink3)' }}>The manifest refreshes hourly from Launch Library.</div>}
-          </div>
-        </div>
-      </section>
-
-      {(space.agenda?.items ?? []).some(a => a.kind === 'deep' && Date.parse(a.date) > now) && (
-        <section className="ocard">
-          <div className="lab">Beyond Earth orbit</div>
-          <DeepSpace space={space} now={now} />
-          <small style={{ color: 'var(--o-ink3)' }}>Probes and flybys, from AstronauticAgenda.</small>
-        </section>
-      )}
-
-      <section className="ocard">
-        <div className="lab">From NASA</div>
-        <div className="onews">{(space.news ?? []).slice(0, 10).map(n => <a key={n.url} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(n.time))} · {n.source}</time><p>{n.title}</p></a>)}</div>
-      </section>
-    </>
+        ))}
+        {!upcoming.length && <div style={{ color: 'var(--o-ink3)' }}>The manifest refreshes hourly from Launch Library.</div>}
+      </div>
+    </div>
   );
 }

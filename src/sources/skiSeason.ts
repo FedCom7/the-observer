@@ -10,7 +10,7 @@ export interface SkiRaceFile extends SkiRaceSummary { rows: SkiRow[] }
 type Globe = { name: string; nation: string | null };
 export interface SkiSeasonFile {
   updated: string; season: number; races: SkiRaceSummary[];
-  standings: Record<string, { men: CupRow[]; women: CupRow[]; nations: CupRow[]; nationsMen: CupRow[]; nationsWomen: CupRow[] }>;
+  standings: Record<string, { men: CupRow[]; women: CupRow[]; nations: CupRow[]; }>;
   history: { men: ({ year: number } & Partial<Record<'ALL' | 'DH' | 'SG' | 'GS' | 'SL' | 'AC' | 'PAR', Globe>>)[]; women: ({ year: number } & Partial<Record<'ALL' | 'DH' | 'SG' | 'GS' | 'SL' | 'AC' | 'PAR', Globe>>)[] };
 }
 
@@ -43,6 +43,9 @@ export function fisName(n: string): string {
   // Surname words are in capitals; single letters are initials of the first name (HURT A J)
   const last = parts.filter(p => p.length > 1 && p === p.toUpperCase() && /[A-ZÀ-Þ]/.test(p));
   const first = parts.filter(p => !last.includes(p));
-  const cap = (s: string) => s.toLowerCase().replace(/(^|[-' ])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+  const cap = (s: string) => s.toLowerCase().replace(/(^|[-' ])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\bMc(\p{L})/gu, (_, a) => `Mc${a.toUpperCase()}`);
   return [...first, ...last.map(cap)].join(' ');
 }
+
+/** "PINHEIRO BRAATHEN Lucas" → "Pinheiro Braathen" */
+export const fisLast = (n: string) => { const first = n.split(' ').filter(p => !(p.length > 1 && p === p.toUpperCase() && /[A-ZÀ-Þ]/.test(p))); const full = fisName(n); return full.slice(first.join(' ').length).trim() || full; };

@@ -10,6 +10,8 @@ import { collectNews } from './news.mjs';
 import { collectRoyal } from './royal.mjs';
 import { collectSki } from './ski.mjs';
 import { collectSpace } from './space.mjs';
+import { collectCyclingHistory } from './cyclingHistory.mjs';
+import { collectSpaceHistory } from './spaceHistory.mjs';
 import { collectDakar } from './dakar.mjs';
 import { collectApple } from './apple.mjs';
 import { collectAc } from './ac.mjs';
@@ -53,6 +55,8 @@ const JOBS = {
   royal: collectRoyal,
   ski: collectSki,
   space: collectSpace,
+  'space-history': collectSpaceHistory,
+  'cycling-history': collectCyclingHistory,
   dakar: collectDakar,
   apple: collectApple,
   ac: collectAc,

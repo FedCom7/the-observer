@@ -1,4 +1,7 @@
-import { PointsBars, useWidth } from '../components/charts';
+import type { ReactNode } from 'react';
+import { HomeTop, NewsCard, Rank, Src, flow, headTo, tally } from '../components/cards';
+import { useWidth } from '../components/charts';
+import { Theatre } from '../components/Theatre';
 import { SkiPast } from '../components/Archives';
 import { Score } from '../components/common';
 import { Hero, ocol } from '../components/sheet';
@@ -6,146 +9,166 @@ import { ScreenTabs, useTab } from '../components/tabs';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { discShort, type SkiRace, type SkiStanding } from '../sources/ski';
-import { useSkiSeason } from '../sources/skiSeason';
-import { AthletesScreen, HistoryScreen, HowScreen, PowerScreen, SKI_TABS, SeasonScreen, VenuesScreen, WorldsScreen } from './SkiScreens';
+import { fisLast, fisName, useSkiSeason, type SkiRaceSummary } from '../sources/skiSeason';
+import { AthletesScreen, Chip, DISC_COLOR, HistoryScreen, HowScreen, PowerScreen, SKI_TABS, SeasonScreen, VenuesScreen, WorldsScreen } from './SkiScreens';
 
-const DISC_COLOR: Record<string, string> = { DH: 'var(--o-s1)', SG: 'var(--o-s3)', GS: 'var(--o-s2)', SL: 'var(--o-s4)', AC: 'var(--oc-tech)', PAR: 'var(--oc-cul)' };
-const nameCase = (n: string) => n.replace(/\b([A-ZÀ-Ý'-]{2,})\b/g, w => w[0] + w.slice(1).toLowerCase());
 const gLabel = (g: SkiRace['gender']) => (g === 'men' ? 'Men' : g === 'women' ? 'Women' : 'Mixed');
 
 /** Alpine skiing: every race with official run times, the World Championships, the Cup standings. */
 export function SkiPage() {
   const { ski, news, now } = useData();
   const [tab, setTab] = useTab(SKI_TABS);
-  const season = useSkiSeason(tab !== 'now');
+  const season = useSkiSeason();
   if (!ski) return <Hero id="sci" dek="Loading the World Cup…" />;
   const races = ski.races.filter(r => !r.cancelled);
   const upcoming = races.filter(r => Date.parse(r.start) > now - 3 * 3600e3);
   const next = upcoming[0];
-  const recent = races.filter(r => r.results?.length).slice(-4).reverse();
   const worlds = races.filter(r => r.category === 'WSC');
   const wFrom = ski.worlds ? Date.parse(ski.worlds.from) : null;
   const st = ski.standings;
-  const myNews = news.filter(n => n.passion === 'sci').slice(0, 8);
+  const myNews = news.filter(n => n.passion === 'sci').slice(0, 16);
   const weeks = new Map<string, SkiRace[]>();
   upcoming.filter(r => r.category === 'WC').slice(0, 24).forEach(r => {
     const k = `${r.place} (${r.country})`;
     weeks.set(k, [...(weeks.get(k) ?? []), r]);
   });
 
+  const Head = headTo(setTab);
+  const label = `${st.season - 1}–${String(st.season).slice(2)}`;
+  const nextCard = (
+    <div className="ocard s-next" data-first>
+      <div className="lab">Next race</div>
+      {next ? (
+        <>
+          <h3><Chip d={next.discipline} /> {gLabel(next.gender)}'s {next.discipline}</h3>
+          <div className="when">{next.place} ({next.country}) · {dayLong(Date.parse(next.start))}</div>
+          <div className="when">{next.runs.length ? next.runs.map(r => `${r.run} run ${hhmm(Date.parse(r.start))}`).join(' · ') + ' Rome' : `≈ ${hhmm(Date.parse(next.start))} Rome · official times a few days before`}</div>
+          <div className="s-cd">{countdown(Date.parse(next.start) - now)}<small>T-minus</small></div>
+        </>
+      ) : <div>Season complete.</div>}
+      {upcoming.length > 1 && <div className="olist" style={{ marginTop: 12 }}>{upcoming.slice(1, 14).map((r, i) => <RaceLine key={r.raceid} r={r} more={i >= 3} />)}</div>}
+    </div>
+  );
+  const standing = (g: 'women' | 'men', head: ReactNode, shown: number) => (
+    <section className="ocard">
+      {head}
+      <Rank first="170px" last="44px" shown={shown} color={ocol('sci')} rows={st[g].slice(0, 20).map(x => ({ k: x.name, label: <Score>{fisName(x.name)} <small style={{ color: 'var(--o-ink3)' }}>{x.nation}</small></Score>, v: x.points, color: x.nation === 'ITA' ? '#c9a227' : undefined }))} />
+      <Src>World Cup points{st.final ? `, final ${label}` : ''} · Italians in gold</Src>
+    </section>
+  );
+  const run = season?.races ?? [];
+  const latest = [...run].reverse();
+  const globes = (g: 'women' | 'men') => tally(season?.history[g].map(h => h.ALL?.name) ?? []);
+  const italy = run.flatMap(r => r.podium.filter(p => p.nation === 'ITA').map(p => ({ r, p }))).reverse();
+  const worldsCard = (head: ReactNode) => (
+    <section className="ocard" data-full>
+      {head}
+      <p className="dek">{ski.worlds && wFrom ? `${dayShort(wFrom)} – ${dayShort(Date.parse(ski.worlds.to))}${wFrom > now ? `, in ${Math.round((wFrom - now) / DAY)} days` : ''}. ` : ''}Every medal race, day by day, in Rome time. Colors by discipline; the top row is women, the bottom row men.</p>
+      <WorldsGrid races={worlds} now={now} />
+    </section>
+  );
+
   return (
     <>
       <Hero id="sci" dek={`${next ? `Next: ${next.place}, ${gLabel(next.gender).toLowerCase()}'s ${next.discipline.toLowerCase()} on ${dayLong(Date.parse(next.start))}. ` : ''}${ski.worlds && wFrom && wFrom > now ? `The World Championships in ${ski.worlds.place} start in ${Math.round((wFrom - now) / DAY)} days.` : ''}`} />
       <ScreenTabs tabs={SKI_TABS} tab={tab} set={setTab} label="Alpine skiing screens" />
-      {tab !== 'now' ? (tab === 'how' ? <HowScreen /> : !season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
-        : tab === 'season' ? <SeasonScreen d={season} cal={ski} now={now} />
-        : tab === 'power' ? <PowerScreen d={season} />
-        : tab === 'athletes' ? <AthletesScreen d={season} />
-        : tab === 'venues' ? <VenuesScreen d={season} cal={ski} />
-        : tab === 'worlds' ? <WorldsScreen d={season} cal={ski} now={now} />
-        : <><SkiPast /><HistoryScreen d={season} /></>) : <>
-
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">Next race</div>
-          {next ? (
-            <>
-              <h3><Chip d={next.discipline} /> {gLabel(next.gender)}'s {next.discipline}</h3>
-              <div className="when">{next.place} ({next.country}) · {dayLong(Date.parse(next.start))}</div>
-              <div className="when">{next.runs.length ? next.runs.map(r => `${r.run} run ${hhmm(Date.parse(r.start))}`).join(' · ') + ' Rome' : `≈ ${hhmm(Date.parse(next.start))} Rome · official times a few days before`}</div>
-              <div className="s-cd">{countdown(Date.parse(next.start) - now)}<small>T-minus</small></div>
-            </>
-          ) : <div>Season complete.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">World Championships</div>
-          {ski.worlds && wFrom ? (
-            <>
-              <h3 style={{ margin: 0 }}>{ski.worlds.place}</h3>
-              <div className="when">{dayShort(wFrom)} – {dayShort(Date.parse(ski.worlds.to))} · {worlds.length} races</div>
-              <div className="s-cd" style={{ fontSize: 30 }}>{wFrom > now ? countdown(wFrom - now) : 'Under way'}</div>
-            </>
-          ) : <div>Not scheduled this season.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">{st.final ? `${st.season - 1}–${String(st.season).slice(2)} champions` : 'World Cup leaders'}</div>
-          <div className="kpis" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            {st.men[0] && <div className="kpi"><Score as="b">{nameCase(st.men[0].name).split(' ')[0]}</Score><span>Men · {st.men[0].points} pts</span></div>}
-            {st.women[0] && <div className="kpi"><Score as="b">{nameCase(st.women[0].name).split(' ')[0]}</Score><span>Women · {st.women[0].points} pts</span></div>}
-          </div>
-        </div>
-      </section>
-
-      {worlds.length > 0 && (
-        <section className="ocard">
-          <h2>{ski.worlds!.place} World Championships</h2>
-          <p className="dek">Every medal race, day by day, in Rome time. Colors by discipline; the top row is women, the bottom row men.</p>
-          <WorldsGrid races={worlds} now={now} />
-        </section>
-      )}
-
-      <section className="ocard">
-        <h2>The World Cup calendar</h2>
-        <p className="dek">Upcoming races by venue. Times are official once FIS publishes them; until then the usual start time is shown with ≈.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 18 }}>
-          {[...weeks.entries()].map(([venue, list]) => (
-            <div key={venue}>
-              <div className="lab">{venue}</div>
-              <div className="olist">
-                {list.map(r => (
-                  <div key={r.raceid} className="r" style={{ gridTemplateColumns: '78px 1fr' }}>
-                    <time>{dayShort(Date.parse(r.start))}<small>{r.approxTime ? '≈ ' : ''}{hhmm(Date.parse(r.start))}{r.runs[1] ? ` / ${hhmm(Date.parse(r.runs[1].start))}` : ''}</small></time>
-                    <div><b><Chip d={r.discipline} /> {gLabel(r.gender)}</b><small>{r.discipline}</small></div>
-                  </div>
-                ))}
+      {tab === 'how' ? <HowScreen />
+        : tab === 'power' || tab === 'athletes' || tab === 'venues' || tab === 'worlds' || tab === 'history' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
+          : tab === 'power' ? <PowerScreen d={season} />
+          : tab === 'athletes' ? <AthletesScreen d={season} />
+          : tab === 'venues' ? <VenuesScreen d={season} cal={ski} />
+          : tab === 'worlds' ? <>{worlds.length > 0 && worldsCard(<h2>The programme</h2>)}<WorldsScreen d={season} cal={ski} now={now} /></>
+          : <><HistoryScreen d={season} /><SkiPast /></>)
+        : tab === 'now' ? <>
+          {nextCard}
+          {latest.slice(0, 4).map(r => <TopTen key={r.raceid} r={r} />)}
+          {standing('women', <h2>Women's World Cup</h2>, 8)}
+          {standing('men', <h2>Men's World Cup</h2>, 8)}
+          <section className="ocard">
+            <h2>Discipline leaders</h2>
+            <DisciplineLeaders title="Women" rows={st.women} />
+            <DisciplineLeaders title="Men" rows={st.men} />
+          </section>
+          <NewsCard news={myNews} now={now} shown={4} head={<h2>From the wire</h2>} />
+          {worlds.length > 0 && worldsCard(<h2>{ski.worlds!.place} World Championships</h2>)}
+          <section className="ocard" data-full>
+            <h2>Where the World Cup goes next</h2>
+            <p className="dek">Upcoming races by venue. Times are official once FIS publishes them; until then the usual start time is shown with ≈.</p>
+            <div className="tm-pair" style={{ gap: 24, alignItems: 'stretch' }}>
+              <div className="map f1-map" style={{ minHeight: 420 }}><Theatre open={() => {}} only="sci" initial="atl" /></div>
+              <div style={flow(260)}>
+                {[...weeks.entries()].map(([venue, list]) => <div key={venue} style={{ breakInside: 'avoid', marginBottom: 12 }}><div className="lab">{venue}</div><div className="olist">{list.map(r => <RaceLine key={r.raceid} r={r} />)}</div></div>)}
               </div>
             </div>
+          </section>
+          {season && <SeasonScreen d={season} cal={ski} now={now} />}
+        </> : <>
+          <HomeTop title="Alpine skiing World Cup" facts={[
+            [st.final ? 'Women, champion' : 'Women, leader', <Score key="w">{st.women[0] ? fisName(st.women[0].name) : '–'}</Score>],
+            [st.final ? 'Men, champion' : 'Men, leader', <Score key="m">{st.men[0] ? fisName(st.men[0].name) : '–'}</Score>],
+            ['World Championships', ski.worlds && wFrom ? `${ski.worlds.place}, ${dayShort(wFrom)} – ${dayShort(Date.parse(ski.worlds.to))}` : 'Not this season'],
+          ]} honours={season ? [
+            [`${run.filter(r => r.category === 'WC').length}/${races.filter(r => r.category === 'WC').length}`, `World Cup races run in ${label}`],
+            ...([['women', "women's"], ['men', "men's"]] as const).flatMap(([g, w]) => (globes(g)[0] ? [[globes(g)[0][1], `big globes, ${globes(g)[0][0]}, the ${w} record`] as [number, string]] : [])),
+          ] : []} />
+          {nextCard}
+          {standing('women', <Head to="now" label="Now">Women's World Cup</Head>, 6)}
+          {standing('men', <Head to="now" label="Now">Men's World Cup</Head>, 6)}
+          {latest.length > 0 && (
+            <section className="ocard">
+              <Head to="now" label="Now">Last podiums</Head>
+              <div className="olist">{latest.slice(0, 12).map((r, i) => (
+                <div key={r.raceid} className="r" data-more={i >= 4 || undefined} style={{ gridTemplateColumns: '78px 1fr' }}>
+                  <time>{dayShort(Date.parse(r.start))}</time>
+                  <div><b><Chip d={r.discipline} /> {r.place} · {gLabel(r.gender)}</b><small><Score>{r.podium.map(p => `${p.rank}. ${fisLast(p.name)}`).join(' · ')}</Score></small></div>
+                </div>
+              ))}</div>
+            </section>
+          )}
+          {italy.length > 0 && (
+            <section className="ocard">
+              <Head to="athletes" label="Athletes">{`Italians on the podium, ${label}`}</Head>
+              <div className="olist">{italy.map(({ r, p }, i) => (
+                <div key={r.raceid + p.name} className="r" data-more={i >= 4 || undefined} style={{ gridTemplateColumns: '34px 1fr' }}>
+                  <time>{['1st', '2nd', '3rd'][p.rank - 1]}</time>
+                  <div><b><Score>{fisName(p.name)}</Score></b><small><Chip d={r.discipline} /> {r.place}, {dayShort(Date.parse(r.start))}</small></div>
+                </div>
+              ))}</div>
+            </section>
+          )}
+          {season && (['women', 'men'] as const).map(g => (
+            <section key={g} className="ocard">
+              <Head to="history" label="History">{`Most big globes, ${g}`}</Head>
+              <Rank first="150px" last="24px" shown={5} color="var(--o-s3)" rows={globes(g).slice(0, 14).map(([n, c]) => ({ k: n, label: n, v: c, title: season.history[g].filter(h => h.ALL?.name === n).map(h => h.year).join(', ') }))} />
+            </section>
           ))}
-        </div>
-      </section>
-
-      {recent.length > 0 && (
-        <section className="ocard">
-          <h2>Latest results</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 18 }}>
-            {recent.map(r => (
-              <div key={r.raceid}>
-                <div className="lab"><Chip d={r.discipline} /> {r.place} · {gLabel(r.gender)} · {dayShort(Date.parse(r.start))}</div>
-                <table className="otable"><tbody>{r.results!.slice(0, 10).map(x => (
-                  <tr key={x.rank + x.name} className={x.nation === 'ITA' ? 'me' : ''}><td>{x.rank}</td><td><Score>{nameCase(x.name)}</Score></td><td>{x.nation}</td><td className="n"><Score>{x.rank === 1 ? x.time : x.gap}</Score></td></tr>
-                ))}</tbody></table>
-              </div>
-            ))}
-          </div>
-          <div className="osrc">Italians highlighted · Source: FIS</div>
-        </section>
-      )}
-
-      <section className="ocard">
-        <h2>{st.final ? `Final World Cup standings, ${st.season - 1}–${String(st.season).slice(2)}` : 'World Cup standings'}</h2>
-        <p className="dek">Overall points and the leaders of each discipline. {st.final ? 'This season\'s table appears after the first race.' : ''}</p>
-        <div className="s-two" style={{ gap: 24 }}>
-          <div><div className="lab">Women</div><PointsBars rows={st.women.slice(0, 10).map(x => ({ name: nameCase(x.name), value: x.points, sub: x.nation }))} color={ocol('sci')} labelWidth={170} /></div>
-          <div><div className="lab">Men</div><PointsBars rows={st.men.slice(0, 10).map(x => ({ name: nameCase(x.name), value: x.points, sub: x.nation }))} color={ocol('sci')} labelWidth={170} /></div>
-        </div>
-        <div className="s-two" style={{ gap: 24, marginTop: 18 }}>
-          <DisciplineLeaders title="Women · discipline leaders" rows={st.women} />
-          <DisciplineLeaders title="Men · discipline leaders" rows={st.men} />
-        </div>
-      </section>
-
-      <section className="ocard">
-        <div className="lab">From the wire</div>
-        <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-      </section>
-      </>}
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          {worlds.length > 0 && worldsCard(<Head to="worlds" label="Crans-Montana 2027">{`${ski.worlds!.place} World Championships`}</Head>)}
+        </>}
     </>
   );
 }
 
-function Chip({ d }: { d: string }) {
-  const k = discShort(d);
-  return <span style={{ display: 'inline-block', fontFamily: 'var(--f-chart)', fontSize: 10.5, fontWeight: 700, color: '#fff', background: DISC_COLOR[k] ?? 'var(--o-ink3)', borderRadius: 4, padding: '1px 5px', verticalAlign: 2 }}>{k}</span>;
+function RaceLine({ r, more }: { r: SkiRace; more?: boolean }) {
+  return (
+    <div className="r" data-more={more || undefined} style={{ gridTemplateColumns: '78px 1fr' }}>
+      <time>{dayShort(Date.parse(r.start))}<small>{r.approxTime ? '≈ ' : ''}{hhmm(Date.parse(r.start))}{r.runs[1] ? ` / ${hhmm(Date.parse(r.runs[1].start))}` : ''}</small></time>
+      <div><b><Chip d={r.discipline} /> {gLabel(r.gender)}{more === undefined ? '' : ` · ${r.place}`}</b><small>{r.discipline}</small></div>
+    </div>
+  );
+}
+
+/** The scorers of a race, best first. */
+function TopTen({ r }: { r: SkiRaceSummary }) {
+  return (
+    <section className="ocard">
+      <div className="lab"><Chip d={r.discipline} /> {r.place} · {gLabel(r.gender)} · {dayShort(Date.parse(r.start))}</div>
+      <table className="otable"><tbody>{r.points.map(([name, nation, p], i) => (
+        <tr key={name} className={nation === 'ITA' ? 'me' : ''} data-more={i >= 6 || undefined}><td>{r.podium.find(x => x.name === name)?.rank ?? r.points.findIndex(x => x[2] === p) + 1}</td><td><Score>{fisName(name)}</Score></td><td>{nation}</td><td className="n"><Score>{p}</Score></td></tr>
+      ))}</tbody></table>
+      <Src>World Cup points · Italians highlighted</Src>
+    </section>
+  );
 }
 
 function DisciplineLeaders({ title, rows }: { title: string; rows: SkiStanding[] }) {
@@ -157,7 +180,7 @@ function DisciplineLeaders({ title, rows }: { title: string; rows: SkiStanding[]
         <tbody>
           {(['DH', 'SG', 'GS', 'SL'] as const).map(k => (
             <tr key={k}><td><Chip d={k === 'DH' ? 'Downhill' : k === 'SG' ? 'Super G' : k === 'GS' ? 'Giant Slalom' : 'Slalom'} /></td>
-              <td>{top(k).map((r, i) => <span key={r.name} style={{ marginRight: 10 }}>{i + 1}. <Score>{nameCase(r.name).split(' ')[0]}</Score> <small style={{ color: 'var(--o-ink3)' }}>{r[k]}</small></span>)}</td></tr>
+              <td>{top(k).map((r, i) => <span key={r.name} style={{ marginRight: 10 }}>{i + 1}. <Score>{fisLast(r.name)}</Score> <small style={{ color: 'var(--o-ink3)' }}>{r[k]}</small></span>)}</td></tr>
           ))}
         </tbody>
       </table>

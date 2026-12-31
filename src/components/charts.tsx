@@ -384,3 +384,31 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
     </div>
   );
 }
+
+/** Bars by year, stacked. */
+export function YearBars({ years, parts, height = 190, label, name = String }: { years: number[]; parts: { k: string; color: string; label: string; v: (y: number) => number }[]; height?: number; label: string; name?: (y: number) => string }) {
+  const [ref, W] = useWidth<HTMLDivElement>();
+  const H = height + useGrow(ref), l = 26, top = 14, bottom = 20;
+  const total = (y: number) => parts.reduce((a, p) => a + p.v(y), 0), max = Math.max(1, ...years.map(total));
+  const band = (W - l) / years.length, y = (v: number) => top + (H - top - bottom) * (1 - v / max);
+  const every = [1, 2, 5, 10, 20].find(n => band * n >= 34) ?? 20;
+  return (
+    <div ref={ref} className="ochart" data-grow={H - height}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={label}>
+        {[0, Math.round(max / 2), max].map(t => <g key={t}><line x1={l} x2={W} y1={y(t)} y2={y(t)} stroke="var(--o-grid)" /><text x={l - 5} y={y(t) + 4} textAnchor="end">{t}</text></g>)}
+        {years.map((yr, i) => {
+          let acc = 0;
+          return (
+            <g key={yr}>
+              <title>{`${name(yr)}: ${total(yr)}${parts.length > 1 ? `\n${parts.filter(p => p.v(yr)).map(p => `${p.label} ${p.v(yr)}`).join('\n')}` : ''}`}</title>
+              <rect x={l + band * i} y={top} width={band} height={H - top - bottom} fill="transparent" />
+              {parts.map(p => { const v = p.v(yr); if (!v) return null; const y1 = y(acc + v), h = y(acc) - y1; acc += v; return <rect key={p.k} x={l + band * i + band * 0.12} y={y1} width={band * 0.76} height={Math.max(1, h - 0.5)} fill={p.color} />; })}
+              {(years.length < 20 && band >= 34 ? true : yr % every === 0) && <text x={l + band * (i + 0.5)} y={H - 4} textAnchor="middle">{name(yr)}</text>}
+              {band >= 26 && total(yr) > 0 && <text x={l + band * (i + 0.5)} y={y(total(yr)) - 4} textAnchor="middle" style={{ fill: 'var(--o-ink)', fontWeight: 600 }}>{total(yr)}</text>}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}

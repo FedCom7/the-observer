@@ -16,6 +16,7 @@ import { AC_TABS } from './AcScreens';
 import { TABS as APPLE_TABS } from './ApplePage';
 import { TABS as AWARDS_TABS } from './AwardsScreens';
 import { CFB_TABS } from './CfbScreens';
+import { CY_TABS } from '../sources/cycling';
 import { DAKAR_TABS } from './DakarScreens';
 import { elezTabs } from './ElectionsScreens';
 import { F1_TABS } from './F1Screens';
@@ -28,7 +29,7 @@ import { NFL_TABS } from './NflScreens';
 import { OLY_TABS } from './OlympicsScreens';
 import { ROYAL_TABS } from './RoyalScreens';
 import { SKI_TABS } from './SkiScreens';
-import { TABS as SPACE_TABS } from './SpaceScreens';
+import { SPACE_TABS } from './SpaceScreens';
 import { teamTabs } from './TeamScreens';
 import { TENNIS_TABS } from './TennisScreens';
 import { WEC_TABS } from './WecScreens';
@@ -37,7 +38,7 @@ type Tabs = readonly (readonly [string, string])[];
 const SCREENS: Partial<Record<PassionId, Tabs>> = {
   milan: teamTabs('milan'), pats: teamTabs('pats'), texas: teamTabs('texas'), dodgers: teamTabs('dodgers'),
   nfl: NFL_TABS, cfb: CFB_TABS, mlb: MLB_TABS, nba: NBA_TABS, f1: F1_TABS, wec: WEC_TABS, dakar: DAKAR_TABS, more: MORE_TABS,
-  elez: elezTabs(Date.now()), space: SPACE_TABS, cicl: undefined, sci: SKI_TABS, tennis: TENNIS_TABS, ac: AC_TABS, royal: ROYAL_TABS,
+  elez: elezTabs(Date.now()), space: SPACE_TABS, cicl: CY_TABS, sci: SKI_TABS, tennis: TENNIS_TABS, ac: AC_TABS, royal: ROYAL_TABS,
   awards: AWARDS_TABS, fashion: FASHION_TABS, wc: WC_TABS, oly: OLY_TABS, apple: APPLE_TABS,
 };
 const TEAMS = ['milan', 'pats', 'texas', 'dodgers'] as const;
