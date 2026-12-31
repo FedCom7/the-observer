@@ -6,7 +6,7 @@
 //   category, with a daily history kept in the file.
 import { readFile } from 'node:fs/promises';
 import { decode, get, infobox, iso, ordinal, parseDate, wikitext, zoned } from './lib.mjs';
-import { OSCAR_CATS, colonList, festivalCat, filmSection, labelBlocks, nomineeTables, oscarCat, rowTables, scripterRows } from './awardsParse.mjs';
+import { OSCAR_CATS, colonList, festivalCat, filmSection, headingLists, labelBlocks, nomineeTables, oscarCat, rowTables, scripterRows } from './awardsParse.mjs';
 import { officialDates, radar } from './awardsWatch.mjs';
 import { fileURLToPath } from 'node:url';
 import { filmPages, films as tmdbFilms, people as tmdbPeople, tmdbKey } from './tmdb.mjs';
@@ -134,6 +134,7 @@ function categoriesOf(a, w, year) {
   const official = main ? `${subs[0]}\n${main}` : subs[0];
   let cats = a.mode === 'none' ? [] : a.mode === 'scripter' ? scripterRows(w, year) : a.mode === 'colon' ? [...colonList(official, a.group === 'festival'), ...rowTables(official)] : nomineeTables(filmSection(w));
   // Critics' winners lists: "Best Film: …" lines, or bold labels followed by bullets
+  if (a.mode === 'auto' && !cats.length) cats = headingLists(w);
   if (a.mode === 'auto' && !cats.length) cats = colonList(w);
   if (a.mode === 'auto' && !cats.length) cats = labelBlocks(w);
   // Festivals list sections ("In Competition", "Independent awards"): keep only the official prizes
@@ -144,8 +145,8 @@ function categoriesOf(a, w, year) {
 /** Last year's categories (names only), to lay out the cards before this year's are announced. Read once a season. */
 async function readTemplate(a, prev) {
   if (a.mode === 'none') return null;
-  // An edition not found is tried again the next day
-  if (prev?.categories.length || (prev && now - Date.parse(prev.fetched) < DAY)) return prev;
+  // An edition not found, or read with suspiciously few categories, is tried again the next day
+  if (prev?.categories.length >= 5 || (prev && now - Date.parse(prev.fetched) < DAY)) return prev;
   for (const page of a.pages(S - 1, C - 1)) {
     const w = await wikitext(page);
     if (!w) continue;

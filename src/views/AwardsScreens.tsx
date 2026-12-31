@@ -1,5 +1,5 @@
 import { PhoneSelect } from '../components/tabs';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
 import { getJSON } from '../core/fetcher';
@@ -8,19 +8,11 @@ import { DAY, dayShort, fmt } from '../core/time';
 import { PERSON_CATS, filmOf, personOf, tmdbImg, type Award, type AwardsData } from '../sources/awards';
 import { filmAttrs } from '../components/filmAttrs';
 
-export type AwardsTab = 'overview' | 'events' | 'tracker' | 'forecast' | 'race' | 'study';
-export const TABS: [AwardsTab, string][] = [['overview', 'Overview'], ['events', 'Events'], ['tracker', 'Tracker'], ['forecast', 'Forecast'], ['race', 'The race'], ['study', 'The study']];
+export const TABS = [['home', 'Home'], ['now', 'Now'], ['events', 'Events'], ['tracker', 'Tracker'], ['forecast', 'Forecast'], ['race', 'The race'], ['study', 'The study'], ['history', 'History']] as const;
+export type AwardsTab = typeof TABS[number][0];
 const MAIN = ['picture', 'director', 'actor', 'actress', 'supActor', 'supActress', 'origScreenplay', 'adaptScreenplay'];
 const SRC = { model: 'var(--o-ink)', gd: 'var(--oc-cul)', poly: 'var(--o-s1)', kalshi: 'var(--o-s3)', zz: 'var(--o-s4)' };
 const pct = (p: number | null | undefined) => (p == null ? '–' : `${Math.round(p * 100)}%`);
-
-export function AwardsTabs({ tab, set }: { tab: AwardsTab; set: (t: AwardsTab) => void }) {
-  return (
-    <nav className="ocard" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', padding: '10px 12px', gridColumn: '1 / -1' }} aria-label="Awards season screens">
-      {TABS.map(([k, label]) => <button key={k} className="btn" aria-pressed={tab === k} onClick={() => set(k)} style={{ color: 'var(--o-ink)', background: tab === k ? 'var(--o-accent-soft)' : 'transparent', borderColor: tab === k ? 'var(--o-accent)' : 'var(--o-line)', fontSize: 12.5, letterSpacing: '.04em' }}>{label}</button>)}
-    </nav>
-  );
-}
 
 /** The study (precursor weights, back-test), loaded only when a screen needs it. */
 export function useHistory(on: boolean) {
@@ -65,7 +57,7 @@ export function TrackerScreen({ d, h, now }: { d: AwardsData; h: History | null;
   const [cat, setCat] = useState('picture');
   const [aw, setAw] = useState(() => d.awards.filter(a => a.state !== 'pending').slice(-1)[0]?.id ?? d.awards[0].id);
   return (
-    <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+    <section className="ocard" data-full>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
         <h2 style={{ marginRight: 'auto' }}>The tracker</h2>
         {(['category', 'award'] as const).map(m => <button key={m} className="btn" aria-pressed={mode === m} onClick={() => setMode(m)} style={{ color: 'var(--o-ink)', background: mode === m ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>By {m}</button>)}
@@ -199,19 +191,19 @@ export function ForecastScreen({ d, h, now }: { d: AwardsData; h: History | null
   const [cat, setCat] = useState('picture');
   const [pick, setPick] = useState<string | null>(null);
   const rows = useMemo(() => (h ? forecastCategory(d, h, cat, now) : []), [d, h, cat, now]);
-  if (!h) return <section className="ocard" style={{ gridColumn: '1 / -1' }}><p className="dek">Loading the study…</p></section>;
+  if (!h) return <section className="ocard" data-full><p className="dek">Loading the study…</p></section>;
   const cmp = compare(d, rows, cat);
   const ev = evidence(rows);
   const sel = rows.find(r => r.key === pick) ?? rows[0];
   const acc = h.accuracy[cat];
   return (
     <>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>Who wins? Every category at a glance</h2>
         <p className="dek">The Observer forecast weighs each contender's record at the precursors by how well those precursors have called the Oscar since 2005, giving more weight to the guilds and BAFTA, whose voters are also Academy voters. Next to it, the favourites of Gold Derby's experts{d.odds?.stage === 'winners' ? '' : ' (their top pick: until the nominations they rank chances of a nomination, not of a win)'} and of the two prediction markets, with their chance to win.</p>
         <Glance d={d} h={h} now={now} onPick={c => { setCat(c); setPick(null); }} />
       </section>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>{catName(d, cat)}: four forecasts side by side</h2>
         <p className="dek">Each row a contender, each dot a forecast. {ev ? `The Observer model has heard from ${ev} precursor${ev > 1 ? 's' : ''} so far` : 'No precursor has announced in this category yet, so the Observer model has nothing to go on'}{d.odds?.stage === 'winners' ? '' : '. Gold Derby joins the chart once the nominations are out: until then its experts rank chances of a nomination'}. Click a row for the reasons behind the Observer number.</p>
         <CatChips d={d} cat={cat} set={c => { setCat(c); setPick(null); }} />
@@ -219,7 +211,7 @@ export function ForecastScreen({ d, h, now }: { d: AwardsData; h: History | null
         {acc && <div className="osrc">Track record in this category: the model picked the winner {acc.hits} times out of {acc.n} since 2005 ({acc.recentHits} of {acc.recent} since 2016), re-forecasting each season with the weights of the others.</div>}
       </section>
       {sel && sel.factors.length > 0 && (
-        <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+        <section className="ocard" data-full>
           <h2>Why {sel.name} is at {pct(sel.p)}</h2>
           <p className="dek">Each bar is one precursor's evidence: to the right, records more common among past Oscar winners than among the other nominees; to the left, the opposite. The number is how many times more common; in the total, the actors', producers', directors' and writers' guilds and BAFTA count more than the others.{sel.inPicture ? ' Its film is also nominated for Best Picture, which adds to its chances.' : ''}</p>
           <WhyBars row={sel} />
@@ -235,7 +227,7 @@ function Analysts({ d }: { d: AwardsData }) {
   const z = d.analysts?.zauzmer;
   const reads = d.analysts?.reads ?? [];
   return (
-    <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+    <section className="ocard" data-full>
       <h2>The other quants</h2>
       <p className="dek">Two statisticians publish Oscar models in the open. Ben Zauzmer, for The Hollywood Reporter, puts out odds for every category twice a season: nominations in mid-January, winners about a week before the ceremony; they join the comparison above as soon as they are out. Walt Hickey built FiveThirtyEight's Oscar model (FiveThirtyEight closed in 2025) and now writes Numlock Awards, whose forecasts are published as images, so here are links to them.</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
@@ -256,9 +248,9 @@ function Analysts({ d }: { d: AwardsData }) {
   );
 }
 
-function Glance({ d, h, now, onPick }: { d: AwardsData; h: History; now: number; onPick: (c: string) => void }) {
+export function Glance({ d, h, now, onPick, main }: { d: AwardsData; h: History; now: number; onPick: (c: string) => void; main?: boolean }) {
   const zw = d.analysts?.zauzmer?.winner;
-  const cats = d.categories.filter(c => !['casting', 'docShort', 'liveShort', 'animShort'].includes(c.id) || d.markets?.polymarket?.[c.id]);
+  const cats = d.categories.filter(c => (!main || MAIN.includes(c.id))).filter(c => !['casting', 'docShort', 'liveShort', 'animShort'].includes(c.id) || d.markets?.polymarket?.[c.id]);
   return (
     <div style={{ overflowX: 'auto' }}>
       <table className="otable">
@@ -366,13 +358,13 @@ export function RaceScreen({ d, h }: { d: AwardsData; h: History | null }) {
   const kal = d.markets?.history?.kalshi?.[cat] ?? [];
   return (
     <>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>The race, announcement by announcement</h2>
         <p className="dek">The Observer forecast re-run after every nomination list and every winner of the season, so you can see who opened strong and faded, and who surged late. Each step is an announcement, named along the bottom.</p>
         <CatChips d={d} cat={cat} set={setCat} />
         {!h ? <p className="dek">Loading the study…</p> : race && race.events.length ? <StepChart race={race} /> : <p className="dek">No precursor has announced in {catName(d, cat).toLowerCase()} yet: the line starts with the first one (the critics in late November, Critics Choice and the guilds in December and January).</p>}
       </section>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>What the experts and the money say, day by day</h2>
         <p className="dek">One reading a day since the tracker started: Gold Derby's experts (chance {d.odds?.stage === 'winners' ? 'to win' : 'of a nomination'}), Polymarket and Kalshi (chance to win).</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 18 }}>
@@ -381,7 +373,7 @@ export function RaceScreen({ d, h }: { d: AwardsData; h: History | null }) {
           <Mini title="Kalshi" hist={kal} />
         </div>
       </section>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>Risers and fallers</h2>
         <p className="dek">Polymarket's chance to win, first reading against the latest, for the contenders that moved most.</p>
         <Slope hist={poly.length > 1 ? poly : gd.map(p => ({ d: p.d, v: Object.fromEntries(Object.entries(p.v).map(([k, v]) => [k, v / 100])) }))} />
@@ -399,17 +391,22 @@ function StepChart({ race }: { race: ReturnType<typeof raceSeries> }) {
   const H = 300, l = 40, r = 150, t = 14, b = 60;
   const t0 = ev[0].t - 5 * DAY, t1 = Math.max(Date.now(), ev[ev.length - 1].t + 5 * DAY);
   const x = (tt: number) => l + ((tt - t0) / (t1 - t0)) * (W - l - r);
-  const y = (p: number) => t + (1 - p) * (H - t - b);
+  // The scale stops just above the highest forecast: early in the season they are all low
+  const top = [0.12, 0.2, 0.4, 0.6, 0.8, 1].find(v => v >= Math.max(...race.series.flatMap(s => s.values)) * 1.1) ?? 1;
+  const y = (p: number) => t + (1 - p / top) * (H - t - b);
+  // Announcements of the same days: the names keep a distance from each other
+  const tag = ev.map(e => x(e.t));
+  for (let k = 1; k < tag.length; k++) tag[k] = Math.max(tag[k], tag[k - 1] + 13);
   const ends = race.series.map((s, i) => ({ s, i, yy: y(s.values[s.values.length - 1]) })).sort((a, z) => a.yy - z.yy);
   for (let k = 1; k < ends.length; k++) if (ends[k].yy - ends[k - 1].yy < 13) ends[k].yy = ends[k - 1].yy + 13;
   return (
     <div ref={ref} className="ochart" style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Forecast after each announcement">
-        {[0, 0.25, 0.5, 0.75, 1].map(v => <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v * 100}%</text></g>)}
+        {[0, 0.25, 0.5, 0.75, 1].map(v => v * top).map(v => <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{Math.round(v * 100)}%</text></g>)}
         {ev.map((e, i) => (
           <g key={i} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)}>
             <line x1={x(e.t)} x2={x(e.t)} y1={t} y2={H - b} stroke={hover === i ? 'var(--o-ink3)' : 'var(--o-grid)'} strokeDasharray="2 3" />
-            <text x={x(e.t)} y={H - b + 12} textAnchor="end" transform={`rotate(-45 ${x(e.t)} ${H - b + 12})`} style={{ fontSize: 10.5, fill: e.kind === 'winners' ? 'var(--o-ink)' : 'var(--o-ink3)', fontWeight: e.kind === 'winners' ? 600 : 400 }}>{e.short}{e.kind === 'winners' ? ' ★' : ''}</text>
+            <text x={tag[i]} y={H - b + 12} textAnchor="end" transform={`rotate(-45 ${tag[i]} ${H - b + 12})`} style={{ fontSize: 10.5, fill: e.kind === 'winners' ? 'var(--o-ink)' : 'var(--o-ink3)', fontWeight: e.kind === 'winners' ? 600 : 400 }}>{e.short}{e.kind === 'winners' ? ' ★' : ''}</text>
           </g>
         ))}
         {race.series.map((s, i) => {
@@ -504,7 +501,7 @@ const ROLE_OF: Record<string, string> = {
 };
 
 export function StudyScreen({ d, h }: { d: AwardsData; h: History | null }) {
-  if (!h) return <section className="ocard" style={{ gridColumn: '1 / -1' }}><p className="dek">Loading the study…</p></section>;
+  if (!h) return <section className="ocard" data-full><p className="dek">Loading the study…</p></section>;
   const best = MAIN.map(c => {
     const list = Object.entries(h.lr).map(([pid, cats]) => ({ pid, L: cats[c] })).filter(x => x.L && x.L.n >= 10).sort((a, b) => b.L!.hit - a.L!.hit);
     return { c, top: list[0] };
@@ -512,13 +509,13 @@ export function StudyScreen({ d, h }: { d: AwardsData; h: History | null }) {
   const short = (pid: string) => h.precursors.find(p => p.id === pid)?.short ?? pid;
   return (
     <>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>What twenty seasons teach</h2>
         <p className="dek">{h.years[0]}–{h.years[1]}: every Oscar nominee's record at {h.precursors.length} precursors, read from Wikipedia. Seasons since 2016, with the larger and more international Academy, count double.</p>
-        <div className="kpis" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))' }}>
+        <div className="kpis" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(max(190px, 22%), 1fr))' }}>
           {best.map(({ c, top }) => <div key={c} className="kpi"><b>{pct(top!.L!.hit)}</b><span>{catName(d, c)}: the {short(top!.pid)} winner went on to win the Oscar</span></div>)}
         </div>
-        <ul style={{ margin: '14px 0 0', paddingLeft: 18, lineHeight: 1.55, fontSize: 13.5, maxWidth: '90ch' }}>
+        <ul style={{ margin: '14px 0 0', paddingLeft: 18, lineHeight: 1.55, fontSize: 13.5, columns: '420px auto', columnGap: 40 }}>
           <li><b>Who votes matters.</b> The guilds' members are Academy members too: the actors' branch is the Academy's largest, so the Actor Awards (SAG) weigh on the acting races; directors, writers, editors and craftspeople vote in their own branches' nominations.</li>
           <li><b>What the back-test says.</b> Giving the guilds and BAFTA more weight than critics and televised awards calls more past winners, and so does counting whether the contender's film is a Best Picture nominee. Counting recent seasons even more, or fitting a separate weight to every award, did not help reliably, so the model does neither.</li>
           <li><b>How they vote matters.</b> The Producers Guild counts Best Picture with the same preferential ballot as the Academy, which favours the film most voters rank high rather than the one a passionate minority loves: that is why PGA is the strongest Best Picture signal.</li>
@@ -526,33 +523,33 @@ export function StudyScreen({ d, h }: { d: AwardsData; h: History | null }) {
           <li><b>Critics launch, guilds decide.</b> Festivals and critics' groups put films in the conversation but rarely call the winner; the guilds and BAFTA, voting in January and February, are the late, decisive signals.</li>
         </ul>
       </section>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>How often each precursor's winner wins the Oscar</h2>
         <p className="dek">Share of seasons in which the precursor's winner went on to win the Oscar in the same category (recent seasons weighted double). Darker is more reliable; empty where the precursor has no matching category or fewer than three seasons of data.</p>
         <Heatmap d={d} h={h} />
       </section>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>When they speak, and how much they tell</h2>
         <p className="dek">Each award placed by the date it announces this season and by how reliable its winner has been in its strongest Oscar category. The season opens with festivals and critics that say little, and ends with the guilds and BAFTA that say a lot.</p>
         <RoleScatter d={d} h={h} />
       </section>
-      <section className="s-two" style={{ display: 'contents' }}>
-        <div className="ocard">
+        <section className="ocard" data-full><div className="tm-pair">
+        <div>
           <h2>How good is the model?</h2>
           <p className="dek">Each past season forecast with the weights learned from the others: share of categories where the favourite won. Grey: all seasons; dark: since 2016.</p>
           <Backtest d={d} h={h} />
         </div>
-        <div className="ocard">
+        <div>
           <h2>The upsets the precursors did not see</h2>
           <p className="dek">The winners the model gave the least chance, and its favourite that year.</p>
           <table className="otable"><tbody>{h.upsets.slice(0, 12).map(u => (
             <tr key={u.year + u.cat}><td>{u.year}</td><td><b>{u.winner}</b><br /><small style={{ color: 'var(--o-ink3)' }}>{catName(d, u.cat)} · favourite {u.favorite} ({pct(u.favoriteP)})</small></td><td className="n">{pct(u.winnerP)}</td></tr>
           ))}</tbody></table>
         </div>
-      </section>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      </div></section>
+      <section className="ocard" data-full>
         <div className="lab">Read more</div>
-        <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6 }}>
+        <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, columns: '420px auto', columnGap: 40 }}>
           <li><a href="https://awards.substack.com/p/numlock-awards-predicting-the-oscars" target="_blank" rel="noreferrer">Numlock Awards: how its Oscar model weighs the precursors</a></li>
           <li><a href="https://nextbestpicture.com/bafta-or-the-actor-awards-which-one-actually-helps-predict-the-acting-oscar-winners" target="_blank" rel="noreferrer">Next Best Picture: BAFTA or the Actor Awards for the acting races?</a></li>
           <li><a href="https://www.theringer.com/2026/01/16/oscars/oscars-academy-award-show-predictors-golden-globes-bafta-sag" target="_blank" rel="noreferrer">The Ringer: Which awards are the best predictors of the Oscars?</a></li>
@@ -573,17 +570,17 @@ function Heatmap({ d, h }: { d: AwardsData; h: History }) {
   const [hover, setHover] = useState<string | null>(null);
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table style={{ borderCollapse: 'separate', borderSpacing: 2, fontFamily: 'var(--f-chart)', fontSize: 11 }}>
-        <thead><tr><th />{cats.map(c => <th key={c.id} style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontWeight: 500, color: 'var(--o-ink2)', height: 110, textAlign: 'left', padding: 2 }}>{c.name}</th>)}</tr></thead>
+      <table style={{ borderCollapse: 'separate', borderSpacing: 2, fontFamily: 'var(--f-chart)', fontSize: 11, width: '100%' }}>
+        <thead><tr><th />{cats.map(c => <th key={c.id} style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontWeight: 500, color: 'var(--o-ink2)', height: 110, textAlign: 'left', padding: 2, margin: '0 auto' }}>{c.name}</th>)}</tr></thead>
         <tbody>{order.map(p => (
           <tr key={p.id}>
-            <th style={{ textAlign: 'right', paddingRight: 8, fontWeight: 600, color: 'var(--o-ink)', whiteSpace: 'nowrap' }}>{p.short}</th>
+            <th style={{ width: '1%', textAlign: 'left', paddingRight: 12, fontWeight: 600, color: 'var(--o-ink)', whiteSpace: 'nowrap' }}>{p.short}</th>
             {cats.map(c => {
               const L = h.lr[p.id]?.[c.id];
               const ok = L && L.n >= 3;
               const k = `${p.id}:${c.id}`;
               return <td key={c.id} onPointerEnter={() => setHover(k)} onPointerLeave={() => setHover(null)} title={ok ? `${p.short} → ${c.name}: winner matched ${pct(L!.hit)} of seasons (weighted n=${L!.n}); a win multiplies the odds by ${L!.win.toFixed(1)}` : ''}
-                style={{ width: 34, height: 26, textAlign: 'center', borderRadius: 3, color: ok && L!.hit > 0.55 ? '#fff' : 'var(--o-ink2)', background: ok ? `color-mix(in srgb, var(--oc-cul) ${Math.round(8 + L!.hit * 88)}%, var(--o-card))` : 'transparent', outline: hover === k ? '1.5px solid var(--o-ink)' : 'none' }}>{ok ? Math.round(L!.hit * 100) : ''}</td>;
+                style={{ minWidth: 28, height: 26, textAlign: 'center', borderRadius: 3, color: ok && L!.hit > 0.55 ? '#fff' : 'var(--o-ink2)', background: ok ? `color-mix(in srgb, var(--oc-cul) ${Math.round(8 + L!.hit * 88)}%, var(--o-card))` : 'transparent', outline: hover === k ? '1.5px solid var(--o-ink)' : 'none' }}>{ok ? Math.round(L!.hit * 100) : ''}</td>;
             })}
           </tr>
         ))}</tbody>
@@ -603,11 +600,12 @@ function RoleScatter({ d, h }: { d: AwardsData; h: History }) {
     const top = cats.sort((p, q) => q[1].hit - p[1].hit)[0];
     return when && top ? { a, when, hit: top[1].hit, cat: top[0], n: cats.length } : null;
   }).filter(Boolean) as { a: Award; when: number; hit: number; cat: string; n: number }[];
-  const H = 360, l = 40, r = 20, t = 30, b = 30;
+  const H = 460, l = 40, r = 90, t = 30, b = 30;
   const x = (tt: number) => l + ((tt - t0) / (t1 - t0)) * (W - l - r);
   const y = (v: number) => t + (1 - v) * (H - t - b);
   const lab = pts.map(p => ({ id: p.a.id, x: x(p.when), y: y(p.hit) })).sort((p, q) => p.y - q.y);
-  for (let k = 0; k < lab.length; k++) for (let j = 0; j < k; j++) if (Math.abs(lab[k].x - lab[j].x) < 60 && Math.abs(lab[k].y - lab[j].y) < 12) lab[k].y = lab[j].y + 12;
+  // Down one line at a time until no other label is in the way
+  for (let k = 0; k < lab.length; k++) for (let moved = true; moved;) { moved = false; for (let j = 0; j < k; j++) if (Math.abs(lab[k].x - lab[j].x) < 80 && Math.abs(lab[k].y - lab[j].y) < 12) { lab[k].y = lab[j].y + 12.5; moved = true; } }
   const labY = Object.fromEntries(lab.map(e => [e.id, e.y]));
   const bands: [number, number, string][] = [[t0, Date.UTC(S, 9, 20), 'Festivals launch the films'], [Date.UTC(S, 9, 20), Date.UTC(S, 11, 20), 'Critics and first nominations'], [Date.UTC(S, 11, 20), t1, 'Guilds and BAFTA decide']];
   return (
@@ -649,5 +647,3 @@ function Backtest({ d, h }: { d: AwardsData; h: History }) {
     </div>
   );
 }
-
-export const Section = ({ children }: { children: ReactNode }) => <>{children}</>;

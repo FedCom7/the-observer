@@ -1,12 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { HomeTop, NewsCard, Src, cut, flow, headTo, ink3, line, num } from '../components/cards';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
 import { Hero } from '../components/sheet';
+import { Chips, ScreenTabs, useTab } from '../components/tabs';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { EventsScreen } from './AwardsEvents';
-import { AwardsTabs, ForecastScreen, RaceScreen, StudyScreen, TrackerScreen, useHistory, type AwardsTab } from './AwardsScreens';
-import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, partial, personOf, sameContender, tmdbImg, type Award, type AwardDate, type AwardsData, type OddsRow, type RadarItem } from '../sources/awards';
+import { HallScreen, LastPictures, MostOscars, PictureOscars, useHall } from './AwardsHistory';
+import { ForecastScreen, Glance, RaceScreen, StudyScreen, TABS, TrackerScreen, useHistory } from './AwardsScreens';
+import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmKey, filmOf, partial, personOf, sameContender, tmdbImg, type Award, type AwardDate, type AwardsData, type OddsRow, type RadarItem } from '../sources/awards';
 import { filmAttrs } from '../components/filmAttrs';
 
 /** Shows that start after midnight in Rome: "the night between Sunday 14 and Monday 15 March, 00:00". */
@@ -18,119 +21,193 @@ const when = (d: AwardDate) => `${d.approx ? '≈ ' : ''}${hhmm(Date.parse(d.dat
 // The prizes worth showing from each festival
 const FESTIVAL_TOP = /^(?!.*(?:runner|international people|documentar|midnight|platform))(?:.*)(?:palme|grand prix|jury prize|best director|golden lion|silver lion|people's choice|volpi|best actor|best actress|prix d'interpr|screenplay|^u\.s\. dramatic|^world cinema dramatic|^u\.s\. documentary)/i;
 
+/** The prizes and nominations each film has collected so far this season, one per category. */
+function honours(d: AwardsData) {
+  const m = new Map<string, { name: string; wins: number; noms: number }>();
+  for (const a of d.awards) for (const c of a.edition?.categories ?? []) {
+    // Not the Oscars' own list, nor the prizes for documentaries only: this is the road to the Oscars
+    if (a.id === 'oscars' || a.id === 'ccda') continue;
+    const seen = new Set<string>();
+    for (const n of c.nominees) {
+      if (!n.film) continue;
+      const k = filmKey(d, n.film);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const r = m.get(k) ?? { name: n.film, wins: 0, noms: 0 };
+      if (n.winner) r.wins++; else r.noms++;
+      m.set(k, r);
+    }
+  }
+  return [...m.entries()].map(([k, r]) => ({ k, ...r }));
+}
+
 /** Movie awards season: every date to the Oscars, nominees and winners, and who is favoured. */
 export function AwardsPage() {
   const { awards: d, news, now } = useData();
   const [cat, setCat] = useState('picture');
-  const [tab, setTab] = useState<AwardsTab>('overview');
-  const hist = useHistory(tab !== 'overview' && tab !== 'events');
+  const [tab, setTab] = useTab(TABS);
+  const hist = useHistory(tab !== 'now' && tab !== 'events' && tab !== 'history');
+  const hall = useHall();
   if (!d) return <Hero id="awards" dek="Loading the awards season…" />;
   const all = [...d.awards.flatMap(a => a.dates), ...d.oscarSteps].sort((a, b) => a.date.localeCompare(b.date));
-  const next = all.filter(x => Date.parse(x.date) > now && x.award !== 'oscars' || (x.award === 'oscars' && Date.parse(x.date) > now && ['nominations', 'ceremony', 'shortlist', 'governors'].includes(x.kind))).slice(0, 1)[0];
+  const next = all.filter(x => Date.parse(x.date) > now && (x.award !== 'oscars' || ['nominations', 'ceremony', 'shortlist', 'governors'].includes(x.kind)))[0];
   const ceremony = d.oscarSteps.find(s => s.kind === 'ceremony');
   const noms = d.oscarSteps.find(s => s.kind === 'nominations');
   const byId = Object.fromEntries(d.awards.map(a => [a.id, a]));
   const bp = d.odds?.categories.picture?.experts?.[0];
-  const myNews = news.filter(n => n.passion === 'awards').slice(0, 8);
+  const myNews = news.filter(n => n.passion === 'awards').slice(0, 16);
+  const nth = d.ceremonyYear - 1928, stageWin = d.odds?.stage === 'winners';
+  const Head = headTo(setTab);
+  const done = d.awards.filter(a => a.state === 'winners').length;
+  const lastPic = hall?.years.at(-1);
+
+  const nextCard = (
+    <section className="ocard s-next" data-first>
+      <div className="lab">Next on the calendar</div>
+      {next ? (
+        <>
+          <h3>{byId[next.award]?.name ?? 'Academy Awards'} · {KIND_LABEL[next.kind] ?? next.kind}</h3>
+          <div className="when">{dayLong(Date.parse(next.date))} · {when(next)} Rome</div>
+          <div className="s-cd">{countdown(Date.parse(next.date) - now)}<small>{next.title}</small></div>
+        </>
+      ) : <div>The season is over.</div>}
+    </section>
+  );
+  const oscarsCard = (
+    <section className="ocard">
+      <div className="lab">The {nth}th Oscars</div>
+      {ceremony && <>
+        <h3 style={{ margin: 0 }}>{dayLong(Date.parse(ceremony.date) - 8 * 3600e3)} in Hollywood</h3>
+        <div className="when">{nightOf(Date.parse(ceremony.date))} · Dolby Theatre</div>
+        <div className="s-cd" style={{ fontSize: 30 }}>{Date.parse(ceremony.date) > now ? countdown(Date.parse(ceremony.date) - now) : 'Done'}</div>
+      </>}
+      {noms && <div className="osrc">Nominations: {dayLong(Date.parse(noms.date))}, {when(noms)}</div>}
+    </section>
+  );
+  const favourites = (head: ReactNode, shown: number) => !!d.odds?.categories.picture?.experts?.length && (
+    <section className="ocard">
+      {head}
+      {d.odds.categories.picture.experts.slice(0, 15).map((r, i) => (
+        <div key={r.name} data-more={i >= shown || undefined} style={{ ...line, gridTemplateColumns: '18px 18px minmax(0, 1fr) 40px' }}>
+          <span style={ink3}>{i + 1}</span><Thumb src={tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={26} /><b {...filmAttrs(r.name)} style={cut}>{r.name}</b><Score><span style={{ ...num, display: 'block' }}>{r.pct.toFixed(0)}%</span></Score>
+        </div>
+      ))}
+      <Src>{stageWin ? 'Chance to win' : 'Chance of a nomination'}, by the experts of <a href={d.odds.url} target="_blank" rel="noreferrer">Gold Derby</a></Src>
+    </section>
+  );
+  const coming = (head: ReactNode, shown: number) => (
+    <section className="ocard">
+      {head}
+      <div className="olist">
+        {all.filter(x => Date.parse(x.date) > now).slice(0, 24).map((x, i) => (
+          <div key={x.award + x.kind + x.date} data-more={i >= shown || undefined} className="r" style={{ gridTemplateColumns: '78px minmax(0, 1fr)' }}>
+            <time>{dayShort(Date.parse(x.date))}<small>{when(x)}</small></time>
+            <div><b><i className="cy-dot" style={{ background: colorOf(byId[x.award]?.group ?? 'oscars'), marginRight: 6 }} />{byId[x.award]?.short ?? 'Oscars'} · {KIND_LABEL[x.kind] ?? x.kind}</b><small style={{ ...cut, display: 'block' }}>{x.award === 'oscars' ? x.title : byId[x.award]?.name}</small></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+  const league = (head: ReactNode, shown: number) => {
+    const rows = honours(d).sort((a, b) => b.wins - a.wins || b.noms - a.noms).slice(0, 24);
+    const max = Math.max(1, ...rows.map(r => r.wins + r.noms));
+    return rows.length > 0 && (
+      <section className="ocard">
+        {head}
+        {rows.map((r, i) => <div key={r.k} data-more={i >= shown || undefined} title={`${r.name}: ${r.wins} won, ${r.noms} other nominations`} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 150px) minmax(0, 1fr) 62px', gap: 8, alignItems: 'center', padding: '3px 0', fontSize: 13 }}>
+          <span {...filmAttrs(r.name)} style={cut}>{r.name}</span>
+          <Score as="span"><span style={{ display: 'flex', height: 10, borderRadius: 2, overflow: 'hidden', width: `${((r.wins + r.noms) / max) * 100}%` }}><i style={{ flex: r.wins, background: 'var(--oc-cul)' }} /><i style={{ flex: r.noms, background: 'var(--o-other)' }} /></span></Score>
+          <Score><span style={{ ...num, display: 'block' }}><b>{r.wins}</b><small style={ink3}> + {r.noms}</small></span></Score>
+        </div>)}
+        <Src>Prizes won + nominations still open or lost, over the {d.awards.length - 1} awards followed</Src>
+      </section>
+    );
+  };
+  const road = (head: ReactNode) => <section className="ocard" data-full>{head}<OscarRoad steps={d.oscarSteps} now={now} /></section>;
+
   return (
     <>
       <Hero id="awards" dek={<>
         The {d.season}–{String(d.ceremonyYear).slice(2)} awards season. {noms && Date.parse(noms.date) > now ? `Oscar nominations in ${Math.ceil((Date.parse(noms.date) - now) / DAY)} days, ` : ''}
-        {ceremony ? `the ${d.ceremonyYear - 1928}th Oscars ${nightOf(Date.parse(ceremony.date))}.` : ''}
+        {ceremony ? `the ${nth}th Oscars ${nightOf(Date.parse(ceremony.date))}.` : ''}
         {bp ? ` Gold Derby's experts currently rank ${bp.name} first for Best Picture.` : ''}
       </>} />
-      <AwardsTabs tab={tab} set={setTab} />
-      {tab === 'events' ? <EventsScreen d={d} now={now} /> : tab === 'tracker' ? <TrackerScreen d={d} h={hist} now={now} /> : tab === 'forecast' ? <ForecastScreen d={d} h={hist} now={now} /> : tab === 'race' ? <RaceScreen d={d} h={hist} /> : tab === 'study' ? <StudyScreen d={d} h={hist} /> : <>
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">Next on the calendar</div>
-          {next ? (
-            <>
-              <h3>{byId[next.award]?.name ?? 'Academy Awards'} · {KIND_LABEL[next.kind] ?? next.kind}</h3>
-              <div className="when">{dayLong(Date.parse(next.date))} · {when(next)} Rome</div>
-              <div className="s-cd">{countdown(Date.parse(next.date) - now)}<small>{next.title}</small></div>
-            </>
-          ) : <div>The season is over.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">The {d.ceremonyYear - 1928}th Oscars</div>
-          {ceremony && <>
-            <h3 style={{ margin: 0 }}>{dayLong(Date.parse(ceremony.date) - 8 * 3600e3)} in Hollywood</h3>
-            <div className="when">{nightOf(Date.parse(ceremony.date))} · Dolby Theatre</div>
-            <div className="s-cd" style={{ fontSize: 30 }}>{Date.parse(ceremony.date) > now ? countdown(Date.parse(ceremony.date) - now) : 'Done'}</div>
-          </>}
-          {noms && <div className="osrc">Nominations: {dayLong(Date.parse(noms.date))}, {when(noms)}</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">Best Picture · Gold Derby experts</div>
-          {(d.odds?.categories.picture?.experts ?? []).slice(0, 5).map((r, i) => (
-            <div key={r.name} style={{ display: 'grid', gridTemplateColumns: '18px 1fr 52px', gap: 6, fontSize: 13, padding: '3px 0' }}>
-              <span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span><span {...filmAttrs(r.name)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, r.name)?.poster, 'w92')} h={22} /><b>{r.name}</b></span><Score><span style={{ textAlign: 'right', display: 'block' }}>{r.pct.toFixed(0)}%</span></Score>
-            </div>
-          ))}
-          <div className="osrc">{d.odds?.stage === 'winners' ? 'Chance to win' : 'Chance of a nomination'} · <a href={d.odds?.url} target="_blank" rel="noreferrer">Gold Derby</a></div>
-        </div>
-      </section>
+      <ScreenTabs tabs={TABS} tab={tab} set={setTab} label="Awards season screens" />
+      {tab === 'events' ? <><EventsScreen d={d} now={now} /><Festivals d={d} /><EveryAward d={d} /></>
+        : tab === 'tracker' ? <TrackerScreen d={d} h={hist} now={now} />
+        : tab === 'forecast' ? <ForecastScreen d={d} h={hist} now={now} />
+        : tab === 'race' ? <RaceScreen d={d} h={hist} />
+        : tab === 'study' ? <StudyScreen d={d} h={hist} />
+        : tab === 'history' ? <HallScreen h={hall} />
+        : tab === 'now' ? <>
+          {nextCard}
+          {oscarsCard}
+          {favourites(<h2>Best Picture, the favourites</h2>, 8)}
+          {coming(<h2>Coming up</h2>, 6)}
+          <Announcements items={d.radar ?? []} byId={byId} now={now} shown={5} head={<h2>Latest announcements</h2>} />
+          {league(<h2>The most honoured films so far</h2>, 8)}
+          <NewsCard news={myNews} now={now} shown={4} head={<h2>From the wire</h2>} />
+          <Contenders d={d} />
+          <section className="ocard" data-full>
+            <h2>Category by category</h2>
+            <Chips label="Category" items={d.categories.map(c => ({ k: c.id, label: c.name }))} value={cat} set={setCat} />
+            <CategoryView d={d} cat={cat} now={now} />
+          </section>
+          {road(<><h2>The road to the {nth}th Oscars</h2><p className="dek">Every step of the Academy's calendar, from the honorary awards to the ceremony. Times are Rome time; ≈ marks the usual hour where the Academy has not given one.</p></>)}
+          <section className="ocard" data-full>
+            <h2>The season at a glance</h2>
+            <p className="dek">Each row is an award: hollow rings are nominations or shortlists, solid dots the ceremonies, bars the festivals. Hover for the date and time.</p>
+            <SeasonChart d={d} now={now} />
+            <Src>Dates: <a href={d.calendarUrl ?? '#'} target="_blank" rel="noreferrer">Gold Derby season calendar</a> and Wikipedia</Src>
+          </section>
+        </> : <>
+          <HomeTop title={`The ${nth}th Oscars season`} facts={[
+            ['Oscar nominations', noms ? dayLong(Date.parse(noms.date)) : 'To be announced'],
+            ['Ceremony', ceremony ? `${dayLong(Date.parse(ceremony.date) - 8 * 3600e3)}, Dolby Theatre` : 'To be announced'],
+            ['Best Picture favourite', bp?.name ?? '–'],
+            ...(lastPic ? [['Reigning Best Picture', lastPic.picture[0]] as [string, string]] : []),
+          ]} honours={[[noms && Date.parse(noms.date) > now ? Math.ceil((Date.parse(noms.date) - now) / DAY) : ceremony ? Math.max(0, Math.ceil((Date.parse(ceremony.date) - now) / DAY)) : 0, noms && Date.parse(noms.date) > now ? 'days to the nominations' : 'days to the Oscars'], [`${done}/${d.awards.length}`, 'awards already given'], ...(hall ? [[hall.films.length.toLocaleString('en-GB'), 'films with an Oscar'] as [string, string]] : [])]} />
+          {nextCard}
+          {coming(<Head to="now" label="Now">Coming up</Head>, 4)}
+          {favourites(<Head to="forecast" label="Forecast">Best Picture, the favourites</Head>, 8)}
+          {league(<Head to="tracker" label="Tracker">The most honoured films so far</Head>, 10)}
+          <NewsCard news={myNews} now={now} shown={3} head={<Head to="now" label="Now">Headlines</Head>} />
+          {hall && <LastPictures h={hall} shown={6} head={<Head to="history" label="History">The last Best Pictures</Head>} />}
+          {hall && <MostOscars h={hall} shown={7} head={<Head to="history" label="History">The most Oscars ever</Head>} />}
+          <Announcements items={d.radar ?? []} byId={byId} now={now} shown={3} head={<Head to="events" label="Events">Latest announcements</Head>} />
+          <Contenders d={d} />
+          {hist && <section className="ocard" data-full><Head to="forecast" label="Forecast">Who wins, category by category</Head><Glance d={d} h={hist} now={now} onPick={() => setTab('forecast')} main /></section>}
+          {road(<Head to="now" label="Now">{`The road to the ${nth}th Oscars`}</Head>)}
+          {hall && <PictureOscars h={hall} head={<Head to="history" label="History">The Oscars of every Best Picture, since 1929</Head>} />}
+        </>}
+    </>
+  );
+}
 
-      <Announcements items={d.radar ?? []} byId={byId} now={now} />
-
-      <Contenders d={d} />
-
-      <section className="ocard">
-        <h2>The road to the {d.ceremonyYear - 1928}th Oscars</h2>
-        <p className="dek">Every step of the Academy's calendar, from the honorary awards to the ceremony. Times are Rome time; ≈ marks the usual hour where the Academy has not given one.</p>
-        <OscarRoad steps={d.oscarSteps} now={now} />
-      </section>
-
-      <section className="ocard">
-        <h2>The season at a glance</h2>
-        <p className="dek">Each row is an award: hollow rings are nominations or shortlists, solid dots the ceremonies, bars the festivals. Hover for the date and time.</p>
-        <SeasonChart d={d} now={now} />
-        <div className="osrc">Dates: <a href={d.calendarUrl ?? '#'} target="_blank" rel="noreferrer">Gold Derby season calendar</a> and Wikipedia</div>
-      </section>
-
-      <section className="ocard">
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}><h2 style={{ marginRight: 'auto' }}>Category by category</h2></div>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '6px 0 16px' }}>
-          {d.categories.map(c => <button key={c.id} className="btn" aria-pressed={cat === c.id} onClick={() => setCat(c.id)} style={{ color: 'var(--o-ink)', background: cat === c.id ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)', textTransform: 'none', letterSpacing: 0 }}>{c.name}</button>)}
-        </div>
-        <CategoryView d={d} cat={cat} now={now} />
-      </section>
-
-      <section className="s-two">
-        <div className="ocard">
-          <h2>The festivals</h2>
-          <p className="dek">Where the season's contenders premiered and what they won; Telluride and New York give no prizes, so their official programme is shown.</p>
-          {d.awards.filter(a => a.group === 'festival').map(a => {
-            const prizes = (a.edition?.categories ?? []).filter(c => FESTIVAL_TOP.test(c.name)).slice(0, 6);
-            const span = a.dates[0];
-            return (
-              <div key={a.id} style={{ marginBottom: 14 }}>
-                <div className="lab">{a.name}{span ? ` · ${dayShort(Date.parse(span.date))}${span.end ? ` – ${dayShort(Date.parse(span.end))}` : ''}` : ''}</div>
-                {prizes.length ? prizes.map(p => <div key={p.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 170px) minmax(0, 1fr)', gap: 8, fontSize: 13, padding: '2px 0', alignItems: 'center' }}><span style={{ color: 'var(--o-ink3)' }}>{p.name}</span><Score><span {...filmAttrs(p.nominees[0].film)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, p.nominees[0].film)?.poster, 'w92')} h={24} /><span><b>{p.nominees[0].film ?? p.nominees[0].people}</b>{p.nominees[0].film && p.nominees[0].people ? <small style={{ color: 'var(--o-ink3)' }}> · {p.nominees[0].people}</small> : null}</span></span></Score></div>)
-                  : a.edition?.lineup?.length ? <Lineup d={d} titles={a.edition.lineup} />
-                  : <small style={{ color: 'var(--o-ink3)' }}>No prizes yet.</small>}
-              </div>
-            );
-          })}
-        </div>
-        <div className="ocard">
-          <div className="lab">Coming up</div>
-          <div className="olist">
-            {all.filter(x => Date.parse(x.date) > now).slice(0, 12).map(x => (
-              <div key={x.award + x.kind + x.date} className="r">
-                <time>{dayShort(Date.parse(x.date))}<small>{when(x)}</small></time>
-                <div><b>{byId[x.award]?.short ?? 'Oscars'} · {KIND_LABEL[x.kind] ?? x.kind}</b><small>{x.award === 'oscars' ? x.title : byId[x.award]?.name}{x.source ? ` · source: ${x.source}` : ''}</small></div>
-                <span className="x"><i className="cy-dot" style={{ background: colorOf(byId[x.award]?.group ?? 'oscars') }} /></span>
-              </div>
-            ))}
+function Festivals({ d }: { d: AwardsData }) {
+  return (
+    <section className="ocard" data-full>
+      <h2>The festivals</h2>
+      <p className="dek">Where the season's contenders premiered and what they won; Telluride and New York give no prizes, so their official programme is shown.</p>
+      <div style={flow(400)}>{d.awards.filter(a => a.group === 'festival').map(a => {
+        const prizes = (a.edition?.categories ?? []).filter(c => FESTIVAL_TOP.test(c.name)).slice(0, 6);
+        const span = a.dates[0];
+        return (
+          <div key={a.id} style={{ marginBottom: 14, breakInside: 'avoid' }}>
+            <div className="lab">{a.name}{span ? ` · ${dayShort(Date.parse(span.date))}${span.end ? ` – ${dayShort(Date.parse(span.end))}` : ''}` : ''}</div>
+            {prizes.length ? prizes.map(p => <div key={p.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 150px) minmax(0, 1fr)', gap: 8, fontSize: 13, padding: '2px 0', alignItems: 'center' }}><span style={ink3}>{p.name}</span><Score><span {...filmAttrs(p.nominees[0].film)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, p.nominees[0].film)?.poster, 'w92')} h={24} /><span><b>{p.nominees[0].film ?? p.nominees[0].people}</b>{p.nominees[0].film && p.nominees[0].people ? <small style={ink3}> · {p.nominees[0].people}</small> : null}</span></span></Score></div>)
+              : a.edition?.lineup?.length ? <Lineup d={d} titles={a.edition.lineup} />
+              : <small style={ink3}>No prizes yet.</small>}
           </div>
-          <div className="lab" style={{ marginTop: 16 }}>From the wire</div>
-          <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-        </div>
-      </section>
+        );
+      })}</div>
+    </section>
+  );
+}
 
-      <section className="ocard">
+function EveryAward({ d }: { d: AwardsData }) {
+  return (
+      <section className="ocard" data-full>
         <h2>Every award followed</h2>
         <div className="cy-grid">
           {d.awards.map(a => {
@@ -148,26 +225,21 @@ export function AwardsPage() {
         </div>
         <div className="osrc">Nominees and winners from each edition's Wikipedia page, re-read as soon as the trade press reports an announcement · dates from the official sites, Gold Derby and Wikipedia · updated {dayShort(Date.parse(d.updated))} {hhmm(Date.parse(d.updated))}</div>
       </section>
-      </>}
-    </>
   );
 }
 
 const RADAR_LABEL: Record<RadarItem['kind'], string> = { nominations: 'Nominations', winners: 'Winners', date: 'Date', news: 'News' };
 
 /** What was announced in the last days, as the trade press and awards blogs report it. */
-function Announcements({ items, byId, now }: { items: RadarItem[]; byId: Record<string, Award>; now: number }) {
-  const hot = items.filter(i => i.kind !== 'news').slice(0, 8);
-  const rest = items.filter(i => i.kind === 'news').slice(0, Math.max(0, 8 - hot.length));
-  const list = [...hot, ...rest].slice(0, 8);
+function Announcements({ items, byId, now, shown, head }: { items: RadarItem[]; byId: Record<string, Award>; now: number; shown: number; head: ReactNode }) {
+  const list = [...items.filter(i => i.kind !== 'news'), ...items.filter(i => i.kind === 'news')].slice(0, 16);
   if (!list.length) return null;
   return (
     <section className="ocard">
-      <h2>Latest announcements</h2>
-      <p className="dek">Nominations, winners and dates as soon as Variety, The Hollywood Reporter, IndieWire, Gold Derby and the awards blogs report them; each announcement also triggers a fresh read of the nominees.</p>
+      {head}
       <div className="onews">
-        {list.map(i => (
-          <a key={i.url + i.title} className="r" href={i.url} target="_blank" rel="noreferrer">
+        {list.map((i, n) => (
+          <a key={i.url + i.title} data-more={n >= shown || undefined} className="r" href={i.url} target="_blank" rel="noreferrer">
             <time>{dayShort(Date.parse(i.time))} {hhmm(Date.parse(i.time))} · {i.source}{now - Date.parse(i.time) < DAY ? ' · new' : ''}</time>
             <p><span className="tag" style={{ marginRight: 6, background: i.kind === 'winners' ? 'var(--oc-cul)' : i.kind === 'nominations' ? 'var(--o-s1)' : i.kind === 'date' ? 'var(--o-s4)' : 'var(--o-other)', color: '#fff', padding: '1px 6px', borderRadius: 4, fontSize: 10.5 }}>{byId[i.award]?.short ?? 'Oscars'} · {RADAR_LABEL[i.kind]}</span>{i.title}</p>
           </a>
@@ -264,7 +336,7 @@ function CategoryView({ d, cat, now }: { d: AwardsData; cat: string; now: number
   return (
     <>
       {o ? (
-        <div className="s-two" style={{ gap: 24 }}>
+        <div className="tm-pair" style={{ gap: 24 }}>
           <div style={{ minWidth: 0 }}>
             <div className="lab">Chance to {stage} · Gold Derby</div>
             <OddsBars d={d} rows={contenders} experts={experts} users={users} person={PERSON_CATS.has(cat)} />
@@ -373,10 +445,10 @@ function Contenders({ d }: { d: AwardsData }) {
   const rows = d.odds?.categories.picture?.experts?.slice(0, 10) ?? [];
   if (!rows.length || !d.tmdb) return null;
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>The Best Picture contenders</h2>
       <p className="dek">Gold Derby's experts' top ten, with their chance of a {d.odds?.stage === 'winners' ? 'win' : 'nomination'}. Click a poster for the film.</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 10 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
         {rows.map(r => {
           const f = filmOf(d, r.name);
           return (

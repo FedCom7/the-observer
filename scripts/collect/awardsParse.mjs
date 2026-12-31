@@ -74,8 +74,8 @@ export function nomineeTables(w) {
         // DGA style: the winner sits in bold above the bullets, under a header row
         const preIsWinner = Boolean(heads[i]) && /^'''/.test(pre) && /''[^']/.test(pre.replace(/^'''/, ''));
         // Older CCA style: "{{Award category|…|Best Picture}}", then the winner in bold above the bullets
-        const boldAbove = pre.match(/^\{\{Award category\|[^|]*\|((?:\[\[[^\]]*\]\]|[^}])*)\}\}\s*(?:<br\s*\/?>)?\s*('''[\s\S]+)$/i);
-        const inCell = preIsWinner ? '' : clean(boldAbove ? boldAbove[1] : pre.replace(/\{\{Award category\|[^|]*\|([^}]*)\}\}/i, '$1'));
+        const boldAbove = pre.match(/^\{\{Award ?category\|[^|]*\|((?:\[\[[^\]]*\]\]|[^}])*)\}\}\s*(?:<br\s*\/?>)?\s*('''[\s\S]+)$/i);
+        const inCell = preIsWinner ? '' : clean(boldAbove ? boldAbove[1] : pre.replace(/\{\{Award ?category\|[^|]*\|([^}]*)\}\}/i, '$1'));
         const category = inCell || heads[i] || null;
         if (!category || isTv(category)) return;
         const nominees = lines.slice(first).filter(l => /^\*/.test(l)).map(entry).filter(e => e.film || e.people);
@@ -86,6 +86,19 @@ export function nomineeTables(w) {
         if (nominees.length) out.push({ category, nominees });
       });
     }
+  }
+  return out;
+}
+
+/** "=== Best Picture ===" headings, each followed by a ranked list, the winner in bold (National Society of Film Critics). */
+export function headingLists(w) {
+  const out = [];
+  for (const part of w.split(/\n(?====[^=])/).slice(1)) {
+    const category = clean(part.match(/^===\s*(.+?)\s*===/)?.[1] ?? '');
+    const nominees = part.split('\n').filter(l => /^#/.test(l))
+      // "(57)" is the count of the votes
+      .map(l => { const e = entry(l.replace(/^#+\s*/, '* ').replace(/\s*\(\d+\)\s*(?=<ref|\{\{|$)/, '')); return { ...e, people: e.people?.replace(/\s*\(\d+\)$/, '') || null }; }).filter(e => e.film || e.people);
+    if (category && nominees.some(n => n.winner)) out.push({ category, nominees });
   }
   return out;
 }

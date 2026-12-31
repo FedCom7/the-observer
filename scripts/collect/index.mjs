@@ -18,6 +18,7 @@ import { collectAc } from './ac.mjs';
 import { collectCycling } from './cycling.mjs';
 import { collectAwards } from './awards.mjs';
 import { collectAwardsHistory } from './awardsHistory.mjs';
+import { collectOscarHall } from './oscarHall.mjs';
 import { collectTeams } from './teams.mjs';
 import { collectTennis } from './tennis.mjs';
 import { collectWec } from './wec.mjs';
@@ -63,6 +64,7 @@ const JOBS = {
   cycling: collectCycling,
   awards: collectAwards,
   'awards-history': collectAwardsHistory,
+  'oscar-hall': collectOscarHall,
   teams: collectTeams,
   tennis: collectTennis,
   fashion: collectFashion,

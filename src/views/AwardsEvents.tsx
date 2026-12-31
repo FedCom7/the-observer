@@ -24,7 +24,7 @@ export function EventsScreen({ d, now }: { d: AwardsData; now: number }) {
   const sel = d.awards.find(a => a.id === (pick ?? closest)) ?? d.awards[0];
   return (
     <>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>Every event of the season</h2>
         <p className="dek">From Cannes to the Oscars: bars are the festivals, rings the nominations, dots the ceremonies. Click a row to see its categories below; nominees appear on the day they are announced, winners on the night.</p>
         <Gantt d={d} now={now} sel={sel.id} onPick={setPick} />
@@ -89,7 +89,7 @@ function EventDetail({ d, a, now }: { d: AwardsData; a: Award; now: number }) {
   const pending = noms && Date.parse(noms.date) > now ? `Nominees ${dayShort(Date.parse(noms.date))}` : cer && Date.parse(cer.date) > now ? `${a.group === 'festival' ? 'Prizes' : 'Winners'} ${dayShort(Date.parse(cer.date))}` : 'Not announced yet';
   const count = real.reduce((s, c) => s + c.nominees.length, 0);
   return (
-    <section className="ocard" style={{ gridColumn: '1 / -1', borderTop: `3px solid ${colorOf(a.group)}` }}>
+    <section className="ocard" data-full style={{ borderTop: `3px solid ${colorOf(a.group)}` }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
         <h2 style={{ margin: 0 }}>{a.name}</h2>
         <span className="lab" style={{ margin: 0 }}>{GROUPS.find(g => g.id === a.group)!.label}</span>

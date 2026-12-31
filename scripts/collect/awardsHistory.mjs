@@ -14,7 +14,7 @@ import { tkey } from './tmdb.mjs';
 
 const FIRST = 2005, LAST = 2026;
 // Bump when the reading of the pages changes: every season is then read again
-const PARSER = 2;
+const PARSER = 3;
 const PERSON = new Set(['actor', 'actress', 'supActor', 'supActress', 'director']);
 
 /** Precursors, with the page of the edition held before the Oscars of year C. */
@@ -183,12 +183,14 @@ export async function collectAwardsHistory() {
   for (let C = FIRST; C <= LAST; C++) {
     // Past seasons do not change: re-read one only if it was incomplete and a month has passed
     const old = seasons.find(s => s.year === C);
-    if (old && old.v === PARSER && (Object.keys(old.precursors).length >= 18 || Date.now() - Date.parse(old.at ?? 0) < 30 * 86400e3)) continue;
+    if (old && old.v === PARSER && Object.keys(old.oscars).length && (Object.keys(old.precursors).length >= 18 || Date.now() - Date.parse(old.at ?? 0) < 30 * 86400e3)) continue;
     const oscars = await oscarYear(C);
     if (!oscars) { status[C] = 'no Oscars page'; continue; }
     const precursors = {};
     for (const p of PRECURSORS) {
       try { const r = await precursorYear(p, C); if (r) precursors[p.id] = r; } catch { /* missing page */ }
+      // A page that fails to load today must not lose what was read before
+      if (!precursors[p.id] && old?.precursors[p.id]) precursors[p.id] = old.precursors[p.id];
     }
     const i = seasons.findIndex(s => s.year === C);
     const rec = { year: C, v: PARSER, at: new Date().toISOString(), oscars, precursors };
