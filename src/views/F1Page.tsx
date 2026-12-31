@@ -1,23 +1,23 @@
 import { useState } from 'react';
-import { MultiLine, PointsBars } from '../components/charts';
 import { F1Archive } from '../components/Archives';
 import { Score } from '../components/common';
-import { Hero, ocol } from '../components/sheet';
+import { Hero } from '../components/sheet';
+import { Theatre } from '../components/Theatre';
 import { Chips, ScreenTabs, useTab } from '../components/tabs';
 import { useData } from '../core/store';
-import { countdown, dayLong, dayShort, hhmm } from '../core/time';
+import { countdown, dayLong, dayShort, hhmm, newsTime } from '../core/time';
 import type { F1Race, F1Session } from '../sources/f1';
 import { useF1Season } from '../sources/f1Season';
+import { F1Home, PointsCard, SeasonWins, TitleFight } from './F1Blocks';
 import { CircuitsScreen, DriversScreen, F1_TABS, HistoryScreen, HowScreen, PowerScreen, SeasonScreen } from './F1Screens';
 
-const COLORS = ['var(--o-s1)', 'var(--o-s2)', 'var(--o-s3)', 'var(--o-s4)', 'var(--oc-cul)', 'var(--oc-tech)'];
 const surname = (n: string) => n.split(' ').slice(-1)[0];
 
 /** Formula 1: every session in Rome time, the running order, both championships. */
 export function F1Page() {
   const { f1, news, now } = useData();
   const [tab, setTab] = useTab(F1_TABS);
-  const season = useF1Season(tab !== 'now');
+  const season = useF1Season();
   const [calPick, setCal] = useState<number | null>(null);
   if (!f1) return <Hero id="f1" dek="Loading Formula 1…" />;
   const races = f1.races.filter(r => !r.cancelled);
@@ -36,30 +36,12 @@ export function F1Page() {
   const maxLeft = left.length * 25 + sprintsLeft * 8;
   const [p1, p2] = f1.drivers;
   const gap = p1 && p2 ? p1.points - p2.points : 0;
-  const myNews = news.filter(n => n.passion === 'f1').slice(0, 8);
+  const myNews = news.filter(n => n.passion === 'f1').slice(0, 16);
 
-  // Cumulative points per round for the top six drivers
-  const doneIdx = f1.codes.map((_, i) => i).filter(i => f1.races[i] && !f1.races[i].cancelled && f1.races[i].sessions.find(s => s.key === 'Race')?.state === 'post');
-  const steps = doneIdx.map(i => f1.codes[i]);
-  const series = f1.drivers.slice(0, 6).map((d, k) => {
-    let acc = 0;
-    return { name: surname(d.name), color: COLORS[k], values: doneIdx.map(i => (acc += d.perRace[i] ?? 0)) };
-  });
-
-  return (
-    <>
-      <Hero id="f1" dek={`${weekend ? `${weekend.short} ${liveSession ? 'is live' : now >= (weekend.sessions[0]?.start ?? 0) ? 'this weekend' : 'is next'}: round ${(ofNext ? f1.next!.races : races).indexOf(weekend) + 1} of ${(ofNext ? f1.next!.races : races).length}${ofNext ? ` of the ${weekend.season} season` : ''}. ` : ''}${p1 && !left.length ? `${p1.name} won the ${f1.season} title, ${gap} points ahead of ${p2 ? surname(p2.name) : ''}.` : p1 ? `${p1.name} leads ${p2 ? surname(p2.name) : ''} by ${gap} points with ${maxLeft} still available${gap > maxLeft ? ' — the title is decided' : gap > maxLeft - 25 ? ' and can clinch at the next race' : ''}.` : ''}`} />
-      <ScreenTabs tabs={F1_TABS} tab={tab} set={setTab} label="Formula 1 screens" />
-      {tab !== 'now' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
-        : tab === 'season' ? <SeasonScreen d={season} />
-        : tab === 'power' ? <PowerScreen d={season} />
-        : tab === 'drivers' ? <DriversScreen d={season} />
-        : tab === 'circuits' ? <CircuitsScreen d={season} />
-        : tab === 'history' ? <><F1Archive /><HistoryScreen d={season} /></>
-        : <HowScreen d={season} />) : <>
-
-      <section className="s-top">
-        <div className="ocard s-next">
+  const active = weekend && now >= (weekend.sessions[0]?.start ?? 0) - 5 * 86400e3;
+  const order = lastRace?.sessions.find(s => s.key === 'Race')?.order ?? [];
+  const lead = (
+    <section className="ocard s-next">
           <div className="lab">{liveSession ? <span style={{ color: '#ff453a' }}>● Live · {liveSession.detail}</span> : 'Next session'}</div>
           {nextSession && weekend ? (
             <>
@@ -68,19 +50,41 @@ export function F1Page() {
               <div className="s-cd">{nextSession.state === 'in' ? 'Running' : countdown(nextSession.start - now)}<small>{nextSession.state === 'in' ? 'Session in progress' : 'T-minus'}</small></div>
             </>
           ) : <div>Season complete.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">Latest race</div>
-          {lastRace ? (
-            <>
-              <div style={{ color: 'var(--o-ink3)', fontSize: 12 }}>{lastRace.short} · {dayShort(raceStart(lastRace))}</div>
-              <Score as="div">
-                <ol style={{ margin: '6px 0 0', paddingLeft: 20, fontSize: 17, lineHeight: 1.6 }}>{lastRace.sessions.find(s => s.key === 'Race')!.order.slice(0, 3).map(d => <li key={d}><b>{d}</b></li>)}</ol>
-              </Score>
-            </>
-          ) : <div>No race yet.</div>}
-        </div>
-        <div className="ocard">
+    </section>
+  );
+  const latest = lastRace && order.length > 0 && (
+    <section className="ocard">
+      <div className="lab">Latest race · {lastRace.short} · {dayShort(raceStart(lastRace))}</div>
+      <Score as="div">{order.slice(0, 10).map((x, i) => <div key={x} data-more={i >= 3 || undefined} style={{ display: 'grid', gridTemplateColumns: '22px 1fr', gap: 8, fontSize: i < 3 ? 17 : 13, lineHeight: 1.7 }}><b style={{ color: ['#d4af37', '#a8a9ad', '#b0764a'][i] ?? 'var(--o-ink3)' }}>{i + 1}</b><b style={{ fontWeight: i < 3 ? 700 : 400 }}>{x}</b></div>)}</Score>
+      <div className="osrc">Source: ESPN</div>
+    </section>
+  );
+  const schedule = weekend && (
+    <section className="ocard" data-full={active || undefined}>
+      <h2>{weekend.short} · weekend schedule</h2>
+      <p className="dek">{weekend.circuit}, {weekend.city}. Rome time{active ? '; finished sessions show the top three, the live one its running order' : ''}.</p>
+      <Weekend race={weekend} now={now} />
+    </section>
+  );
+  const run = done.length, status = `${f1.season}, ${!left.length ? 'finished' : run ? `${run} of ${races.length} races run` : 'about to start'}`;
+
+  return (
+    <>
+      <Hero id="f1" dek={`${weekend ? `${weekend.short} ${liveSession ? 'is live' : now >= (weekend.sessions[0]?.start ?? 0) ? 'this weekend' : 'is next'}: round ${(ofNext ? f1.next!.races : races).indexOf(weekend) + 1} of ${(ofNext ? f1.next!.races : races).length}${ofNext ? ` of the ${weekend.season} season` : ''}. ` : ''}${p1 && !left.length ? `${p1.name} won the ${f1.season} title, ${gap} points ahead of ${p2 ? surname(p2.name) : ''}.` : p1 ? `${p1.name} leads ${p2 ? surname(p2.name) : ''} by ${gap} points with ${maxLeft} still available${gap > maxLeft ? ' — the title is decided' : gap > maxLeft - 25 ? ' and can clinch at the next race' : ''}.` : ''}`} />
+      <ScreenTabs tabs={F1_TABS} tab={tab} set={setTab} label="Formula 1 screens" />
+      {tab === 'home' ? <F1Home d={season} f1={f1} status={status} news={myNews} now={now} go={setTab} next={lead} latest={latest} weekend={active ? null : schedule} />
+        : tab !== 'now' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
+        : tab === 'power' ? <PowerScreen d={season} />
+        : tab === 'drivers' ? <DriversScreen d={season} />
+        : tab === 'circuits' ? <CircuitsScreen d={season} />
+        : tab === 'history' ? <><HistoryScreen d={season} /><F1Archive /></>
+        : <HowScreen d={season} />) : <>
+      {liveSession && <OrderCard title="Running order" s={liveSession} live />}
+      {active && schedule}
+
+      {lead}
+      {latest}
+      <section className="ocard">
           <div className="lab">Drivers' championship{left.length ? '' : ` · ${f1.season} final`}</div>
           {p1 && (
             <div className="kpis">
@@ -89,53 +93,31 @@ export function F1Page() {
               <div className="kpi"><b>{maxLeft}</b><span>Points left ({left.length} GP{sprintsLeft ? `, ${sprintsLeft} sprint` : ''})</span></div>
             </div>
           )}
-        </div>
+      </section>
+      {!active && schedule}
+      <PointsCard d={season} rows={f1.drivers} shown={10} head={<h2>Drivers, {f1.season}</h2>} />
+      <PointsCard d={season} rows={f1.constructors} teams shown={11} head={<h2>Constructors, {f1.season}</h2>} />
+      {season && <TitleFight d={season} />}
+      <section className="ocard">
+        <h2>From the wire</h2>
+        <div className="onews">{myNews.map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>
 
-      {weekend && (
-        <section className="ocard">
-          <h2>{weekend.short} · weekend schedule</h2>
-          <p className="dek">{weekend.circuit}, {weekend.city}. Every session in Rome time; finished sessions show the top three, the live one its running order.</p>
-          <Weekend race={weekend} now={now} />
-        </section>
-      )}
-
-      {liveSession && <OrderCard title="Running order" s={liveSession} live />}
-
-      {steps.length > 1 && (
-        <section className="ocard">
-          <h2>How the title fight unfolded</h2>
-          <p className="dek">Points accumulated race by race by the top six drivers. Hover for the standings after each round.</p>
-          <MultiLine steps={steps} series={series} unit="points" />
-          <div className="osrc">Source: ESPN</div>
-        </section>
-      )}
-
-      <section className="s-two">
-        <div className="ocard">
-          <div className="lab">Drivers · {f1.season}</div>
-          <PointsBars rows={f1.drivers.slice(0, 12).map(d => ({ name: surname(d.name), value: d.points }))} color={ocol('f1')} />
-        </div>
-        <div className="ocard">
-          <div className="lab">Constructors · {f1.season}</div>
-          <PointsBars rows={f1.constructors.map(c => ({ name: c.name, value: c.points }))} color={ocol('f1')} labelWidth={130} />
-        </div>
-      </section>
-
-      <section className="s-two">
-        <div className="ocard">
-          <div className="lab">{cal.season} calendar{cal === f1.next ? '' : ' · winners and pole'}</div>
-          {f1.next && <Chips label="Season" items={[{ k: f1.next.season, label: String(f1.next.season) }, { k: f1.season, label: String(f1.season) }]} value={cal.season} set={setCal} />}
-          <div className="olist">
+      <section className="ocard" data-full>
+        <h2>The {cal.season} calendar</h2>
+        {f1.next && <Chips label="Season" items={[{ k: f1.next.season, label: String(f1.next.season) }, { k: f1.season, label: String(f1.season) }]} value={cal.season} set={setCal} />}
+        <div className="tm-pair" style={{ gap: 24, alignItems: 'stretch' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}><div className="map f1-map"><Theatre open={() => {}} only="f1" initial="world" /></div>{season && <SeasonWins d={season} />}</div>
+          <div className="olist" style={{ display: 'block', columns: '250px 2', columnGap: 24 }}>
             {cal.races.map(r => {
               const race = r.sessions.find(s => s.key === 'Race'), q = r.sessions.find(s => s.key === 'Qual');
               const t = raceStart(r);
               return (
-                <div key={r.id} className={`r${t < now ? ' past' : ''}`}>
+                <div key={r.id} style={{ breakInside: 'avoid' }} className={`r${t < now ? ' past' : ''}`}>
                   <time>{r.cancelled ? '–' : `R${cal.races.filter(x => !x.cancelled).indexOf(r) + 1}`}<small>{dayShort(t)}</small></time>
                   <div>
                     <b style={{ textDecoration: r.cancelled ? 'line-through' : 'none' }}>{r.short}</b>
-                    <small>{r.cancelled ? 'Cancelled' : race?.state === 'post' ? <Score>Winner {race.order[0]}{q?.order[0] ? ` · pole ${q.order[0]}` : ''}</Score> : `${r.circuit} · in ${countdown(t - now)}`}</small>
+                    <small>{r.cancelled ? 'Cancelled' : race?.state === 'post' ? <Score>Winner {race.order[0]}{q?.order[0] ? ` · pole ${q.order[0]}` : ''}</Score> : `${r.circuit}${t - now < 14 * 86400e3 ? ` · in ${countdown(t - now)}` : ''}`}</small>
                   </div>
                   <span className="x">{r.sessions.some(s => s.key === 'SR') ? 'Sprint' : ''}</span>
                 </div>
@@ -143,11 +125,9 @@ export function F1Page() {
             })}
           </div>
         </div>
-        <div className="ocard">
-          <div className="lab">From the wire</div>
-          <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-        </div>
+        <div className="osrc">Sources: ESPN, OpenF1</div>
       </section>
+      {season && <SeasonScreen d={season} />}
       </>}
     </>
   );

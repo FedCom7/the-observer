@@ -269,7 +269,7 @@ export interface BumpSeries { id: string; name: string; ranks: (number | null)[]
  * Rank over time (1 at the top), NYT bump-chart style: highlighted teams in
  * color, the rest in grey, labels at the right edge. Hover a line to isolate it.
  */
-export function BumpChart({ weeks, series, maxRank = 25 }: { weeks: number[]; series: BumpSeries[]; maxRank?: number }) {
+export function BumpChart({ weeks, series, maxRank = 25, unit = 'Wk' }: { weeks: number[]; series: BumpSeries[]; maxRank?: number; unit?: string }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hot, setHot] = useState<string | null>(null);
   const grow = useGrow(ref);
@@ -296,7 +296,7 @@ export function BumpChart({ weeks, series, maxRank = 25 }: { weeks: number[]; se
         {weeks.map((w, i) => {
           // On a phone only every second or third week is numbered
           const every = Math.max(1, Math.ceil(22 / ((x(weeks.length - 1) - x(0)) / Math.max(1, weeks.length - 1))));
-          return i % every === 0 ? <text key={w} x={x(i)} y={H - 6} textAnchor="middle">{i === 0 ? `Wk ${w}` : w}</text> : null;
+          return i % every === 0 ? <text key={w} x={x(i)} y={H - 6} textAnchor="middle">{i === 0 ? `${unit} ${w}` : w}</text> : null;
         })}
         {ordered.map(s => {
           const c = s.color ?? 'var(--o-other)';
@@ -319,7 +319,7 @@ export function BumpChart({ weeks, series, maxRank = 25 }: { weeks: number[]; se
   );
 }
 
-export interface LineSeries { name: string; values: (number | null)[]; color: string }
+export interface LineSeries { name: string; values: (number | null)[]; color: string; /** drawn dashed: a second series in the same colour */ dash?: boolean }
 
 /**
  * Several series over the same steps (e.g. cumulative points per round), NYT style:
@@ -327,11 +327,12 @@ export interface LineSeries { name: string; values: (number | null)[]; color: st
  */
 export function MultiLine({ steps, series, unit = '' }: { steps: string[]; series: LineSeries[]; unit?: string }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hover, setHover] = useState<number | null>(null);
-  const narrow = W < 460;
+  const tiny = series.every(s => s.name.length <= 4), narrow = W < 460 && !tiny;
   // Room for the names at the end of the lines: as much as they need, up to a third of the width
   const need = Math.max(0, ...series.map(s => `${s.name} ${s.values[s.values.length - 1] ?? ''}`.length)) * 6.3 + 16;
-  const H = 300, l = 40, r = narrow ? 40 : Math.min(Math.max(120, need), Math.max(120, W * 0.34)), t = 14, b = 26;
+  const H = 300 + grow, l = 40, r = narrow ? 40 : tiny ? 66 : Math.min(Math.max(120, need), Math.max(120, W * 0.34)), t = 14, b = 26;
   const fits = Math.floor((r - 16) / 6.3);
   const short = (s: string, v: unknown) => (s.length + String(v).length + 1 > fits ? `${s.slice(0, Math.max(3, fits - String(v).length - 2)).trimEnd()}…` : s);
   const n = steps.length;
@@ -346,7 +347,7 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
   for (let k = 1; k < ends.length; k++) if (ends[k].yy - ends[k - 1].yy < 13) ends[k].yy = ends[k - 1].yy + 13;
   const every = Math.ceil(n / Math.max(1, Math.floor((W - l - r) / 34)));
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }}
       onPointerMove={ev => {
         const box = (ev.currentTarget as HTMLDivElement).getBoundingClientRect();
         const i = Math.round(((ev.clientX - box.left - l) / (W - l - r)) * (n - 1));
@@ -358,16 +359,16 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
         {Array.from({ length: hi / step + 1 }, (_, k) => k * step).map(v => (
           <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v}</text></g>
         ))}
-        {steps.map((s, i) => (i % every === 0 || i === n - 1 ? <text key={s + i} x={x(i)} y={H - 7} textAnchor="middle">{s}</text> : null))}
+        {steps.map((s, i) => ((i % every === 0 && n - 1 - i >= every) || i === n - 1 ? <text key={s + i} x={x(i)} y={H - 7} textAnchor="middle">{s}</text> : null))}
         {series.map(s => {
           let d = '', pen = false;
           s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i)},${y(v)} `; pen = true; });
-          return <path key={s.name} d={d} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />;
+          return <path key={s.name} d={d} fill="none" stroke={s.color} strokeWidth={2} strokeDasharray={s.dash ? '5 4' : undefined} strokeLinejoin="round" strokeLinecap="round" />;
         })}
         {ends.map(({ s, i, yy }) => (
           <g key={s.name}>
             <circle cx={x(i)} cy={y(s.values[i]!)} r={4} fill={s.color} stroke="var(--o-card)" strokeWidth={2} />
-            <text className="lbl" x={x(i) + 9} y={yy + 4} style={{ fontSize: 11.5 }}>{narrow ? '' : `${short(s.name, s.values[i])} `}{s.values[i]}</text>
+            <text className="lbl" x={x(i) + 9} y={yy + 4} style={{ fontSize: 11.5 }}>{narrow ? '' : `${tiny ? s.name : short(s.name, s.values[i])} `}{s.values[i]}</text>
           </g>
         ))}
         {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={t} y2={H - b} stroke="var(--o-ink3)" />}

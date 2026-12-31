@@ -120,7 +120,7 @@ export interface GridRow { id: string; label: ReactNode; values: Record<string, 
  * Teams × metrics, each cell coloured by rank (blue = among the best, orange = among
  * the worst). Click a column to sort by it.
  */
-export function PercentileGrid({ rows, cols, initial }: { rows: GridRow[]; cols: GridCol[]; initial?: string }) {
+export function PercentileGrid({ rows, cols, initial, tight = false }: { rows: GridRow[]; cols: GridCol[]; initial?: string; /** short numbers in many columns, or a narrow card */ tight?: boolean }) {
   const [sort, setSort] = useState(initial ?? cols[0]?.key ?? '');
   const rk = Object.fromEntries(cols.map(c => [c.key, ranks(Object.fromEntries(rows.map(r => [r.id, r.values[c.key]])), c.low)]));
   const n = rows.length;
@@ -129,7 +129,7 @@ export function PercentileGrid({ rows, cols, initial }: { rows: GridRow[]; cols:
   for (const c of cols) { const g = c.group ?? ''; if (groups.length && groups[groups.length - 1].g === g) groups[groups.length - 1].span++; else groups.push({ g, span: 1 }); }
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table className="otable stick1" style={{ fontSize: 12, minWidth: 140 + cols.length * 58 }}>
+      <table className={`otable stick1${tight ? ' snug' : ''}`} style={{ fontSize: tight ? 11.5 : 12, minWidth: 140 + cols.length * (tight ? 44 : 58) }}>
         <thead>
           {groups.some(g => g.g) && <tr><th style={{ border: 0 }} />{groups.map((g, i) => <th key={i} colSpan={g.span} style={{ textAlign: 'center', borderBottom: g.g ? '1px solid var(--o-line)' : 0 }}>{g.g}</th>)}</tr>}
           <tr><th>Team</th>{cols.map(c => <th key={c.key} className="n" title={c.title} style={{ cursor: 'pointer', color: sort === c.key ? 'var(--o-ink)' : undefined, whiteSpace: 'nowrap' }} onClick={() => setSort(c.key)}>{c.label}{sort === c.key ? ' ↓' : ''}</th>)}</tr>
@@ -229,6 +229,8 @@ export function Spaghetti({ steps, series, fmt = (v: number) => v.toFixed(2), ze
   const lit = series.filter(z => z.color || z.id === hot);
   const ends = lit.map(z => ({ z, i: lastI(z.values) })).filter(e => e.i >= 0).map(e => ({ ...e, yy: y(e.z.values[e.i]!) })).sort((a, b) => a.yy - b.yy);
   for (let k = 1; k < ends.length; k++) if (ends[k].yy - ends[k - 1].yy < 13) ends[k].yy = ends[k - 1].yy + 13;
+  // Labels pushed below the chart go back up
+  for (let k = ends.length - 1, floor = H - b; k >= 0 && ends[k].yy > floor; k--, floor -= 13) ends[k].yy = floor;
   const ticks: number[] = []; for (let v = lo; v <= hi + 1e-9; v += s) ticks.push(+v.toFixed(6));
   const every = Math.ceil(steps.length / Math.max(1, Math.floor((W - l - r) / 34)));
   return (

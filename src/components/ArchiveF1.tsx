@@ -85,7 +85,7 @@ export function F1Archive() {
   const table = useLoad(race ? () => classification(year, race.round, shownKind, race.date) : null, `${year}/${race?.round}/${shownKind}`);
   return (
     <>
-      <section className="ocard arc">
+      <section className="ocard arc" data-full>
         <h2>Past seasons, race by race</h2>
         <p className="dek">Every Grand Prix since 1950: the race, qualifying and the sprint; practice from 2023.</p>
         <Chips label="Season" items={Array.from({ length: NOW - 1949 }, (_, i) => ({ k: NOW - i, label: String(NOW - i) }))} value={year} set={y => { setYear(y); setRound(null); }} />
@@ -97,10 +97,12 @@ export function F1Archive() {
         </>}
         <div className="osrc">Sources: Jolpica (Ergast), OpenF1</div>
       </section>
-      {season?.data && year < NOW && <section className="s-two arc">
-        <div className="ocard"><h2>{year} drivers</h2><Grid cols={['Pos', 'Driver', 'Team', 'Wins', 'Pts']} rows={season.data[1].drivers} /></div>
-        {season.data[1].teams.length > 0 && <div className="ocard"><h2>{year} constructors</h2><Grid cols={['Pos', 'Team', 'Wins', 'Pts']} rows={season.data[1].teams} /></div>}
-      </section>}
+      {season?.data && year < NOW && <section className="ocard arc" data-full><div className="tm-pair">
+        <div><h2>{year} drivers</h2><Grid cols={['Pos', 'Driver', 'Team', 'Wins', 'Pts']} rows={season.data[1].drivers} /></div>
+        {season.data[1].teams.length > 0 && <div><h2>{year} constructors</h2><Grid cols={['Pos', 'Team', 'Wins', 'Pts']} rows={season.data[1].teams} />
+          {/* The points as bars fill the room beside the longer table of the drivers */}
+          <div style={{ marginTop: 18 }}>{season.data[1].teams.map(t => { const max = Math.max(1, ...season.data![1].teams.map(x => +(x.at(-1) ?? 0))), v = +(t.at(-1) ?? 0); return <div key={String(t[1])} style={{ display: 'grid', gridTemplateColumns: '130px 1fr 44px', gap: 8, alignItems: 'center', fontSize: 13, padding: '5px 0' }}><span>{t[1]}</span><span style={{ height: 10, borderRadius: 2, width: `${(v / max) * 100}%`, minWidth: v ? 3 : 0, background: 'var(--o-s1)' }} /><b style={{ textAlign: 'right' }}>{v}</b></div>; })}</div></div>}
+      </div></section>}
     </>
   );
 }

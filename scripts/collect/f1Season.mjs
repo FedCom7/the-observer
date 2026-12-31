@@ -83,6 +83,9 @@ export const CIRCUITS = {
 /** OpenF1 kept the country of the race the Malaysian Grand Prix replaced in 2026. */
 const COUNTRY_FIX = { 'Kuala Lumpur': 'Malaysia' };
 
+const resultRows = rs => rs.map(r => ({ n: r.driver_number, pos: r.position ?? null, laps: r.number_of_laps ?? null, dnf: !!r.dnf, dns: !!r.dns, dsq: !!r.dsq, time: Array.isArray(r.duration) ? r.duration.map(x => round(x)) : round(r.duration), gap: Array.isArray(r.gap_to_leader) ? r.gap_to_leader.map(x => (typeof x === 'number' ? round(x) : x)) : typeof r.gap_to_leader === 'number' ? round(r.gap_to_leader) : r.gap_to_leader ?? null, points: r.points ?? null }));
+const champRows = (ds, ts) => ({ champD: ds.map(c => [c.driver_number, c.position_current, c.points_current]), champT: ts.map(c => [c.team_name, c.position_current, c.points_current]) });
+
 /** One session, compact. */
 async function readSession(s) {
   const k = s.session_key, racing = s.session_type === 'Race';
@@ -105,12 +108,11 @@ async function readSession(s) {
   return {
     key: k, name: s.session_name, type: s.session_type, meeting: s.meeting_key, circuit: s.circuit_short_name, start: s.date_start, end: s.date_end,
     drivers: drivers.map(d => ({ n: d.driver_number, code: d.name_acronym, name: d.full_name, first: d.first_name, last: d.last_name, team: d.team_name, colour: d.team_colour ? `#${d.team_colour}` : null, photo: d.headshot_url ?? null })),
-    results: results.map(r => ({ n: r.driver_number, pos: r.position ?? null, laps: r.number_of_laps ?? null, dnf: !!r.dnf, dns: !!r.dns, dsq: !!r.dsq, time: Array.isArray(r.duration) ? r.duration.map(x => round(x)) : round(r.duration), gap: Array.isArray(r.gap_to_leader) ? r.gap_to_leader.map(x => (typeof x === 'number' ? round(x) : x)) : typeof r.gap_to_leader === 'number' ? round(r.gap_to_leader) : r.gap_to_leader ?? null, points: r.points ?? null })),
+    results: resultRows(results),
     laps: L,
     stints: stints.map(x => [x.driver_number, x.stint_number, x.compound, x.lap_start, x.lap_end, x.tyre_age_at_start]),
     pits: pits.map(p => [p.driver_number, p.lap_number, round(p.lane_duration ?? p.pit_duration, 2), round(p.stop_duration, 2)]),
-    champD: champD.map(c => [c.driver_number, c.position_current, c.points_current]),
-    champT: champT.map(c => [c.team_name, c.position_current, c.points_current]),
+    ...champRows(champD, champT),
     neutral: [...new Set(neutral)].sort((a, b) => a - b),
   };
 }
@@ -134,6 +136,15 @@ async function sessions(year, now) {
         x.final = now - Date.parse(s.date_end) > 6 * 3600e3 && x.results.length > 0;
         await writeFile(new URL(file, dir), JSON.stringify(x));
       } catch (err) { if (!x) { console.error(`f1 session ${s.session_key}: ${err.message}`); continue; } }
+    }
+    // The stewards can change a race days later: result and points are read once more after five days
+    if (x.type === 'Race' && x.final && !x.settled && now - Date.parse(s.date_end) > 5 * 86400e3) {
+      try {
+        const [rs, cd, ct] = await Promise.all(['session_result', 'championship_drivers', 'championship_teams'].map(q => of1(`${q}?session_key=${s.session_key}`)));
+        if (rs.length) x.results = resultRows(rs);
+        if (cd.length && ct.length) Object.assign(x, champRows(cd, ct));
+        if (rs.length) { x.settled = true; await writeFile(new URL(file, dir), JSON.stringify(x)); }
+      } catch (err) { console.error(`f1 settled ${s.session_key}: ${err.message}`); }
     }
     out.push(x);
   }
@@ -238,9 +249,9 @@ function power(done, teamOf, meetings) {
   return { teams, drivers };
 }
 
-/** Champions and every race winner since 1950 (fixed: read once, then kept). */
+/** Champions and every race winner of the past seasons (fixed: read once, then kept). */
 async function history(prev, upTo) {
-  const out = { champions: prev?.champions ?? [], winners: prev?.winners ?? [] };
+  const out = { champions: [...(prev?.champions ?? [])], winners: [...(prev?.winners ?? [])] };
   const haveC = new Set(out.champions.map(c => c.year)), haveW = new Set(out.winners.map(w => w.year));
   for (let y = 1950; y <= upTo; y++) {
     if (!haveC.has(y)) {
@@ -249,18 +260,55 @@ async function history(prev, upTo) {
         const s = d.StandingsTable.StandingsLists[0]?.DriverStandings?.[0];
         const c = y >= 1958 ? (await jolpica(`${y}/constructorstandings/1/`)).StandingsTable.StandingsLists[0]?.ConstructorStandings?.[0] : null;
         if (s) out.champions.push({ year: y, driver: `${s.Driver.givenName} ${s.Driver.familyName}`, nation: s.Driver.nationality, team: s.Constructors?.[0]?.name ?? null, points: +s.points, wins: +s.wins, constructor: c?.Constructor?.name ?? null, cPoints: c ? +c.points : null });
-      } catch { /* try again next run */ }
+      } catch (err) { console.error(`f1 history ${y}: ${err.message}`); }
     }
     if (!haveW.has(y)) {
       try {
         const d = await jolpica(`${y}/results/1/?limit=40`);
         for (const r of d.RaceTable.Races) out.winners.push({ year: y, round: +r.round, race: r.raceName, circuit: r.Circuit.circuitId, driver: `${r.Results[0].Driver.givenName} ${r.Results[0].Driver.familyName}`, team: r.Results[0].Constructor.name, grid: +r.Results[0].grid });
-      } catch { /* try again next run */ }
+      } catch (err) { console.error(`f1 history ${y}: ${err.message}`); }
     }
   }
-  out.champions.sort((a, b) => a.year - b.year);
-  out.winners.sort((a, b) => a.year - b.year || a.round - b.round);
   return out;
+}
+
+/** The archive's names, where OpenF1 has another one */
+const OLD_TEAM = { 'Red Bull Racing': 'Red Bull', 'Racing Bulls': 'RB F1 Team', Alpine: 'Alpine F1 Team' };
+const NATION = { ANT: 'Italian', RUS: 'British', LEC: 'Monegasque', PIA: 'Australian', HAD: 'French', SAI: 'Spanish', GAS: 'French' };
+const flat = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/**
+ * The season under way joins the archive from its own results: winners race by race, the
+ * champion once every race is run. Written again at every run, so a changed result follows.
+ */
+async function currentSeason(h, year, meetings, done, drivers) {
+  const old = h.winners.filter(w => w.year === year), names = [...h.champions.map(c => c.driver), ...h.winners.map(w => w.driver)];
+  const nameOf = n => { const d = drivers[n], full = `${d.first} ${d.last}`; return names.find(x => flat(x) === flat(full)) ?? full; };
+  const teamOf = t => OLD_TEAM[t] ?? t;
+  const winners = [];
+  let titles = null;
+  for (const m of meetings) {
+    const race = done.find(s => s.meeting === m.key && s.name === 'Race'), w = race?.results.find(r => r.pos === 1);
+    if (!w || !drivers[w.n]) continue;
+    const row = { year, round: m.round, race: null, circuit: CIRCUITS[m.circuit]?.id ?? null, driver: nameOf(w.n), team: teamOf(race.drivers.find(d => d.n === w.n)?.team ?? drivers[w.n].team), grid: 0 };
+    const was = old.find(x => x.circuit === row.circuit && x.driver === row.driver && x.race && x.grid);
+    if (was) { row.race = was.race; row.grid = was.grid; } else {
+      try {
+        titles ??= await of1(`meetings?year=${year}`);
+        // The race that replaced Bahrain kept its name in the feed
+        row.race = COUNTRY_FIX[m.circuit] === 'Malaysia' ? 'Bahrain Grand Prix in Malaysia' : titles.find(x => x.meeting_key === m.key)?.meeting_name ?? `${m.country} Grand Prix`;
+        const q = m.sessions.find(x => x.name === 'Qualifying');
+        if (q) row.grid = (await of1(`starting_grid?session_key=${q.key}`)).find(x => x.driver_number === w.n)?.position ?? 0;
+      } catch (err) { console.error(`f1 grid ${m.key}: ${err.message}`); row.race ??= `${m.country} Grand Prix`; }
+    }
+    winners.push(row);
+  }
+  const champions = h.champions.filter(c => c.year !== year), last = done.filter(s => s.name === 'Race' && s.champD.length).at(-1);
+  if (last && meetings.every(m => m.cancelled || done.some(s => s.meeting === m.key && s.name === 'Race'))) {
+    const c = last.champD.find(x => x[1] === 1), t = last.champT.find(x => x[1] === 1), name = c && nameOf(c[0]);
+    if (c) champions.push({ year, driver: name, nation: h.champions.find(x => x.driver === name)?.nation ?? NATION[drivers[c[0]].code] ?? null, team: teamOf(drivers[c[0]].team), points: c[2], wins: winners.filter(w => w.driver === name).length, constructor: t ? teamOf(t[0]) : null, cPoints: t?.[2] ?? null });
+  }
+  return { champions: champions.sort((a, b) => a.year - b.year), winners: [...h.winners.filter(w => w.year !== year), ...winners].sort((a, b) => a.year - b.year || a.round - b.round) };
 }
 
 export async function collectF1Season() {
@@ -270,7 +318,6 @@ export async function collectF1Season() {
   try { prev = JSON.parse(await readFile(new URL('f1-season.json', DATA), 'utf8')); } catch { /* first run */ }
   let { list, done } = await sessions(year, now);
   // Until the first race of the year the season on show stays the last one raced
-  const thisYear = year;
   if (!done.some(s => s.type === 'Race')) { year--; ({ list, done } = await sessions(year, now)); }
   // Rounds: the meetings with a race, in order (testing excluded)
   const byMeeting = {};
@@ -298,6 +345,6 @@ export async function collectF1Season() {
   return {
     updated: new Date(now).toISOString(), year, meetings, drivers, teams, circuits: CIRCUITS, results, champ,
     power: power(done, teamOf, meetings),
-    history: await history(prev?.history, thisYear - 1),
+    history: await currentSeason(await history(prev?.history, year - 1), year, meetings, done, drivers),
   };
 }
