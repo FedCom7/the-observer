@@ -16,7 +16,11 @@ import { ScreenTabs, useTab } from '../components/tabs';
 import { matchAttrs } from '../components/matchAttrs';
 import { useMilan } from '../sources/milan';
 import { Absences, Contracts, MarketScreen, Window } from './MilanBlocks';
-import { MilanByLevel, MilanForm, MilanLegacy } from './MilanForm';
+import { FORM, MilanByLevel, MilanLegacy, TeamForm } from './MilanForm';
+import { useNflSeason } from '../sources/nflData';
+import { useRosters } from '../sources/rosters';
+import { PatsDivision, PatsLegacy, PatsRace } from './PatsBlocks';
+import { PatsOut, TeamHome } from './TeamHome';
 import { TeamScreens, teamTabs } from './TeamScreens';
 
 type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
@@ -48,6 +52,7 @@ export function TeamPage({ id }: { id: TeamId }) {
   // A team with a Club screen keeps the home for what is happening now; its map, rivals and history live in the tabs
   const split = tabs.some(([k]) => k === 'club');
   const milan = useMilan(id === 'milan');
+  const nfl = useNflSeason(id === 'pats'), rosters = useRosters(split);
   // The transfer rumours are already in the market panel
   const talk = new Set(split ? milan?.talk?.items.map(i => i.title) : []);
   const myNews = allNews.filter(n => !talk.has(n.title)).slice(0, split ? 20 : 8);
@@ -151,15 +156,19 @@ export function TeamPage({ id }: { id: TeamId }) {
       <Hero id={id} dek={<>
         {c?.standing ? `${c.standing}, ${soccer ? `${c.w}-${c.d}-${c.l}` : c.record}. ` : ''}
         {live ? `Live now: ${live.title}. ` : next ? `Next: ${next.title}, ${dayLong(next.start)} at ${hhmm(next.start)}. ` : ''}
-        {titles[0] ? `${titles.map(h => `${h.titles} ${h.competition}`).slice(0, 2).join(', ')} in ${t.history.length} seasons.` : ''}
+        {titles[0] ? `${titles.map(h => `${h.titles} ${h.titles > 1 ? h.competition.replace(/^Super Bowl$/, "Super Bowls") : h.competition}`).slice(0, 2).join(', ')} in ${t.history.length} seasons.` : ''}
       </>} />
       {screens && <ScreenTabs tabs={tabs} tab={tab} set={setTab} label={`${PASSION_NAME[id]} screens`} />}
-      {split && tab === 'club' ? <>{story}{honours}<MilanLegacy seasons={t.history} now={now} /></>
+      {split && tab === 'home' && (id === 'milan' || id === 'pats') ? (
+        <TeamHome id={id} t={t} now={now} go={setTab} news={myNews} milan={milan} rosters={rosters} nfl={nfl} table={id === 'milan' ? standings.seriea : standings.afceast}
+          next={live ? <LiveCard e={live} /> : next ? <NextGame e={next} now={now} rival={t.rivals.find(r => r.id === (next.home?.mine ? next.away : next.home)?.id)} /> : null}
+          form={<FormStrip games={past.slice(0, 10).reverse()} />} history={<HistoryChart t={t} id={id} />} />
+      ) : split && tab === 'club' ? <>{story}{honours}{soccer ? <MilanLegacy seasons={t.history} now={now} /> : <PatsLegacy seasons={t.history} />}</>
         : split && tab === 'market' ? <MarketScreen d={milan} now={now} />
         : screens && tab !== 'now' ? <>
-          {split && tab === 'roster' && <><Absences d={milan} now={now} /><Contracts d={milan} now={now} /></>}
+          {split && soccer && tab === 'roster' && <><Absences d={milan} now={now} /><Contracts d={milan} now={now} /></>}
           <TeamScreens id={id} tab={tab} />
-          {split && tab === 'power' && <>{compare}<MilanByLevel table={standings.seriea} /></>}
+          {split && tab === 'power' && <>{compare}{soccer && <MilanByLevel table={standings.seriea} />}</>}
         </> : <>
 
       <section className="s-top">
@@ -187,6 +196,7 @@ export function TeamPage({ id }: { id: TeamId }) {
       </section>
 
       {soccer && t.competitions && <Competitions t={t} />}
+      {id === 'pats' && <PatsRace d={nfl} table={standings.afceast} />}
 
       {id === 'dodgers' && <DodgersSeason />}
 
@@ -195,7 +205,9 @@ export function TeamPage({ id }: { id: TeamId }) {
         {wire}
         <Absences d={milan} now={now} className="tm-5" />
         <Window d={milan} now={now} className="tm-6" />
-        <MilanForm />
+        {id === 'pats' && rosters && <PatsOut className="tm-5" players={rosters.pats.players} head={n => <><h2>{n} on the injury list</h2><p className="dek">This week's doubts first, then the long absences.</p></>} />}
+        {id === 'pats' && <PatsDivision d={nfl} />}
+        {(id === 'milan' || id === 'pats') && <TeamForm cfg={FORM[id]} />}
         <TeamScreens id={id} tab="season" />
       </> : <>
       {seasonMap}
@@ -240,7 +252,7 @@ function FormStrip({ games }: { games: ObsEvent[] }) {
     <div style={{ display: 'flex', gap: 3, marginTop: 12, minHeight: 20 }} aria-label="Recent form">
       {rows.map(({ e, m }) => {
         const d = Number(m![0].score) - Number(m![1].score);
-        return <span key={e.id} {...matchAttrs(e.espn)} title={`${dayShort(e.start)} · ${m![0].name} ${m![0].score}–${m![1].score} ${m![1].name}`} style={{ flex: 1, minHeight: 20, borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10.5, fontWeight: 700, color: '#fff', background: d > 0 ? 'var(--o-s3)' : d < 0 ? 'var(--o-s2)' : 'var(--o-other)' }}>{d > 0 ? 'W' : d < 0 ? 'L' : 'D'}</span>;
+        return <span key={e.id} {...matchAttrs(e.espn)} title={`${dayShort(e.start)} · ${m![0].name} ${m![0].score}–${m![1].score} ${m![1].name}`} style={{ flex: 1, minHeight: 20, maxHeight: 44, borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10.5, fontWeight: 700, color: '#fff', background: d > 0 ? 'var(--o-s3)' : d < 0 ? 'var(--o-s2)' : 'var(--o-other)' }}>{d > 0 ? 'W' : d < 0 ? 'L' : 'D'}</span>;
       })}
     </div>
   );
@@ -367,7 +379,7 @@ function HistoryChart({ t, id }: { t: TeamData; id: TeamId }) {
   const wp = (s: Season) => ((s.w ?? 0) + (s.t ?? 0) / 2) / Math.max(1, (s.w ?? 0) + (s.l ?? 0) + (s.t ?? 0));
   const y = (v: number) => top + (1 - v) * (H - top - b);
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }} onPointerLeave={() => setHover(null)}>
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }} onPointerLeave={() => setHover(null)}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Winning percentage by season">
         {[0, 0.5, 1].map(v => <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke={v === 0.5 ? 'var(--o-ink3)' : 'var(--o-grid)'} strokeDasharray={v === 0.5 ? '3 3' : undefined} /><text x={l - 6} y={y(v) + 4} textAnchor="end">{Math.round(v * 100)}%</text></g>)}
         {decades.map(d => <text key={d} x={x(d)} y={H - 6} textAnchor="middle">{d}</text>)}

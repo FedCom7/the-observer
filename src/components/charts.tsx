@@ -269,7 +269,8 @@ export interface BumpSeries { id: string; name: string; ranks: (number | null)[]
 export function BumpChart({ weeks, series, maxRank = 25 }: { weeks: number[]; series: BumpSeries[]; maxRank?: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hot, setHot] = useState<string | null>(null);
-  const H = Math.max(240, maxRank * 16), l = 30, r = 130, t = 12, b = 24;
+  const grow = useGrow(ref);
+  const H = Math.max(240, maxRank * 16) + grow, l = 30, r = 130, t = 12, b = 24;
   const x = (i: number) => l + (i / Math.max(1, weeks.length - 1)) * (W - l - r);
   const y = (rank: number) => t + ((rank - 1) / (maxRank - 1)) * (H - t - b);
   const ordered = [...series].sort((a, b) => Number(Boolean(a.color)) - Number(Boolean(b.color)));
@@ -284,7 +285,7 @@ export function BumpChart({ weeks, series, maxRank = 25 }: { weeks: number[]; se
     return d;
   };
   return (
-    <div ref={ref} className="ochart">
+    <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Ranking by week">
         {[1, 5, 10, 15, 20, 25].filter(v => v <= maxRank).map(v => (
           <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 8} y={y(v) + 4} textAnchor="end">{v}</text></g>

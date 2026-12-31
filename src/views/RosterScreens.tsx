@@ -50,12 +50,12 @@ function StackBars({ rows, parts, fmt = (v: number) => v.toFixed(1) }: { rows: {
   const minNeg = Math.min(0, ...rows.map(r => parts.reduce((a, [k]) => a + Math.min(0, r.values[k] ?? 0), 0)));
   const span = max - minNeg;
   return (
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
       <div className="olegend">{parts.map(([, l, c]) => <span key={l}><i style={{ background: c }} />{l}</span>)}</div>
       {rows.map((r, i) => {
         let pos = 0, neg = 0;
         return (
-          <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 54px', gap: 8, alignItems: 'center', fontSize: 12, margin: '3px 0' }}>
+          <div key={i} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 54px', gap: 8, alignItems: 'center', fontSize: 12, margin: '3px 0', flex: '1 0 auto' }}>
             <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.label}</span>
             <div style={{ position: 'relative', height: 14 }}>
               <div style={{ position: 'absolute', left: `${(-minNeg / span) * 100}%`, top: -3, bottom: -3, borderLeft: '1px solid var(--o-ink3)' }} />
@@ -86,9 +86,9 @@ function DepthChart({ depth, players, photo }: { depth: Depth[]; players: Record
   return (
     <>
       <Chips label="Unit" items={order.map((x, i) => ({ k: i, label: kind(x.name) === 2 ? 'Special teams' : kind(x.name) === 1 ? `Defence · ${x.name}` : `Offence · ${x.name}` }))} value={f} set={setF} />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 10 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
         {cur.positions.map(p => (
-          <div key={p.key} style={{ border: '1px solid var(--o-line)', borderRadius: 8, padding: '8px 10px' }}>
+          <div key={p.key} style={{ flex: '1 1 190px', border: '1px solid var(--o-line)', borderRadius: 8, padding: '8px 10px' }}>
             <div className="lab" style={{ marginBottom: 4 }}>{p.pos} · {p.name}</div>
             {p.players.slice(0, 3).map((id, i) => {
               const x = players[id];
@@ -122,7 +122,7 @@ export function PatsRoster({ r }: { r: RostersFile['pats'] }) {
   const out = P.filter(p => p.injury || p.group === 'injuredReserveOrOut');
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>The depth chart</h2>
         <p className="dek">Starters first, then the backups, as the team lists them this week. Injury status from ESPN.</p>
         <DepthChart depth={r.depth} players={byId} photo />
@@ -132,7 +132,7 @@ export function PatsRoster({ r }: { r: RostersFile['pats'] }) {
       {weeks.length > 0 && <section className="ocard">
         <h2>Who plays</h2>
         <p className="dek">Share of the team's snaps each player was on the field for, week by week. A full column of dark cells is an every-down player.</p>
-        <div className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
+        <div className="tm-pair">
           {(['off', 'def'] as const).map(side => (
             <div key={side} style={{ overflowX: 'auto' }}>
               <div className="lab">{side === 'off' ? 'Offence' : 'Defence'}</div>
@@ -178,12 +178,18 @@ export function PatsRoster({ r }: { r: RostersFile['pats'] }) {
       {out.length > 0 && <section className="ocard">
         <h2>Injuries and absences</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 8 }}>
-          {out.map(p => <div key={p.espn} style={{ fontSize: 12.5, display: 'flex', alignItems: 'center' }}><Face src={p.photo} /><span><b>{p.name}</b> <span style={{ color: 'var(--o-ink3)' }}>{p.pos}</span><br /><span style={{ color: 'var(--o-s2)' }}>{p.injury?.status ?? 'Injured reserve'}</span>{p.injury?.detail ? ` · ${p.injury.detail}` : ''}</span></div>)}
+          {out.map((p, i) => <div key={p.espn} data-more={i >= 10 || undefined} style={{ fontSize: 12.5, display: 'flex', alignItems: 'center' }}><Face src={p.photo} /><span><b>{p.name}</b> <span style={{ color: 'var(--o-ink3)' }}>{p.pos}</span><br /><span style={{ color: 'var(--o-s2)' }}>{p.injury?.status ?? 'Injured reserve'}</span>{p.injury?.detail ? ` · ${p.injury.detail}` : ''}</span></div>)}
         </div>
         <Src>Source: ESPN</Src>
       </section>}
 
       <section className="ocard">
+        <h2>How old is the team</h2>
+        <p className="dek">Every player's age by unit; the black line is the unit's average.</p>
+        <AgeStrips groups={NFL_GROUPS.slice(0, 3).map(([k, label]) => ({ label, values: P.filter(p => p.group === k && p.age).map(p => ({ v: p.age!, name: p.name })) }))} />
+      </section>
+
+      <section className="ocard" data-full>
         <h2>The roster</h2>
         <Chips label="Group" items={NFL_GROUPS.filter(([k]) => P.some(p => p.group === k)).map(([k, label]) => ({ k, label: `${label} (${P.filter(p => p.group === k).length})` }))} value={grp} set={setGrp} />
         <div style={{ overflowX: 'auto' }}>
@@ -195,12 +201,6 @@ export function PatsRoster({ r }: { r: RostersFile['pats'] }) {
           </table>
         </div>
         <Src>Sources: ESPN roster, nflverse (draft)</Src>
-      </section>
-
-      <section className="ocard">
-        <h2>How old is the team</h2>
-        <p className="dek">Every player's age by unit; the black line is the unit's average.</p>
-        <AgeStrips groups={NFL_GROUPS.slice(0, 3).map(([k, label]) => ({ label, values: P.filter(p => p.group === k && p.age).map(p => ({ v: p.age!, name: p.name })) }))} />
       </section>
     </>
   );

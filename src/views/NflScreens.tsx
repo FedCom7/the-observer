@@ -21,7 +21,7 @@ const rec = (r: { w: number; l: number; t: number }) => `${r.w}-${r.l}${r.t ? `-
 /** A team colour that reads on both light and dark cards (very dark or very light brand colours fall back). */
 export function teamInk(t: NflTeamInfo | undefined): string {
   const lum = (hex: string | null) => { if (!hex) return -1; const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => v / 255); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
-  for (const c of [t?.color ?? null, t?.alt ?? null]) { const l = lum(c); if (l > 0.12 && l < 0.75) return c!; }
+  for (const c of [t?.color ?? null, t?.alt ?? null]) { const l = lum(c); if (l > 0.15 && l < 0.75) return c!; }
   return 'var(--o-accent)';
 }
 
@@ -472,7 +472,7 @@ export function TeamProfile({ d, abbr }: { d: NflSeasonFile; abbr: string }) {
 }
 
 /** A team's games: margins, form per game (EPA) and every box score. */
-export function TeamSeason({ d, abbr }: { d: NflSeasonFile; abbr: string }) {
+export function TeamSeason({ d, abbr, list = true }: { d: NflSeasonFile; abbr: string; list?: boolean }) {
   const T = useTeams(d);
   const games = d.games.filter(g => g.h === abbr || g.a === abbr);
   const done = games.filter(g => g.st === 'post' && g.hs != null && g.as != null);
@@ -493,14 +493,14 @@ export function TeamSeason({ d, abbr }: { d: NflSeasonFile; abbr: string }) {
             rows={w.filter(x => x.off != null && x.def != null).map(x => ({ id: String(x.wk), label: `Wk ${x.wk} ${x.opp}`, a: x.def!, b: x.off! }))} />
         </div>}
       </section>}
-      <section className="ocard">
+      {list && <section className="ocard">
         <h2>Schedule and results</h2>
         <p className="dek">Open a game for the box score and the chance of winning, play by play.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 10, alignItems: 'start' }}>
           {games.map(g => <div key={g.id}><div className="lab">{g.type === 3 ? g.note ?? 'Playoffs' : `Week ${g.wk}`} · {dayShort(Date.parse(g.start))}</div><SeasonGame g={g} T={T} /></div>)}
         </div>
         <Src>Source: ESPN</Src>
-      </section>
+      </section>}
     </>
   );
 }

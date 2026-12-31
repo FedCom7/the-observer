@@ -235,7 +235,7 @@ export function Spaghetti({ steps, series, fmt = (v: number) => v.toFixed(2), ze
     <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Trend for every team">
         {ticks.map(v => <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke={v === 0 && zero ? 'var(--o-ink3)' : 'var(--o-grid)'} /><text x={l - 6} y={y(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
-        {steps.map((st, i) => (i % every === 0 || i === steps.length - 1 ? <text key={i} x={x(i)} y={H - 6} textAnchor="middle">{st}</text> : null))}
+        {steps.map((st, i) => ((i % every === 0 && steps.length - 1 - i >= every) || i === steps.length - 1 ? <text key={i} x={x(i)} y={H - 6} textAnchor="middle">{st}</text> : null))}
         {series.filter(z => !z.color && z.id !== hot).map(z => (
           <g key={z.id} onPointerEnter={() => setHot(z.id)} onPointerLeave={() => setHot(null)}>
             <path d={path(z.values)} fill="none" stroke="transparent" strokeWidth={8} />
@@ -304,7 +304,7 @@ export function Dumbbells({ rows, aLabel, bLabel, aColor, bColor, fmt = (v: numb
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`${aLabel} and ${bLabel}`}>
         <circle cx={l} cy={8} r={4.5} fill={aColor} /><text x={l + 8} y={12} style={{ fill: 'var(--o-ink2)' }}>{aLabel}</text>
         <circle cx={l + k} cy={8} r={4.5} fill={bColor} /><text x={l + k + 8} y={12} style={{ fill: 'var(--o-ink2)' }}>{bLabel}</text>
-        <text x={W - r} y={12} textAnchor="end" style={{ fontSize: 10 }}>better →</text>
+        {l + k + 8 + bLabel.length * 6.3 + 50 < W - r && <text x={W - r} y={12} textAnchor="end" style={{ fontSize: 10 }}>better →</text>}
         {rows.map((z, i) => {
           const yy = t + i * row + row / 2;
           return (

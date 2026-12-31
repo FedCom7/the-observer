@@ -16,11 +16,11 @@ import type { ResultTeam } from '../sources/results';
 import { MilanPower, MilanSeason, XgPause, useFootballSeason } from './FootballScreens';
 
 export type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
-export type TeamTab = 'now' | 'season' | 'power' | 'roster' | 'market' | 'club';
-const ALL: [TeamTab, string][] = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['roster', 'Roster'], ['market', 'Transfers'], ['club', 'Club history']];
+export type TeamTab = 'home' | 'now' | 'season' | 'power' | 'roster' | 'market' | 'club';
+const ALL: [TeamTab, string][] = [['home', 'Home'], ['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['roster', 'Roster'], ['market', 'Transfers'], ['club', 'Club history']];
 /** The screens built so far for each team (Season and Power arrive with each league's section) */
-const BUILT: Record<TeamId, TeamTab[]> = { pats: ['now', 'season', 'power', 'roster'], milan: ['now', 'roster', 'market', 'power', 'club'], texas: ['now', 'season', 'power', 'roster'], dodgers: ['now', 'season', 'power', 'roster'] };
-export const teamTabs = (id: TeamId) => BUILT[id].map((k): [TeamTab, string] => (k === 'roster' && id === 'milan' ? [k, 'Squad'] : ALL.find(([a]) => a === k)!));
+const BUILT: Record<TeamId, TeamTab[]> = { pats: ['home', 'now', 'roster', 'power', 'club'], milan: ['home', 'now', 'roster', 'market', 'power', 'club'], texas: ['now', 'season', 'power', 'roster'], dodgers: ['now', 'season', 'power', 'roster'] };
+export const teamTabs = (id: TeamId) => BUILT[id].map((k): [TeamTab, string] => (k === 'roster' && id === 'milan' ? [k, 'Squad'] : k === 'club' && id === 'pats' ? [k, 'Team history'] : ALL.find(([a]) => a === k)!));
 
 /** ESPN's id of each followed team, for its results */
 const ESPN_TEAM: Record<TeamId, ResultTeam> = {
@@ -60,14 +60,14 @@ function TeamScreen({ id, tab }: { id: TeamId; tab: TeamTab }) {
   }
   if (id === 'pats') {
     if (!nfl) return wait;
-    return tab === 'season' ? <NflTeamSeason d={nfl} abbr="NE" /> : <NflTeamPower d={nfl} abbr="NE" />;
+    return tab === 'season' ? <NflTeamSeason d={nfl} abbr="NE" games={false} /> : <NflTeamPower d={nfl} abbr="NE" />;
   }
   return null;
 }
 
 const sign = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
 
-export function NflTeamSeason({ d, abbr }: { d: NflSeasonFile; abbr: string }) {
+export function NflTeamSeason({ d, abbr, games = true }: { d: NflSeasonFile; abbr: string; games?: boolean }) {
   const T = useMemo(() => Object.fromEntries(d.teams.map(t => [t.abbr, t])), [d]);
   const me = T[abbr];
   const upTo = Math.max(0, ...d.games.filter(g => g.type === 2 && g.st === 'post').map(g => g.wk));
@@ -75,21 +75,22 @@ export function NflTeamSeason({ d, abbr }: { d: NflSeasonFile; abbr: string }) {
   const div = d.teams.filter(t => t.div === me?.div);
   const conf = d.teams.filter(t => t.conf === me?.conf);
   const rankIn = (pool: typeof conf, h: typeof hist[number]) => Object.fromEntries([...pool].sort((a, b) => winPct(h.table[b.abbr]) - winPct(h.table[a.abbr]) || (h.table[b.abbr].pf - h.table[b.abbr].pa) - (h.table[a.abbr].pf - h.table[a.abbr].pa)).map((t, i) => [t.abbr, i + 1]));
-  return (
-    <>
-      <TeamSeason d={d} abbr={abbr} />
-      {hist.length >= 2 && <section className="s-two">
-        <div className="ocard">
+  const races = hist.length >= 2 && <>
+        <div className={games ? 'ocard' : undefined}>
           <h2>The {me?.div} race</h2>
           <p className="dek">Place in the division after every week (record, then point differential).</p>
           <BumpChart weeks={hist.map(h => h.wk)} maxRank={4} series={div.map((t, i) => ({ id: t.abbr, name: t.short, ranks: hist.map(h => rankIn(div, h)[t.abbr]), color: t.abbr === abbr ? teamInk(t) : ['var(--o-s4)', 'var(--o-s3)', 'var(--o-s2)'][i % 3] }))} />
         </div>
-        <div className="ocard">
+        <div className={games ? 'ocard' : undefined}>
           <h2>Place in the {me?.conf}</h2>
-          <p className="dek">Rank among the 16 {me?.conf} teams after every week; the top seven make the playoffs.</p>
+          <p className="dek">Rank among the 16 {me?.conf} teams by record, then point differential. The official seeding uses other tie-breakers and puts division winners first, so it can differ by a place or two.</p>
           <BumpChart weeks={hist.map(h => h.wk)} maxRank={16} series={conf.map(t => ({ id: t.abbr, name: t.short, ranks: hist.map(h => rankIn(conf, h)[t.abbr]), color: t.abbr === abbr ? teamInk(t) : undefined }))} />
         </div>
-      </section>}
+  </>;
+  return (
+    <>
+      <TeamSeason d={d} abbr={abbr} list={games} />
+      {hist.length >= 2 && (games ? <section className="s-two">{races}</section> : <section className="ocard" data-full><div className="tm-pair">{races}</div></section>)}
     </>
   );
 }

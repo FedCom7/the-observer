@@ -16,7 +16,10 @@ const equal = (n: number) => `repeat(${n}, minmax(0, 1fr))`;
 /** Tries every column for the free cards and keeps the shortest page (then the most even one). */
 function spread(base: number[], free: { h: number; ok: number[] }[]): number[] {
   let best: number[] = [], top = Infinity, even = Infinity;
-  const h = [...base], pick: number[] = [];
+  const h = [...base], pick: number[] = [], EXACT = 9;
+  // Many cards: the tallest go one by one to the shortest column, the last nine are tried every way
+  const early = Math.max(0, free.length - EXACT);
+  for (let i = 0; i < early; i++) { const l = free[i].ok.reduce((a, b) => (h[b] < h[a] ? b : a)); h[l] += free[i].h; pick[i] = l; }
   const go = (i: number) => {
     if (Math.max(...h) > top) return;
     if (i === free.length) {
@@ -26,7 +29,7 @@ function spread(base: number[], free: { h: number; ok: number[] }[]): number[] {
     }
     for (const l of free[i].ok) { h[l] += free[i].h; pick[i] = l; go(i + 1); h[l] -= free[i].h; }
   };
-  go(0);
+  go(early);
   return best;
 }
 

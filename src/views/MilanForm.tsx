@@ -1,4 +1,4 @@
-// AC Milan's season from the results alone (ESPN), so these charts are always up to date.
+// A team's season from the results alone (ESPN), so these charts are always up to date; then Milan's own cards.
 import { useEffect, useState } from 'react';
 import { Spaghetti } from '../components/power';
 import type { Standing } from '../core/types';
@@ -9,29 +9,34 @@ const TEAM: ResultTeam = { sport: 'soccer', league: 'ita.1', id: '103' };
 const ROSSO = '#fb090b';
 const WIN = 'var(--o-s3)', DRAW = 'var(--o-other)', LOSS = 'var(--o-s2)';
 
-const mine = (g: Result) => { const home = g.home.id === TEAM.id; const [a, b] = home ? [g.home, g.away] : [g.away, g.home]; return { home, gf: a.score ?? 0, ga: b.score ?? 0 }; };
-const official = (g: Result) => !/friendly/i.test(g.comp);
-const league = (g: Result) => /serie a/i.test(g.comp);
-const label = (y: number) => `${y}–${String(y + 1).slice(2)}`;
+export interface FormTeam { team: ResultTeam; color: string; league: RegExp; official: (g: Result) => boolean; points: (gf: number, ga: number) => number; title: string; dek: (n: number) => string; label: (season: number) => string; goals: string; all: string }
+export const FORM: Record<'milan' | 'pats', FormTeam> = {
+  milan: { team: TEAM, color: ROSSO, league: /serie a/i, official: g => !/friendly/i.test(g.comp), points: (a, b) => (a > b ? 3 : a === b ? 1 : 0), title: 'Points, against the last seasons', dek: n => `Serie A points after each match. After ${n} matches:`, label: y => `${y}–${String(y + 1).slice(2)}`, goals: 'Goals', all: 'Every competition, friendlies left out.' },
+  pats: { team: { sport: 'football', league: 'nfl', id: '17' }, color: 'var(--o-s1)', league: /regular/i, official: () => true, points: (a, b) => (a > b ? 1 : 0), title: 'Wins, against the last seasons', dek: n => `Regular-season wins after each game. After ${n} games:`, label: String, goals: 'Points', all: 'Regular season and playoffs.' },
+};
 
-export function MilanForm() {
+const mine = (g: Result, id = TEAM.id) => { const home = g.home.id === id; const [a, b] = home ? [g.home, g.away] : [g.away, g.home]; return { home, gf: a.score ?? 0, ga: b.score ?? 0 }; };
+const league = (g: Result) => /serie a/i.test(g.comp);
+
+export function TeamForm({ cfg }: { cfg: FormTeam }) {
+  const { team, color, label } = cfg;
   const [years, setYears] = useState<{ season: number; games: Result[] }[] | null>(null);
   useEffect(() => {
     let on = true;
     (async () => {
-      const now = await loadResults(TEAM);
-      const old = await Promise.allSettled([1, 2].map(k => loadResults(TEAM, now.season - k)));
+      const now = await loadResults(team);
+      const old = await Promise.allSettled([1, 2].map(k => loadResults(team, now.season - k)));
       if (on) setYears([now, ...old.flatMap((r, i) => (r.status === 'fulfilled' ? [{ season: now.season - i - 1, games: r.value.games }] : []))]);
     })().catch(() => {});
     return () => { on = false; };
-  }, []);
+  }, [team]);
   if (!years) return null;
 
-  const pace = years.map(y => { let p = 0; return { season: y.season, pts: [...y.games].filter(league).sort((a, b) => a.date - b.date).map(g => { const m = mine(g); return (p += m.gf > m.ga ? 3 : m.gf === m.ga ? 1 : 0); }) }; }).filter(y => y.pts.length);
+  const pace = years.map(y => { let p = 0; return { season: y.season, pts: [...y.games].filter(g => cfg.league.test(g.comp)).sort((a, b) => a.date - b.date).map(g => { const m = mine(g, team.id); return (p += cfg.points(m.gf, m.ga)); }) }; }).filter(y => y.pts.length);
   const n = Math.max(0, ...pace.map(y => y.pts.length)), played = pace[0]?.season === years[0].season ? pace[0].pts.length : 0;
   const same = pace.slice(1).filter(y => y.pts.length >= played).map(y => `${y.pts[played - 1]} in ${label(y.season)}`);
 
-  const games = years[0].games.filter(official).map(g => ({ ...mine(g), date: g.date }));
+  const games = years[0].games.filter(cfg.official).map(g => ({ ...mine(g, team.id), date: g.date }));
   const venue = [true, false].map(home => { const l = games.filter(g => g.home === home); return { name: home ? 'Home' : 'Away', n: l.length, w: l.filter(g => g.gf > g.ga).length, d: l.filter(g => g.gf === g.ga).length, l: l.filter(g => g.gf < g.ga).length, gf: l.reduce((a, g) => a + g.gf, 0), ga: l.reduce((a, g) => a + g.ga, 0) }; }).filter(v => v.n);
   const months = [...games].sort((a, b) => a.date - b.date).reduce<{ key: string; n: number; gf: number; ga: number }[]>((a, g) => {
     const key = new Date(g.date).toLocaleDateString('en-GB', { month: 'short', timeZone: 'Europe/Rome' });
@@ -43,18 +48,18 @@ export function MilanForm() {
   return (
     <>
       {played > 1 && <section className="ocard" data-wide>
-        <h2>Points, against the last seasons</h2>
-        <p className="dek">Serie A points after each match. After {played} matches: <b>{pace[0].pts[played - 1]} now</b>{same.length ? `, ${same.join(', ')}` : ''}.</p>
+        <h2>{cfg.title}</h2>
+        <p className="dek">{cfg.dek(played)} <b>{pace[0].pts[played - 1]} now</b>{same.length ? `, ${same.join(', ')}` : ''}.</p>
         <Spaghetti height={230} zero fmt={v => String(Math.round(v))} steps={Array.from({ length: n }, (_, i) => `${i + 1}`)}
-          series={pace.map((y, i) => ({ id: String(y.season), label: label(y.season), values: Array.from({ length: n }, (_, k) => y.pts[k] ?? null), color: [ROSSO, 'var(--o-s1)', 'var(--o-s4)'][i] }))} />
+          series={pace.map((y, i) => ({ id: String(y.season), label: label(y.season), values: Array.from({ length: n }, (_, k) => y.pts[k] ?? null), color: [color, team.sport === 'soccer' ? 'var(--o-s1)' : 'var(--o-s3)', 'var(--o-s4)'][i] }))} />
         <div className="osrc">Source: ESPN</div>
       </section>}
       {venue.length > 0 && <section className="ocard">
         <h2>Home and away</h2>
-        <p className="dek">Every competition, friendlies left out.</p>
+        <p className="dek">{cfg.all}</p>
         {venue.map(v => (
           <div key={v.name} style={{ padding: '6px 0', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 4 }}><b style={{ fontWeight: 600 }}>{v.name}</b><span style={{ color: 'var(--o-ink2)' }}>goals {v.gf}–{v.ga}</span></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 4 }}><b style={{ fontWeight: 600 }}>{v.name}</b><span style={{ color: 'var(--o-ink2)' }}>{cfg.goals.toLowerCase()} {v.gf}–{v.ga}</span></div>
             <div style={{ display: 'flex', gap: 2, flex: '1 0 20px' }}>
               {([[v.w, WIN, 'W'], [v.d, DRAW, 'D'], [v.l, LOSS, 'L']] as const).filter(([k]) => k).map(([k, c, t]) => <span key={t} style={{ flex: k, background: c, borderRadius: 3, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 11, fontWeight: 700 }}>{k}{t}</span>)}
             </div>
@@ -63,13 +68,13 @@ export function MilanForm() {
         <div className="osrc">Source: ESPN</div>
       </section>}
       {months.length > 1 && <section className="ocard">
-        <h2>Goals, month by month</h2>
-        <p className="dek">Scored (red) and conceded (grey), every competition; on the right, scored per game.</p>
+        <h2>{cfg.goals}, month by month</h2>
+        <p className="dek">Scored (in colour) and conceded (grey), every game; on the right, scored per game.</p>
         {months.map(m => (
           <div key={m.key} style={{ display: 'grid', gridTemplateColumns: '32px 1fr 30px', gap: 8, alignItems: 'center', padding: '4px 0' }}>
             <span style={{ color: 'var(--o-ink2)' }}>{m.key}</span>
             <span style={{ display: 'grid', gap: 2 }}>
-              {([[m.gf, ROSSO], [m.ga, DRAW]] as const).map(([v, c], i) => <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 10.5, lineHeight: '10px' }}><i style={{ width: `${(v / top) * 86}%`, height: 8, borderRadius: 2, background: c }} />{v}</span>)}
+              {([[m.gf, color], [m.ga, DRAW]] as const).map(([v, c], i) => <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 10.5, lineHeight: '10px' }}><i style={{ width: `${(v / top) * 86}%`, height: 8, borderRadius: 2, background: c }} />{v}</span>)}
             </span>
             <b style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{(m.gf / m.n).toFixed(1)}</b>
           </div>
