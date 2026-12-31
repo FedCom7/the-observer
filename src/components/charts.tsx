@@ -338,7 +338,7 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
   const n = steps.length;
   const all = series.flatMap(s => s.values.filter((v): v is number => v != null));
   const max = Math.max(10, ...all);
-  const step = max > 300 ? 100 : max > 100 ? 50 : 10;
+  const step = max > 2500 ? 1000 : max > 1000 ? 500 : max > 300 ? 100 : max > 100 ? 50 : 10;
   const hi = Math.ceil(max / step) * step;
   const x = (i: number) => l + (i / Math.max(1, n - 1)) * (W - l - r);
   const y = (v: number) => t + ((hi - v) / hi) * (H - t - b);
