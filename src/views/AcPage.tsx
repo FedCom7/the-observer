@@ -1,90 +1,106 @@
-import { MultiLine, PointsBars } from '../components/charts';
+import type { ReactNode } from 'react';
 import { AcPast } from '../components/Archives';
+import { GOLD, HomeTop, NewsCard, Rank, Src, headTo, ink3, line } from '../components/cards';
 import { Score } from '../components/common';
+import { Hero } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
-import { AC_TABS, HistoryScreen, HowScreen, NaplesScreen, PowerScreen, RacesScreen, useAcHistory } from './AcScreens';
-import { Hero, Row, ocol } from '../components/sheet';
+import { Theatre } from '../components/Theatre';
 import { useData } from '../core/store';
 import { countdown, dayLong, dayShort, hhmm } from '../core/time';
-
-const COLORS = ['var(--o-s1)', 'var(--o-s2)', 'var(--o-s3)', 'var(--o-s4)', 'var(--oc-cul)', 'var(--oc-tech)'];
+import type { AcData } from '../sources/ac';
+import { AC_TABS, CupsByNation, Fleet, HistoryScreen, HowScreen, ItaliansAtTheCup, LastMatches, NaplesScreen, PointsRace, PowerScreen, RacesTable, crews, ink, shortTeam, useAcHistory } from './AcScreens';
 
 /** America's Cup: every regatta with standings and race times, building up to the Match in Naples. */
 export function AcPage() {
   const { ac, events, news, now } = useData();
   const [tab, setTab] = useTab(AC_TABS);
-  const hist = useAcHistory(tab === 'history');
+  const hist = useAcHistory();
   if (!ac) return <Hero id="ac" dek="Loading the America's Cup…" />;
   const matchStart = events.find(e => e.passion === 'ac' && /America's Cup Match/i.test(e.title));
   const upcoming = ac.races.filter(r => Date.parse(r.start) > now).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
-  const last = ac.regattas[ac.regattas.length - 1];
-  const steps = last?.standings[0]?.races.map(r => r.race) ?? [];
-  const series = (last?.standings ?? []).slice(0, 6).map((s, i) => {
-    let acc = 0;
-    return { name: s.team.replace(/Emirates Team /, '').replace(/ Racing Team$/, ''), color: COLORS[i], values: s.races.map(r => (acc += r.points)) };
-  });
-  const myNews = news.filter(n => n.passion === 'ac').slice(0, 8);
+  const mine = events.filter(e => e.passion === 'ac').sort((a, b) => b.start - a.start);
+  const myNews = news.filter(n => n.passion === 'ac').slice(0, 14);
+  const Head = headTo(setTab);
+  const loading = <section className="ocard"><p className="dek">Loading…</p></section>;
+  const cups = hist?.matches.filter(m => m.winner) ?? [];
+  const holder = cups.at(-1);
+
+  const nextCard = (
+    <section className="ocard s-next" data-first>
+      <div className="lab">{upcoming[0] ? 'Next race' : 'The Match, Naples'}</div>
+      {upcoming[0] ? (
+        <>
+          <h3>{upcoming[0].regatta} · {upcoming[0].name}</h3>
+          <div className="when">{dayLong(Date.parse(upcoming[0].start))} · {hhmm(Date.parse(upcoming[0].start))} Rome</div>
+          <div className="s-cd">{countdown(Date.parse(upcoming[0].start) - now)}<small>T-minus</small></div>
+        </>
+      ) : matchStart ? (
+        <>
+          <h3>America's Cup Match</h3>
+          <div className="when">{dayLong(matchStart.start)} · Gulf of Naples</div>
+          <div className="when">Race times are published nearer the date</div>
+          <div className="s-cd">{countdown(matchStart.start - now)}<small>until the first race</small></div>
+        </>
+      ) : <div>No races scheduled.</div>}
+    </section>
+  );
+  const standings = (r: AcData['regattas'][number], head: ReactNode) => (
+    <section key={r.id} className="ocard">
+      {head}
+      <Rank first="210px" last="34px" rows={r.standings.map(s => ({ k: String(s.teamId), label: <Score>{s.position}. {shortTeam(s.team)}</Score>, title: s.team, v: s.total, color: ink(s.team) }))} />
+      <Src>Points over {r.standings[0]?.races.length} fleet races; the top two then sailed a deciding match · americascup.com</Src>
+    </section>
+  );
 
   return (
     <>
-      <Hero id="ac" dek={`${ac.edition}. ${ac.regattas.map(r => `${r.standings[0]?.team} won the ${r.name} preliminary regatta`).join('; ')}.${matchStart ? ` The Match in Naples starts ${dayLong(matchStart.start)}.` : ''}`} />
+      <Hero id="ac" dek={<><Score>{ac.regattas.map(r => `${r.standings[0]?.team} won the ${r.name} regatta`).join('; ')}. </Score>{matchStart ? `The Match in Naples starts ${dayLong(matchStart.start)}.` : ''}</>} />
       <ScreenTabs tabs={AC_TABS} tab={tab} set={setTab} label="America's Cup screens" />
-      {tab !== 'now' ? (tab === 'season' ? <RacesScreen ac={ac} /> : tab === 'power' ? <PowerScreen ac={ac} /> : tab === 'naples' ? <NaplesScreen /> : tab === 'how' ? <HowScreen />
-        : !hist ? <section className="ocard"><p className="dek">Loading…</p></section> : <><AcPast /><HistoryScreen h={hist} /></>) : <>
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">{upcoming[0] ? 'Next race' : 'The Match, Naples'}</div>
-          {upcoming[0] ? (
-            <>
-              <h3>{upcoming[0].regatta} · {upcoming[0].name}</h3>
-              <div className="when">{dayLong(Date.parse(upcoming[0].start))} · {hhmm(Date.parse(upcoming[0].start))} Rome</div>
-              <div className="s-cd">{countdown(Date.parse(upcoming[0].start) - now)}<small>T-minus</small></div>
-            </>
-          ) : matchStart ? (
-            <>
-              <h3>America's Cup Match</h3>
-              <div className="when">{dayLong(matchStart.start)} · Gulf of Naples · race times published nearer the date</div>
-              <div className="s-cd">{countdown(matchStart.start - now)}<small>until the first race</small></div>
-            </>
-          ) : <div>No races scheduled.</div>}
-        </div>
-        {ac.regattas.slice(-2).map(r => (
-          <div key={r.id} className="ocard">
-            <div className="lab">{r.name} preliminary regatta</div>
-            {r.standings.slice(0, 3).map(s => <div key={s.teamId} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0' }}><span><b>{s.position}.</b> <Score>{s.team}</Score></span><Score as="b">{s.total}</Score></div>)}
-          </div>
-        ))}
-      </section>
-
-      {series.length > 0 && (
-        <section className="ocard">
-          <h2>{last.name}: points race by race</h2>
-          <p className="dek">Cumulative points after each race of the most recent regatta, top six teams. Hover for the standings after each race.</p>
-          <MultiLine steps={steps} series={series} unit="points" />
-          <div className="osrc">Source: americascup.com</div>
-        </section>
-      )}
-
-      <section className="s-two">
-        {ac.regattas.map(r => (
-          <div key={r.id} className="ocard">
-            <div className="lab">{r.name} · final standings</div>
-            <PointsBars rows={r.standings.map(s => ({ name: s.team.replace('Emirates Team ', ''), value: s.total }))} color={ocol('ac')} labelWidth={210} />
-          </div>
-        ))}
-      </section>
-
-      <section className="s-two">
-        <div className="ocard">
-          <div className="lab">Races · Rome time</div>
-          <div className="olist">{events.filter(e => e.passion === 'ac').sort((a, b) => b.start - a.start).slice(0, 14).map(e => <Row key={e.id} e={e} past={e.state === 'post'} right={e.state === 'post' ? <Score>{e.sub}</Score> : `in ${countdown(e.start - now)}`} />)}</div>
-        </div>
-        <div className="ocard">
-          <div className="lab">From the wire</div>
-          <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-        </div>
-      </section>
-      </>}
+      {tab === 'how' ? <HowScreen />
+        : tab === 'power' ? <PowerScreen ac={ac} />
+        : tab === 'naples' ? (hist ? <NaplesScreen h={hist} /> : loading)
+        : tab === 'history' ? (hist ? <><HistoryScreen h={hist} /><AcPast /></> : loading)
+        : tab === 'now' ? <>
+          {nextCard}
+          {[...ac.regattas].reverse().map(r => standings(r, <h2>{r.name} regatta, {new Date(r.standings[0]?.races[0]?.start ?? now).getFullYear()}</h2>))}
+          <NewsCard news={myNews} now={now} shown={4} head={<h2>From the wire</h2>} />
+          <PointsRace ac={ac} head={<h2>Points race by race</h2>} />
+          <RacesTable ac={ac} />
+          <section className="ocard" data-full>
+            <h2>Where they race</h2>
+            <div className="tm-pair" style={{ gap: 24, alignItems: 'stretch' }}>
+              <div className="map f1-map" style={{ minHeight: 420 }}><Theatre open={() => {}} only="ac" initial="world" fit /></div>
+              <div style={{ overflowX: 'auto' }}><table className="otable"><thead><tr><th>Day</th><th>Race</th><th>Winner</th></tr></thead><tbody>{mine.slice(0, 19).map(e => <tr key={e.id}><td>{dayShort(e.start)}</td><td><b>{e.title}</b></td><td>{e.state === 'post' ? <Score>{e.sub?.replace(/^1\. /, '')}</Score> : <span style={ink3}>in {countdown(e.start - now)}</span>}</td></tr>)}</tbody></table></div>
+            </div>
+          </section>
+        </> : <>
+          <HomeTop title="America's Cup" facts={[
+            ['Holder', holder ? (holder.winner === 'defender' ? holder.defender : holder.challenger).split(',')[0] : '–'],
+            ['Next edition', `${ac.edition.replace(/ America's Cup/, '')}, Naples 2027`],
+            ['Challenger of Record', 'Royal Yacht Squadron, GB1'],
+          ]} honours={cups.length ? [
+            [cups.filter(m => m.year > 1851).length, 'Cup matches since 1870'],
+            [132, 'years in New York, 1851–1983'],
+            [cups.filter(m => /New Zealand/.test(m.winner === 'defender' ? m.defender : m.challenger)).length, 'Cups won by Team New Zealand'],
+          ] : []} />
+          {nextCard}
+          {ac.regattas.at(-1) && standings(ac.regattas.at(-1)!, <Head to="now" label="Now">{ac.regattas.at(-1)!.name}, the last regatta</Head>)}
+          <section className="ocard">
+            <Head to="power" label="Power">Who sails fastest</Head>
+            <p className="dek">Points per race over all the preliminary regattas.</p>
+            <Rank first="210px" last="40px" rows={[...crews(ac)].sort((a, b) => b.ptsPerRace - a.ptsPerRace).map(s => ({ k: String(s.id), label: <Score>{shortTeam(s.team)}</Score>, v: s.ptsPerRace, text: s.ptsPerRace.toFixed(1), color: ink(s.team) }))} />
+          </section>
+          <PointsRace ac={ac} head={<Head to="now" label="Now">Points race by race</Head>} />
+          {hist && <CupsByNation h={hist} head={<Head to="history" label="History">Cups won, by country</Head>} />}
+          <ItaliansAtTheCup head={<Head to="history" label="History">Italy at the Cup</Head>} />
+          <NewsCard news={myNews} now={now} shown={3} head={<Head to="now" label="Now">Headlines</Head>} />
+          {hist && <Fleet h={hist} head={<Head to="naples" label="Naples 2027">The teams of 2027</Head>} />}
+          {hist && <LastMatches h={hist} n={8} head={<Head to="history" label="History">The last eight matches</Head>} />}
+          <section className="ocard" data-full>
+            <Head to="how" label="How it works">The road to the Cup</Head>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0 24px' }}>{([['Preliminary regattas', 'Fleet races in identical AC40s; the top two sail a final'], ['Louis Vuitton Cup', 'The challengers race each other in the big AC75s'], ['The Match', 'Defender against the best challenger, first to seven wins']] as const).map(([k, v], i) => <div key={k} style={{ ...line, gridTemplateColumns: '28px 1fr', alignItems: 'start' }}><b style={{ fontSize: 20, color: GOLD }}>{i + 1}</b><span><b>{k}</b><br /><small style={ink3}>{v}</small></span></div>)}</div>
+          </section>
+        </>}
     </>
   );
 }

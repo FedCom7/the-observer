@@ -4,7 +4,7 @@ import { MIN } from '../core/time';
 import type { ObsEvent } from '../core/types';
 
 export interface AcStanding { teamId: number; team: string; flag: string; total: number; position: number; winner: boolean; races: { race: string; start: string; points: number }[] }
-export interface AcRace { id: string; regatta: string; name: string; status: string; start: string; teams: { team: string; position: number | null; points: number }[] }
+export interface AcRace { id: string; regatta: string; name: string; status: string; start: string; teams: { teamId?: number; team: string; position: number | null; points: number }[] }
 export interface AcData { updated: string; edition: string; regattas: { id: string; name: string; standings: AcStanding[] }[]; races: AcRace[] }
 
 export const loadAc = () => getJSON<AcData>(`${import.meta.env.BASE_URL}data/ac.json`, 10 * MIN);
