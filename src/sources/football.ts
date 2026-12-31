@@ -13,18 +13,20 @@ export interface WcSide { abbr: string; name: string; logo: string | null; score
 export interface WcMatch { id: string; date: string; stage: string; round: string; group: string | null; state: 'pre' | 'in' | 'post'; detail: string; home: WcSide | null; away: WcSide | null; venue: string; city: string; country: string }
 export interface GroupRow { rank: number; abbr: string; name: string; logo: string | null; p: number; w: number; d: number; l: number; gd: string; pts: number }
 export interface WorldCup { year: number; champion: WcSide | null; runnerUp: WcSide | null; third: WcSide | null; goals: number; matches: WcMatch[]; groups: { name: string; rows: GroupRow[] }[] }
-export interface QualTeam { code: string | null; w: number; d: number; l: number; gf: number; ga: number; p: number; pts: number }
+/** `tbd`: the winner (or the loser) of a Nations League quarter-final not played yet */
+export interface QualTeam { code: string | null; tbd?: { win: boolean; teams: string[] }; w: number; d: number; l: number; gf: number; ga: number; p: number; pts: number }
+export interface QualMatch { home: string; away: string; date: string | null; timed?: boolean; score: [number, number] | null }
 export interface Euro {
   year: number; from: string | null; to: string | null; hosts: string[]; venues: { city: string; stadium: string; loc: [number, number] }[];
   opening: { venue: string; date: string | null } | null; holder: string;
   qualifying: {
     draw: { date: string; approxTime: boolean; place: string; done: boolean } | null;
     schedule: { stage: string; label: string; from: string; to: string }[];
-    groups: { name: string; teams: QualTeam[] }[];
+    groups: { name: string; teams: QualTeam[]; matches?: QualMatch[] }[];
     pots: { pot: string; teams: { code: string; note: string | null }[] }[];
   } | null;
 }
-export interface NextWorldCup { year: number; from: string | null; to: string | null; hosts: string[]; centenary: string[]; qualified: { code: string; note: string | null }[]; formats: { conf: string; text: string }[] }
+export interface NextWorldCup { year: number; from: string | null; to: string | null; hosts: string[]; centenary: string[]; qualified: { code: string; note: string | null }[]; formats: { conf: string; text: string }[]; slots?: { conf: string; direct: number; hosts: number; playoff: number }[] }
 export interface NationsGroup { name: string; rows: { rank: number; name: string; abbr: string; logo?: string; p: number; w: number; d: number; l: number; gd: string; pts: number; mine: boolean }[] }
 
 export interface FootballData {
@@ -73,7 +75,7 @@ export async function loadFootball(): Promise<FootballData> {
 export function footballEvents(d: FootballData): ObsEvent[] {
   const out: ObsEvent[] = [...d.italy];
   const q = d.euro?.qualifying;
-  if (q?.draw) out.push({ id: `wc:euroq-draw:${d.euro!.year}`, passion: 'wc', title: `Euro ${d.euro!.year} qualifying draw`, sub: `${q.draw.place} · Italy in ${q.pots.find(p => p.teams.some(t => t.code === 'ITA'))?.pot ?? 'the draw'}`, start: Date.parse(q.draw.date), state: 'pre', weight: 3, approx: q.draw.approxTime, place: q.draw.place });
+  if (q?.draw) out.push({ id: `wc:euroq-draw:${d.euro!.year}`, passion: 'wc', title: `Euro ${d.euro!.year} qualifying draw`, sub: `${q.draw.place} · Italy in ${q.pots.find(p => p.teams.some(t => t.code === 'ITA'))?.pot ?? 'the draw'}`, start: Date.parse(q.draw.date), state: q.draw.done ? 'post' : 'pre', weight: 3, approx: q.draw.approxTime, place: q.draw.place });
   const e = d.euro;
   if (e?.opening?.date) out.push({ id: `wc:euro-open:${e.year}`, passion: 'wc', title: `Euro ${e.year} opening match`, sub: e.opening.venue, start: Date.parse(e.opening.date), state: 'pre', weight: 3, approx: true, place: e.opening.venue });
   const n = d.nextWorldCup;
@@ -84,21 +86,60 @@ export function footballEvents(d: FootballData): ObsEvent[] {
   return out;
 }
 
-/** World Cup and Euro winners up to the last edition before the data (the collector adds the latest). */
-export const WC_WINNERS: [number, string][] = [
-  [1930, 'URU'], [1934, 'ITA'], [1938, 'ITA'], [1950, 'URU'], [1954, 'FRG'], [1958, 'BRA'], [1962, 'BRA'], [1966, 'ENG'], [1970, 'BRA'], [1974, 'FRG'], [1978, 'ARG'],
-  [1982, 'ITA'], [1986, 'ARG'], [1990, 'FRG'], [1994, 'BRA'], [1998, 'FRA'], [2002, 'BRA'], [2006, 'ITA'], [2010, 'ESP'], [2014, 'GER'], [2018, 'FRA'], [2022, 'ARG'],
+/** Every final, and how Italy did. The collector adds a World Cup played after the last one here. */
+export interface Final { year: number; host: string; winner: string; second: string; score: string; goals?: number; matches?: number; italy: string }
+export const WC_FINALS: Final[] = [
+  { year: 1930, host: 'Uruguay', winner: 'URU', second: 'ARG', score: '4–2', goals: 70, matches: 18, italy: 'Did not enter' },
+  { year: 1934, host: 'Italy', winner: 'ITA', second: 'TCH', score: '2–1 a.e.t.', goals: 70, matches: 17, italy: 'Winners' },
+  { year: 1938, host: 'France', winner: 'ITA', second: 'HUN', score: '4–2', goals: 84, matches: 18, italy: 'Winners' },
+  { year: 1950, host: 'Brazil', winner: 'URU', second: 'BRA', score: '2–1', goals: 88, matches: 22, italy: 'Group stage' },
+  { year: 1954, host: 'Switzerland', winner: 'FRG', second: 'HUN', score: '3–2', goals: 140, matches: 26, italy: 'Group stage' },
+  { year: 1958, host: 'Sweden', winner: 'BRA', second: 'SWE', score: '5–2', goals: 126, matches: 35, italy: 'Did not qualify' },
+  { year: 1962, host: 'Chile', winner: 'BRA', second: 'TCH', score: '3–1', goals: 89, matches: 32, italy: 'Group stage' },
+  { year: 1966, host: 'England', winner: 'ENG', second: 'FRG', score: '4–2 a.e.t.', goals: 89, matches: 32, italy: 'Group stage' },
+  { year: 1970, host: 'Mexico', winner: 'BRA', second: 'ITA', score: '4–1', goals: 95, matches: 32, italy: 'Runners-up' },
+  { year: 1974, host: 'West Germany', winner: 'FRG', second: 'NED', score: '2–1', goals: 97, matches: 38, italy: 'Group stage' },
+  { year: 1978, host: 'Argentina', winner: 'ARG', second: 'NED', score: '3–1 a.e.t.', goals: 102, matches: 38, italy: 'Fourth place' },
+  { year: 1982, host: 'Spain', winner: 'ITA', second: 'FRG', score: '3–1', goals: 146, matches: 52, italy: 'Winners' },
+  { year: 1986, host: 'Mexico', winner: 'ARG', second: 'FRG', score: '3–2', goals: 132, matches: 52, italy: 'Round of 16' },
+  { year: 1990, host: 'Italy', winner: 'FRG', second: 'ARG', score: '1–0', goals: 115, matches: 52, italy: 'Third place' },
+  { year: 1994, host: 'the United States', winner: 'BRA', second: 'ITA', score: '0–0 (3–2 p)', goals: 141, matches: 52, italy: 'Runners-up' },
+  { year: 1998, host: 'France', winner: 'FRA', second: 'BRA', score: '3–0', goals: 171, matches: 64, italy: 'Quarter-final' },
+  { year: 2002, host: 'South Korea and Japan', winner: 'BRA', second: 'GER', score: '2–0', goals: 161, matches: 64, italy: 'Round of 16' },
+  { year: 2006, host: 'Germany', winner: 'ITA', second: 'FRA', score: '1–1 (5–3 p)', goals: 147, matches: 64, italy: 'Winners' },
+  { year: 2010, host: 'South Africa', winner: 'ESP', second: 'NED', score: '1–0 a.e.t.', goals: 145, matches: 64, italy: 'Group stage' },
+  { year: 2014, host: 'Brazil', winner: 'GER', second: 'ARG', score: '1–0 a.e.t.', goals: 171, matches: 64, italy: 'Group stage' },
+  { year: 2018, host: 'Russia', winner: 'FRA', second: 'CRO', score: '4–2', goals: 169, matches: 64, italy: 'Did not qualify' },
+  { year: 2022, host: 'Qatar', winner: 'ARG', second: 'FRA', score: '3–3 (4–2 p)', goals: 172, matches: 64, italy: 'Did not qualify' },
+  { year: 2026, host: 'the US, Canada and Mexico', winner: 'ESP', second: 'ARG', score: '1–0 a.e.t.', goals: 308, matches: 104, italy: 'Did not qualify' },
 ];
-export const EURO_WINNERS: [number, string][] = [
-  [1960, 'URS'], [1964, 'ESP'], [1968, 'ITA'], [1972, 'FRG'], [1976, 'TCH'], [1980, 'FRG'], [1984, 'FRA'], [1988, 'NED'], [1992, 'DEN'], [1996, 'GER'], [2000, 'FRA'],
-  [2004, 'GRE'], [2008, 'ESP'], [2012, 'ESP'], [2016, 'POR'], [2020, 'ITA'], [2024, 'ESP'],
+export const EURO_FINALS: Final[] = [
+  { year: 1960, host: 'France', winner: 'URS', second: 'YUG', score: '2–1 a.e.t.', italy: 'Did not enter' },
+  { year: 1964, host: 'Spain', winner: 'ESP', second: 'URS', score: '2–1', italy: 'Did not qualify' },
+  { year: 1968, host: 'Italy', winner: 'ITA', second: 'YUG', score: '2–0', italy: 'Winners' },
+  { year: 1972, host: 'Belgium', winner: 'FRG', second: 'URS', score: '3–0', italy: 'Did not qualify' },
+  { year: 1976, host: 'Yugoslavia', winner: 'TCH', second: 'FRG', score: '2–2 (5–3 p)', italy: 'Did not qualify' },
+  { year: 1980, host: 'Italy', winner: 'FRG', second: 'BEL', score: '2–1', italy: 'Fourth place' },
+  { year: 1984, host: 'France', winner: 'FRA', second: 'ESP', score: '2–0', italy: 'Did not qualify' },
+  { year: 1988, host: 'West Germany', winner: 'NED', second: 'URS', score: '2–0', italy: 'Semi-final' },
+  { year: 1992, host: 'Sweden', winner: 'DEN', second: 'GER', score: '2–0', italy: 'Did not qualify' },
+  { year: 1996, host: 'England', winner: 'GER', second: 'CZE', score: '2–1 a.e.t.', italy: 'Group stage' },
+  { year: 2000, host: 'Belgium and the Netherlands', winner: 'FRA', second: 'ITA', score: '2–1 a.e.t.', italy: 'Runners-up' },
+  { year: 2004, host: 'Portugal', winner: 'GRE', second: 'POR', score: '1–0', italy: 'Group stage' },
+  { year: 2008, host: 'Austria and Switzerland', winner: 'ESP', second: 'GER', score: '1–0', italy: 'Quarter-final' },
+  { year: 2012, host: 'Poland and Ukraine', winner: 'ESP', second: 'ITA', score: '4–0', italy: 'Runners-up' },
+  { year: 2016, host: 'France', winner: 'POR', second: 'FRA', score: '1–0 a.e.t.', italy: 'Quarter-final' },
+  { year: 2020, host: 'eleven cities', winner: 'ITA', second: 'ENG', score: '1–1 (3–2 p)', italy: 'Winners' },
+  { year: 2024, host: 'Germany', winner: 'ESP', second: 'ENG', score: '2–1', italy: 'Round of 16' },
 ];
+export const WC_WINNERS: [number, string][] = WC_FINALS.map(f => [f.year, f.winner]);
+export const EURO_WINNERS: [number, string][] = EURO_FINALS.map(f => [f.year, f.winner]);
 
 /** Country names for FIFA codes used in Wikipedia and the history tables. */
 export const COUNTRY: Record<string, string> = {
   URU: 'Uruguay', ITA: 'Italy', FRG: 'West Germany', GER: 'Germany', BRA: 'Brazil', ENG: 'England', ARG: 'Argentina', FRA: 'France', ESP: 'Spain', URS: 'Soviet Union',
   TCH: 'Czechoslovakia', NED: 'Netherlands', DEN: 'Denmark', GRE: 'Greece', POR: 'Portugal', BEL: 'Belgium', CRO: 'Croatia', CZE: 'Czechia', NOR: 'Norway', SER: 'Serbia',
-  SRB: 'Serbia', TUR: 'Türkiye', WAL: 'Wales', SUI: 'Switzerland', AUT: 'Austria', BIH: 'Bosnia and Herzegovina', GEO: 'Georgia', HUN: 'Hungary', ISR: 'Israel', KVX: 'Kosovo',
+  SRB: 'Serbia', TUR: 'Türkiye', WAL: 'Wales', SUI: 'Switzerland', AUT: 'Austria', BIH: 'Bosnia and Herzegovina', GEO: 'Georgia', HUN: 'Hungary', ISR: 'Israel', KVX: 'Kosovo', KOS: 'Kosovo', YUG: 'Yugoslavia', MEX: 'Mexico', USA: 'United States', JPN: 'Japan', KOR: 'South Korea', AUS: 'Australia', SEN: 'Senegal', EGY: 'Egypt', COL: 'Colombia', ECU: 'Ecuador', CAN: 'Canada',
   NIR: 'Northern Ireland', POL: 'Poland', IRL: 'Republic of Ireland', SCO: 'Scotland', SVN: 'Slovenia', SWE: 'Sweden', UKR: 'Ukraine', MKD: 'North Macedonia', ROU: 'Romania',
   SVK: 'Slovakia', ALB: 'Albania', ISL: 'Iceland', FIN: 'Finland', MNE: 'Montenegro', BUL: 'Bulgaria', ARM: 'Armenia', AZE: 'Azerbaijan', BLR: 'Belarus', CYP: 'Cyprus',
   EST: 'Estonia', FRO: 'Faroe Islands', KAZ: 'Kazakhstan', LVA: 'Latvia', LTU: 'Lithuania', LUX: 'Luxembourg', MLT: 'Malta', MDA: 'Moldova', AND: 'Andorra', LIE: 'Liechtenstein',

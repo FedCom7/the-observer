@@ -325,7 +325,7 @@ export interface LineSeries { name: string; values: (number | null)[]; color: st
  * Several series over the same steps (e.g. cumulative points per round), NYT style:
  * 2px lines, labels at the end nudged apart, crosshair with all values on hover.
  */
-export function MultiLine({ steps, series, unit = '' }: { steps: string[]; series: LineSeries[]; unit?: string }) {
+export function MultiLine({ steps, series, unit = '', base = 0 }: { steps: string[]; series: LineSeries[]; unit?: string; /** Where the scale starts: ratings never come near zero */ base?: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const grow = useGrow(ref);
   const [hover, setHover] = useState<number | null>(null);
@@ -338,10 +338,10 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
   const n = steps.length;
   const all = series.flatMap(s => s.values.filter((v): v is number => v != null));
   const max = Math.max(10, ...all);
-  const step = max > 2500 ? 1000 : max > 1000 ? 500 : max > 300 ? 100 : max > 100 ? 50 : 10;
+  const step = base ? 100 : max > 2500 ? 1000 : max > 1000 ? 500 : max > 300 ? 100 : max > 100 ? 50 : 10;
   const hi = Math.ceil(max / step) * step;
   const x = (i: number) => l + (i / Math.max(1, n - 1)) * (W - l - r);
-  const y = (v: number) => t + ((hi - v) / hi) * (H - t - b);
+  const y = (v: number) => t + ((hi - v) / (hi - base)) * (H - t - b);
   const lastIdx = (s: LineSeries) => s.values.reduce<number>((a, v, i) => (v != null ? i : a), -1);
   const ends = series.map(s => ({ s, i: lastIdx(s) })).filter(e => e.i >= 0).map(e => ({ ...e, yy: y(e.s.values[e.i]!) })).sort((a, b) => a.yy - b.yy);
   for (let k = 1; k < ends.length; k++) if (ends[k].yy - ends[k - 1].yy < 13) ends[k].yy = ends[k - 1].yy + 13;
@@ -356,7 +356,7 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
       onPointerLeave={() => setHover(null)}>
       {narrow && <div className="olegend">{ends.map(({ s }) => <span key={s.name}><i style={{ background: s.color, height: 8 }} />{s.name}</span>)}</div>}
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Cumulative ${unit}`}>
-        {Array.from({ length: hi / step + 1 }, (_, k) => k * step).map(v => (
+        {Array.from({ length: Math.round((hi - base) / step) + 1 }, (_, k) => base + k * step).map(v => (
           <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v}</text></g>
         ))}
         {steps.map((s, i) => ((i % every === 0 && n - 1 - i >= every) || i === n - 1 ? <text key={s + i} x={x(i)} y={H - 7} textAnchor="middle">{s}</text> : null))}

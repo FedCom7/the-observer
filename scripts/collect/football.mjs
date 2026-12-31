@@ -47,18 +47,25 @@ async function worldCup(year) {
   return { year, champion, runnerUp, third: winnerOf(matches.find(m => m.stage === '3rd-place-match')), goals, matches, groups };
 }
 
-// ---------- Wikipedia helpers ----------
-/** Teams of a {{#invoke:Sports table}} block: order, names and W/D/L/GF/GA. */
-function sportsTable(block) {
-  const field = k => block.match(new RegExp(`\\|\\s*${k}\\s*=([^|\\n]*)`))?.[1]?.trim() ?? '';
-  const order = field('team_order').split(',').map(s => s.trim()).filter(Boolean);
-  return order.map(id => {
-    const raw = block.match(new RegExp(`\\|\\s*name_${id}\\s*=([^\\n|]*(?:\\{\\{[^}]*\\}\\})?)`))?.[1] ?? '';
-    const code = raw.replace(/<!--[\s\S]*?-->/g, '').match(/\{\{fb\|([A-Z]{3})/)?.[1] ?? null;
-    const n = k => Number(field(`${k}_${id}`)) || 0;
-    const w = n('win'), d = n('draw'), l = n('loss');
-    return { code, w, d, l, gf: n('gf'), ga: n('ga'), p: w + d + l, pts: 3 * w + d };
+/** A group from the shared template: the teams, every match with its date or score, the standings the scores make. */
+function groupTable(block, name, pairs, year) {
+  const clean = block.replace(/<!--[\s\S]*?-->/g, '');
+  const ids = (clean.match(/\|\s*(?:default_order|team_order)\s*=([^|\n]*)/)?.[1] ?? '').split(',').map(x => x.trim()).filter(Boolean);
+  // "WQ1" and "LQ1" stand for the winner and the loser of a Nations League quarter-final not played yet
+  const label = id => { const m = id.match(/^([WL])Q(\d)$/); return m ? { code: null, tbd: { win: m[1] === 'W', teams: pairs[m[2]] ?? [] } } : { code: clean.match(new RegExp(`\\|\\s*name_${id}\\s*=\\s*\\{\\{fb\\|([A-Z]{3})`))?.[1] ?? id }; };
+  const t = Object.fromEntries(ids.map(id => [id, { ...label(id), w: 0, d: 0, l: 0, gf: 0, ga: 0, p: 0, pts: 0 }]));
+  const matches = [...clean.matchAll(/\|\s*match_([A-Z0-9]+)_([A-Z0-9]+)\s*=([^\n]*)/g)].filter(m => t[m[1]] && t[m[2]]).map(([, h, a, raw]) => {
+    const text = unwiki(raw.replace(/\{\{small\|([^{}]*)\}\}/g, '$1'));
+    const score = text.match(/^(\d+)\s*[–-]\s*(\d+)/);
+    if (score) {
+      const [x, y] = [Number(score[1]), Number(score[2])];
+      for (const [s, f, g] of [[t[h], x, y], [t[a], y, x]]) { s.p++; s.gf += f; s.ga += g; if (f > g) { s.w++; s.pts += 3; } else if (f === g) { s.d++; s.pts++; } else s.l++; }
+    }
+    const at = score ? NaN : Date.parse(`${text} ${year} UTC`); // "24 Sep"
+    return { home: h, away: a, date: at ? iso(at) : null, score: score ? [Number(score[1]), Number(score[2])] : null };
   });
+  const teams = ids.map(id => t[id]).sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+  return { name, teams, matches: matches.map(m => ({ ...m, home: t[m.home].code ?? m.home, away: t[m.away].code ?? m.away })) };
 }
 
 /** Rows of a wikitable starting after `from`, as cell strings (rowspans are carried over by the reader). */
@@ -113,12 +120,24 @@ async function euro() {
       const s = span(dateCell, year - 1);
       return s ? { stage, label, ...s } : null;
     }).filter(Boolean);
-    const drawM = q.match(/draw will take place on (\d{1,2} \w+ \d{4}) in \[\[([^\]|]+)/) ?? q.match(/draw (?:took|was held) place on (\d{1,2} \w+ \d{4}) in \[\[([^\]|]+)/);
-    const draw = drawM ? (() => { const d = parseDate(drawM[1], year - 2); return d ? { date: iso(zoned(d.y, d.m, d.d, 18, 0, 'Europe/Rome')), approxTime: true, place: drawM[2], done: /took|was held/.test(drawM[0]) } : null; })() : null;
-    const groupsSec = q.slice(q.indexOf('==Groups=='), q.indexOf('==Play-offs=='));
-    const groups = [...groupsSec.matchAll(/===\s*Group ([A-Z])\s*===\s*\n(\{\{#invoke:Sports table[\s\S]*?\n\}\})/g)].map(m => ({ name: `Group ${m[1]}`, teams: sportsTable(m[2]) }));
-    const pots = [...q.slice(q.indexOf('==Draw=='), q.indexOf('==Groups==')).matchAll(/===\s*(Pot [^=]+?)\s*===\s*\n([\s\S]*?)(?=\n\||\n===|\n\{\||$)/g)]
+    const drawM = q.match(/draw (?:will take place|will be held|took place|was held|is scheduled) on (\d{1,2} \w+ \d{4}) in \[\[([^\]|]+)/);
+    const draw = drawM ? (() => { const d = parseDate(drawM[1], year - 2); if (!d) return null; const at = zoned(d.y, d.m, d.d, 18, 0, 'Europe/Rome'); return { date: iso(at), approxTime: true, place: drawM[2], done: /took|was held/.test(drawM[0]) || at < Date.now() - 6 * 3600e3 }; })() : null;
+    const seeding = q.slice(q.indexOf('==Draw=='), q.indexOf('==Groups=='));
+    const pots = [...seeding.matchAll(/(?:\|\+|===)\s*(Pot \d+)[^\n]*\n([\s\S]*?)(?=\n\|\}|\n===|$)/g)]
       .map(m => ({ pot: m[1], teams: [...m[2].matchAll(/\{\{fb\|([A-Z]{3})\}\}\s*(\([^)]*\))?/g)].map(t => ({ code: t[1], note: t[2]?.replace(/[()]/g, '') ?? null })) })).filter(p => p.teams.length);
+    // Nations League quarter-finals, numbered in the first pot
+    const pairs = Object.fromEntries([...seeding.matchAll(/rowspan="2"\s*\|\s*(\d)\s*\n\|\s*\{\{fb\|([A-Z]{3})\}\}[\s\S]*?\{\{fb\|([A-Z]{3})\}\}/g)].map(m => [m[1], [m[2], m[3]]]));
+    const tables = await wikitext(`Template:UEFA Euro ${year} qualifying group tables`).catch(() => null);
+    const groups = [...(tables ?? '').matchAll(/\n\|\s*(Group [A-Z])\s*=\s*(\{\{#invoke:Sports table[\s\S]*?\n\}\})/g)].map(m => groupTable(m[2], m[1], pairs, year - 1));
+    // Kick-off times of Italy's group
+    const mine = groups.find(g => g.teams.some(t => t.code === 'ITA'));
+    const page = mine && await wikitext(`UEFA Euro ${year} qualifying ${mine.name}`).catch(() => null);
+    for (const [, box] of (page ?? '').matchAll(/\{\{Football box([\s\S]*?)\n\}\}/g)) {
+      const d = box.match(/Start date\|(\d{4})\|(\d+)\|(\d+)/), at = box.match(/\|\s*time\s*=\s*(\d{1,2}):(\d\d)/);
+      const team = n => box.match(new RegExp(`\\|\\s*team${n}\\s*=\\s*\\{\\{fb(?:-rt)?\\|([A-Z]{3})`))?.[1];
+      const m = mine.matches.find(x => x.home === team(1) && x.away === team(2));
+      if (m && d && at) { m.date = iso(zoned(+d[1], +d[2], +d[3], +at[1], +at[2], 'Europe/Rome')); m.timed = true; }
+    }
     qualifying = { draw, schedule, groups: groups.filter(g => g.teams.some(t => t.code)), pots };
   }
   return {
@@ -133,18 +152,21 @@ async function euro() {
 // ---------- Next World Cup ----------
 async function nextWorldCup() {
   const year = 2030 + Math.max(0, Math.ceil((Y - 2030) / 4)) * 4;
-  const w = await wikitext(`${year} FIFA World Cup`);
+  const [w, q] = await Promise.all([wikitext(`${year} FIFA World Cup`), wikitext(`${year} FIFA World Cup qualification`).catch(() => null)]);
   if (!w) return null;
   const box = k => w.match(new RegExp(`\\|\\s*${k}\\s*=([^\\n]*)`))?.[1] ?? '';
   const dates = span(`${box('dates')} ${year}`, year);
   const hosts = ['', '2', '3', '4'].map(n => unwiki(box(`host_country${n}`).trim() || box(`country${n}`))).filter(Boolean);
   const centenary = [...(w.match(/centenary match co-host[\s\S]{0,0}/) ? w.matchAll(/\{\{fb\|([A-Z]{3})\}\} \(centenary match co-host\)/g) : [])].map(m => m[1]);
-  // How each confederation qualifies, once announced: the first paragraph of each "===== X =====" section
-  const formats = [...w.matchAll(/=====\s*([A-Z]+)\s*=====\s*\n([\s\S]*?)(?=\n=====|\n====[^=]|\n===[^=])/g)].map(m => ({
-    conf: m[1], text: unwiki(m[2].split('\n').filter(l => l.trim() && !l.startsWith('<!--')).join(' ')).replace(/^(.{0,1100}\.)\s.*$/s, '$1'),
+  // How each confederation qualifies, once announced: one section per confederation of the qualification page
+  const plain = (q ?? '').replace(/<!--[\s\S]*?-->/g, '');
+  const formats = [...plain.slice(plain.indexOf('== Confederation qualification')).matchAll(/\n===\s*([A-Z]+)\s*===\s*\n([\s\S]*?)(?=\n==)/g)].map(m => ({
+    conf: m[1], text: unwiki(m[2].split('\n').filter(l => l.trim() && !/^\{\{|^\[\[File/.test(l)).map(l => l.replace(/^\*+\s*/, '')).join(' ')).replace(/ :/g, ':').replace(/^(.{0,2600}\.)\s.*$/s, '$1'),
   })).filter(f => f.text);
+  // Places of each confederation: "14+2 (hosts)" direct, then the play-off tournament
+  const slots = [...plain.matchAll(/\n\|\s*\[\[[^\]|]*\|([A-Z]+)\]\]\s*\|\|\s*(\d+)(?:\+(\d+)[^|]*)?\s*\|\|\s*(\d+)/g)].map(m => ({ conf: m[1], direct: Number(m[2]), hosts: Number(m[3]) || 0, playoff: Number(m[4]) }));
   const qualified = [...w.slice(w.indexOf('===Qualification==='), w.indexOf('====Format changes====')).replace(/<!--[\s\S]*?-->/g, '').matchAll(/\{\{fb\|([A-Z]{3})\}\}\s*(\([^)]*\))?/g)].map(m => ({ code: m[1], note: m[2]?.replace(/[()]/g, '') ?? null }));
-  return { year, from: dates?.from ?? null, to: dates?.to ?? null, hosts, centenary, qualified, formats };
+  return { year, from: dates?.from ?? null, to: dates?.to ?? null, hosts, centenary, qualified, formats, slots };
 }
 
 export async function collectFootball() {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:40:00.193Z",
+ "updated": "2026-12-31T20:18:41.399Z",
  "worldCup": {
   "year": 2026,
   "champion": {
@@ -3663,7 +3663,12 @@
   "final": null,
   "holder": "Spain",
   "qualifying": {
-   "draw": null,
+   "draw": {
+    "date": "2026-12-06T17:00:00.000Z",
+    "approxTime": true,
+    "place": "Belfast",
+    "done": true
+   },
    "schedule": [
     {
      "stage": "Group stage",
@@ -3738,8 +3743,2103 @@
      "to": "2028-03-28T00:00:00.000Z"
     }
    ],
-   "groups": [],
-   "pots": []
+   "groups": [
+    {
+     "name": "Group A",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": true,
+        "teams": [
+         "FRA",
+         "ESP"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "CZE",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "POL",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "FRO",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "WQ1",
+       "away": "CZE",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ1",
+       "away": "POL",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ1",
+       "away": "FRO",
+       "date": "2027-11-16T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CZE",
+       "away": "WQ1",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CZE",
+       "away": "POL",
+       "date": "2027-11-16T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CZE",
+       "away": "FRO",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "POL",
+       "away": "WQ1",
+       "date": "2027-11-13T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "POL",
+       "away": "CZE",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "POL",
+       "away": "FRO",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "FRO",
+       "away": "WQ1",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "FRO",
+       "away": "CZE",
+       "date": "2027-11-13T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "FRO",
+       "away": "POL",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group B",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": false,
+        "teams": [
+         "FRA",
+         "ESP"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "IRL",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "MKD",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "ARM",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "LQ1",
+       "away": "IRL",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ1",
+       "away": "MKD",
+       "date": "2027-09-23T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ1",
+       "away": "ARM",
+       "date": "2027-09-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "IRL",
+       "away": "LQ1",
+       "date": "2027-09-30T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "IRL",
+       "away": "MKD",
+       "date": "2027-09-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "IRL",
+       "away": "ARM",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MKD",
+       "away": "LQ1",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MKD",
+       "away": "IRL",
+       "date": "2027-10-03T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MKD",
+       "away": "ARM",
+       "date": "2027-09-30T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ARM",
+       "away": "LQ1",
+       "date": "2027-10-03T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ARM",
+       "away": "IRL",
+       "date": "2027-09-23T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ARM",
+       "away": "MKD",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group C",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": true,
+        "teams": [
+         "POR",
+         "NED"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "SVN",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "ISL",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "BUL",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "WQ3",
+       "away": "SVN",
+       "date": "2027-11-13T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ3",
+       "away": "ISL",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ3",
+       "away": "BUL",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SVN",
+       "away": "WQ3",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SVN",
+       "away": "ISL",
+       "date": "2027-11-16T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SVN",
+       "away": "BUL",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ISL",
+       "away": "WQ3",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ISL",
+       "away": "SVN",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ISL",
+       "away": "BUL",
+       "date": "2027-11-13T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "BUL",
+       "away": "WQ3",
+       "date": "2027-11-16T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "BUL",
+       "away": "SVN",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "BUL",
+       "away": "ISL",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group D",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": false,
+        "teams": [
+         "ENG",
+         "NOR"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "SRB",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "ISR",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "EST",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "LQ2",
+       "away": "SRB",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ2",
+       "away": "ISR",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ2",
+       "away": "EST",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SRB",
+       "away": "LQ2",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SRB",
+       "away": "ISR",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SRB",
+       "away": "EST",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ISR",
+       "away": "LQ2",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ISR",
+       "away": "SRB",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ISR",
+       "away": "EST",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "EST",
+       "away": "LQ2",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "EST",
+       "away": "SRB",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "EST",
+       "away": "ISR",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group E",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": true,
+        "teams": [
+         "ENG",
+         "NOR"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "SWE",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "ROU",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "BLR",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "WQ2",
+       "away": "SWE",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ2",
+       "away": "ROU",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ2",
+       "away": "BLR",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SWE",
+       "away": "WQ2",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SWE",
+       "away": "ROU",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SWE",
+       "away": "BLR",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ROU",
+       "away": "WQ2",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ROU",
+       "away": "SWE",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "ROU",
+       "away": "BLR",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "BLR",
+       "away": "WQ2",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "BLR",
+       "away": "SWE",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "BLR",
+       "away": "ROU",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group F",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": true,
+        "teams": [
+         "GER",
+         "BEL"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "WAL",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "GEO",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "CYP",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "WQ4",
+       "away": "WAL",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ4",
+       "away": "GEO",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WQ4",
+       "away": "CYP",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WAL",
+       "away": "WQ4",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WAL",
+       "away": "GEO",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "WAL",
+       "away": "CYP",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GEO",
+       "away": "WQ4",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GEO",
+       "away": "WAL",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GEO",
+       "away": "CYP",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CYP",
+       "away": "WQ4",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CYP",
+       "away": "WAL",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CYP",
+       "away": "GEO",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group G",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": false,
+        "teams": [
+         "POR",
+         "NED"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "NIR",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "MNE",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "LUX",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "LTU",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "LQ3",
+       "away": "NIR",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ3",
+       "away": "MNE",
+       "date": "2027-06-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ3",
+       "away": "LUX",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ3",
+       "away": "LTU",
+       "date": "2027-11-16T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "NIR",
+       "away": "LQ3",
+       "date": "2027-06-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "NIR",
+       "away": "MNE",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "NIR",
+       "away": "LUX",
+       "date": "2027-11-16T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "NIR",
+       "away": "LTU",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MNE",
+       "away": "LQ3",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MNE",
+       "away": "NIR",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MNE",
+       "away": "LUX",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MNE",
+       "away": "LTU",
+       "date": "2027-06-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LUX",
+       "away": "LQ3",
+       "date": "2027-11-13T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LUX",
+       "away": "NIR",
+       "date": "2027-06-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LUX",
+       "away": "MNE",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LUX",
+       "away": "LTU",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LTU",
+       "away": "LQ3",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LTU",
+       "away": "NIR",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LTU",
+       "away": "MNE",
+       "date": "2027-11-13T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LTU",
+       "away": "LUX",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group H",
+     "teams": [
+      {
+       "code": "GRE",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "HUN",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "UKR",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "KAZ",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "LIE",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "GRE",
+       "away": "HUN",
+       "date": "2027-09-30T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GRE",
+       "away": "UKR",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GRE",
+       "away": "KAZ",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GRE",
+       "away": "LIE",
+       "date": "2027-06-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "HUN",
+       "away": "GRE",
+       "date": "2027-06-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "HUN",
+       "away": "UKR",
+       "date": "2027-10-03T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "HUN",
+       "away": "KAZ",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "HUN",
+       "away": "LIE",
+       "date": "2027-09-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "UKR",
+       "away": "GRE",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "UKR",
+       "away": "HUN",
+       "date": "2027-09-23T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "UKR",
+       "away": "KAZ",
+       "date": "2027-06-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "UKR",
+       "away": "LIE",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KAZ",
+       "away": "GRE",
+       "date": "2027-10-03T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KAZ",
+       "away": "HUN",
+       "date": "2027-06-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KAZ",
+       "away": "UKR",
+       "date": "2027-09-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KAZ",
+       "away": "LIE",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LIE",
+       "away": "GRE",
+       "date": "2027-09-23T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LIE",
+       "away": "HUN",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LIE",
+       "away": "UKR",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LIE",
+       "away": "KAZ",
+       "date": "2027-09-30T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group I",
+     "teams": [
+      {
+       "code": null,
+       "tbd": {
+        "win": false,
+        "teams": [
+         "GER",
+         "BEL"
+        ]
+       },
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "TUR",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "SVK",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "SMR",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "AZE",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "LQ4",
+       "away": "TUR",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ4",
+       "away": "SVK",
+       "date": "2027-06-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ4",
+       "away": "SMR",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LQ4",
+       "away": "AZE",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "TUR",
+       "away": "LQ4",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "TUR",
+       "away": "SVK",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "TUR",
+       "away": "SMR",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "TUR",
+       "away": "AZE",
+       "date": "2027-06-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SVK",
+       "away": "LQ4",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SVK",
+       "away": "TUR",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SVK",
+       "away": "SMR",
+       "date": "2027-06-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SVK",
+       "away": "AZE",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SMR",
+       "away": "LQ4",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SMR",
+       "away": "TUR",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SMR",
+       "away": "SVK",
+       "date": "2027-09-25T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SMR",
+       "away": "AZE",
+       "date": "2027-10-02T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AZE",
+       "away": "LQ4",
+       "date": "2027-06-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AZE",
+       "away": "TUR",
+       "date": "2027-09-28T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AZE",
+       "away": "SVK",
+       "date": "2027-10-05T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AZE",
+       "away": "SMR",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group J",
+     "teams": [
+      {
+       "code": "DEN",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "SUI",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "SCO",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "LVA",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "MLT",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "DEN",
+       "away": "SUI",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "DEN",
+       "away": "SCO",
+       "date": "2027-06-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "DEN",
+       "away": "LVA",
+       "date": "2027-09-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "DEN",
+       "away": "MLT",
+       "date": "2027-10-03T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SUI",
+       "away": "DEN",
+       "date": "2027-09-23T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SUI",
+       "away": "SCO",
+       "date": "2027-10-03T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SUI",
+       "away": "LVA",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SUI",
+       "away": "MLT",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SCO",
+       "away": "DEN",
+       "date": "2027-09-30T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SCO",
+       "away": "SUI",
+       "date": "2027-06-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SCO",
+       "away": "LVA",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "SCO",
+       "away": "MLT",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LVA",
+       "away": "DEN",
+       "date": "2027-11-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LVA",
+       "away": "SUI",
+       "date": "2027-09-30T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LVA",
+       "away": "SCO",
+       "date": "2027-09-23T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "LVA",
+       "away": "MLT",
+       "date": "2027-06-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MLT",
+       "away": "DEN",
+       "date": "2027-06-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MLT",
+       "away": "SUI",
+       "date": "2027-09-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MLT",
+       "away": "SCO",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MLT",
+       "away": "LVA",
+       "date": "2027-11-15T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    },
+    {
+     "name": "Group K",
+     "teams": [
+      {
+       "code": "ITA",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "BIH",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "ALB",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "FIN",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "AND",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "ITA",
+       "away": "BIH",
+       "date": "2027-09-30T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "ITA",
+       "away": "ALB",
+       "date": "2027-06-14T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "ITA",
+       "away": "FIN",
+       "date": "2027-03-29T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "ITA",
+       "away": "AND",
+       "date": "2027-11-13T19:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "BIH",
+       "away": "ITA",
+       "date": "2027-06-11T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "BIH",
+       "away": "ALB",
+       "date": "2027-11-16T19:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "BIH",
+       "away": "FIN",
+       "date": "2027-09-26T16:00:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "BIH",
+       "away": "AND",
+       "date": "2027-10-03T16:00:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "ALB",
+       "away": "ITA",
+       "date": "2027-10-03T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "ALB",
+       "away": "BIH",
+       "date": "2027-09-23T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "ALB",
+       "away": "FIN",
+       "date": "2027-03-26T19:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "ALB",
+       "away": "AND",
+       "date": "2027-03-29T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "FIN",
+       "away": "ITA",
+       "date": "2027-09-23T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "FIN",
+       "away": "BIH",
+       "date": "2027-11-13T17:00:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "FIN",
+       "away": "ALB",
+       "date": "2027-09-30T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "FIN",
+       "away": "AND",
+       "date": "2027-06-11T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "AND",
+       "away": "ITA",
+       "date": "2027-03-26T19:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "AND",
+       "away": "BIH",
+       "date": "2027-06-14T18:45:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "AND",
+       "away": "ALB",
+       "date": "2027-09-26T16:00:00.000Z",
+       "score": null,
+       "timed": true
+      },
+      {
+       "home": "AND",
+       "away": "FIN",
+       "date": "2027-11-16T19:45:00.000Z",
+       "score": null,
+       "timed": true
+      }
+     ]
+    },
+    {
+     "name": "Group L",
+     "teams": [
+      {
+       "code": "CRO",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "AUT",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "KOS",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "MDA",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      },
+      {
+       "code": "GIB",
+       "w": 0,
+       "d": 0,
+       "l": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0,
+       "pts": 0
+      }
+     ],
+     "matches": [
+      {
+       "home": "CRO",
+       "away": "AUT",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CRO",
+       "away": "KOS",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CRO",
+       "away": "MDA",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "CRO",
+       "away": "GIB",
+       "date": "2027-06-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AUT",
+       "away": "CRO",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AUT",
+       "away": "KOS",
+       "date": "2027-11-14T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AUT",
+       "away": "MDA",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "AUT",
+       "away": "GIB",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KOS",
+       "away": "CRO",
+       "date": "2027-06-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KOS",
+       "away": "AUT",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KOS",
+       "away": "MDA",
+       "date": "2027-09-27T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "KOS",
+       "away": "GIB",
+       "date": "2027-10-04T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MDA",
+       "away": "CRO",
+       "date": "2027-09-24T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MDA",
+       "away": "AUT",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MDA",
+       "away": "KOS",
+       "date": "2027-06-15T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "MDA",
+       "away": "GIB",
+       "date": "2027-03-26T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GIB",
+       "away": "CRO",
+       "date": "2027-11-11T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GIB",
+       "away": "AUT",
+       "date": "2027-06-12T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GIB",
+       "away": "KOS",
+       "date": "2027-03-29T00:00:00.000Z",
+       "score": null
+      },
+      {
+       "home": "GIB",
+       "away": "MDA",
+       "date": "2027-10-01T00:00:00.000Z",
+       "score": null
+      }
+     ]
+    }
+   ],
+   "pots": [
+    {
+     "pot": "Pot 1",
+     "teams": [
+      {
+       "code": "FRA",
+       "note": null
+      },
+      {
+       "code": "ESP",
+       "note": "title holders"
+      },
+      {
+       "code": "ENG",
+       "note": "co-host"
+      },
+      {
+       "code": "NOR",
+       "note": null
+      },
+      {
+       "code": "POR",
+       "note": null
+      },
+      {
+       "code": "NED",
+       "note": null
+      },
+      {
+       "code": "GER",
+       "note": null
+      },
+      {
+       "code": "BEL",
+       "note": null
+      },
+      {
+       "code": "GRE",
+       "note": null
+      },
+      {
+       "code": "ITA",
+       "note": null
+      },
+      {
+       "code": "DEN",
+       "note": null
+      },
+      {
+       "code": "CRO",
+       "note": null
+      }
+     ]
+    },
+    {
+     "pot": "Pot 2",
+     "teams": [
+      {
+       "code": "WAL",
+       "note": "co-host"
+      },
+      {
+       "code": "SRB",
+       "note": null
+      },
+      {
+       "code": "TUR",
+       "note": null
+      },
+      {
+       "code": "CZE",
+       "note": null
+      },
+      {
+       "code": "SUI",
+       "note": null
+      },
+      {
+       "code": "SWE",
+       "note": null
+      },
+      {
+       "code": "AUT",
+       "note": null
+      },
+      {
+       "code": "NIR",
+       "note": null
+      },
+      {
+       "code": "SVN",
+       "note": null
+      },
+      {
+       "code": "BIH",
+       "note": null
+      },
+      {
+       "code": "HUN",
+       "note": null
+      },
+      {
+       "code": "IRL",
+       "note": "co-host"
+      }
+     ]
+    },
+    {
+     "pot": "Pot 3",
+     "teams": [
+      {
+       "code": "UKR",
+       "note": null
+      },
+      {
+       "code": "SCO",
+       "note": "co-host"
+      },
+      {
+       "code": "KOS",
+       "note": null
+      },
+      {
+       "code": "POL",
+       "note": null
+      },
+      {
+       "code": "ISR",
+       "note": null
+      },
+      {
+       "code": "ROU",
+       "note": null
+      },
+      {
+       "code": "GEO",
+       "note": null
+      },
+      {
+       "code": "MKD",
+       "note": null
+      },
+      {
+       "code": "MNE",
+       "note": null
+      },
+      {
+       "code": "ALB",
+       "note": null
+      },
+      {
+       "code": "ISL",
+       "note": null
+      },
+      {
+       "code": "SVK",
+       "note": null
+      }
+     ]
+    },
+    {
+     "pot": "Pot 4",
+     "teams": [
+      {
+       "code": "EST",
+       "note": null
+      },
+      {
+       "code": "BLR",
+       "note": null
+      },
+      {
+       "code": "FRO",
+       "note": null
+      },
+      {
+       "code": "CYP",
+       "note": null
+      },
+      {
+       "code": "FIN",
+       "note": null
+      },
+      {
+       "code": "MDA",
+       "note": null
+      },
+      {
+       "code": "ARM",
+       "note": null
+      },
+      {
+       "code": "BUL",
+       "note": null
+      },
+      {
+       "code": "KAZ",
+       "note": null
+      },
+      {
+       "code": "LUX",
+       "note": null
+      },
+      {
+       "code": "LVA",
+       "note": null
+      },
+      {
+       "code": "SMR",
+       "note": null
+      }
+     ]
+    },
+    {
+     "pot": "Pot 5",
+     "teams": [
+      {
+       "code": "MLT",
+       "note": null
+      },
+      {
+       "code": "AZE",
+       "note": null
+      },
+      {
+       "code": "LTU",
+       "note": null
+      },
+      {
+       "code": "AND",
+       "note": null
+      },
+      {
+       "code": "GIB",
+       "note": null
+      },
+      {
+       "code": "LIE",
+       "note": null
+      }
+     ]
+    }
+   ]
   }
  },
  "nextWorldCup": {
@@ -3782,6 +5882,57 @@
     "note": "co-host"
    }
   ],
-  "formats": []
+  "formats": [
+   {
+    "conf": "AFC",
+    "text": "The qualification format, unchanged from 2026 qualification, was announced on 16 December 2026. As with the previous qualification format, the first two rounds serve jointly toward qualification for the 2030 FIFA World Cup and the 2032 AFC Asian Cup. First round: The 20 teams ranked 27–46 in the FIFA rankings will be drawn to play two-legged ties in March 2027. The ten winners will advance to the second round, while the losers will advance to other 2032 AFC Asian Cup qualification rounds. Second round: The first round winners will join the teams ranked 1–26 in the FIFA rankings and be drawn into nine groups of four teams to play a league format between September 2027 and March 2028. The group winners and runners-up will advance to the third round and automatically qualify for the 2032 AFC Asian Cup, while the remaining teams will advance to the 2032 AFC Asian Cup qualification third round. Third round: The teams advancing from the second round will be drawn into three groups of six teams to play a league format between June 2028 and June 2029. The group winners and runners-up will qualify for the World Cup and the group third- and fourth-place teams will advance to the fourth round. Fourth round: The teams advancing from the third round will be drawn into two groups of three teams to play a single round-robin format at a centralized venue in October 2029. Group winners will qualify for the World Cup and the group runners-up will advance to the fifth round."
+   },
+   {
+    "conf": "CONCACAF",
+    "text": "On 6 February 2026, CONCACAF announced their qualifying format for the 2030 FIFA World Cup. Round 1: The 22 teams ranked 14–35 in the FIFA rankings will be seeded into two-legged ties during the first half of the September–October 2027 international window. The team ranked 14 will face the team ranked 35, the team ranked 15 will face the team ranked 34, etc. The winners of each tie will advance to Round 2. Round 2: The Round 1 winners will join the teams ranked 1-13 in the FIFA rankings and be drawn into six groups of four teams to play a league format from the second half of the September–October 2027 international window through March 2028. The group winners and runners-up will advance to the final round. Final round: The 12 teams that advanced from Round 2 will be drawn into three groups of four teams to play a league format with two match days in June 2028 and the four remaining match days in the September–October 2029 international window. The group winners and runners-up will qualify for the 2030 FIFA World Cup, and the two best-ranked third-place teams will advance to a play-in."
+   },
+   {
+    "conf": "UEFA",
+    "text": "On 20 May 2026, UEFA announced a new qualification format mirroring both the Champions League and Nations League. A two-tier qualification process will be created where \"major\" teams will no longer play \"minor\" teams to remove uncompetitive games. Under the new rules, the 36 highest-ranked countries—as determined by the 2028–29 Nations League—will be drawn into three groups of 12 in League 1. Teams in those groups would each play six games against six different opponents and be ranked in a 12-team league table. The best-ranked teams of each group of League 1 will qualify for the World Cup, with the remaining places allocated via play-offs. The remaining 18 lower-ranked countries will take part in League 2, split into three groups. All teams in both Leagues will play six home-and-away matches and the system of play-offs will involve teams from both Leagues—those who fall short of direct qualification in League 1 along with top teams from League 2."
+   }
+  ],
+  "slots": [
+   {
+    "conf": "AFC",
+    "direct": 8,
+    "hosts": 0,
+    "playoff": 1
+   },
+   {
+    "conf": "CAF",
+    "direct": 8,
+    "hosts": 1,
+    "playoff": 2
+   },
+   {
+    "conf": "CONCACAF",
+    "direct": 6,
+    "hosts": 0,
+    "playoff": 1
+   },
+   {
+    "conf": "CONMEBOL",
+    "direct": 3,
+    "hosts": 3,
+    "playoff": 2
+   },
+   {
+    "conf": "OFC",
+    "direct": 1,
+    "hosts": 0,
+    "playoff": 1
+   },
+   {
+    "conf": "UEFA",
+    "direct": 14,
+    "hosts": 2,
+    "playoff": 1
+   }
+  ]
  }
 }

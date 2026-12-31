@@ -5,11 +5,13 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DiffBars, MultiLine } from '../components/charts';
 import { Dumbbells, PercentileGrid, QuadrantScatter, RankStrips, Spaghetti, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
 import { getJSON } from '../core/fetcher';
-import { COUNTRY, EURO_WINNERS, WC_WINNERS } from '../sources/football';
+import { COUNTRY, EURO_FINALS, WC_FINALS, type Final } from '../sources/football';
+import { GOLD, cut, flow, ink3, line, num } from '../components/cards';
+import { Score } from '../components/common';
 import { ResultsList } from '../components/Results';
 import { fmt } from '../core/time';
 
-export const WC_TABS = [['now', 'Now'], ['power', 'Power'], ['italy', 'Italy'], ['history', 'History'], ['how', 'How it works']] as const;
+export const WC_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['italy', 'Italy'], ['history', 'History'], ['how', 'How it works']] as const;
 export type WcTab = typeof WC_TABS[number][0];
 
 interface SaGame { date: string; home: boolean; xg: number; xga: number; npxg: number; npxga: number; ppda: number | null; ppdaAllowed: number | null; deep: number; deepAllowed: number; gf: number; ga: number; xpts: number; pts: number; result: string; opp: string | null }
@@ -25,32 +27,38 @@ export function useFootballSeason(enabled = true) {
 }
 
 const Src = ({ children }: { children: ReactNode }) => <div className="osrc">{children}</div>;
-const AZZURRO = '#0066b3';
-const TYPE: Record<string, string> = { F: 'Friendly', WC: 'World Cup', WCQ: 'World Cup qualifier', EC: 'Euro', ECQ: 'Euro qualifier', ENA: 'Nations League', ENB: 'Nations League', ENQ: 'Nations League play-off', CA: 'Copa América' };
-const RIVAL_COL: Record<string, string> = { IT: AZZURRO, FR: '#1d3f8c', ES: '#c60b1e', EN: 'var(--o-ink2)', DE: 'var(--o-ink)', PT: '#006600', NL: '#ff6600', AR: '#74acdf', BR: '#e8c200' };
+export const AZZURRO = '#3f8fe0';
+const TYPE: Record<string, string> = { F: 'Friendly', WC: 'World Cup', WQ: 'World Cup qual.', EC: 'Euro', EQ: 'Euro qual.', ENA: 'Nations League', ENB: 'Nations League', ENL: 'Nations League', ENQ: 'Nations League play-off', CA: 'Copa América' };
+const RIVAL_COL: Record<string, string> = { IT: AZZURRO, FR: '#9a7bff', ES: '#e5484d', EN: 'var(--o-ink2)', DE: 'var(--o-ink)', PT: '#3fae5a', NL: '#ff8a33', AR: '#74c8e8', BR: '#e8c200' };
 
 /* ───────────────────────────── National teams: Power ───────────────────────────── */
 
+export const BigNations = ({ e, head }: { e: NonNullable<FootballSeason['elo']>; head?: ReactNode }) => {
+  const years = [...new Set(Object.values(e.history).flatMap(h => h.years.map(y => y[0])))].sort((a, b) => a - b).filter(y => y >= 2000);
+  const low = Math.min(...Object.values(e.history).flatMap(h => h.years.filter(y => y[0] >= 2000).map(y => y[1])));
+  return (
+    <section className="ocard" data-full>
+      {head ?? <><h2>The big nations since 2000</h2><p className="dek">Elo at the end of every year: the rise and fall of the great football nations. Italy in blue.</p></>}
+      <MultiLine base={Math.floor(low / 100) * 100} steps={years.map(String)} unit="Elo" series={Object.entries(e.history).map(([code, h]) => ({ name: h.name, color: RIVAL_COL[code] ?? 'var(--o-other)', values: years.map(y => h.years.find(x => x[0] === y)?.[1] ?? null) }))} />
+      <Src>Source: eloratings.net</Src>
+    </section>
+  );
+};
+
 export function PowerScreen({ s }: { s: FootballSeason }) {
   const e = s.elo;
-  if (!e) return <section className="ocard"><p className="dek">Ratings not available.</p></section>;
+  if (!e) return <section className="ocard" data-full><p className="dek">Ratings not available.</p></section>;
   const it = e.table.find(t => t.code === 'IT');
-  const years = [...new Set(Object.values(e.history).flatMap(h => h.years.map(y => y[0])))].sort((a, b) => a - b).filter(y => y >= 2000);
-  const max = e.table[0]?.rating ?? 1, min = e.table[39]?.rating ?? 0;
+  const max = e.table[0]?.rating ?? 1, min = e.table[Math.min(59, e.table.length - 1)]?.rating ?? 0;
   return (
     <>
-      <section className="ocard">
+      <BigNations e={e} />
+      <section className="ocard" data-full>
         <h2>The strongest national teams</h2>
-        <p className="dek">World Football Elo: every match moves points from loser to winner, more for a surprise, a big margin or an important game. It weighs results better than the FIFA ranking. Number one: <b>{e.table[0]?.name}</b>. Italy: <b>{it ? `${ordinal(it.rank)}, ${it.rating}` : '–'}</b>. A 100-point gap is about a 64% chance of winning.</p>
-        <div style={{ columns: '2 300px', columnGap: 30 }}>
-          {e.table.slice(0, 40).map(t => <div key={t.code} style={{ breakInside: 'avoid', display: 'grid', gridTemplateColumns: '22px 120px 1fr 44px', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '3px 0', fontWeight: t.code === 'IT' ? 700 : 400 }}><span style={{ color: 'var(--o-ink3)' }}>{t.rank}</span><span>{t.name}</span><span style={{ height: 10, width: `${((t.rating - min + 50) / (max - min + 50)) * 100}%`, background: t.code === 'IT' ? AZZURRO : 'var(--o-other)', borderRadius: 2 }} /><b>{t.rating}</b></div>)}
+        <p className="dek">World Football Elo: every match moves points from loser to winner, more for a surprise, a big margin or an important game. Number one: <b>{e.table[0]?.name}</b>. Italy: <b>{it ? `${ordinal(it.rank)}, ${it.rating}` : '–'}</b>. A 100-point gap is about a 64% chance of winning.</p>
+        <div style={{ columns: '3 300px', columnGap: 30 }}>
+          {e.table.slice(0, 60).map(t => <div key={t.code} title={`Best ever rating: ${t.peak}`} style={{ breakInside: 'avoid', display: 'grid', gridTemplateColumns: '22px 128px 1fr 40px', gap: 8, alignItems: 'center', fontSize: 12.5, padding: '3px 0', fontWeight: t.code === 'IT' ? 700 : 400 }}><span style={ink3}>{t.rank}</span><span style={cut}>{t.name}</span><span style={{ height: 10, width: `${((t.rating - min + 50) / (max - min + 50)) * 100}%`, background: t.code === 'IT' ? AZZURRO : 'var(--o-other)', borderRadius: 2 }} /><b style={num}>{t.rating}</b></div>)}
         </div>
-        <Src>Source: eloratings.net</Src>
-      </section>
-      <section className="ocard">
-        <h2>The big nations since 2000</h2>
-        <p className="dek">Elo at the end of every year: the rise and fall of the great football nations. Italy in blue.</p>
-        <MultiLine steps={years.map(String)} unit="Elo" series={Object.entries(e.history).map(([code, h]) => ({ name: h.name, color: RIVAL_COL[code] ?? 'var(--o-other)', values: years.map(y => h.years.find(x => x[0] === y)?.[1] ?? null) }))} />
         <Src>Source: eloratings.net</Src>
       </section>
     </>
@@ -59,52 +67,122 @@ export function PowerScreen({ s }: { s: FootballSeason }) {
 
 /* ───────────────────────────── Italy ───────────────────────────── */
 
+const day = (d: string) => fmt(Date.parse(d), { day: 'numeric', month: 'short', year: 'numeric' });
+export const ItalyForm = ({ e, head }: { e: NonNullable<FootballSeason['elo']>; head?: ReactNode }) => {
+  const ms = e.italy, won = (m: typeof ms[number]) => (m.home === 'IT' ? m.hs > m.as : m.as > m.hs);
+  const w = ms.filter(won).length, d = ms.filter(m => m.hs === m.as).length;
+  const it = e.history.IT, peak = it?.years.reduce((a, y) => (y[1] > a[1] ? y : a), it.years[0]);
+  return (
+    <section className="ocard" data-full>
+      {head ?? <h2>Italy, match by match</h2>}
+      <p className="dek">The last {ms.length} matches: {w} wins, {d} draws, {ms.length - w - d} defeats. The bars show how many Elo points each result won or lost.{peak ? ` Italy's best year-end rating since 1990: ${peak[1]} in ${peak[0]}.` : ''}</p>
+      <DiffBars color={AZZURRO} bars={[...ms].reverse().map(m => ({ label: '', value: m.change, tip: `${day(m.date)} · ${m.home === 'IT' ? 'Italy' : m.opp} ${m.hs}–${m.as} ${m.home === 'IT' ? m.opp : 'Italy'} · ${TYPE[m.type] ?? m.type} · Elo ${m.change > 0 ? '+' : ''}${m.change} → ${m.after}` }))} />
+      <Src>Source: eloratings.net</Src>
+    </section>
+  );
+};
+
+/** What Italy did at every edition of the two tournaments. */
+const ItalyRecord = () => (
+  <section className="ocard" data-full>
+    <h2>Italy at every tournament</h2>
+    <div className="tm-pair">
+      {([['World Cup', WC_FINALS], ['European Championship', EURO_FINALS]] as const).map(([t, list]) => (
+        <div key={t}>
+          <div className="lab">{t}</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(92px, 1fr))', gap: 6 }}>
+            {list.map(f => { const [c, ink] = f.italy === 'Winners' ? [GOLD, '#111'] : /final|place|runners/i.test(f.italy) ? ['var(--o-accent-soft)', 'var(--o-ink)'] : ['var(--o-grid)', 'var(--o-ink3)']; return <div key={f.year} style={{ padding: '5px 8px', borderRadius: 4, background: c, color: ink, fontSize: 11.5 }}><b>{f.year}</b><br />{f.italy}</div>; })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+);
+
 export function ItalyScreen({ s }: { s: FootballSeason }) {
   const e = s.elo;
-  if (!e) return null;
-  const ms = e.italy;
-  const w = ms.filter(m => (m.home === 'IT' ? m.hs > m.as : m.as > m.hs)).length, d = ms.filter(m => m.hs === m.as).length;
-  const it = e.history.IT;
-  const peak = it ? it.years.reduce((a, y) => (y[1] > a[1] ? y : a), it.years[0]) : null;
   return (
     <>
-      <section className="ocard">
-        <h2>Italy, match by match</h2>
-        <p className="dek">The last {ms.length} matches: {w} wins, {d} draws, {ms.length - w - d} defeats. The bars show how many Elo points each result won or lost.{peak ? ` Italy's best year-end rating since 1990: ${peak[1]} in ${peak[0]}.` : ''}</p>
-        <DiffBars color={AZZURRO} bars={[...ms].reverse().map(m => ({ label: '', value: m.change, tip: `${fmt(Date.parse(m.date), { day: 'numeric', month: 'short', year: 'numeric' })} · ${m.home === 'IT' ? 'Italy' : m.opp} ${m.hs}–${m.as} ${m.home === 'IT' ? m.opp : 'Italy'} · ${TYPE[m.type] ?? m.type} · Elo ${m.change > 0 ? '+' : ''}${m.change} → ${m.after}` }))} />
-      </section>
+      {e && <ItalyForm e={e} />}
+      <ItalyRecord />
       <ResultsList team={{ sport: 'soccer', league: 'all', id: '162' }} />
-      <section className="ocard">
-        <h2>Every recent match</h2>
-        <table className="otable" style={{ fontSize: 12.5 }}><tbody>{ms.map(m => { const home = m.home === 'IT', gf = home ? m.hs : m.as, ga = home ? m.as : m.hs; return <tr key={m.date + m.opp}><td style={{ whiteSpace: 'nowrap' }}>{fmt(Date.parse(m.date), { day: 'numeric', month: 'short', year: 'numeric' })}</td><td>{home ? '' : 'at '}{m.opp}</td><td className="n" style={{ whiteSpace: 'nowrap', fontWeight: 700, color: gf > ga ? 'var(--o-s3)' : gf < ga ? 'var(--o-s2)' : 'var(--o-ink2)' }}>{gf}–{ga}</td><td style={{ color: 'var(--o-ink3)' }}>{TYPE[m.type] ?? m.type}</td><td className="n">{m.change > 0 ? '+' : ''}{m.change}</td><td className="n">{m.after}</td></tr>; })}</tbody></table>
-        <Src>Source: eloratings.net</Src>
-      </section>
+      {e && <section className="ocard" data-full>
+        <h2>The last {e.italy.length} matches and their Elo points</h2>
+        <div style={flow(420)}>{e.italy.map(m => { const home = m.home === 'IT', gf = home ? m.hs : m.as, ga = home ? m.as : m.hs; return (
+          <div key={m.date + m.opp} style={{ ...line, gridTemplateColumns: '88px minmax(0, 1.2fr) 36px minmax(0, 1fr) 34px 38px', gap: 8, fontSize: 12.5, breakInside: 'avoid' }}>
+            <span style={ink3}>{day(m.date)}</span><span style={cut}>{home ? '' : 'at '}{m.opp}</span>
+            <Score as="b"><span style={{ color: gf > ga ? 'var(--o-s3)' : gf < ga ? 'var(--o-s2)' : 'var(--o-ink2)' }}>{gf}–{ga}</span></Score>
+            <span style={{ ...cut, ...ink3 }}>{TYPE[m.type] ?? m.type}</span><span style={num}>{m.change > 0 ? '+' : ''}{m.change}</span><span style={{ ...num, ...ink3 }}>{m.after}</span>
+          </div>); })}</div>
+        <Src>Elo points won or lost, then the rating after the match · eloratings.net</Src>
+      </section>}
     </>
   );
 }
 
 /* ───────────────────────────── History ───────────────────────────── */
 
-export function HistoryScreen({ wcLatest }: { wcLatest?: { year: number; abbr: string } | null }) {
-  const wc: [number, string][] = [...WC_WINNERS, ...(wcLatest && !WC_WINNERS.some(([y]) => y === wcLatest.year) ? [[wcLatest.year, wcLatest.abbr] as [number, string]] : [])];
-  const lists: [string, [number, string][]][] = [['World Cup', wc], ['European Championship', EURO_WINNERS]];
-  const name = (c: string) => COUNTRY[c] ?? c;
+type Latest = { year: number; abbr: string; runnerUp?: string; score?: string; hosts?: string; goals?: number; matches?: number } | null | undefined;
+const name = (c: string) => COUNTRY[c] ?? c;
+/** Every World Cup final, with the last edition from the collector if the list does not have it yet. */
+const cups = (l: Latest): Final[] => [...WC_FINALS, ...(l && !WC_FINALS.some(f => f.year === l.year) ? [{ year: l.year, host: l.hosts ?? '', winner: l.abbr, second: l.runnerUp ?? '', score: l.score ?? '', goals: l.goals, matches: l.matches, italy: '–' }] : [])];
+
+/** One tile per edition, Italy in blue. */
+export const Tiles = ({ list }: { list: Final[] }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(62px, 1fr))', gap: 4 }}>
+    {list.map(({ year, winner: c }) => <div key={year} title={`${year}: ${name(c)}`} style={{ padding: '5px 0', textAlign: 'center', borderRadius: 4, background: c === 'ITA' ? AZZURRO : 'var(--o-grid)', color: c === 'ITA' ? '#06121f' : 'var(--o-ink)', fontSize: 11 }}><b>{year}</b><br />{c}</div>)}
+  </div>
+);
+
+/** Goals per match at every World Cup. */
+export function GoalsPerMatch({ latest, head }: { latest: Latest; head: ReactNode }) {
+  const list = cups(latest).filter(f => f.goals && f.matches), v = (f: Final) => f.goals! / f.matches!;
+  const max = Math.max(...list.map(v));
+  return (
+    <section className="ocard" data-full>
+      {head}
+      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'min(8px, 0.6vw)', height: 190 }}>
+        {list.map((f, i) => (
+          <div key={f.year} title={`${f.year}: ${f.goals} goals in ${f.matches} matches`} style={{ flex: '1 1 0', minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', textAlign: 'center', fontSize: 'clamp(7px, 0.75vw, 11px)' }}>
+            <b>{v(f).toFixed(1)}</b>
+            <span style={{ height: `${(v(f) / max) * 80}%`, borderRadius: '3px 3px 0 0', background: i === list.length - 1 ? GOLD : 'var(--o-s1)' }} />
+            <span style={{ ...ink3, paddingTop: 4 }}>’{String(f.year).slice(2)}</span>
+          </div>
+        ))}
+      </div>
+      <Src>From 5.4 in 1954 to 2.2 in 1990 · FIFA</Src>
+    </section>
+  );
+}
+
+/** The last finals, newest first. */
+export function LastFinals({ latest, shown, head }: { latest: Latest; shown: number; head: ReactNode }) {
+  const all = [...cups(latest).map(f => ({ ...f, cup: 'World Cup' })), ...EURO_FINALS.map(f => ({ ...f, cup: 'Euro' }))].sort((a, b) => b.year - a.year);
+  return <section className="ocard">{head}{all.slice(0, 20).map((f, i) => <div key={f.cup + f.year} data-more={i >= shown || undefined} style={{ ...line, gridTemplateColumns: '108px minmax(0, 1fr) auto' }}><span style={ink3}>{f.cup} {f.year}</span><Score as="span"><b>{name(f.winner)}</b> {name(f.second)}</Score><Score as="b">{f.score.replace(/ \(.*/, '')}</Score></div>)}</section>;
+}
+
+export function HistoryScreen({ latest }: { latest: Latest }) {
+  const wc = cups(latest);
   return (
     <>
-      {lists.map(([title, ws]) => {
-        const decades = [...new Set(ws.map(([y]) => Math.floor(y / 10) * 10))];
-        return (
-          <section key={title} className="ocard">
-            <h2>{title}: every winner</h2>
-            <p className="dek">One tile per edition; Italy in blue. {title === 'World Cup' ? 'No tournament in 1942 and 1946 (war).' : 'Held every four years since 1960; 2020 was played in 2021.'}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-              {ws.map(([y, c]) => <div key={y} title={`${y}: ${name(c)}`} style={{ width: 62, padding: '5px 0', textAlign: 'center', borderRadius: 4, background: c === 'ITA' ? AZZURRO : 'var(--o-grid)', color: c === 'ITA' ? '#fff' : 'var(--o-ink)', fontSize: 11 }}><b>{y}</b><br />{c}</div>)}
-            </div>
-            <table className="otable" style={{ fontSize: 12, marginTop: 12 }}><thead><tr><th>Decade</th><th>Champions</th></tr></thead>
-              <tbody>{decades.map(dc => <tr key={dc}><td>{dc}s</td><td>{ws.filter(([y]) => Math.floor(y / 10) * 10 === dc).map(([y, c]) => <span key={y} style={{ marginRight: 12, fontWeight: c === 'ITA' ? 700 : 400, color: c === 'ITA' ? AZZURRO : undefined }}>{name(c)} {y}</span>)}</td></tr>)}</tbody></table>
-          </section>
-        );
-      })}
+      {([['World Cup', wc], ['European Championship', EURO_FINALS]] as const).map(([title, list]) => (
+        <section key={title} className="ocard" data-full>
+          <h2>{title}: every winner and every final</h2>
+          <p className="dek">One tile per edition; Italy in blue. {title === 'World Cup' ? 'No tournament in 1942 and 1946 (war).' : 'Held every four years since 1960; 2020 was played in 2021.'}</p>
+          <Tiles list={list} />
+          <div style={{ ...flow(430), marginTop: 12 }}>
+            {[...list].reverse().map(f => (
+              <div key={f.year} style={{ ...line, gridTemplateColumns: '36px minmax(0, 1.5fr) auto', breakInside: 'avoid', alignItems: 'start' }}>
+                <b style={{ color: GOLD }}>{f.year}</b>
+                <Score as="span"><b style={f.winner === 'ITA' ? { color: AZZURRO } : undefined}>{name(f.winner)}</b> beat {name(f.second)}<br /><small style={ink3}>in {f.host} · Italy: {f.italy.toLowerCase()}</small></Score>
+                <Score as="b"><span style={num}>{f.score}</span></Score>
+              </div>
+            ))}
+          </div>
+          <Src>a.e.t.: after extra time · p: on penalties{title === 'World Cup' ? ' · 1950: deciding match of the final group' : ' · 1968: replay after a 1–1 draw'}</Src>
+        </section>
+      ))}
+      <GoalsPerMatch latest={latest} head={<h2>Goals per match at every World Cup</h2>} />
     </>
   );
 }
@@ -112,16 +190,19 @@ export function HistoryScreen({ wcLatest }: { wcLatest?: { year: number; abbr: s
 export function HowScreen() {
   const P = ({ children }: { children: ReactNode }) => <p style={{ margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
   return (
-    <section className="s-two">
-      <div className="ocard">
-        <h2>The World Cup</h2>
-        <P><b>48 teams</b> since 2026 (it was 32): twelve groups of four, the top two and the eight best third-placed teams go to a round of 32, then knock-out to the final. Every four years; the 2030 edition is shared by Spain, Portugal and Morocco, with three opening games in South America for the centenary.</P>
-        <P><b>Qualifying</b> is by confederation: Europe (UEFA) has 16 places, decided by groups and play-offs.</P>
-      </div>
-      <div className="ocard">
-        <h2>The European Championship</h2>
-        <P><b>24 teams</b>, six groups of four; the top two and the four best third-placed teams go to the round of 16. Euro 2028 is in the United Kingdom and Ireland.</P>
-        <P>The <b>Nations League</b> fills the autumn: its final standings decide the pots of the qualifying draw and give a second route, through play-offs, to teams that miss out in their group.</P>
+    <section className="ocard" data-full>
+      <div className="tm-pair">
+        <div>
+          <h2>The World Cup</h2>
+          <P><b>48 teams</b> since 2026 (it was 32): twelve groups of four, the top two and the eight best third-placed teams go to a round of 32, then knock-out to the final. Every four years; the 2030 edition is shared by Spain, Portugal and Morocco, with three opening games in South America for the centenary.</P>
+          <P><b>Qualifying</b> is by confederation. For 2030 Europe has 14 direct places, plus those of the hosts Spain and Portugal, and one team in the intercontinental play-offs: the 36 best nations play in three groups of twelve, six matches each, and the first of the tables go through; the others meet in play-offs.</P>
+        </div>
+        <div>
+          <h2>The European Championship</h2>
+          <P><b>24 teams</b>, six groups of four; the top two and the four best third-placed teams go to the round of 16. Euro 2028 is in the United Kingdom and Ireland.</P>
+          <P><b>Qualifying</b> for 2028 has twelve groups of four or five: the winners and the eight best runners-up go to the finals, the other runners-up to the play-offs in March 2028. Two places are kept for hosts that do not make it on the pitch.</P>
+          <P>The <b>Nations League</b> fills the autumn: its table decides the pots of the qualifying draw and gives a second route, through play-offs, to teams that miss out in their group.</P>
+        </div>
       </div>
     </section>
   );

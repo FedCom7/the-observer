@@ -1,117 +1,160 @@
+import { useState, type ReactNode } from 'react';
 import { PointsBars } from '../components/charts';
 import { CupsPast } from '../components/Archives';
+import { HomeTop, NewsCard, Rank, Src, cut, flow, headTo, ink3, line, num } from '../components/cards';
 import { Score } from '../components/common';
-import { ScreenTabs, useTab } from '../components/tabs';
-import { HistoryScreen, HowScreen as WcHowScreen, ItalyScreen, PowerScreen as WcPowerScreen, WC_TABS, useFootballSeason } from './FootballScreens';
+import { evenGrid } from '../components/evenGrid';
+import { Chips, ScreenTabs, useTab } from '../components/tabs';
+import { AZZURRO, BigNations, GoalsPerMatch, HistoryScreen, HowScreen as WcHowScreen, ItalyForm, ItalyScreen, LastFinals, PowerScreen as WcPowerScreen, WC_TABS, useFootballSeason } from './FootballScreens';
 import { Hero, ocol } from '../components/sheet';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
 import type { ObsEvent } from '../core/types';
 import { matchAttrs } from '../components/matchAttrs';
-import { COUNTRY, EURO_WINNERS, WC_WINNERS, type Euro, type FootballData, type NationsGroup, type NextWorldCup, type WcMatch, type WorldCup } from '../sources/football';
+import { COUNTRY, EURO_WINNERS, WC_WINNERS, type Euro, type NationsGroup, type NextWorldCup, type QualTeam, type WcMatch, type WorldCup } from '../sources/football';
 
 const cname = (code: string | null) => (code ? COUNTRY[code] ?? code : 'TBD');
 const fmtSpan = (from: string, to: string) => `${dayShort(Date.parse(from))} – ${dayShort(Date.parse(to))}`;
+/** A qualifying group is drawn with places still to assign: "France or Spain" */
+const tname = (t: QualTeam) => (t.tbd ? t.tbd.teams.map(cname).join(' or ') : cname(t.code));
+const side = (id: string, teams: QualTeam[]) => { const m = id.match(/^([WL])Q\d$/); if (!m) return cname(id); const t = teams.find(x => x.tbd); return t ? tname(t) : 'TBD'; };
 
 /** Men's World Cup and Euros: Italy, the road to the next tournaments, the last World Cup. */
 export function FootballPage() {
   const { football, news, now } = useData();
   const [tab, setTab] = useTab(WC_TABS);
-  const fs = useFootballSeason(tab === 'power' || tab === 'italy');
+  const fs = useFootballSeason(tab === 'home' || tab === 'power' || tab === 'italy');
   if (!football) return <Hero id="wc" dek="Loading…" />;
   const { worldCup: wc, euro, nextWorldCup: nwc } = football;
   const italyNext = football.italy.find(e => e.state !== 'post' && e.start > now - 3 * 3600e3);
-  const italyPast = football.italy.filter(e => e.state === 'post').slice(-6).reverse();
   const draw = euro?.qualifying?.draw;
   const italyPot = euro?.qualifying?.pots.find(p => p.teams.some(t => t.code === 'ITA'))?.pot;
-  const myNews = news.filter(n => n.passion === 'wc').slice(0, 8);
+  const drawAhead = draw && !draw.done && Date.parse(draw.date) > now;
+  const mine = euro?.qualifying?.groups.find(g => g.teams.some(t => t.code === 'ITA'));
+  const myNews = news.filter(n => n.passion === 'wc').slice(0, 14);
+  const final = wc?.matches.find(m => m.stage === 'final');
+  const latest = wc?.champion ? { year: wc.year, abbr: wc.champion.abbr, runnerUp: wc.runnerUp?.abbr, score: final ? `${wc.champion.score}–${wc.runnerUp?.score}` : '', goals: wc.goals, matches: wc.matches.length } : null;
+  const Head = headTo(setTab);
+  const next = (
+    <section className="ocard s-next" data-first>
+      <div className="lab">{italyNext?.state === 'in' ? <span style={{ color: '#ff453a' }}>● Italy live · {italyNext.clock}</span> : 'Italy · next match'}</div>
+      {italyNext ? (
+        <>
+          <h3>{italyNext.home?.name} – {italyNext.away?.name}</h3>
+          <div className="when">{italyNext.sub} · {dayLong(italyNext.start)} · {hhmm(italyNext.start)} Rome</div>
+          {italyNext.place && <div className="when">{italyNext.place}</div>}
+          {italyNext.state === 'in'
+            ? <div className="s-cd"><Score>{italyNext.home?.score}–{italyNext.away?.score}</Score><small>{italyNext.clock}</small></div>
+            : <div className="s-cd">{countdown(italyNext.start - now)}<small>Kick-off</small></div>}
+        </>
+      ) : <div>No match scheduled yet.</div>}
+    </section>
+  );
+  const days = (iso: string) => Math.ceil((Date.parse(iso) - now) / DAY);
+  const ahead = (head: ReactNode) => (
+    <section className="ocard">
+      {head}
+      {([drawAhead && [`Euro ${euro!.year} qualifying draw`, `${draw.place} · ${dayLong(Date.parse(draw.date))}${italyPot ? ` · Italy in ${italyPot}` : ''}`, draw.date],
+        euro?.from && [`Euro ${euro.year}`, `${fmtSpan(euro.from, euro.to!)} · ${euro.hosts.join(', ')}`, euro.from],
+        nwc?.from && [`World Cup ${nwc.year}`, `${fmtSpan(nwc.from, nwc.to!)} · ${nwc.hosts.join(', ')}`, nwc.from]].filter(Boolean) as [string, string, string][])
+        .map(([t, x, d]) => <div key={t} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr) auto' }}><span><b>{t}</b><br /><small style={ink3}>{x}</small></span>{Date.parse(d) > now ? <span style={num}><b style={{ fontSize: 18 }}>{days(d).toLocaleString('en-GB')}</b><br /><small style={ink3}>days</small></span> : <b>Under way</b>}</div>)}
+    </section>
+  );
+  const holders = (
+    <section className="ocard">
+      <div className="lab">The holders</div>
+      <div className="kpis" style={{ gridTemplateColumns: '1fr 1fr' }}>
+        {wc?.champion && <div className="kpi"><Score as="b">{wc.champion.name}</Score><span>World Cup {wc.year}</span></div>}
+        {euro?.holder && <div className="kpi"><b>{euro.holder}</b><span>Euro {EURO_WINNERS[EURO_WINNERS.length - 1][0]}</span></div>}
+      </div>
+    </section>
+  );
+  const matches = (coming: number, played: number) => (
+    <section className="ocard">
+      <div className="lab">Italy · fixtures and results</div>
+      <div className="olist">
+        {football.italy.filter(e => e.state !== 'post').slice(0, 8).map((e, i) => <ItalyRow key={e.id} e={e} more={i >= coming} />)}
+        {football.italy.filter(e => e.state === 'post').slice(-10).reverse().map((e, i) => <ItalyRow key={e.id} e={e} more={i >= played} />)}
+      </div>
+      <Src>Source: ESPN</Src>
+    </section>
+  );
+  const myGroup = (head: ReactNode, shown: number) => mine && (
+    <section className="ocard">
+      {head}
+      <GroupTable teams={mine.teams} />
+      <div className="lab" style={{ marginTop: 10 }}>The next matches of the group</div>
+      {(mine.matches ?? []).filter(m => !m.score && m.date && Date.parse(m.date) > now - DAY).sort((a, b) => a.date!.localeCompare(b.date!)).map((m, i) => { const it = m.home === 'ITA' || m.away === 'ITA'; return (
+        <div key={m.home + m.away} data-more={i >= shown || undefined} style={{ ...line, gridTemplateColumns: '116px minmax(0, 1fr)', padding: '4px 0', fontWeight: it ? 700 : 400 }}><span style={{ ...ink3, fontWeight: 400 }}>{dayShort(Date.parse(m.date!))}{m.timed ? ` ${hhmm(Date.parse(m.date!))}` : ''}</span><span style={cut}>{side(m.home, mine.teams)} – {side(m.away, mine.teams)}</span></div>); })}
+      <Src>Source: Wikipedia (UEFA)</Src>
+    </section>
+  );
+  const italyElo = fs?.elo?.table.find(t => t.code === 'IT');
+  const count = (list: [number, string][]) => titles(list).map(r => ({ k: r.name, label: r.name, v: r.value, title: r.sub, color: r.name === 'Italy' ? AZZURRO : ocol('wc') }));
 
   return (
     <>
       <Hero id="wc" dek={<>
-        {italyNext ? <>Italy next: {italyNext.title}, {italyNext.sub}, {dayLong(italyNext.start)}. </> : null}
-        {draw && !draw.done && Date.parse(draw.date) > now ? <>The Euro {euro!.year} qualifying draw is in {draw.place} on {dayLong(Date.parse(draw.date))}. </> : null}
-        {euro?.from ? <>Euro {euro.year} starts {dayLong(Date.parse(euro.from))} in {euro.hosts.join(', ')}. </> : null}
+        {italyNext ? <>Italy next: {italyNext.home?.name} – {italyNext.away?.name}, {dayLong(italyNext.start)}. </> : null}
+        {drawAhead ? <>The Euro {euro!.year} qualifying draw is in {draw.place} on {dayLong(Date.parse(draw.date))}. </> : null}
         {wc?.champion ? <>{wc.champion.name} are world champions.</> : null}
       </>} />
       <ScreenTabs tabs={WC_TABS} tab={tab} set={setTab} label="World Cup and Euros screens" />
-      {tab !== 'now' ? (tab === 'history' ? <><CupsPast /><HistoryScreen wcLatest={football.worldCup?.champion ? { year: football.worldCup.year, abbr: football.worldCup.champion.abbr } : null} /></> : tab === 'how' ? <WcHowScreen />
-        : !fs ? <section className="ocard"><p className="dek">Loading…</p></section>
-        : tab === 'power' ? <WcPowerScreen s={fs} /> : <ItalyScreen s={fs} />) : <>
-
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">{italyNext?.state === 'in' ? <span style={{ color: '#ff453a' }}>● Italy live · {italyNext.clock}</span> : 'Italy · next match'}</div>
-          {italyNext ? (
-            <>
-              <h3>{italyNext.title}</h3>
-              <div className="when">{italyNext.sub} · {dayLong(italyNext.start)} · {hhmm(italyNext.start)} Rome</div>
-              <div className="when">{italyNext.place}</div>
-              {italyNext.state === 'in'
-                ? <div className="s-cd"><Score>{italyNext.home?.score}–{italyNext.away?.score}</Score><small>{italyNext.clock}</small></div>
-                : <div className="s-cd">{countdown(italyNext.start - now)}<small>Kick-off</small></div>}
-            </>
-          ) : <div>No match scheduled yet.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">Next milestone</div>
-          {draw && Date.parse(draw.date) > now - DAY ? (
-            <>
-              <h3 style={{ margin: 0 }}>Euro {euro!.year} qualifying draw</h3>
-              <div className="when">{draw.place} · {dayLong(Date.parse(draw.date))}{italyPot ? ` · Italy in ${italyPot}` : ''}</div>
-              <div className="s-cd" style={{ fontSize: 30 }}>{countdown(Date.parse(draw.date) - now)}</div>
-            </>
-          ) : euro?.from ? (
-            <>
-              <h3 style={{ margin: 0 }}>Euro {euro.year}</h3>
-              <div className="when">{fmtSpan(euro.from, euro.to!)} · {euro.hosts.join(', ')}</div>
-              <div className="s-cd" style={{ fontSize: 30 }}>{Math.ceil((Date.parse(euro.from) - now) / DAY)} days</div>
-            </>
-          ) : <div>—</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">The holders</div>
-          <div className="kpis" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            {wc?.champion && <div className="kpi"><Score as="b">{wc.champion.name}</Score><span>World Cup {wc.year}</span></div>}
-            {euro?.holder && <div className="kpi"><b>{euro.holder}</b><span>Euro {EURO_WINNERS[EURO_WINNERS.length - 1][0]}</span></div>}
-          </div>
-          {nwc?.from && <p className="dek" style={{ marginTop: 10 }}>Next World Cup: {nwc.hosts.join(', ')}, {fmtSpan(nwc.from, nwc.to!)} {nwc.year}.</p>}
-        </div>
-      </section>
-
-      <section className="s-two">
-        <div className="ocard">
-          <div className="lab">Italy · results and fixtures</div>
-          <div className="olist">
-            {football.italy.filter(e => e.state !== 'post').slice(0, 4).map(e => <ItalyRow key={e.id} e={e} />)}
-            {italyPast.map(e => <ItalyRow key={e.id} e={e} />)}
-          </div>
-          <div className="osrc">Source: ESPN</div>
-        </div>
-        <NationsLeague groups={football.nations} />
-      </section>
-
-      {euro && <RoadToEuro euro={euro} now={now} />}
-      {nwc && <NextWc w={nwc} now={now} />}
-      {wc && <LastWorldCup wc={wc} />}
-      <Honours wc={wc} />
-
-      <section className="ocard">
-        <div className="lab">From the wire</div>
-        <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-      </section>
-      </>}
+      {tab === 'history' ? <><HistoryScreen latest={latest} /><CupsPast /></> : tab === 'how' ? <WcHowScreen />
+        : tab === 'power' || tab === 'italy' ? (!fs ? <section className="ocard" data-full><p className="dek">Loading…</p></section> : tab === 'power' ? <WcPowerScreen s={fs} /> : <ItalyScreen s={fs} />)
+        : tab === 'home' ? (
+          <>
+            <HomeTop title="World Cup & Euros" facts={[
+              ...(wc?.champion ? [['World champions', <Score>{wc.champion.name}</Score>] as [string, ReactNode]] : []),
+              ...(euro?.holder ? [['European champions', euro.holder] as [string, ReactNode]] : []),
+              ...(mine ? [[`Euro ${euro!.year} qualifying`, `Italy in ${mine.name}`] as [string, ReactNode]] : []),
+              ...(nwc ? [['Next World Cup', `${nwc.year}, ${nwc.hosts.join(', ')}`] as [string, ReactNode]] : []),
+            ]} honours={[[WC_WINNERS.filter(x => x[1] === 'ITA').length, 'World Cups of Italy'], [EURO_WINNERS.filter(x => x[1] === 'ITA').length, 'Euros of Italy'], ...(italyElo ? [[`${italyElo.rank}${['th', 'st', 'nd', 'rd'][italyElo.rank % 100 >= 11 && italyElo.rank % 100 <= 13 ? 0 : italyElo.rank % 10] ?? 'th'}`, 'in the Elo ranking'] as [ReactNode, string]] : [])]} />
+            {next}
+            {ahead(<Head to="now" label="Now">The next tournaments</Head>)}
+            {myGroup(<Head to="now" label="Now">{`Italy's group: ${mine?.name.replace('Group ', '')}`}</Head>, 4)}
+            {fs?.elo && <section className="ocard"><Head to="power" label="Power">The strongest teams</Head><Rank shown={8} rows={fs.elo.table.slice(0, 20).map(t => ({ k: t.code, label: `${t.rank}. ${t.name}`, v: t.rating - fs.elo!.table[39].rating + 40, text: t.rating, color: t.code === 'IT' ? AZZURRO : 'var(--o-s1)' }))} /><Src>World Football Elo</Src></section>}
+            <section className="ocard"><Head to="history" label="History">World Cup titles</Head><Rank rows={count(WC_WINNERS)} /></section>
+            <section className="ocard"><Head to="history" label="History">European titles</Head><Rank shown={6} rows={count(EURO_WINNERS)} /></section>
+            <LastFinals latest={latest} shown={6} head={<Head to="history" label="History">The last finals</Head>} />
+            <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+            {fs?.elo && <ItalyForm e={fs.elo} head={<Head to="italy" label="Italy">Italy, match by match</Head>} />}
+            {fs?.elo && <BigNations e={fs.elo} head={<Head to="power" label="Power">The big nations since 2000</Head>} />}
+            <GoalsPerMatch latest={latest} head={<Head to="history" label="History">Goals per match at every World Cup</Head>} />
+          </>
+        ) : (
+          <>
+            {next}
+            {holders}
+            {ahead(<h2>The next tournaments</h2>)}
+            {myGroup(<h2>Italy's group: {mine?.name.replace('Group ', '')}</h2>, 6)}
+            {matches(4, 6)}
+            <NewsCard news={myNews} now={now} shown={5} head={<h2>From the wire</h2>} />
+            <NationsLeague groups={football.nations} />
+            {euro && <RoadToEuro euro={euro} now={now} />}
+            {nwc && <NextWc w={nwc} now={now} />}
+            {wc && <LastWorldCup wc={wc} />}
+            <Honours />
+          </>
+        )}
     </>
   );
 }
 
-function ItalyRow({ e }: { e: ObsEvent }) {
+const GroupTable = ({ teams }: { teams: QualTeam[] }) => (
+  <table className="otable">
+    <thead><tr><th>Team</th><th className="n">P</th><th className="n">GD</th><th className="n">Pts</th></tr></thead>
+    <tbody>{teams.map((t, i) => <tr key={t.code ?? i} className={t.code === 'ITA' ? 'me' : ''}><td title={t.tbd ? `The ${t.tbd.win ? 'winner' : 'loser'} of the Nations League quarter-final` : undefined}>{tname(t)}{t.tbd && <small style={ink3}> · {t.tbd.win ? 'winner' : 'loser'}</small>}</td><td className="n">{t.p}</td><td className="n"><Score>{t.gf - t.ga > 0 ? '+' : ''}{t.gf - t.ga}</Score></td><td className="n"><Score>{t.pts}</Score></td></tr>)}</tbody>
+  </table>
+);
+
+function ItalyRow({ e, more }: { e: ObsEvent; more?: boolean }) {
   const me = e.home?.mine ? e.home : e.away, them = e.home?.mine ? e.away : e.home;
   const done = e.state === 'post';
   const res = done && me?.score != null && them?.score != null ? (Number(me.score) > Number(them.score) ? 'W' : Number(me.score) < Number(them.score) ? 'L' : 'D') : null;
-  const color = res === 'W' ? 'var(--oc-spa)' : res === 'L' ? '#e5484d' : 'var(--o-ink3)';
+  const color = res === 'W' ? 'var(--o-s3)' : res === 'L' ? 'var(--o-s2)' : 'var(--o-ink3)';
   return (
-    <div className={`r${done ? ' past' : ''}`} {...matchAttrs(done ? e.espn : null)}>
+    <div data-more={more || undefined} className={`r${done ? ' past' : ''}`} {...matchAttrs(done ? e.espn : null)}>
       <time>{dayShort(e.start)}<small>{done ? e.start < Date.now() - 300 * DAY ? new Date(e.start).getFullYear() : '' : hhmm(e.start)}</small></time>
       <div><b>{e.home?.name} – {e.away?.name}</b><small>{e.sub}</small></div>
       <span className="x">{done ? <Score><b style={{ color: 'var(--o-ink)' }}>{e.home?.score}–{e.away?.score}</b> <span style={{ color, fontWeight: 700 }}>{res}</span></Score> : e.state === 'in' ? <span className="tag-live">{e.clock}</span> : ''}</span>
@@ -124,10 +167,10 @@ function NationsLeague({ groups }: { groups: NationsGroup[] }) {
   const leagueA = groups.filter(g => /^Group A/.test(g.name));
   if (!groups.length) return null;
   return (
-    <div className="ocard">
-      <div className="lab">UEFA Nations League · League A</div>
-      <p className="dek">The interim ranking seeds the Euro qualifying draw; League A group winners go to the quarter-finals, and the Nations League also hands out play-off places.</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+    <section className="ocard" data-full>
+      <h2>UEFA Nations League · League A</h2>
+      <p className="dek">The first two of each group play the quarter-finals in March 2027. The table seeded the Euro qualifying draw, and the Nations League also hands out play-off places.</p>
+      <div style={evenGrid(leagueA.length || 1, [4, 2, 1], 250)}>
         {(leagueA.length ? leagueA : mine ? [mine] : []).map(g => (
           <div key={g.name}>
             <div className="lab">{g.name}</div>
@@ -139,7 +182,7 @@ function NationsLeague({ groups }: { groups: NationsGroup[] }) {
         ))}
       </div>
       <div className="osrc">Source: ESPN</div>
-    </div>
+    </section>
   );
 }
 
@@ -159,9 +202,9 @@ function RoadToEuro({ euro, now }: { euro: Euro; now: number }) {
   ];
   const groups = q?.groups ?? [];
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>The road to Euro {euro.year}</h2>
-      <p className="dek">From the qualifying draw to the tournament in {euro.hosts.join(', ')}. Group winners and the best runners-up qualify; the rest go through the play-offs in March {euro.year}.</p>
+      <p className="dek">From the qualifying draw to the tournament in {euro.hosts.join(', ')}. Group winners and the eight best runners-up qualify; the other runners-up go through the play-offs in March {euro.year}.{groups.some(g => g.teams.some(t => t.tbd)) ? ' Eight places wait for the Nations League quarter-finals of March: winner and loser of each go to different groups.' : ''}</p>
       <ol style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(130px, 1fr))`, gap: 10, listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
         {steps.map(s => {
           const done = Date.parse(s.to) + DAY < now, current = !done && Date.parse(s.from) <= now;
@@ -174,38 +217,30 @@ function RoadToEuro({ euro, now }: { euro: Euro; now: number }) {
           );
         })}
       </ol>
-      {groups.length ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16 }}>
-          {groups.map(g => (
-            <div key={g.name}>
-              <div className="lab">{g.name}</div>
-              <table className="otable"><tbody>{[...g.teams].sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga)).map(t => (
-                <tr key={t.code ?? `${g.name}${t.p}${t.pts}`} className={t.code === 'ITA' ? 'me' : ''}><td>{cname(t.code)}</td><td className="n">{t.p}</td><td className="n"><Score>{t.gf - t.ga > 0 ? '+' : ''}{t.gf - t.ga}</Score></td><td className="n"><Score>{t.pts}</Score></td></tr>
-              ))}</tbody></table>
-            </div>
-          ))}
+      {groups.length > 0 && (
+        <div style={{ ...evenGrid(groups.length, [4, 3, 2, 1], 230), rowGap: 16 }}>
+          {groups.map(g => <div key={g.name}><div className="lab">{g.name}</div><GroupTable teams={g.teams} /></div>)}
         </div>
-      ) : q?.pots.length ? (
-        <>
-          <div className="lab">Seeding pots for the draw (provisional, from the Nations League ranking)</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 14 }}>
+      )}
+      <div className="tm-pair" style={{ marginTop: 16 }}>
+        {q?.pots.length ? (
+          <div>
+            <div className="lab">{groups.length ? 'The seeding pots of the draw' : 'Seeding pots for the draw (provisional, from the Nations League ranking)'}</div>
             {q.pots.map(p => (
-              <div key={p.pot}>
-                <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 4 }}>{p.pot}</div>
-                <div style={{ fontSize: 12.5, lineHeight: 1.55, color: 'var(--o-ink2)' }}>{p.teams.map((t, i) => <span key={t.code}>{i ? ', ' : ''}<span style={t.code === 'ITA' ? { fontWeight: 700, color: 'var(--o-ink)' } : undefined}>{cname(t.code)}</span>{t.note ? <small style={{ color: 'var(--o-ink3)' }}> ({t.note})</small> : null}</span>)}</div>
+              <div key={p.pot} style={{ ...line, gridTemplateColumns: '44px minmax(0, 1fr)', alignItems: 'start' }}>
+                <b>{p.pot}</b>
+                <span style={{ color: 'var(--o-ink2)', lineHeight: 1.5 }}>{p.teams.map((t, i) => <span key={t.code}>{i ? ', ' : ''}<span style={t.code === 'ITA' ? { fontWeight: 700, color: AZZURRO } : undefined}>{cname(t.code)}</span>{t.note ? <small style={ink3}> ({t.note})</small> : null}</span>)}</span>
               </div>
             ))}
           </div>
-        </>
-      ) : null}
-      {euro.venues.length > 0 && (
-        <>
-          <div className="lab" style={{ marginTop: 18 }}>Host stadiums</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '4px 16px', fontSize: 13 }}>
-            {euro.venues.map(v => <div key={v.stadium}><b style={{ fontWeight: 600 }}>{v.city}</b> <span style={{ color: 'var(--o-ink3)' }}>{v.stadium}{euro.opening?.venue === v.stadium ? ' · opening match' : ''}</span></div>)}
+        ) : null}
+        {euro.venues.length > 0 && (
+          <div>
+            <div className="lab">Host stadiums</div>
+            {euro.venues.map(v => <div key={v.stadium} style={{ ...line, gridTemplateColumns: '110px minmax(0, 1fr)' }}><b>{v.city}</b><span style={ink3}>{v.stadium}{euro.opening?.venue === v.stadium ? ' · opening match' : ''}</span></div>)}
           </div>
-        </>
-      )}
+        )}
+      </div>
       <div className="osrc">Source: Wikipedia (UEFA regulations and schedule)</div>
     </section>
   );
@@ -213,21 +248,31 @@ function RoadToEuro({ euro, now }: { euro: Euro; now: number }) {
 
 // ---------- Next World Cup ----------
 function NextWc({ w, now }: { w: NextWorldCup; now: number }) {
-  const uefa = w.formats.find(f => f.conf === 'UEFA');
+  const formats = [...w.formats].sort((a, b) => Number(b.conf === 'UEFA') - Number(a.conf === 'UEFA'));
+  const [conf, setConf] = useState('UEFA');
+  const shown = formats.find(f => f.conf === conf) ?? formats[0];
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>World Cup {w.year}</h2>
       <p className="dek">{w.hosts.join(', ')}{w.centenary.length ? `, with centenary matches in ${w.centenary.map(cname).join(', ')}` : ''}{w.from ? ` · ${fmtSpan(w.from, w.to!)} ${w.year} · in ${Math.ceil((Date.parse(w.from) - now) / DAY)} days` : ''}.</p>
-      <div className="s-two">
-        <div>
-          {uefa && <><div className="lab">How Europe qualifies</div><p style={{ fontSize: 14, lineHeight: 1.5, margin: '0 0 12px' }}>{uefa.text}</p></>}
-          {w.formats.filter(f => f !== uefa).map(f => <details key={f.conf} style={{ marginBottom: 8 }}><summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 13 }}>{f.conf}</summary><p style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--o-ink2)' }}>{f.text}</p></details>)}
-        </div>
+      <div className="tm-pair">
+        {w.slots?.length ? (
+          <div>
+            <div className="lab">Places by confederation</div>
+            <Rank first="110px" last="96px" rows={[...w.slots].sort((x, y) => y.direct + y.hosts - x.direct - x.hosts).map(x => ({ k: x.conf, label: x.conf, v: x.direct + x.hosts, color: x.conf === 'UEFA' ? AZZURRO : 'var(--o-s1)', text: <>{x.direct + x.hosts}<small style={{ ...ink3, fontWeight: 400 }}> + {x.playoff} play-off</small></> }))} />
+            <Src>Hosts included; two more places come from the play-off tournament of March {w.year}</Src>
+          </div>
+        ) : null}
         <div>
           <div className="lab">Qualified so far · {w.qualified.length}</div>
           <table className="otable"><tbody>{w.qualified.map(q => <tr key={q.code}><td>{cname(q.code)}</td><td style={{ color: 'var(--o-ink3)' }}>{q.note}</td></tr>)}</tbody></table>
         </div>
       </div>
+      {formats.length > 0 && <div style={{ marginTop: 14 }}>
+        <div className="lab">How each confederation qualifies</div>
+        <Chips label="Confederation" items={formats.map(f => ({ k: f.conf, label: f.conf }))} value={shown.conf} set={setConf} />
+        <p style={{ ...flow(420), fontSize: 13.5, lineHeight: 1.55, margin: '8px 0 0' }}>{shown.text}</p>
+      </div>}
       <div className="osrc">Source: Wikipedia</div>
     </section>
   );
@@ -254,14 +299,14 @@ function LastWorldCup({ wc }: { wc: WorldCup }) {
   const final = wc.matches.find(m => m.stage === 'final');
   const cols = bracket(wc.matches);
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>World Cup {wc.year} · how it ended</h2>
       <p className="dek">{wc.champion && final ? <Score>{wc.champion.name} beat {wc.runnerUp?.name} {final.home?.score}–{final.away?.score}{/AET/.test(final.detail) ? ' after extra time' : ''}{final.home?.pens != null ? ` (${final.home.pens}–${final.away?.pens} on penalties)` : ''} in the final at {final.venue}. {wc.third ? `${wc.third.name} finished third.` : ''}</Score> : null} {wc.matches.length} matches, {wc.goals} goals ({(wc.goals / Math.max(1, wc.matches.filter(m => m.state === 'post').length)).toFixed(2)} per game).</p>
       <div style={{ overflowX: 'auto' }}>
         <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cols.length}, minmax(120px, 1fr))`, gap: 12, minWidth: 680 }}>
+          {cols.map((col, k) => <div key={`h${k}`} className="lab" style={{ textAlign: 'center' }}>{col[0]?.round}</div>)}
           {cols.map((col, k) => (
             <div key={k} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', gap: 6 }}>
-              <div className="lab" style={{ textAlign: 'center' }}>{col[0]?.round}</div>
               {col.map(m => <BracketMatch key={m.id} m={m} />)}
             </div>
           ))}
@@ -275,7 +320,7 @@ function LastWorldCup({ wc }: { wc: WorldCup }) {
       </details>
       <details style={{ marginTop: 16 }}>
         <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: 13 }}>Group tables</summary>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 14, marginTop: 10 }}>
+        <div style={{ ...evenGrid(wc.groups.length, [4, 3, 2, 1], 200), rowGap: 14, marginTop: 10 }}>
           {wc.groups.map(g => (
             <div key={g.name}>
               <div className="lab">{g.name}</div>
@@ -304,26 +349,18 @@ function BracketMatch({ m }: { m: WcMatch }) {
 }
 
 // ---------- Honours ----------
-function Honours({ wc }: { wc: FootballData['worldCup'] }) {
-  const merge = (code: string) => (code === 'FRG' ? 'GER' : code);
-  const wcList: [number, string][] = [...WC_WINNERS, ...(wc?.champion && !WC_WINNERS.some(([y]) => y === wc.year) ? [[wc.year, wc.champion.abbr] as [number, string]] : [])];
-  const count = (list: [number, string][]) => {
-    const m = new Map<string, number[]>();
-    list.forEach(([y, c]) => m.set(merge(c), [...(m.get(merge(c)) ?? []), y]));
-    return [...m.entries()].sort((a, b) => b[1].length - a[1].length || Math.min(...a[1]) - Math.min(...b[1])).map(([c, ys]) => ({ name: cname(c), value: ys.length, sub: ys.map(y => `'${String(y).slice(2)}`).join(' ') }));
-  };
-  return (
-    <section className="s-two">
-      <div className="ocard">
-        <div className="lab">World Cup titles</div>
-        <PointsBars rows={count(wcList)} color={ocol('wc')} unit="titles" labelWidth={120} />
-        <div className="osrc">West Germany counted with Germany</div>
-      </div>
-      <div className="ocard">
-        <div className="lab">European Championship titles</div>
-        <PointsBars rows={count(EURO_WINNERS)} color={ocol('wc')} unit="titles" labelWidth={120} />
-      </div>
-    </section>
-  );
-}
-
+/** Titles by nation, West Germany with Germany. */
+const titles = (list: [number, string][]) => {
+  const m = new Map<string, number[]>();
+  for (const [y, c] of list) { const k = c === 'FRG' ? 'GER' : c; m.set(k, [...(m.get(k) ?? []), y]); }
+  return [...m.entries()].sort((a, b) => b[1].length - a[1].length || a[1][0] - b[1][0]).map(([c, ys]) => ({ name: cname(c), value: ys.length, sub: ys.map(y => `'${String(y).slice(2)}`).join(' ') }));
+};
+const Honours = () => (
+  <section className="ocard" data-full>
+    <div className="tm-pair">
+      <div><h2>World Cup titles</h2><PointsBars rows={titles(WC_WINNERS)} color={ocol('wc')} unit="titles" labelWidth={120} /></div>
+      <div><h2>European Championship titles</h2><PointsBars rows={titles(EURO_WINNERS)} color={ocol('wc')} unit="titles" labelWidth={120} /></div>
+    </div>
+    <Src>West Germany counted with Germany</Src>
+  </section>
+);
