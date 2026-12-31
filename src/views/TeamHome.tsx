@@ -12,13 +12,15 @@ import type { PostGame } from '../sources/cfb';
 import { apAt, type CfbFile } from './CfbScreens';
 import type { TeamTab } from './TeamScreens';
 import { TexasPlayoff, bowlText } from './TexasBlocks';
+import { DodgersMoves, DodgersNumbers, DodgersOctober, octoberText } from './DodgersBlocks';
+import type { MlbFile } from './MlbScreens';
 
 const GOLD = '#c9a227';
 const ink3 = { color: 'var(--o-ink3)' };
 const num = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const;
 const row = { display: 'grid', gap: 10, alignItems: 'center', padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13 } as const;
 
-export type HomeId = 'milan' | 'pats' | 'texas';
+export type HomeId = 'milan' | 'pats' | 'texas' | 'dodgers';
 const CLUB: Record<HomeId, { full: string; facts: [string, string][]; honours: RegExp[]; years: [RegExp, string][] }> = {
   milan: {
     full: 'Associazione Calcio Milan',
@@ -38,6 +40,12 @@ const CLUB: Record<HomeId, { full: string; facts: [string, string][]; honours: R
     honours: [/^National/, /^Conference/, /^Bowl wins/, /^Bowl appearances/],
     years: [[/^National/, 'National championships'], [/^Conference/, 'Conference championships']],
   },
+  dodgers: {
+    full: 'Los Angeles Dodgers',
+    facts: [['Founded', '1883, in Brooklyn'], ['Los Angeles', 'Since 1958'], ['Ballpark', 'Dodger Stadium'], ['Division', 'NL West']],
+    honours: [/^World Series/, /pennants/, /^Division/, /^Playoff/],
+    years: [[/^World Series/, 'World Series'], [/pennants/, 'NL pennants']],
+  },
 };
 const short = (c: string) => c.replace(/^Super Bowl$/, 'Super Bowls').replace('European Cup / UEFA Champions League', 'European Cups').replace('European Super Cup / UEFA Super Cup', 'UEFA Super Cups').replace('Intercontinental Cup', 'Intercontinental Cups');
 const clean = (y: string) => y.replace(/\s*\d+px.*$/, '');
@@ -45,13 +53,14 @@ const clean = (y: string) => y.replace(/\s*\d+px.*$/, '');
 export interface HomeProps {
   id: HomeId; t: TeamData; now: number; go: (tab: TeamTab) => void;
   next: ReactNode; form: ReactNode; history: ReactNode;
-  news: NewsItem[]; table?: Standing; milan: MilanFile | null; rosters: RostersFile | null; nfl: NflSeasonFile | null; cfb: CfbFile | null; post: PostGame[];
+  news: NewsItem[]; table?: Standing; milan: MilanFile | null; rosters: RostersFile | null; nfl: NflSeasonFile | null; cfb: CfbFile | null; post: PostGame[]; mlb: MlbFile | null; idle: boolean;
 }
 
-export function TeamHome({ id, t, now, go, next, form, history, news, table, milan, rosters, nfl, cfb, post }: HomeProps) {
-  const club = CLUB[id], soccer = id === 'milan', texas = id === 'texas', c = t.card, fpi = nfl?.fpi.NE, odds = cfb?.fpi[t.id], ap = cfb ? apAt(cfb).Texas : undefined;
+export function TeamHome({ id, t, now, go, next, form, history, news, table, milan, rosters, nfl, cfb, post, mlb, idle }: HomeProps) {
+  const club = CLUB[id], soccer = id === 'milan', texas = id === 'texas', dodgers = id === 'dodgers', c = t.card, fpi = nfl?.fpi.NE, odds = cfb?.fpi[t.id], ap = cfb ? apAt(cfb).Texas : undefined;
   const Head = ({ children, to, label }: { children: ReactNode; to?: TeamTab; label?: string }) => <div className="tm-head"><h2>{children}</h2>{to && <button onClick={() => go(to)}>{label} →</button>}</div>;
   const honours = club.honours.flatMap(re => t.trophies.filter(x => re.test(x.competition)).slice(0, 1));
+  const la = mlb?.standings['119'], runs = la ? la.rs - la.ra : 0, latest = t.history[t.history.length - 1];
   const last = [...t.history].reverse().slice(0, 14);
   return (
     <>
@@ -69,17 +78,20 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
       {next}
 
       <section className="ocard">
-        <Head to="now" label="Now">This season</Head>
+        <Head to="now" label="Now">{idle ? `Last season, ${latest?.season}` : 'This season'}</Head>
         <div className="kpis">{(soccer
           ? [[c?.pos ? nth(c.pos) : '–', 'In Serie A'], [c?.pts ?? '–', 'Points'], [c ? `${c.w}-${c.d}-${c.l}` : '–', 'Won, drawn, lost']]
           : texas ? [[c?.record ?? '–', c?.standing ?? 'Record'], [ap ? `#${ap}` : 'NR', 'AP poll'], [odds ? `${odds.title > 0 && odds.title < 1 ? '<1' : Math.round(odds.title)}%` : '–', 'National title']]
+          : dodgers ? [[la ? `${la.w}-${la.l}` : '–', la ? `${nth(la.divRank)} in the NL West` : 'Record'], [la ? `${runs > 0 ? '+' : ''}${runs}` : '–', 'Run differential'], [mlb?.power['119']?.pyth != null && la ? Math.round(mlb.power['119'].pyth * (la.w + la.l)) : '–', 'Expected wins']]
           : [[c?.record ?? '–', c?.standing ?? 'Record'], [fpi ? `${Math.round(fpi.playoff)}%` : '–', 'Playoff chance'], [fpi ? fpi.projW.toFixed(1) : '–', 'Projected wins']]
         ).map(([v, k]) => <div key={k} className="kpi"><Score as="b">{v}</Score><span>{k}</span></div>)}</div>
         {form}
+        {dodgers && <DodgersNumbers d={mlb} shown={3} />}
         {t.competitions?.map(x => <div key={x.name} style={{ ...row, gridTemplateColumns: '1fr auto' }}><span>{x.name.replace('Italian ', '')} <small style={ink3}>{x.phase && !/serie a/i.test(x.phase) ? x.phase : ''}</small></span><Score as="b">{x.w + x.d + x.l ? `${x.w}W ${x.d}D ${x.l}L` : 'Not started'}</Score></div>)}
       </section>
 
-      {table && table.rows.length > 0 && <TableCard table={table} head={<Head to="power" label="Power">{soccer ? 'Serie A' : texas ? 'SEC' : 'AFC East'}</Head>} />}
+      {table && table.rows.length > 0 && <TableCard table={table} head={<Head to="power" label="Power">{soccer ? 'Serie A' : texas ? 'SEC' : dodgers ? 'NL West' : 'AFC East'}</Head>} />}
+      {dodgers && <><DodgersOctober d={mlb} head={<Head to="now" label="Now">October</Head>} /><DodgersMoves d={mlb} head={<Head to="now" label="Now">Latest moves</Head>} /></>}
       {texas && <TexasPlayoff d={cfb} post={post} head={<Head to="now" label="Now">The playoff</Head>} />}
       {rosters && <Leaders id={id} rosters={rosters} head={<Head to="roster" label={soccer ? 'Squad' : 'Roster'}>Season leaders</Head>} />}
 
@@ -98,7 +110,7 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
 
       <section className="ocard">
         <Head to="club" label="History">{t.history.length} seasons</Head>
-        <p className="dek">{soccer ? 'League finish since 1899; gold marks a title.' : texas ? 'Winning percentage since 1893: bowl seasons in colour, the national titles starred.' : 'Winning percentage since 1960: playoff seasons in colour, the Super Bowls starred.'}</p>
+        <p className="dek">{soccer ? 'League finish since 1899; gold marks a title.' : texas ? 'Winning percentage since 1893: bowl seasons in colour, the national titles starred.' : dodgers ? 'Winning percentage since 1883: postseasons in colour, the World Series starred, a ring for the other pennants.' : 'Winning percentage since 1960: playoff seasons in colour, the Super Bowls starred.'}</p>
         {history}
       </section>
 
@@ -107,14 +119,14 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
         {club.years.map(([re, label]) => { const h = t.trophies.find(x => re.test(x.competition)); return h && <div key={label} style={{ ...row, gridTemplateColumns: '1fr 28px', alignItems: 'start' }}><span><b style={{ fontWeight: 600 }}>{label}</b><br /><small style={ink3}>{h.seasons.map(clean).join(', ')}</small></span><b style={{ ...num, color: GOLD, fontSize: 17 }}>{h.titles}</b></div>; })}
       </section>
 
-      <Records seasons={t.history} soccer={soccer} texas={texas} head={<Head to="club" label="History">{soccer ? 'Club records' : 'Team records'}</Head>} />
+      <Records seasons={t.history} soccer={soccer} texas={texas} dodgers={dodgers} head={<Head to="club" label="History">{soccer ? 'Club records' : 'Team records'}</Head>} />
 
       <section className="ocard">
         <Head to="club" label="History">The last seasons</Head>
         {last.map((s, i) => <div key={s.season} data-more={i >= 7 || undefined} style={{ ...row, gridTemplateColumns: '58px 58px minmax(0, 1fr)' }}>
           <span style={{ color: 'var(--o-ink2)' }}>{s.season}</span>
           <b style={{ color: s.champion ? GOLD : 'var(--o-ink)' }}>{soccer ? place(s) : `${s.w}-${s.l}${s.t ? `-${s.t}` : ''}`}</b>
-          <small style={ink3}>{soccer ? [s.pts != null && `${s.pts} points`, s.scorer && `${s.scorer} ${s.goals}`].filter(Boolean).join(' · ') : [texas ? bowlText(s) : howFar(s), s.coach].filter(Boolean).join(' · ')}</small>
+          <small style={ink3}>{soccer ? [s.pts != null && `${s.pts} points`, s.scorer && `${s.scorer} ${s.goals}`].filter(Boolean).join(' · ') : [texas ? bowlText(s) : dodgers ? octoberText(s) : howFar(s), dodgers ? s.awards?.replace(/ \/ /g, ', ') : s.coach].filter(Boolean).join(' · ')}</small>
         </div>)}
       </section>
 
@@ -146,8 +158,8 @@ function TableCard({ table, head }: { table: Standing; head: ReactNode }) {
   return (
     <section className="ocard">
       {head}
-      <div style={{ ...row, gridTemplateColumns: `22px 1fr ${table.cols.slice(2).map(() => '46px').join(' ')}`, borderTop: 0, padding: 0, fontSize: 11, color: 'var(--o-ink3)' }}>{table.cols.map((c, i) => <span key={i} style={i > 1 ? num : undefined}>{c}</span>)}</div>
-      {table.rows.map((r, i) => <div key={r.name} data-more={i >= base || undefined} style={{ ...row, padding: '5px 0', gridTemplateColumns: `22px 1fr ${r.values.map(() => '46px').join(' ')}`, fontWeight: r.mine ? 700 : 400, color: r.mine ? 'var(--o-ink)' : 'var(--o-ink2)' }}><span style={ink3}>{r.rank}</span><span>{r.name}</span>{r.values.map((v, k) => <span key={k} style={num}>{v}</span>)}</div>)}
+      <div style={{ ...row, gridTemplateColumns: `22px 1fr ${table.cols.slice(2).map(() => '56px').join(' ')}`, borderTop: 0, padding: 0, fontSize: 11, color: 'var(--o-ink3)' }}>{table.cols.map((c, i) => <span key={i} style={i > 1 ? num : undefined}>{c}</span>)}</div>
+      {table.rows.map((r, i) => <div key={r.name} data-more={i >= base || undefined} style={{ ...row, padding: '5px 0', gridTemplateColumns: `22px 1fr ${r.values.map(() => '56px').join(' ')}`, fontWeight: r.mine ? 700 : 400, color: r.mine ? 'var(--o-ink)' : 'var(--o-ink2)' }}><span style={ink3}>{r.rank}</span><span>{r.name}</span>{r.values.map((v, k) => <span key={k} style={num}>{v}</span>)}</div>)}
     </section>
   );
 }
@@ -163,6 +175,10 @@ function Leaders({ id, rosters, head }: { id: HomeId; rosters: RostersFile; head
       const P: CfbRosterPlayer[] = rosters.texas?.players ?? [];
       return [['Passing yards', 'passing.YDS'], ['Rushing yards', 'rushing.YDS'], ['Receiving yards', 'receiving.YDS'], ['Sacks', 'defensive.SACKS']].map(([label, k]) => ({ label, rows: top(P, p => p.season?.[k]) }));
     }
+    if (id === 'dodgers') {
+      const P = rosters.dodgers?.players ?? [];
+      return [{ label: 'Home runs', rows: top(P, p => p.hitting?.hr) }, { label: 'Runs batted in', rows: top(P, p => p.hitting?.rbi) }, { label: 'Strikeouts', rows: top(P, p => p.pitching?.so) }, { label: 'Saves', rows: top(P, p => p.pitching?.sv) }];
+    }
     const P: NflRosterPlayer[] = rosters.pats?.players ?? [];
     return [['Passing yards', 'passing_yards'], ['Rushing yards', 'rushing_yards'], ['Receiving yards', 'receiving_yards'], ['Sacks', 'def_sacks']].map(([label, k]) => ({ label, rows: top(P, p => p.season?.[k]) }));
   }, [id, rosters]).filter(g => g.rows.length);
@@ -171,7 +187,7 @@ function Leaders({ id, rosters, head }: { id: HomeId; rosters: RostersFile; head
     <section className="ocard">
       {head}
       {groups.map(g => <div key={g.label}><div className="lab" style={{ margin: '6px 0 2px' }}>{g.label}</div>{g.rows.map((r, i) => <div key={r.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', fontSize: 13, fontWeight: i ? 400 : 600 }}><span>{r.name}</span><Score as="b">{r.v.toLocaleString('en-GB')}</Score></div>)}</div>)}
-      <div className="osrc">{id === 'milan' ? 'ESPN, Serie A' : id === 'texas' ? 'CollegeFootballData' : 'nflverse'}</div>
+      <div className="osrc">{id === 'milan' ? 'ESPN, Serie A' : id === 'texas' ? 'CollegeFootballData' : id === 'dodgers' ? 'MLB Stats API' : 'nflverse'}</div>
     </section>
   );
 }
@@ -206,7 +222,7 @@ function Market({ m, now, head }: { m: NonNullable<MilanFile['market']>; now: nu
   return <section className="ocard">{head}{lines.map(([k, v]) => <div key={k} style={{ ...row, gridTemplateColumns: 'auto 1fr' }}><small style={ink3}>{k}</small><b style={{ ...num, fontWeight: 600 }}>{v}</b></div>)}</section>;
 }
 
-function Records({ seasons, soccer, texas, head }: { seasons: Season[]; soccer: boolean; texas: boolean; head: ReactNode }) {
+function Records({ seasons, soccer, texas, dodgers, head }: { seasons: Season[]; soccer: boolean; texas: boolean; dodgers: boolean; head: ReactNode }) {
   const best = (f: (s: Season) => number | null, ok: (s: Season) => boolean = () => true) => seasons.filter(s => ok(s) && f(s) != null).reduce<Season | null>((a, s) => (!a || f(s)! > f(a)! ? s : a), null);
   const lines: [string, string, string][] = [];
   const add = (label: string, s: Season | null, v: (s: Season) => string) => { if (s) lines.push([label, v(s), s.season]); };
@@ -222,11 +238,13 @@ function Records({ seasons, soccer, texas, head }: { seasons: Season[]; soccer: 
     const pct = (s: Season) => ((s.w ?? 0) + (s.t ?? 0) / 2) / Math.max(1, (s.w ?? 0) + (s.l ?? 0) + (s.t ?? 0));
     const rec = (s: Season) => `${s.w}-${s.l}${s.t ? `-${s.t}` : ''}`;
     // Among perfect seasons, the one with the most wins
-    add('Best record', best(s => pct(s) + (s.w ?? 0) / 1000), rec);
+    add('Best record', best(s => pct(s) + (dodgers ? 0 : (s.w ?? 0) / 1000)), rec);
+    if (dodgers) add('Most wins', best(s => s.w), rec);
     add('Worst record', best(s => -pct(s)), rec);
     const run = (f: (s: Season) => boolean) => { let b = 0, from = '', to = '', n = 0, st = ''; for (const s of seasons) { if (f(s)) { if (!n) st = s.season; n++; if (n > b) { b = n; from = st; to = s.season; } } else n = 0; } return [b, `${from}–${to}`] as const; };
     const won = run(s => (s.w ?? 0) > (s.l ?? 0)), po = run(s => (texas ? Boolean(s.bowl) : s.playoffs));
     lines.push(['Winning seasons in a row', String(won[0]), won[1]], [texas ? 'Bowls in a row' : 'Playoffs in a row', String(po[0]), po[1]]);
+    if (dodgers) { const d = run(s => s.divisionChampion), hot = run(s => (s.w ?? 0) >= 90); lines.push(['Division titles in a row', String(d[0]), d[1]], ['Seasons in a row with 90 wins', String(hot[0]), hot[1]]); }
     const coach = Object.entries(seasons.reduce<Record<string, number>>((a, s) => { if (s.coach && !s.coach.includes('/')) a[s.coach] = (a[s.coach] ?? 0) + (s.w ?? 0); return a; }, {})).sort((a, b) => b[1] - a[1])[0];
     if (coach) lines.push(['Most wins as coach', String(coach[1]), coach[0]]);
   }

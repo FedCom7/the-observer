@@ -1,6 +1,7 @@
 // A team's season from the results alone (ESPN), so these charts are always up to date; then Milan's own cards.
 import { useEffect, useState } from 'react';
 import { Spaghetti } from '../components/power';
+import { ocol } from '../components/sheet';
 import type { Standing } from '../core/types';
 import type { Season } from '../sources/teams';
 import { loadResults, type Result, type ResultTeam } from '../sources/results';
@@ -10,10 +11,11 @@ const ROSSO = '#fb090b';
 const WIN = 'var(--o-s3)', DRAW = 'var(--o-other)', LOSS = 'var(--o-s2)';
 
 export interface FormTeam { team: ResultTeam; color: string; league: RegExp; official: (g: Result) => boolean; points: (gf: number, ga: number) => number; title: string; dek: (n: number) => string; label: (season: number) => string; goals: string; all: string }
-export const FORM: Record<'milan' | 'pats' | 'texas', FormTeam> = {
+export const FORM: Record<'milan' | 'pats' | 'texas' | 'dodgers', FormTeam> = {
   milan: { team: TEAM, color: ROSSO, league: /serie a/i, official: g => !/friendly/i.test(g.comp), points: (a, b) => (a > b ? 3 : a === b ? 1 : 0), title: 'Points, against the last seasons', dek: n => `Serie A points after each match. After ${n} matches:`, label: y => `${y}–${String(y + 1).slice(2)}`, goals: 'Goals', all: 'Every competition, friendlies left out.' },
   pats: { team: { sport: 'football', league: 'nfl', id: '17' }, color: 'var(--o-s1)', league: /regular/i, official: () => true, points: (a, b) => (a > b ? 1 : 0), title: 'Wins, against the last seasons', dek: n => `Regular-season wins after each game. After ${n} games:`, label: String, goals: 'Points', all: 'Regular season and playoffs.' },
   texas: { team: { sport: 'football', league: 'college-football', id: '251' }, color: '#bf5700', league: /regular/i, official: () => true, points: (a, b) => (a > b ? 1 : 0), title: 'Wins, against the last seasons', dek: n => `Wins after each game, SEC final included, bowls left out. After ${n} games:`, label: String, goals: 'Points', all: 'Regular season, bowls and playoff.' },
+  dodgers: { team: { sport: 'baseball', league: 'mlb', id: '19' }, color: ocol('dodgers'), league: /regular/i, official: () => true, points: (a, b) => (a > b ? 1 : 0), title: 'Wins, against the last seasons', dek: n => `Regular-season wins after each game. After ${n} games:`, label: String, goals: 'Runs', all: 'Regular season and postseason.' },
 };
 
 const mine = (g: Result, id = TEAM.id) => { const home = g.home.id === id; const [a, b] = home ? [g.home, g.away] : [g.away, g.home]; return { home, gf: a.score ?? 0, ga: b.score ?? 0 }; };
@@ -21,12 +23,17 @@ const league = (g: Result) => /serie a/i.test(g.comp);
 
 export function TeamForm({ cfg }: { cfg: FormTeam }) {
   const { team, color, label } = cfg;
+  const [over, setOver] = useState(false);
   const [years, setYears] = useState<{ season: number; games: Result[] }[] | null>(null);
   useEffect(() => {
     let on = true;
     (async () => {
-      const now = await loadResults(team);
+      let now = await loadResults(team);
+      // Between two seasons the new one is still empty: start from the last one played
+      const empty = !now.games.length;
+      if (empty) now = await loadResults(team, now.season - 1);
       const old = await Promise.allSettled([1, 2].map(k => loadResults(team, now.season - k)));
+      if (on) setOver(empty);
       if (on) setYears([now, ...old.flatMap((r, i) => (r.status === 'fulfilled' ? [{ season: now.season - i - 1, games: r.value.games }] : []))]);
     })().catch(() => {});
     return () => { on = false; };
@@ -50,9 +57,9 @@ export function TeamForm({ cfg }: { cfg: FormTeam }) {
     <>
       {played > 1 && <section className="ocard" data-wide>
         <h2>{cfg.title}</h2>
-        <p className="dek">{cfg.dek(played)} <b>{pace[0].pts[played - 1]} now</b>{same.length ? `, ${same.join(', ')}` : ''}.</p>
+        <p className="dek">{cfg.dek(played)} <b>{pace[0].pts[played - 1]} {over ? `in ${label(years[0].season)}` : 'now'}</b>{same.length ? `, ${same.join(', ')}` : ''}.</p>
         <Spaghetti height={230} zero fmt={v => String(Math.round(v))} steps={Array.from({ length: n }, (_, i) => `${i + 1}`)}
-          series={pace.map((y, i) => ({ id: String(y.season), label: label(y.season), values: Array.from({ length: n }, (_, k) => y.pts[k] ?? null), color: [color, team.sport === 'soccer' ? 'var(--o-s1)' : 'var(--o-s3)', 'var(--o-s4)'][i] }))} />
+          series={pace.map((y, i) => ({ id: String(y.season), label: label(y.season), values: Array.from({ length: n }, (_, k) => y.pts[k] ?? null), color: [color, team.sport === 'soccer' ? 'var(--o-s1)' : 'var(--o-s3)', team.sport === 'baseball' ? 'var(--o-s1)' : 'var(--o-s4)'][i] }))} />
         <div className="osrc">Source: ESPN</div>
       </section>}
       {venue.length > 0 && <section className="ocard">

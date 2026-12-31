@@ -12,7 +12,7 @@ export interface Rival {
   recent: Game[];
 }
 export interface SoccerSeason { season: string; start: number; division: string; pld: number | null; w: number | null; d: number | null; l: number | null; gf: number | null; ga: number | null; pts: number | null; pos: number | null; champion: boolean; cup: string | null; cupWon: boolean; europe: { comp: string; result: string }[]; scorer: string | null; goals: number | null }
-export interface NflSeason { season: string; start: number; league: string; conference: string; division: string; finish: number | null; w: number | null; l: number | null; t: number | null; postseason: string | null; coach: string | null; champion: boolean; conferenceChampion: boolean; playoffs: boolean }
+export interface NflSeason { season: string; start: number; league: string; conference: string; division: string; finish: number | null; w: number | null; l: number | null; t: number | null; postseason: string | null; awards?: string | null; coach: string | null; champion: boolean; conferenceChampion: boolean; playoffs: boolean }
 /** MLB: champion = World Series, conferenceChampion = pennant */
 export interface MlbSeason { gb: string | null; divisionChampion: boolean; wildCard: boolean }
 export interface CfbSeason { season: string; start: number; coach: string | null; conference: string | null; w: number | null; l: number | null; t: number | null; confW: number | null; confL: number | null; confStanding: string | null; bowl: string | null; bowlResult: string | null; apRank: number | null; champion: boolean; conferenceChampion: boolean }

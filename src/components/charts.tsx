@@ -42,7 +42,9 @@ export function DiffBars({ bars, color }: { bars: Bar[]; color: string }) {
   const H = 240 + grow, l = 34, r = 8, t = 20, b = 30;
   const max = Math.max(4, ...bars.map(x => Math.abs(x.value)));
   // Ticks at whole numbers: round the range up to a multiple of 2 (small) or 10 (large).
-  const hi = max <= 10 ? Math.ceil(max / 2) * 2 : Math.ceil(max / 10) * 10;
+  const top = max <= 10 ? Math.ceil(max / 2) * 2 : Math.ceil(max / 10) * 10;
+  // Few bars carry their value: leave room for it at the end of the longest
+  const hi = bars.length <= 12 && top === max ? top + (max <= 10 ? 2 : 10) : top;
   const y = (v: number) => t + ((hi - v) / (2 * hi)) * (H - t - b);
   const band = (W - l - r) / Math.max(1, bars.length), bw = Math.min(24, band * 0.55);
   const ticks = [-hi, -hi / 2, 0, hi / 2, hi];
@@ -192,11 +194,12 @@ export interface TrendPoint { x: number; y: number; tip: string }
  * A single series over time around a zero line, NYT style: 2px line, light area
  * wash, hairline grid, direct label at the end and at the peak, crosshair on hover.
  */
-export function TrendLine({ points, color, unit, notes = [] }: { points: TrendPoint[]; color: string; unit: string; notes?: { x: number; text: string }[] }) {
+export function TrendLine({ points, color, unit, notes = [], height = 260 }: { points: TrendPoint[]; color: string; unit: string; notes?: { x: number; text: string }[]; height?: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hover, setHover] = useState<number | null>(null);
   if (points.length < 2) return null;
-  const H = 260, l = 36, r = 92, t = 18, b = 26;
+  const H = height + grow, l = 36, r = 92, t = 18, b = 26;
   const x0 = points[0].x, x1 = points[points.length - 1].x;
   const ys = points.map(p => p.y);
   const step = Math.max(...ys.map(Math.abs)) > 30 ? 10 : 5;
@@ -213,7 +216,7 @@ export function TrendLine({ points, color, unit, notes = [] }: { points: TrendPo
   const last = points[points.length - 1];
   const fmtY = (v: number) => `${v > 0 ? '+' : ''}${v}`;
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }}
       onPointerMove={ev => {
         const box = (ev.currentTarget as HTMLDivElement).getBoundingClientRect();
         const px = ev.clientX - box.left;

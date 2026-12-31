@@ -1,6 +1,6 @@
 // MLB screens beyond the home: the season day by day, team strength, every team, the
-// players, the awards race, the off-season moves, history and the rules; plus the Dodgers'
-// Season and Power screens. Data: public/data/mlb-season.json (MLB Stats API) and ESPN live.
+// players, the awards race, the off-season moves, history and the rules (the
+// Dodgers' own cards are in DodgersBlocks). Data: public/data/mlb-season.json (MLB Stats API) and ESPN live.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DiffBars } from '../components/charts';
 import { Score } from '../components/common';
@@ -40,7 +40,7 @@ const pc = (v: number) => `${(v * 100).toFixed(1)}%`;
 export const MlbLogo = ({ t }: { t?: MlbTeam }) => t?.espn ? <><img className="lg-light" src={`https://a.espncdn.com/i/teamlogos/mlb/500/${t.espn}.png`} alt="" loading="lazy" style={{ height: '1.15em', width: '1.15em', objectFit: 'contain', verticalAlign: '-0.2em', marginRight: '0.4em' }} /><img className="lg-dark" src={`https://a.espncdn.com/i/teamlogos/mlb/500-dark/${t.espn}.png`} alt="" loading="lazy" style={{ height: '1.15em', width: '1.15em', objectFit: 'contain', verticalAlign: '-0.2em', marginRight: '0.4em' }} /></> : null;
 export const mlbInk = (t?: MlbTeam) => {
   const lum = (h: string | null) => { if (!h) return -1; const n = parseInt(h.replace('#', ''), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
-  for (const c of [t?.color ?? null, t?.alt ?? null]) { const l = lum(c); if (l > 0.12 && l < 0.75) return c!; }
+  for (const c of [t?.color ?? null, t?.alt ?? null]) { const l = lum(c); if (l > 0.17 && l < 0.79) return c!; }
   return 'var(--o-accent)';
 };
 const useT = (d: MlbFile) => useMemo(() => Object.fromEntries(d.teams.map(t => [t.id, t])), [d]);
@@ -51,7 +51,6 @@ const DIVS = ['East', 'Central', 'West'];
 const ymd = (t: number) => fmt(t, { year: 'numeric', month: '2-digit', day: '2-digit' }).split('/').reverse().join('-');
 
 export function SeasonScreen({ d, now }: { d: MlbFile; now: number }) {
-  const T = useT(d);
   const [pick, setPick] = usePick('day');
   const today = sportsDay(now);
   const lastGame = d.games.at(-1)?.date;
@@ -82,7 +81,7 @@ export function SeasonScreen({ d, now }: { d: MlbFile; now: number }) {
         )}
         <Src>Source: ESPN</Src>
       </section>
-      <AboveFive d={d} T={T} />
+      <AboveFive d={d} />
     </>
   );
 }
@@ -147,20 +146,24 @@ function BaseballBox({ id, live }: { id: string; live: boolean }) {
 }
 
 /** Games above or below .500 through the season, every team (division leaders in colour). */
-function AboveFive({ d, T, only }: { d: MlbFile; T: Record<string, MlbTeam>; only?: number }) {
-  const [lg, setLg] = useState<'AL' | 'NL'>(only ? T[only]?.league ?? 'NL' : 'NL');
-  const reg = d.games.filter(g => g.type === 'R');
+export function AboveFiveChart({ d, lg, only }: { d: MlbFile; lg: 'AL' | 'NL'; only?: number }) {
+  // A game suspended and finished the day after is listed twice
+  const reg = [...new Map(d.games.filter(g => g.type === 'R').map(g => [g.id, g])).values()];
   const teams = d.teams.filter(t => t.league === lg);
   const series = teams.map(t => { let v = 0; const vals: number[] = []; for (const g of reg) { if (g.h !== t.id && g.a !== t.id) continue; const won = g.h === t.id ? g.hs > g.as : g.as > g.hs; v += won ? 1 : -1; vals.push(v); } return { t, vals }; });
   const n = Math.max(...series.map(s => s.vals.length));
   const lit = new Set(teams.filter(t => d.standings[t.id]?.divRank === 1).map(t => t.id));
   if (only) lit.add(only);
+  return <Spaghetti fmt={v => (v > 0 ? `+${v}` : String(v))} steps={Array.from({ length: n }, (_, i) => String(i + 1))} series={series.map(s => ({ id: String(s.t.id), label: s.t.short, values: Array.from({ length: n }, (_, i) => s.vals[i] ?? null), color: lit.has(s.t.id) ? mlbInk(s.t) : undefined }))} />;
+}
+function AboveFive({ d }: { d: MlbFile }) {
+  const [lg, setLg] = useState<'AL' | 'NL'>('NL');
   return (
     <section className="ocard">
       <h2>The race, game by game</h2>
       <p className="dek">Wins minus losses after every game of the regular season. Division winners in colour.</p>
-      {!only && <Chips label="League" items={[{ k: 'NL', label: 'National League' }, { k: 'AL', label: 'American League' }]} value={lg} set={setLg} />}
-      <Spaghetti fmt={v => (v > 0 ? `+${v}` : String(v))} steps={Array.from({ length: n }, (_, i) => String(i + 1))} series={series.map(s => ({ id: String(s.t.id), label: s.t.short, values: Array.from({ length: n }, (_, i) => s.vals[i] ?? null), color: lit.has(s.t.id) ? mlbInk(s.t) : undefined }))} />
+      <Chips label="League" items={[{ k: 'NL', label: 'National League' }, { k: 'AL', label: 'American League' }]} value={lg} set={setLg} />
+      <AboveFiveChart d={d} lg={lg} />
       <Src>Computed from MLB results</Src>
     </section>
   );
@@ -261,7 +264,7 @@ export function PowerScreen({ d }: { d: MlbFile }) {
 
 /* ───────────────────────────── Teams ───────────────────────────── */
 
-const STRIPS: StripMetric[] = [
+export const STRIPS: StripMetric[] = [
   { key: 'diffG', label: 'Run differential', note: 'per game', fmt: v => `${v > 0 ? '+' : ''}${v.toFixed(2)}` },
   { key: 'wrc', label: 'Lineup (wRC+)', fmt: v => v.toFixed(0) },
   { key: 'iso', label: 'Power (ISO)', fmt: f3 },
@@ -284,7 +287,6 @@ export function TeamProfile({ d, id }: { d: MlbFile; id: number }) {
   const rivals = d.teams.filter(x => x.league === t?.league && x.division === t?.division && x.id !== id);
   const rk = (k: string, low = false) => ranks(Object.fromEntries(Object.entries(V).map(([a, v]) => [a, v[k]])), low)[id];
   const strong = STRIPS.map(m => ({ m, r: rk(m.key, m.low) })).filter(x => x.r).sort((a, b) => a.r - b.r);
-  const bats = d.batters.filter(b => b.team === id).slice(0, 10), arms = d.pitchers.filter(b => b.team === id).slice(0, 10);
   if (!t || !s) return null;
   return (
     <>
@@ -302,6 +304,15 @@ export function TeamProfile({ d, id }: { d: MlbFile; id: number }) {
         <RankStrips metrics={STRIPS} values={V} me={String(id)} color={mlbInk(t)} labelOf={a => T[a]?.abbr ?? a} compare={rivals.map((r, i) => ({ id: String(r.id), color: ['var(--o-s4)', 'var(--o-s3)', 'var(--o-s2)', 'var(--o-ink2)'][i] }))} />
         <Src>Source: MLB Stats API</Src>
       </section>
+      <WarTables d={d} id={id} />
+    </>
+  );
+}
+
+/** A team's best players by wins above replacement. */
+export function WarTables({ d, id }: { d: MlbFile; id: number }) {
+  const bats = d.batters.filter(b => b.team === id).slice(0, 10), arms = d.pitchers.filter(b => b.team === id).slice(0, 10);
+  return (
       <section className="s-two">
         <div className="ocard">
           <h2>Best hitters by WAR</h2>
@@ -314,7 +325,6 @@ export function TeamProfile({ d, id }: { d: MlbFile; id: number }) {
             <tbody>{arms.map(b => <tr key={b.id}><td>{b.name} <small style={{ color: 'var(--o-ink3)' }}>{b.gs >= 10 ? 'SP' : 'RP'}</small></td><td className="n">{b.ip}</td><td className="n">{f2(b.era)}</td><td className="n">{f2(b.fip)}</td><td className="n">{b.so}</td><td className="n"><b>{b.war}</b></td></tr>)}</tbody></table>
         </div>
       </section>
-    </>
   );
 }
 
@@ -497,36 +507,3 @@ export function HowScreen() {
     </>
   );
 }
-
-/* ───────────────────────────── Dodgers: Season and Power ───────────────────────────── */
-
-export function DodgersSeason({ d }: { d: MlbFile }) {
-  const T = useT(d);
-  const games = d.games.filter(g => g.h === LAD || g.a === LAD);
-  const reg = games.filter(g => g.type === 'R'), post = games.filter(g => g.type !== 'R');
-  const byMonth = new Map<string, typeof reg>();
-  for (const g of reg) { const k = fmt(Date.parse(`${g.date}T18:00:00Z`), { month: 'long' }); byMonth.set(k, [...(byMonth.get(k) ?? []), g]); }
-  const res = (g: typeof reg[number]) => { const home = g.h === LAD, m = home ? g.hs - g.as : g.as - g.hs; return { home, m, opp: home ? g.a : g.h }; };
-  return (
-    <>
-      <AboveFive d={d} T={T} only={LAD} />
-      <section className="ocard">
-        <h2>Month by month</h2>
-        <table className="otable" style={{ fontSize: 12.5, maxWidth: 560 }}><thead><tr><th>Month</th><th className="n">W-L</th><th className="n">Runs</th><th className="n">Allowed</th><th className="n">Diff</th></tr></thead>
-          <tbody>{[...byMonth.entries()].map(([m, gs]) => { const w = gs.filter(g => res(g).m > 0).length, rs = gs.reduce((a, g) => a + (g.h === LAD ? g.hs : g.as), 0), ra = gs.reduce((a, g) => a + (g.h === LAD ? g.as : g.hs), 0); return <tr key={m}><td>{m}</td><td className="n">{w}-{gs.length - w}</td><td className="n">{rs}</td><td className="n">{ra}</td><td className="n">{rs - ra > 0 ? '+' : ''}{rs - ra}</td></tr>; })}</tbody></table>
-      </section>
-      {post.length > 0 && <section className="ocard">
-        <h2>October</h2>
-        <DiffBars color={mlbInk(T[LAD])} bars={post.map(g => { const r = res(g); return { label: `${r.home ? '' : '@'}${T[r.opp]?.abbr}`, value: r.m, tip: `${g.series}: ${r.home ? 'vs' : 'at'} ${T[r.opp]?.name}, ${r.home ? g.hs : g.as}–${r.home ? g.as : g.hs}` }; })} />
-      </section>}
-      <section className="ocard">
-        <h2>Every game</h2>
-        <p className="dek">Margin of every regular-season game, in order.</p>
-        <DiffBars color={mlbInk(T[LAD])} bars={reg.map(g => { const r = res(g); return { label: '', value: r.m, tip: `${dayShort(Date.parse(`${g.date}T18:00:00Z`))} ${r.home ? 'vs' : 'at'} ${T[r.opp]?.name}: ${r.home ? g.hs : g.as}–${r.home ? g.as : g.hs}` }; })} />
-        <Src>Source: MLB Stats API</Src>
-      </section>
-    </>
-  );
-}
-
-export const DodgersPower = ({ d }: { d: MlbFile }) => <TeamProfile d={d} id={LAD} />;

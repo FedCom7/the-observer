@@ -1,5 +1,5 @@
 // A followed team's games, season by season and competition by competition: each opens its match report.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { dayShort } from '../core/time';
 import { loadResults, type Result, type ResultTeam } from '../sources/results';
 import { Score } from './common';
@@ -34,12 +34,15 @@ export function ResultsList({ team, seasons = 3, picker, from }: { team: ResultT
   const [data, setData] = useState<{ back: number; games: Result[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const season = back && current ? current - back : undefined;
+  const opened = useRef(false);
   useEffect(() => {
     let on = true;
     setFailed(false);
     loadResults(team, season).then(x => {
       if (!on) return;
       if (!season) setCurrent(x.season);
+      // Between two seasons the new one is still empty: open on the last one played
+      if (!opened.current) { opened.current = true; if (!x.games.length && seasons > 1) return setBack(1); }
       setData({ back, games: x.games });
     }).catch(() => on && setFailed(true));
     return () => { on = false; };

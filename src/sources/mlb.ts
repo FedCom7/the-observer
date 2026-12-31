@@ -45,7 +45,8 @@ async function dodgersSeason(season: number): Promise<SeasonGame[]> {
   const j = await getJSON<any>(`${SITE}/teams/${DODGERS}/schedule?season=${season}&seasontype=2`, 30 * MIN);
   return (j.events ?? []).flatMap((e: any) => {
     const c = e.competitions?.[0];
-    if (c?.status?.type?.state !== 'post') return [];
+    // A postponed game is "post" too, but was never played
+    if (!c?.status?.type?.completed) return [];
     const me = c.competitors.find((x: any) => String(x.team.id) === DODGERS), opp = c.competitors.find((x: any) => String(x.team.id) !== DODGERS);
     const rs = Number(me?.score?.value ?? me?.score?.displayValue), ra = Number(opp?.score?.value ?? opp?.score?.displayValue);
     return [{ date: Date.parse(e.date), opp: opp?.team.abbreviation ?? '', home: me?.homeAway === 'home', rs, ra, win: Boolean(me?.winner) }];

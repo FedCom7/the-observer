@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { TrendLine, useGrow, useWidth, type TrendPoint } from '../components/charts';
+import { useGrow, useWidth } from '../components/charts';
 import { Score, inOrder } from '../components/common';
 import { placeLabels } from '../components/power';
 import { NextGame } from '../components/NextGame';
@@ -10,8 +10,8 @@ import { useData } from '../core/store';
 import { countdown, dayLong, dayShort, hhmm, newsTime } from '../core/time';
 import type { ObsEvent, Side } from '../core/types';
 import type { Rival, Season, TeamData } from '../sources/teams';
-import { DODGERS } from '../sources/mlb';
-import { Bracket, SeriesBox, seriesSentence } from './MlbPage';
+import { DodgersLegacy, DodgersMoves, DodgersNumbers, DodgersOctober, DodgersRace, DodgersWest, octoberText, westTable } from './DodgersBlocks';
+import { useMlbSeason } from './MlbScreens';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { matchAttrs } from '../components/matchAttrs';
 import { useMilan } from '../sources/milan';
@@ -54,7 +54,7 @@ export function TeamPage({ id }: { id: TeamId }) {
   // A team with a Club screen keeps the home for what is happening now; its map, rivals and history live in the tabs
   const split = tabs.some(([k]) => k === 'club');
   const milan = useMilan(id === 'milan');
-  const nfl = useNflSeason(id === 'pats'), rosters = useRosters(split), college = useCfbSeason(id === 'texas');
+  const nfl = useNflSeason(id === 'pats'), rosters = useRosters(split), college = useCfbSeason(id === 'texas'), baseball = useMlbSeason(id === 'dodgers');
   // The transfer rumours are already in the market panel
   const talk = new Set(split ? milan?.talk?.items.map(i => i.title) : []);
   const myNews = allNews.filter(n => !talk.has(n.title)).slice(0, split ? 20 : 8);
@@ -162,11 +162,11 @@ export function TeamPage({ id }: { id: TeamId }) {
         {titles[0] ? `${titles.map(h => `${h.titles} ${h.titles > 1 ? h.competition.replace(/^Super Bowl$/, "Super Bowls") : h.competition}`).slice(0, 2).join(', ')} in ${t.history.length} seasons.` : ''}
       </>} />
       {screens && <ScreenTabs tabs={tabs} tab={tab} set={setTab} label={`${PASSION_NAME[id]} screens`} />}
-      {split && tab === 'home' && id !== 'dodgers' ? (
-        <TeamHome id={id} t={{ ...t, card: c }} cfb={college} post={post} now={now} go={setTab} news={myNews} milan={milan} rosters={rosters} nfl={nfl} table={id === 'milan' ? standings.seriea : id === 'texas' ? college ? secTable(college) : undefined : standings.afceast}
+      {split && tab === 'home' ? (
+        <TeamHome id={id} t={{ ...t, card: c }} cfb={college} post={post} mlb={baseball} idle={idle} now={now} go={setTab} news={myNews} milan={milan} rosters={rosters} nfl={nfl} table={id === 'milan' ? standings.seriea : id === 'texas' ? college ? secTable(college) : undefined : id === 'dodgers' ? baseball ? westTable(baseball) : undefined : standings.afceast}
           next={live ? <LiveCard e={live} /> : next ? <NextGame e={next} now={now} rival={t.rivals.find(r => r.id === (next.home?.mine ? next.away : next.home)?.id)} /> : null}
           form={<FormStrip games={past.slice(0, 10).reverse()} />} history={<HistoryChart t={t} id={id} />} />
-      ) : split && tab === 'club' ? <>{story}{honours}{soccer ? <MilanLegacy seasons={t.history} now={now} /> : <FootballLegacy id={id === 'texas' ? 'texas' : 'pats'} seasons={t.history} />}</>
+      ) : split && tab === 'club' ? <>{story}{honours}{soccer ? <MilanLegacy seasons={t.history} now={now} /> : id === 'dodgers' ? <DodgersLegacy seasons={t.history} now={now} /> : <FootballLegacy id={id === 'texas' ? 'texas' : 'pats'} seasons={t.history} />}</>
         : split && tab === 'market' ? <MarketScreen d={milan} now={now} />
         : screens && tab !== 'now' ? <>
           {split && soccer && tab === 'roster' && <><Absences d={milan} now={now} /><Contracts d={milan} now={now} /></>}
@@ -184,7 +184,7 @@ export function TeamPage({ id }: { id: TeamId }) {
           {idle && lastSeason ? (
             <div className="kpis" style={{ gridTemplateColumns: '1fr 1fr' }}>
               <div className="kpi"><Score as="b">{lastSeason.w}-{lastSeason.l}</Score><span>{lastSeason.finish ? `${lastSeason.finish}${ord(lastSeason.finish)} in the ${lastSeason.league ?? ''} ${lastSeason.division ?? ''}` : 'Record'}</span></div>
-              <div className="kpi"><Score as="b"><span style={{ fontSize: '0.55em' }}>{lastSeason.postseason ?? '–'}</span></Score><span>Postseason</span></div>
+              <div className="kpi"><Score as="b"><span style={{ fontSize: '0.55em' }}>{id === 'dodgers' ? octoberText(lastSeason) : lastSeason.postseason ?? '–'}</span></Score><span>Postseason</span></div>
             </div>
           ) : c && (
             <div className="kpis">
@@ -194,7 +194,7 @@ export function TeamPage({ id }: { id: TeamId }) {
             </div>
           )}
           <FormStrip games={past.slice(0, 10).reverse()} />
-          {split && !idle && t.stats && <SeasonNumbers s={t.stats} />}
+          {id === 'dodgers' ? <DodgersNumbers d={baseball} /> : split && !idle && t.stats && <SeasonNumbers s={t.stats} />}
         </div>
         {!split && cabinet}
       </section>
@@ -204,7 +204,7 @@ export function TeamPage({ id }: { id: TeamId }) {
 
       {id === 'texas' && <TexasRace d={college} post={post} />}
 
-      {id === 'dodgers' && <DodgersSeason />}
+      {id === 'dodgers' && <DodgersRace d={baseball} />}
 
       {split ? <>
         {seasonMap}
@@ -214,7 +214,8 @@ export function TeamPage({ id }: { id: TeamId }) {
         {id === 'pats' && rosters && <PatsOut className="tm-5" players={rosters.pats.players} head={n => <><h2>{n} on the injury list</h2><p className="dek">This week's doubts first, then the long absences.</p></>} />}
         {id === 'pats' && <PatsDivision d={nfl} />}
         {id === 'texas' && <><TexasPlayoff className="tm-5" d={college} post={post} /><TexasSec d={college} /></>}
-        {id !== 'dodgers' && <TeamForm cfg={FORM[id]} />}
+        {id === 'dodgers' && <><DodgersOctober className="tm-5" d={baseball} /><DodgersWest d={baseball} /><DodgersMoves d={baseball} /></>}
+        <TeamForm cfg={FORM[id]} />
         <TeamScreens id={id} tab="season" />
       </> : <>
       {seasonMap}
@@ -471,40 +472,5 @@ function RivalCard({ r, soccer, unit, color }: { r: Rival; soccer: boolean; unit
         </div>
       )}
     </div>
-  );
-}
-
-/** The Dodgers' year: October series by series, and the regular season game by game. */
-function DodgersSeason() {
-  const { mlb } = useData();
-  if (!mlb) return null;
-  const mine = mlb.series.filter(s => s.teams.some(t => t.id === DODGERS));
-  const last = mine[mine.length - 1];
-  let net = 0;
-  const trend: TrendPoint[] = mlb.dodgers.map((g, i) => {
-    net += g.win ? 1 : -1;
-    return { x: g.date, y: net, tip: `Game ${i + 1} · ${dayShort(g.date)} · ${g.win ? 'W' : 'L'} ${g.rs}–${g.ra} ${g.home ? 'vs' : '@'} ${g.opp} · ${net >= 0 ? '+' : ''}${net}` };
-  });
-  return (
-    <>
-      {mine.length > 0 && (
-        <section className="ocard">
-          <h2>The Dodgers in October</h2>
-          <p className="dek">{seriesSentence(mlb, last)}{last.done && last.winner !== DODGERS ? ' Their postseason is over.' : ''}</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12 }}>
-            {mine.map(s => <div key={s.key}><div className="lab">{s.league !== 'MLB' ? `${s.league} ` : ''}{s.round}</div><SeriesBox s={s} /></div>)}
-          </div>
-          <details style={{ marginTop: 14 }}><summary className="lab" style={{ cursor: 'pointer' }}>The whole bracket</summary><Bracket series={mlb.series} /></details>
-        </section>
-      )}
-      {trend.length > 1 && (
-        <section className="ocard">
-          <h2>The {mlb.season} regular season, game by game</h2>
-          <p className="dek">Wins minus losses after each regular-season game. Hover for the result.</p>
-          <TrendLine points={trend} color={ocol('dodgers')} unit="over .500" />
-          <div className="osrc">Source: ESPN</div>
-        </section>
-      )}
-    </>
   );
 }

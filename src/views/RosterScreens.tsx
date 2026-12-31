@@ -308,6 +308,11 @@ export function DodgersRoster({ r }: { r: RostersFile['dodgers'] }) {
           <p className="dek" style={{ fontSize: 11.5 }}>In blue: starters (10+ starts).</p>
         </div>
       </section>
+        <div className="ocard">
+          <h2>How old is the team</h2>
+          <AgeStrips groups={[['Pitcher', 'Pitchers'], ['Catcher', 'Catchers'], ['Infielder', 'Infielders'], ['Outfielder', 'Outfielders'], ['Two-Way Player', 'Two-way']].map(([k, label]) => ({ label, values: P.filter(p => p.posType === k && p.age).map(p => ({ v: p.age!, name: p.name })) })).filter(g => g.values.length)} />
+          {out.length > 0 && <><div className="lab" style={{ marginTop: 12 }}>Not active</div>{out.map(p => <div key={p.id} style={{ fontSize: 12 }}>{p.name} <span style={{ color: 'var(--o-s2)' }}>{p.status}</span></div>)}</>}
+        </div>
       <section className="ocard">
         <h2>Hitting, {r.season}</h2>
         <div style={{ overflowX: 'auto' }}>
@@ -328,8 +333,7 @@ export function DodgersRoster({ r }: { r: RostersFile['dodgers'] }) {
         </div>
         <Src>Source: MLB Stats API</Src>
       </section>
-      <section className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
-        <div className="ocard">
+        <div className="ocard" data-full>
           <h2>The 40-man roster</h2>
           <table className="otable" style={{ fontSize: 12 }}>
             <thead><tr><th className="n">#</th><th>Player</th><th>Pos</th><th className="n">Age</th><th className="n">B/T</th><th>From</th><th>Debut</th></tr></thead>
@@ -337,12 +341,6 @@ export function DodgersRoster({ r }: { r: RostersFile['dodgers'] }) {
           </table>
           <Src>Source: MLB Stats API</Src>
         </div>
-        <div className="ocard">
-          <h2>How old is the team</h2>
-          <AgeStrips groups={[['Pitcher', 'Pitchers'], ['Catcher', 'Catchers'], ['Infielder', 'Infielders'], ['Outfielder', 'Outfielders'], ['Two-Way Player', 'Two-way']].map(([k, label]) => ({ label, values: P.filter(p => p.posType === k && p.age).map(p => ({ v: p.age!, name: p.name })) })).filter(g => g.values.length)} />
-          {out.length > 0 && <><div className="lab" style={{ marginTop: 12 }}>Not active</div>{out.map(p => <div key={p.id} style={{ fontSize: 12 }}>{p.name} <span style={{ color: 'var(--o-s2)' }}>{p.status}</span></div>)}</>}
-        </div>
-      </section>
     </>
   );
 }

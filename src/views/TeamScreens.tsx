@@ -10,7 +10,8 @@ import { TeamProfile, TeamSeason, teamInk, teamValues } from './NflScreens';
 import { useRosters } from '../sources/rosters';
 import { DodgersRoster, MilanRoster, PatsRoster, TexasRoster } from './RosterScreens';
 import { TexasPower, TexasSeason, useCfbSeason } from './CfbScreens';
-import { DodgersPower, DodgersSeason, useMlbSeason } from './MlbScreens';
+import { DodgersGames, DodgersPower } from './DodgersBlocks';
+import { useMlbSeason } from './MlbScreens';
 import { ResultsList } from '../components/Results';
 import type { ResultTeam } from '../sources/results';
 import { MilanPower, MilanSeason, XgPause, useFootballSeason } from './FootballScreens';
@@ -19,7 +20,7 @@ export type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
 export type TeamTab = 'home' | 'now' | 'season' | 'power' | 'roster' | 'market' | 'club';
 const ALL: [TeamTab, string][] = [['home', 'Home'], ['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['roster', 'Roster'], ['market', 'Transfers'], ['club', 'Club history']];
 /** The screens built so far for each team (Season and Power arrive with each league's section) */
-const BUILT: Record<TeamId, TeamTab[]> = { pats: ['home', 'now', 'roster', 'power', 'club'], milan: ['home', 'now', 'roster', 'market', 'power', 'club'], texas: ['home', 'now', 'roster', 'power', 'club'], dodgers: ['now', 'season', 'power', 'roster'] };
+const BUILT: Record<TeamId, TeamTab[]> = { pats: ['home', 'now', 'roster', 'power', 'club'], milan: ['home', 'now', 'roster', 'market', 'power', 'club'], texas: ['home', 'now', 'roster', 'power', 'club'], dodgers: ['home', 'now', 'roster', 'power', 'club'] };
 export const teamTabs = (id: TeamId) => BUILT[id].map((k): [TeamTab, string] => (k === 'roster' && id === 'milan' ? [k, 'Squad'] : k === 'club' && id !== 'milan' ? [k, 'Team history'] : ALL.find(([a]) => a === k)!));
 
 /** ESPN's id of each followed team, for its results */
@@ -52,7 +53,7 @@ function TeamScreen({ id, tab }: { id: TeamId; tab: TeamTab }) {
   }
   if (id === 'dodgers') {
     if (!mlb) return wait;
-    return tab === 'season' ? <DodgersSeason d={mlb} /> : <DodgersPower d={mlb} />;
+    return tab === 'season' ? <DodgersGames d={mlb} /> : <DodgersPower d={mlb} />;
   }
   if (id === 'texas') {
     if (!cfb) return wait;

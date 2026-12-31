@@ -87,14 +87,16 @@ async function texas(season) {
 
 async function dodgers(season) {
   const url = g => `https://statsapi.mlb.com/api/v1/teams/119/roster/40Man?season=${season}&hydrate=person(stats(type=season,season=${season},group=${g}))`;
-  const [hit, pit] = await Promise.all([get(url('hitting'), { json: true }), get(url('pitching'), { json: true })]);
+  const [hit, pit, espn] = await Promise.all([get(url('hitting'), { json: true }), get(url('pitching'), { json: true }), get(`${ESPN}/baseball/mlb/teams/19/roster`, { json: true }).catch(() => ({}))]);
+  // MLB's own photo service answers with the same placeholder for everybody: the faces come from ESPN, by name
+  const faces = new Map((espn.athletes ?? []).flatMap(g => g.items ?? []).filter(p => p.headshot?.href).map(p => [plain(p.displayName), `https://a.espncdn.com/combiner/i?img=/i/headshots/mlb/players/full/${p.id}.png&w=120&h=88`]));
   const statOf = (j, id) => j.roster.find(x => x.person.id === id)?.person.stats?.[0]?.splits?.[0]?.stat ?? null;
   const players = hit.roster.map(x => {
     const p = x.person, h = statOf(hit, p.id), q = statOf(pit, p.id);
     return {
       id: p.id, name: p.fullName, jersey: x.jerseyNumber ?? null, pos: x.position.abbreviation, posType: x.position.type, status: x.status?.description ?? null,
       age: p.currentAge ?? null, bats: p.batSide?.code ?? null, throws: p.pitchHand?.code ?? null, from: p.birthCountry ?? null, debut: p.mlbDebutDate ?? null,
-      ht: p.height ?? null, wt: p.weight ?? null, photo: `https://img.mlbstatic.com/mlb-photos/image/upload/w_120,q_auto:best/v1/people/${p.id}/headshot/67/current`,
+      ht: p.height ?? null, wt: p.weight ?? null, photo: faces.get(plain(p.fullName)) ?? null,
       hitting: h && h.plateAppearances ? { g: h.gamesPlayed, pa: h.plateAppearances, ab: h.atBats, h: h.hits, hr: h.homeRuns, rbi: h.rbi, r: h.runs, sb: h.stolenBases, bb: h.baseOnBalls, so: h.strikeOuts, avg: num(h.avg), obp: num(h.obp), slg: num(h.slg), ops: num(h.ops), d2: h.doubles, d3: h.triples } : null,
       pitching: q && q.inningsPitched && +q.inningsPitched > 0 ? { g: q.gamesPlayed, gs: q.gamesStarted, ip: num(q.inningsPitched), era: num(q.era), whip: num(q.whip), so: q.strikeOuts, bb: q.baseOnBalls, hr: q.homeRuns, w: q.wins, l: q.losses, sv: q.saves, hld: q.holds, k9: num(q.strikeoutsPer9Inn), bb9: num(q.walksPer9Inn), avg: num(q.avg) } : null,
     };
