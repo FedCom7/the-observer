@@ -51,7 +51,7 @@ export const loadApple = () => getJSON<AppleData>(`${import.meta.env.BASE_URL}da
 export const loadAppleArchive = () => getJSON<{ updated: string; stories: AppleStory[] }>(`${import.meta.env.BASE_URL}data/apple-archive.json`, 60 * MIN);
 
 /** Short product name from a press release title ("Apple unveils the new Apple TV 4K, supercharged by…" -> "Apple TV 4K"). */
-export const productName = (title: string) => title
+export const productName = (title: string) => title.replace(/\u2011/g, '-')
   .replace(/^(Apple (unveils|announces|introduces|debuts)|Introducing|Meet|Say hello to)\s+(the\s+)?((?:all-new|new|next-generation|groundbreaking|revolutionary|breakthrough|powerful|more powerful|stunning|redesigned|reimagined|incredibly \w+|ultra-\w+|its (?:most|thinnest|lightest|fastest) \w+|a|an|the)\s+|next generation of\s+)*/i, '')
   .replace(/^the new /i, '').replace(/,.*$| — .*$| (?:are|is) available today$| featuring .*$| powered by .*$| with (?:the |best-in-class |M\d).*$|, a new .*$/i, '').trim();
 

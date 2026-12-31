@@ -1,6 +1,8 @@
 // The Apple page's screens beyond "Now": event history, product clock, software, Newsroom study, rumours, AAPL.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { MultiLine, useWidth } from '../components/charts';
+import { Rank, cut, flow, ink3, line, num } from '../components/cards';
+import { evenGrid } from '../components/evenGrid';
 import { DAY, countdown, dayShort, fmt } from '../core/time';
 import { fullHistory, historyTime, loadAppleArchive, type AppleAccount, type AppleData, type AppleGurman, type AppleHistoryEvent, type AppleStory } from '../sources/apple';
 
@@ -47,56 +49,63 @@ export function EventsScreen({ d, now }: { d: AppleData; now: number }) {
   const gaps = modern.slice(1).map((e, i) => (historyTime(e) - historyTime(modern[i])) / DAY);
   return (
     <>
-      <section className="s-top">
-        <div className="ocard">
+      <section className="ocard" data-full>
+        <h2>Every Apple event, 1984 to today</h2>
+        <p className="dek">One column per year, January at the top. The Macworld keynotes of January give way to the September iPhone event and the June WWDC. Click a dot to read about it.</p>
+        <RhythmChart events={events} sel={shown} onSel={setSel} now={now} />
+      </section>
+
+        <section className="ocard">
           <div className="lab">Since 1984</div>
           <div className="kpis">
             <div className="kpi"><b>{events.length}</b><span>Events</span></div>
             <div className="kpi"><b>{events.filter(e => e.kind === 'wwdc').length}</b><span>WWDCs</span></div>
             <div className="kpi"><b>{events.filter(e => e.kind === 'event').length}</b><span>Special</span></div>
           </div>
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">The rhythm since the iPhone</div>
           <div className="kpis">
             <div className="kpi"><b>{fmt(Date.UTC(2020, busiest, 1), { month: 'short' })}</b><span>Busiest month</span></div>
             <div className="kpi"><b>{gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : '–'}</b><span>Days apart (avg)</span></div>
             <div className="kpi"><b>{last ? Math.floor((now - historyTime(last)) / DAY) : '–'}</b><span>Days since last</span></div>
           </div>
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">Selected</div>
           {shown && <EventCard e={shown} />}
-        </div>
-      </section>
+        </section>
 
-      <section className="ocard">
-        <h2>Every Apple event, 1984 to today</h2>
-        <p className="dek">One column per year, January at the top. The Macworld keynotes of January give way to the September iPhone event and the June WWDC. Click a dot to read about it.</p>
-        <RhythmChart events={events} sel={shown} onSel={setSel} now={now} />
-      </section>
-
+        <section className="ocard">
+          <h2>When Apple takes the stage</h2>
+          <Rank first="90px" color="var(--oc-tech)" rows={byMonth.map((v, m) => ({ k: String(m), label: fmt(Date.UTC(2020, m, 1), { month: 'long' }), v }))} />
+          <div className="osrc">Events by month since 2007</div>
+        </section>
+        <section className="ocard">
+          <h2>The last taglines</h2>
+          {[...past].reverse().filter(e => e.tagline).slice(0, 20).map((e, i) => <button key={e.date + e.title} data-more={i >= 6 || undefined} onClick={() => setSel(e)} style={{ all: 'unset', cursor: 'pointer', ...line, gridTemplateColumns: '92px minmax(0, 1fr)' }}><span style={ink3}>{fullDate(historyTime(e))}</span><b style={cut}>“{e.tagline}”</b></button>)}
+        </section>
       <InviteGallery events={events} onSel={setSel} sel={shown} />
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>The archive</h2>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '4px 0 12px' }}>
           {[{ id: 'all', label: 'All' }, ...EVENT_KINDS].map(k => <button key={k.id} className="btn" aria-pressed={kind === k.id} onClick={() => setKind(k.id)} style={btn(kind === k.id)}>{k.label}</button>)}
         </div>
-        <div className="olist">
-          {list.slice(0, all ? undefined : 15).map(e => (
-            <div key={e.title + e.date} className="r" style={{ gridTemplateColumns: '92px 1fr' }} onClick={() => setSel(e)}>
-              <time>{e.d ? fmt(historyTime(e), { day: 'numeric', month: 'short' }) : e.m ? fmt(historyTime(e), { month: 'short' }) : '—'}<small>{e.y}</small></time>
-              <div>
+        <div style={flow(420)}>
+          {list.slice(0, all ? undefined : 18).map(e => (
+            <div key={e.title + e.date} style={{ ...line, gridTemplateColumns: '64px minmax(0, 1fr)', alignItems: 'start', breakInside: 'avoid', cursor: 'pointer' }} onClick={() => setSel(e)}>
+              <span style={ink3}>{e.d ? fmt(historyTime(e), { day: 'numeric', month: 'short' }) : e.m ? fmt(historyTime(e), { month: 'short' }) : '—'}<br /><small>{e.y}</small></span>
+              <div style={{ minWidth: 0 }}>
                 <b><i style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: kindColor(e.kind), marginRight: 6 }} />{e.title}</b>
                 {e.tagline && <span style={{ color: 'var(--o-ink2)' }}> · “{e.tagline}”</span>}
                 {historyTime(e) > now && <span className="tbc">UPCOMING</span>}
-                <small style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{e.summary}</small>
+                <small style={{ ...ink3, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{e.summary}</small>
               </div>
             </div>
           ))}
         </div>
-        {!all && list.length > 15 && <button className="btn" onClick={() => setAll(true)} style={{ ...btn(false), marginTop: 10 }}>Show all {list.length}</button>}
+        {!all && list.length > 18 && <button className="btn" onClick={() => setAll(true)} style={{ ...btn(false), marginTop: 10 }}>Show all {list.length}</button>}
         <div className="osrc">Source: Wikipedia, “List of Apple Inc. media events”. Upcoming events come from apple.com/apple-events.</div>
       </section>
     </>
@@ -110,15 +119,15 @@ function InviteGallery({ events, onSel, sel }: { events: AppleHistoryEvent[]; on
   const withArt = [...events].reverse().filter(e => e.invite?.image && e.invite.kind === kind);
   if (!withArt.length) return null;
   return (
-    <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+    <section className="ocard" data-full>
       <h2>The invitations</h2>
       <p className="dek">The artwork Apple sends a week or two before each event. Tap one to read about the event.</p>
       <div style={{ display: 'flex', gap: 6, marginBottom: 12 }}>
         <button className="btn" aria-pressed={kind === 'event'} onClick={() => setKind('event')} style={btn(kind === 'event')}>Events</button>
         <button className="btn" aria-pressed={kind === 'wwdc'} onClick={() => setKind('wwdc')} style={btn(kind === 'wwdc')}>WWDC</button>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 12 }}>
-        {withArt.slice(0, all ? undefined : 18).map(e => (
+      <div style={{ ...evenGrid(all ? withArt.length : Math.min(16, withArt.length), [8, 4, 2], 140), rowGap: 14 }}>
+        {withArt.slice(0, all ? undefined : 16).map(e => (
           <button key={e.date} onClick={() => onSel(e)} style={{ all: 'unset', cursor: 'pointer', display: 'grid', gap: 4, alignContent: 'start' }}>
             <img src={e.invite!.image!} alt={e.tagline ?? e.title} loading="lazy" style={{ width: '100%', aspectRatio: '1', objectFit: 'cover', borderRadius: 10, background: 'var(--o-grid)', outline: sel === e ? '2px solid var(--o-accent)' : 'none', outlineOffset: 2 }} />
             <b style={{ fontSize: 12.5 }}>{e.tagline ? `“${e.tagline}”` : e.title}</b>
@@ -126,7 +135,7 @@ function InviteGallery({ events, onSel, sel }: { events: AppleHistoryEvent[]; on
           </button>
         ))}
       </div>
-      {!all && withArt.length > 18 && <button className="btn" onClick={() => setAll(true)} style={{ ...btn(false), marginTop: 10 }}>Show all {withArt.length}</button>}
+      {!all && withArt.length > 16 && <button className="btn" onClick={() => setAll(true)} style={{ ...btn(false), marginTop: 10 }}>Show all {withArt.length}</button>}
       <div className="osrc">Artwork: appleinvitearchive.com, a fan archive of every Apple invitation.</div>
     </section>
   );
@@ -146,7 +155,7 @@ function EventCard({ e }: { e: AppleHistoryEvent }) {
   );
 }
 
-function RhythmChart({ events, sel, onSel, now }: { events: AppleHistoryEvent[]; sel?: AppleHistoryEvent; onSel: (e: AppleHistoryEvent) => void; now: number }) {
+export function RhythmChart({ events, sel, onSel, now }: { events: AppleHistoryEvent[]; sel?: AppleHistoryEvent; onSel: (e: AppleHistoryEvent) => void; now: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<AppleHistoryEvent | null>(null);
   const y0 = 1984, y1 = new Date(now).getUTCFullYear();
@@ -193,9 +202,10 @@ const STATUS = [
 
 interface Clock { name: string; last: { date: string; models: string[] } | null; coming: { date: string; models: string[] } | null; since: number; cycle: number | null; ratio: number; count: number }
 
-export function ProductsScreen({ d, now }: { d: AppleData; now: number }) {
+/** How long each line has gone without an update, against its own average cycle. */
+export function clocksOf(d: AppleData, now: number): Clock[] {
   const today = new Date(now).toISOString().slice(0, 10);
-  const clocks: Clock[] = d.lines.map(l => {
+  return d.lines.map(l => {
     const past = l.releases.filter(r => r.date <= today);
     const last = past[past.length - 1] ?? null;
     const recent = past.slice(-6);
@@ -204,18 +214,23 @@ export function ProductsScreen({ d, now }: { d: AppleData; now: number }) {
     const since = last ? (now - Date.parse(last.date)) / DAY : 0;
     return { name: l.name, last, coming: l.releases.find(r => r.date > today) ?? null, since, cycle, ratio: cycle ? since / cycle : 0, count: past.length };
   }).filter(c => c.last || c.coming).sort((a, b) => (b.coming ? 1 : 0) - (a.coming ? 1 : 0) || b.ratio - a.ratio);
+}
+export const clockStatus = (c: Clock) => (c.cycle ? STATUS.find(s => c.ratio <= s.max)! : { label: c.count > 1 ? '–' : 'One release so far', color: 'var(--o-ink3)' });
+
+export function ProductsScreen({ d, now }: { d: AppleData; now: number }) {
+  const clocks = clocksOf(d, now);
   const maxDays = Math.max(...clocks.map(c => Math.max(c.since, (c.cycle ?? 0) * 1.25)));
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Product clock</h2>
         <p className="dek">How long each line has gone without an update, against its own average cycle over the last five updates. Coming launches are on top.</p>
         <div className="olegend">{STATUS.map(s => <span key={s.label}><i style={{ background: s.color, height: 8 }} />{s.label}</span>)}<span><i style={{ width: 2, height: 12, background: 'var(--o-ink)' }} />Average cycle</span></div>
-        <div style={{ display: 'grid', gap: 2 }}>
+        <div style={flow(480)}>
           {clocks.map(c => {
-            const st = c.cycle ? STATUS.find(s => c.ratio <= s.max)! : { label: 'First of its line', color: 'var(--o-ink3)' };
+            const st = clockStatus(c);
             return (
-              <div key={c.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(96px, 130px) 1fr minmax(92px, 120px)', gap: 12, alignItems: 'center', padding: '7px 0', borderTop: '1px solid var(--o-line)' }}>
+              <div key={c.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(96px, 130px) 1fr minmax(92px, 120px)', gap: 12, alignItems: 'center', padding: '7px 0', borderTop: '1px solid var(--o-line)', breakInside: 'avoid' }}>
                 <div><b style={{ fontSize: 14 }}>{c.name}</b><small style={{ display: 'block', color: 'var(--o-ink3)', fontSize: 11.5 }} title={c.last?.models.join(', ')}>{c.last ? `${c.last.models[0].slice(0, 28)}` : 'New line'}</small></div>
                 <div style={{ position: 'relative', height: 14 }} title={c.cycle ? `${Math.round(c.since)} days since the last update; it usually takes ${Math.round(c.cycle)}` : undefined}>
                   <div style={{ position: 'absolute', inset: '4px 0', background: 'var(--o-grid)', borderRadius: 4 }} />
@@ -233,7 +248,7 @@ export function ProductsScreen({ d, now }: { d: AppleData; now: number }) {
         <div className="osrc">Release dates: Wikipedia, “List of Apple products”. A new colour of the same model does not count as an update.</div>
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Every release since the iPhone</h2>
         <p className="dek">One row per product line, one dot per update. Hover for the models.</p>
         <ReleaseStrip lines={d.lines} now={now} />
@@ -283,23 +298,26 @@ const cmpVersion = (a: string, b: string) => {
   return 0;
 };
 
+/** The latest public release of each OS, and what is being tested. */
+export const osStatus = (d: AppleData) => OSES.map(os => {
+  const mine = d.software.filter(b => b.os === os);
+  const release = mine.filter(b => b.stage === 'release').sort((a, b) => cmpVersion(b.version, a.version))[0];
+  const testing = mine.filter(b => b.stage !== 'release' && (!release || cmpVersion(b.version, release.version) > 0)).sort((a, b) => b.time.localeCompare(a.time))[0];
+  const firstBeta = testing && mine.filter(b => b.version === testing.version && b.stage === 'beta').sort((a, b) => a.time.localeCompare(b.time))[0];
+  return { os, release, testing, firstBeta };
+}).filter(s => s.release || s.testing);
+
 export function SoftwareScreen({ d, now }: { d: AppleData; now: number }) {
   const builds = d.software;
-  const status = OSES.map(os => {
-    const mine = builds.filter(b => b.os === os);
-    const release = mine.filter(b => b.stage === 'release').sort((a, b) => cmpVersion(b.version, a.version))[0];
-    const testing = mine.filter(b => b.stage !== 'release' && (!release || cmpVersion(b.version, release.version) > 0)).sort((a, b) => b.time.localeCompare(a.time))[0];
-    const firstBeta = testing && mine.filter(b => b.version === testing.version && b.stage === 'beta').sort((a, b) => a.time.localeCompare(b.time))[0];
-    return { os, release, testing, firstBeta };
-  }).filter(s => s.release || s.testing);
+  const status = osStatus(d);
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Where every OS stands</h2>
         <p className="dek">The latest public release and what developers are testing now. A release candidate (RC) usually ships within a week or two.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12 }}>
+        <div style={{ ...evenGrid(status.length, [7, 4, 3, 2, 1], 170), alignItems: 'stretch' }}>
           {status.map(s => (
-            <div key={s.os} style={{ border: '1px solid var(--o-line)', borderRadius: 14, padding: 14, display: 'grid', gap: 8 }}>
+            <div key={s.os} style={{ border: '1px solid var(--o-line)', borderRadius: 14, padding: 14, display: 'grid', gap: 8, alignContent: 'start' }}>
               <div className="lab" style={{ margin: 0 }}>{s.os}</div>
               {s.release ? <div><b style={{ fontSize: 22, letterSpacing: '-0.02em' }}>{s.release.version}</b><small style={{ display: 'block', color: 'var(--o-ink3)' }}>Public · {dayShort(Date.parse(s.release.time))} · {s.release.build}</small></div>
                 : <div style={{ color: 'var(--o-ink3)', fontSize: 13 }}>No public release in the feed yet</div>}
@@ -314,20 +332,18 @@ export function SoftwareScreen({ d, now }: { d: AppleData; now: number }) {
         </div>
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Beta to release</h2>
         <p className="dek">Every build Apple has published to developers, by OS. Hollow: beta; half: release candidate; solid: public release.</p>
         <BuildTimeline d={d} now={now} />
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div className="lab">Latest builds</div>
-        <div className="olist">
-          {builds.slice(0, 24).map(b => (
-            <a key={b.os + b.build} className="r" href={b.url} target="_blank" rel="noreferrer">
-              <time>{dayShort(Date.parse(b.time))}</time>
-              <div><b>{b.os} {b.version} {b.stage === 'release' ? '' : `${STAGE_LABEL[b.stage]}${b.stage === 'beta' ? ` ${b.n}` : ''}`}</b></div>
-              <span className="x">{b.build}</span>
+        <div style={flow(300)}>
+          {builds.slice(0, 40).map(b => (
+            <a key={b.os + b.build} href={b.url} target="_blank" rel="noreferrer" style={{ ...line, gridTemplateColumns: '84px minmax(0, 1fr) auto', color: 'inherit', breakInside: 'avoid' }}>
+              <span style={ink3}>{dayShort(Date.parse(b.time))}</span><b style={cut}>{b.os} {b.version} {b.stage === 'release' ? '' : `${STAGE_LABEL[b.stage]}${b.stage === 'beta' ? ` ${b.n}` : ''}`}</b><small style={{ ...num, ...ink3 }}>{b.build}</small>
             </a>
           ))}
         </div>
@@ -409,45 +425,43 @@ export function NewsroomScreen({ d }: { d: AppleData }) {
     for (const s of results) (m[s.g ?? 'other'] ??= []).push(s);
     return m;
   }, [results]);
-  if (!stories) return <section className="ocard"><div style={{ color: 'var(--o-ink3)' }}>Loading {d.archiveCount ? d.archiveCount.toLocaleString('en-GB') : 'every'} Newsroom stories…</div></section>;
-  if (!stats) return <section className="ocard">The Newsroom archive is not available yet.</section>;
+  if (!stories) return <section className="ocard" data-full><div style={{ color: 'var(--o-ink3)' }}>Loading {d.archiveCount ? d.archiveCount.toLocaleString('en-GB') : 'every'} Newsroom stories…</div></section>;
+  if (!stats) return <section className="ocard" data-full>The Newsroom archive is not available yet.</section>;
   return (
     <>
-      <section className="s-top">
-        <div className="ocard">
+        <section className="ocard">
           <div className="lab">Apple Newsroom since {stats.years[0]}</div>
           <div className="kpis">
             <div className="kpi"><b>{stories.length.toLocaleString('en-GB')}</b><span>Stories</span></div>
             <div className="kpi"><b>{stats.press.toLocaleString('en-GB')}</b><span>Press releases</span></div>
             <div className="kpi"><b>{Math.round(stories.length / stats.years.length)}</b><span>Per year</span></div>
           </div>
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">{stats.thisYear} so far</div>
           <div className="kpis">
             <div className="kpi"><b>{stats.ytd}</b><span>Stories</span></div>
             <div className="kpi"><b style={{ color: stats.ytd >= stats.ytdPrev ? 'var(--oc-out)' : 'var(--oc-mil)' }}>{stats.ytd >= stats.ytdPrev ? '+' : ''}{stats.ytd - stats.ytdPrev}</b><span>vs {stats.thisYear - 1}</span></div>
             <div className="kpi"><b style={{ fontSize: 18 }}>{stats.topThis ? TOPICS[stats.topThis[0]].label : '–'}</b><span>Top topic</span></div>
           </div>
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">How to read it</div>
           <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--o-ink2)' }}>Press releases carry the news: launches, prices, dates, results. Updates, stories and quick reads are features. A launch day shows up as a burst of press releases on the same date.</p>
-        </div>
-      </section>
+        </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>What Apple talks about, year by year</h2>
         <p className="dek">Share of each year's Newsroom stories by topic, from the titles. The Mac and the iPod made the 2000s; since 2019 TV, services and the community take a growing share.</p>
         <TopicHeat stories={stories} years={stats.years} />
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Stories per year</h2>
         <StackBars stories={stories} years={stats.years} />
       </section>
 
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>The archive, by kind of news</h2>
         <p className="dek">Every story sorted by what it is: launches in one place, new features in another, store openings, events, the company. Search narrows every group at once.</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
@@ -462,7 +476,7 @@ export function NewsroomScreen({ d }: { d: AppleData }) {
           {GROUP_ORDER.filter(g => byGroup[g]?.length).map(g => <button key={g} className="btn" aria-pressed={group === g} onClick={() => { setGroup(g); setMore(100); }} style={btn(group === g)}><i style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: GROUPS[g].color, marginRight: 6 }} />{GROUPS[g].label} · {byGroup[g].length}</button>)}
         </div>
         {group === 'all' ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+          <div style={{ ...evenGrid(GROUP_ORDER.filter(g => byGroup[g]?.length).length, [5, 4, 3, 2, 1], 270), rowGap: 18 }}>
             {GROUP_ORDER.filter(g => byGroup[g]?.length).map(g => (
               <div key={g} style={{ borderTop: `3px solid ${GROUPS[g].color}`, paddingTop: 8 }}>
                 <button onClick={() => { setGroup(g); setMore(100); }} style={{ all: 'unset', cursor: 'pointer', display: 'block' }}>
@@ -583,54 +597,54 @@ export function RumorsScreen({ d }: { d: AppleData }) {
   const cited = gurman.filter(g => !g.bloomberg);
   return (
     <>
-      <section className="s-two">
-        <div className="ocard">
+        <section className="ocard">
+          <div>
           <h2>Mark Gurman · Bloomberg</h2>
           <p className="dek">Bloomberg's Apple reporter, the most reliable source on what Apple has not announced yet. His stories are behind Bloomberg's paywall; the headline says most of it.</p>
-          <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
+          <div style={{ display: 'flex', gap: 6, marginBottom: 10, alignItems: 'center', alignSelf: 'start' }}>
             <button className="btn" aria-pressed={!gAll} onClick={() => setGAll(false)} style={btn(!gAll)}>Stories</button>
             <button className="btn" aria-pressed={gAll} onClick={() => setGAll(true)} style={btn(gAll)}>With videos and Power On</button>
           </div>
+          </div>
           <div className="onews">
-            {own.slice(0, 18).map(g => <a key={g.url} className="r" href={g.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(g.time))}{gurmanKind(g) !== 'BLOOMBERG' && <span className="tbc">{gurmanKind(g)}</span>}</time><p>{g.title.replace(/^Watch /, '')}</p></a>)}
+            {own.slice(0, 18).map((g, i) => <a key={g.url} data-more={i >= 9 || undefined} className="r" href={g.url} target="_blank" rel="noreferrer"><time>{dayShort(Date.parse(g.time))}{gurmanKind(g) !== 'BLOOMBERG' && <span className="tbc">{gurmanKind(g)}</span>}</time><p>{g.title.replace(/^Watch /, '')}</p></a>)}
             {!own.length && <div style={{ color: 'var(--o-ink3)' }}>No Bloomberg story in the last weeks.</div>}
           </div>
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">Reported elsewhere, citing Gurman</div>
           <div className="onews">
-            {cited.slice(0, 14).map(g => <a key={g.url} className="r" href={g.url} target="_blank" rel="noreferrer"><time><Ago t={Date.parse(g.time)} /> · {g.source}</time><p>{g.title}</p></a>)}
+            {cited.slice(0, 20).map((g, i) => <a key={g.url} data-more={i >= 9 || undefined} className="r" href={g.url} target="_blank" rel="noreferrer"><time><Ago t={Date.parse(g.time)} /> · {g.source}</time><p>{g.title}</p></a>)}
             {!cited.length && <div style={{ color: 'var(--o-ink3)' }}>Nothing in the last two weeks.</div>}
           </div>
           <div className="osrc">Bloomberg via Google News; other outlets only when the headline credits him.</div>
-        </div>
-      </section>
-      <section className="s-two">
-        <div className="ocard">
+        </section>
+        <section className="ocard">
+          <div>
           <h2>The rumour mill</h2>
           <p className="dek">Latest headlines from MacRumors and 9to5Mac. “Rumours only” keeps the reports about things Apple has not announced.</p>
-          <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
+          <div style={{ display: 'flex', gap: 6, marginBottom: 10, alignItems: 'center', alignSelf: 'start' }}>
             <button className="btn" aria-pressed={only} onClick={() => setOnly(true)} style={btn(only)}>Rumours only</button>
             <button className="btn" aria-pressed={!only} onClick={() => setOnly(false)} style={btn(!only)}>All headlines</button>
           </div>
+          </div>
           <div className="onews">
-            {list.map(n => <a key={n.url} className="r" href={n.url} target="_blank" rel="noreferrer"><time><Ago t={Date.parse(n.time)} /> · {n.source}{n.rumor && <span className="tbc">RUMOUR</span>}{/gurman/i.test(n.title) && <span className="tbc">GURMAN</span>}</time><p>{n.title}</p></a>)}
+            {list.map((n, i) => <a key={n.url} data-more={i >= 24 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time><Ago t={Date.parse(n.time)} /> · {n.source}{n.rumor && <span className="tbc">RUMOUR</span>}{/gurman/i.test(n.title) && <span className="tbc">GURMAN</span>}</time><p>{n.title}</p></a>)}
             {!list.length && <div style={{ color: 'var(--o-ink3)' }}>No rumours in the latest headlines.</div>}
           </div>
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">What Apple actually said</div>
           <div className="onews">
-            {d.news.map(n => (
-              <a key={n.url} className="r" href={n.url} target="_blank" rel="noreferrer">
+            {d.news.map((n, i) => (
+              <a key={n.url} data-more={i >= 5 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer">
                 <time>{dayShort(Date.parse(n.time))}{n.kind && <KindTag kind={n.kind} />}</time>
                 <p>{n.title}</p>
                 {n.summary && <small style={{ color: 'var(--o-ink3)', fontSize: 12 }}>{n.summary}</small>}
               </a>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
     </>
   );
 }
@@ -640,7 +654,7 @@ export function RumorsScreen({ d }: { d: AppleData }) {
 export function StockScreen({ d, now }: { d: AppleData; now: number }) {
   const s = d.stock;
   const [range, setRange] = useState<1 | 5>(1);
-  if (!s) return <section className="ocard">Stock data is not available right now.</section>;
+  if (!s) return <section className="ocard" data-full>Stock data is not available right now.</section>;
   const closes = s.closes;
   const idx = new Map(closes.map(([dt], i) => [dt, i]));
   // Close-to-close move on the day of each keynote in the price history
@@ -654,33 +668,41 @@ export function StockScreen({ d, now }: { d: AppleData; now: number }) {
   const q = d.earnings.filter(r => r.revenue && r.q);
   return (
     <>
-      <section className="s-top">
-        <div className="ocard s-next">
+        <section className="ocard s-next">
           <div className="lab">AAPL · Nasdaq</div>
           <h3 style={{ fontSize: 34, letterSpacing: '-0.03em' }}>${s.price.toFixed(2)}</h3>
           <div className="when" style={{ color: s.change >= 0 ? 'var(--oc-out)' : 'var(--oc-mil)', fontWeight: 600 }}>{s.change >= 0 ? '+' : ''}{s.change.toFixed(2)} ({s.change >= 0 ? '+' : ''}{s.pct.toFixed(2)}%)</div>
+          {[['One month', 30], ['This year', null], ['One year', 365], ['Five years', 365 * 5]].map(([k, n]) => {
+            const from = n === null ? `${new Date(now).getUTCFullYear()}-01-01` : new Date(now - (n as number) * DAY).toISOString().slice(0, 10);
+            const base = [...closes].reverse().find(c => c[0] < from) ?? (n === 365 * 5 ? closes[0] : undefined);
+            const v = base ? (s.price / base[1] - 1) * 100 : null;
+            return <div key={k as string} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr) auto' }}><span style={ink3}>{k}</span><b style={{ color: (v ?? 0) >= 0 ? 'var(--oc-out)' : 'var(--oc-mil)' }}>{v === null ? '–' : `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`}</b></div>;
+          })}
           <div className="osrc">{s.at}</div>
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">Next quarterly results</div>
           {earnings && earnings > now ? <>
             <h3 style={{ margin: 0 }}>{fmt(earnings, { weekday: 'long', day: 'numeric', month: 'long' })}</h3>
             <div className="s-cd" style={{ fontSize: 30 }}>{countdown(earnings - now)}</div>
             <div className="osrc">{s.nextEarningsNote}</div>
           </> : <div style={{ color: 'var(--o-ink2)' }}>Date not published yet.</div>}
-        </div>
-        <div className="ocard">
+        </section>
+        <section className="ocard">
           <div className="lab">The keynote effect</div>
           <div className="kpis">
             <div className="kpi"><b>{reactions.length}</b><span>Events</span></div>
             <div className="kpi"><b style={{ color: (med ?? 0) >= 0 ? 'var(--oc-out)' : 'var(--oc-mil)' }}>{med === null ? '–' : `${med >= 0 ? '+' : ''}${med.toFixed(1)}%`}</b><span>Median day</span></div>
             <div className="kpi"><b>{reactions.filter(r => r.pct < 0).length}</b><span>Fell</span></div>
           </div>
+          {reactions.length > 3 && [['Best', 1], ['Second best', 2], ['Second worst', -2], ['Worst', -1]].map(([k, n]) => {
+            const r = [...reactions].sort((a, b) => b.pct - a.pct).at((n as number) > 0 ? (n as number) - 1 : (n as number))!;
+            return <div key={k as string} title={fullDate(historyTime(r.e))} style={{ ...line, gridTemplateColumns: '84px minmax(0, 1fr) auto' }}><span style={ink3}>{k}</span><span style={cut}>{r.e.tagline ? `“${r.e.tagline}”` : r.e.title} <small style={ink3}>{r.e.y}</small></span><b style={{ color: r.pct >= 0 ? 'var(--oc-out)' : 'var(--oc-mil)' }}>{r.pct >= 0 ? '+' : ''}{r.pct.toFixed(1)}%</b></div>;
+          })}
           <div className="osrc">How AAPL closed on keynote day, versus the day before, over the last five years.</div>
-        </div>
-      </section>
+        </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>AAPL and the Apple calendar</h2>
         <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
           {([1, 5] as const).map(r => <button key={r} className="btn" aria-pressed={range === r} onClick={() => setRange(r)} style={btn(range === r)}>{r} year{r > 1 ? 's' : ''}</button>)}
@@ -688,7 +710,7 @@ export function StockScreen({ d, now }: { d: AppleData; now: number }) {
         <PriceChart d={d} range={range} />
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Revenue, quarter by quarter</h2>
         <p className="dek">Every quarter since 2001 as Apple reported it in its own press releases. The tall bars are the holiday quarter (fiscal Q1, October to December).</p>
         <RevenueBars quarters={q} />
@@ -696,30 +718,23 @@ export function StockScreen({ d, now }: { d: AppleData; now: number }) {
 
       <Accounts d={d} />
 
-      <section className="s-two">
-        <div className="ocard">
-          <div className="lab">Keynote days</div>
-          <table className="otable">
-            <thead><tr><th>Event</th><th>Date</th><th className="n">Close</th><th className="n">Day</th></tr></thead>
-            <tbody>
-              {reactions.slice(0, 12).map(r => (
-                <tr key={r.key}>
-                  <td>{r.e.tagline ? `“${r.e.tagline}”` : r.e.title}</td>
-                  <td>{fullDate(Date.parse(r.key))}</td>
-                  <td className="n">${r.after.toFixed(2)}</td>
-                  <td className="n" style={{ color: r.pct >= 0 ? 'var(--oc-out)' : 'var(--oc-mil)' }}>{r.pct >= 0 ? '+' : ''}{r.pct.toFixed(1)}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <section className="ocard" data-full>
+          <h2>AAPL on keynote days</h2>
+          <div style={flow(400)}>
+            {reactions.map(r => (
+              <div key={r.key} style={{ ...line, gridTemplateColumns: '92px minmax(0, 1fr) 66px 52px', breakInside: 'avoid' }}>
+                <span style={ink3}>{fullDate(Date.parse(r.key))}</span><b style={cut}>{r.e.tagline ? `“${r.e.tagline}”` : r.e.title}</b><span style={num}>${r.after.toFixed(2)}</span>
+                <b style={{ ...num, color: r.pct >= 0 ? 'var(--oc-out)' : 'var(--oc-mil)' }}>{r.pct >= 0 ? '+' : ''}{r.pct.toFixed(1)}%</b>
+              </div>
+            ))}
+          </div>
           <div className="osrc">Prices and the expected results date: Nasdaq. Revenue bars since 2001: Apple's quarterly results press releases.</div>
-        </div>
-      </section>
+        </section>
     </>
   );
 }
 
-function PriceChart({ d, range }: { d: AppleData; range: 1 | 5 }) {
+export function PriceChart({ d, range }: { d: AppleData; range: 1 | 5 }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const all = d.stock!.closes;
@@ -778,7 +793,7 @@ function PriceChart({ d, range }: { d: AppleData; range: 1 | 5 }) {
   );
 }
 
-function RevenueBars({ quarters }: { quarters: AppleData['earnings'] }) {
+export function RevenueBars({ quarters }: { quarters: AppleData['earnings'] }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   if (!quarters.length) return null;
@@ -807,7 +822,7 @@ const PRODUCT_COLORS: Record<string, string> = { iPhone: 'var(--o-s1)', Services
 const REGION_COLORS: Record<string, string> = { Americas: 'var(--o-s1)', Europe: 'var(--o-s3)', 'Greater China': 'var(--oc-mil)', Japan: 'var(--o-s4)', 'Rest of Asia Pacific': 'var(--o-s2)' };
 const PRODUCT_LABEL: Record<string, string> = { Wearables: 'Wearables, Home & Acc.' };
 const bn = (m: number | null | undefined, d = 1) => (m === null || m === undefined ? '–' : `$${(m / 1000).toFixed(d)}B`);
-const pct = (v: number | null) => (v === null || !Number.isFinite(v) ? '–' : `${v >= 0 ? '+' : ''}${v.toFixed(0)}%`);
+const pct = (v: number | null) => (v === null || !Number.isFinite(v) ? '–' : `${Math.round(v) >= 0 ? '+' : ''}${Math.round(v) || 0}%`);
 const qLabel = (a: AppleAccount) => `Q${a.q} FY${String(a.fy).slice(2)}`;
 /** Short axis label: "1Q26" is the first quarter of fiscal 2026. */
 const qShort = (a: AppleAccount) => `${a.q}Q${String(a.fy).slice(2)}`;
@@ -839,7 +854,7 @@ function Accounts({ d }: { d: AppleData }) {
   const cashAll = lastBal ? (lastBal.cash ?? 0) + (lastBal.securities ?? 0) : 0;
   return (
     <>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>Who sells the most</h2>
         <p className="dek">Net sales every quarter, from Apple's filings with the SEC. {by === 'products' ? 'By product since fiscal 2019, when Apple started reporting each quarter this way.' : 'By region since fiscal 2016.'} Hover a bar for the split.</p>
         <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
@@ -866,7 +881,7 @@ function Accounts({ d }: { d: AppleData }) {
         )}
       </section>
 
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <h2>Income statement</h2>
         <p className="dek">The last eight quarters. Apple's fiscal year ends in late September: Q1 is October to December, the holiday quarter.</p>
         <div style={{ overflowX: 'auto' }}>
@@ -895,8 +910,7 @@ function Accounts({ d }: { d: AppleData }) {
         </div>
       </section>
 
-      <section className="s-two">
-        <div className="ocard">
+        <section className="ocard" data-full><div className="tm-pair"><div>
           <h2>Margins</h2>
           <p className="dek">Gross and operating margin, percent of revenue. Services' growing share has pushed the gross margin up.</p>
           <MultiLine steps={margins.map(qShort)} unit="%" series={[
@@ -905,7 +919,7 @@ function Accounts({ d }: { d: AppleData }) {
             { name: 'Services share', color: 'var(--o-s4)', values: margins.map(a => (a.servicesRev ? Math.round((a.servicesRev / a.revenue!) * 1000) / 10 : null)) },
           ]} />
         </div>
-        <div className="ocard">
+        <div>
           <h2>Balance sheet</h2>
           {lastBal && (
             <div className="kpis" style={{ marginBottom: 10 }}>
@@ -921,8 +935,7 @@ function Accounts({ d }: { d: AppleData }) {
           ]} />
           {lastBal && <div className="osrc">At {fmt(Date.parse(lastBal.period), { day: 'numeric', month: 'long', year: 'numeric' })}: total assets {bn(lastBal.assets, 0)}. Apple has spent its cash on buybacks for a decade, bringing the net cash towards zero.</div>}
           <div className="osrc">Source: Apple's 10-Q and 10-K filings (SEC EDGAR). The fourth quarter is the annual report minus the first three.</div>
-        </div>
-      </section>
+        </div></div></section>
     </>
   );
 }

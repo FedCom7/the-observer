@@ -63,6 +63,9 @@ function dateAfter(published, text, hh, mm, tz) {
   return iso(zoned(year, month, Number(m[2]), hh, mm, tz));
 }
 
+/** Raised when the reading of a press release changes: the older ones on file are read again. */
+const PARSER = 2;
+
 async function release(entry0) {
   let entry = entry0;
   const html = await get(entry0.url, { browser: true });
@@ -75,13 +78,20 @@ async function release(entry0) {
   const raw = t.slice(t.indexOf('Pricing and Availability'), t.indexOf('Pricing and Availability') + 3500);
   const sec = raw.replace(/\b([ap])\.m\./g, '$1m').replace(/U\.S\./g, 'US');
   if (!sec.startsWith('Pricing')) return null;
-  const pre = sec.match(/pre-?order[^.]*?(starting today|beginning today|today|(?:starting|beginning|on|this)\s+(?:\w+day,?\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2})/i);
-  const avail = sec.match(/(?:availability|available|arrive|in stores)[^.]*?((?:starting|beginning|on|this)\s+(?:\w+day,?\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}|available (?:starting )?today)/i);
+  // "available to pre-order starting tomorrow, October 28, with availability beginning Friday, November 6",
+  // "will begin arriving to customers … starting September 22": the day follows its own verb. The opening
+  // paragraphs often say it better than the last section
+  const DATE = `(today|tomorrow|(?:\\w+day,?\\s+)?(?:${MONTHS})\\s+\\d{1,2})`;
+  const both = `${sec} ${t.slice(0, 9000).replace(/\b([ap])\.m\./g, '$1m').replace(/U\.S\./g, 'US')}`.replace(/Pricing and Availability/g, '. ');
+  const find = verb => both.match(new RegExp(`(?:${verb})\\b[^.]*?\\b(?:(?:starting|beginning|begins|on|this)\\s+)?${DATE}`, 'i'))?.[1] ?? null;
+  const pre = find('pre-?order(?:ed|s)?') ?? both.match(/\border\b[^.]*?\b(?:starting|beginning)\s+(today|tomorrow)/i)?.[1] ?? null;
+  const avail = find('availability|begin arriving|arrives?|in stores') ?? both.match(/\b(?:is|are) (?:now )?available (?:starting )?(today)\b/i)?.[1] ?? (/\bnow available\b|available today/i.test(entry.title) ? 'today' : null);
+  const at = (text, hh, tz) => /today/i.test(text) ? entry.time : /tomorrow/i.test(text) ? iso(zoned(...new Date(Date.parse(entry.time) + DAY).toISOString().slice(0, 10).split('-').map(Number), hh, 0, tz)) : dateAfter(entry.time, text, hh, 0, tz);
   const price = raw.match(/(?:starts? at|available for|priced at|today for)\s+(\$[\d,.]+(?: \(U\.S\.\))?)/i)?.[1] ?? null;
   // Pre-orders open at 5 a.m. Pacific; stores open in the morning (shown in Rome time, approximate)
-  const preorder = pre ? (/today/i.test(pre[1]) ? entry.time : dateAfter(entry.time, pre[1], 5, 0, 'America/Los_Angeles')) : null;
-  const available = avail ? (/today/i.test(avail[1]) ? entry.time : dateAfter(entry.time, avail[1], 8, 0, 'Europe/Rome')) : null;
-  return { title: entry.title, url: entry.url, published: entry.time, preorder, available, price, image, summary: entry.summary ?? null };
+  const preorder = pre ? at(pre, 5, 'America/Los_Angeles') : null;
+  const available = avail ? at(avail, 8, 'Europe/Rome') : null;
+  return { title: entry.title, url: entry.url, published: entry.time, preorder, available, price, image, summary: entry.summary ?? null, parser: PARSER };
 }
 
 /** Newsroom RSS: the latest 20 stories with their type (PRESS RELEASE, UPDATE…), summary and image. */
@@ -145,7 +155,7 @@ async function gurman() {
   const seen = new Set();
   return [...own.map(i => ({ ...i, bloomberg: true })), ...cited.map(i => ({ ...i, bloomberg: false }))]
     // Outlets only (no social posts), and only headlines that credit him
-    .filter(i => (i.bloomberg ? /apple|iphone|ipad|mac|watch|vision|airpods|siri|ios|ternus|cook|power on/i : /mark gurman|gurman(?::|'s|’s| says| reports)|bloomberg/i).test(i.title) && !SOCIAL.test(i.source))
+    .filter(i => (i.bloomberg ? /apple|iphone|ipad|mac|watch|vision|airpods|siri|ios|ternus|cook|power on/i : /mark gurman|gurman(?::|'s|’s| says| reports)|bloomberg/i).test(i.title) && i.source && !SOCIAL.test(i.source) && !/ - Facebook$|net worth|^about mark gurman/i.test(i.title))
     .filter(i => { const k = i.title.toLowerCase().replace(/[^a-z0-9 ]/g, '').slice(0, 60); return !seen.has(k) && seen.add(k); })
     .sort((a, b) => b.time.localeCompare(a.time)).slice(0, 40);
 }
@@ -308,6 +318,7 @@ export async function collectApple() {
   const feedOf = new Map(news.map(n => [new URL(n.url).pathname, n]));
   const candidates = archive.filter(e => e.k === 'PRESS RELEASE' && PRODUCT.test(e.t) && Date.parse(e.d) > now - 75 * DAY).slice(0, 20)
     .map(e => ({ title: e.t, url: `https://www.apple.com${e.u}`, time: `${e.d}T13:00:00.000Z`, image: feedOf.get(e.u)?.image, summary: feedOf.get(e.u)?.summary }));
+  for (const r of prev.releases ?? []) if (r.parser !== PARSER && !candidates.some(c => c.url === r.url)) candidates.push({ title: r.title, url: r.url, time: r.published, image: r.image, summary: r.summary });
   const fresh = (await Promise.all(candidates.map(e => release(e).catch(() => null)))).filter(Boolean);
   // Releases stay on the board for a year after they reach the stores
   const releases = [...fresh, ...(prev.releases ?? []).filter(r => !fresh.some(f => f.url === r.url))]
