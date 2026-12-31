@@ -1,0 +1,754 @@
+{
+ "updated": "2026-12-31T09:03:43.572Z",
+ "status": {
+  "absences": "ok",
+  "talk": "ok",
+  "market": "ok"
+ },
+ "absences": {
+  "at": "2026-12-31T09:03:43.572Z",
+  "out": [
+   {
+    "name": "Pietro Terracciano",
+    "role": "G",
+    "what": "Shoulder",
+    "surgery": false,
+    "since": {
+     "text": "October",
+     "date": "2026-10-15"
+    },
+    "back": {
+     "text": "Late January",
+     "date": "2027-01-27"
+    },
+    "over": false,
+    "doubt": false,
+    "espn": "143100",
+    "pos": "G"
+   },
+   {
+    "name": "Matteo Gabbia",
+    "role": "D",
+    "what": "Hamstring tendon tear",
+    "surgery": false,
+    "since": {
+     "text": "11 October",
+     "date": "2026-10-11"
+    },
+    "back": {
+     "text": "Late January",
+     "date": "2027-01-27"
+    },
+    "over": false,
+    "doubt": false,
+    "espn": "255922",
+    "pos": "D"
+   },
+   {
+    "name": "Mario Gila",
+    "role": "D",
+    "what": "Kneecap tendon rupture",
+    "surgery": true,
+    "since": {
+     "text": "19 December",
+     "date": "2026-12-19"
+    },
+    "back": null,
+    "over": true,
+    "doubt": false,
+    "espn": "324097",
+    "pos": "D"
+   },
+   {
+    "name": "Pervis Estupiñán",
+    "role": null,
+    "what": "Fitness problem",
+    "surgery": false,
+    "since": {
+     "text": "12 December",
+     "date": "2026-12-12"
+    },
+    "back": null,
+    "over": false,
+    "doubt": true,
+    "espn": "214689",
+    "pos": "D"
+   },
+   {
+    "name": "Alexis Saelemaekers",
+    "role": null,
+    "what": "Ankle",
+    "surgery": true,
+    "since": {
+     "text": "Early October",
+     "date": "2026-10-05"
+    },
+    "back": {
+     "text": "Late February",
+     "date": "2027-02-27"
+    },
+    "over": false,
+    "doubt": false,
+    "espn": "271132",
+    "pos": "F"
+   },
+   {
+    "name": "Adrien Rabiot",
+    "role": null,
+    "what": "Hamstring tear",
+    "surgery": false,
+    "since": null,
+    "back": {
+     "text": "First half of January",
+     "date": "2027-01-10"
+    },
+    "over": false,
+    "doubt": true,
+    "espn": "176203",
+    "pos": "M"
+   },
+   {
+    "name": "Samuel Chukwueze",
+    "role": null,
+    "what": "Hip tendon rupture",
+    "surgery": true,
+    "since": {
+     "text": "21 October",
+     "date": "2026-10-21"
+    },
+    "back": {
+     "text": "Early March",
+     "date": "2027-03-05"
+    },
+    "over": false,
+    "doubt": false,
+    "espn": "228298",
+    "pos": "F"
+   }
+  ],
+  "suspended": [],
+  "warned": [],
+  "url": "https://www.fantacalcio.it/indisponibili-serie-a"
+ },
+ "market": {
+  "at": "2026-12-31T09:03:43.572Z",
+  "season": "2026–27",
+  "summer": [
+   {
+    "type": "out",
+    "date": "2026-09-07",
+    "pos": "MF",
+    "player": "Demirel Hodžić",
+    "club": "Istra",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "After return from loan"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-09-01",
+    "pos": "MF",
+    "player": "Kevin Zeroli",
+    "club": "Südtirol",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "After return from loan, with option to buy"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-09-01",
+    "pos": "MF",
+    "player": "Jacopo Sardo",
+    "club": "Pescara",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "From Milan Futuro"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-09-01",
+    "pos": "MF",
+    "player": "Youssouf Fofana",
+    "club": "Sevilla",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "loan-in",
+    "date": "2026-08-31",
+    "pos": "FW",
+    "player": "Omari Hutchinson",
+    "club": "Nottingham Forest",
+    "fee": "€4,200,000",
+    "m": 4.2,
+    "note": "With option to buy"
+   },
+   {
+    "type": "out",
+    "date": "2026-08-31",
+    "pos": "FW",
+    "player": "Andrea Magrassi",
+    "club": "Reggina",
+    "fee": "Free",
+    "m": null,
+    "note": "Contract termination, from Milan Futuro"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-08-31",
+    "pos": "FW",
+    "player": "Santiago Giménez",
+    "club": "Porto",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "With obligation to buy"
+   },
+   {
+    "type": "out",
+    "date": "2026-08-29",
+    "pos": "FW",
+    "player": "Rafael Leão",
+    "club": "Galatasaray",
+    "fee": "€38,000,000",
+    "m": 38,
+    "note": null
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-08-29",
+    "pos": "MF",
+    "player": "Samuele Ricci",
+    "club": "Como",
+    "fee": "€1,500,000",
+    "m": 1.5,
+    "note": "With option to buy"
+   },
+   {
+    "type": "out",
+    "date": "2026-08-28",
+    "pos": "FW",
+    "player": "Diego Sia",
+    "club": "Dolomiti Bellunesi",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "After return from loan"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-08-25",
+    "pos": "FW",
+    "player": "Christopher Nkunku",
+    "club": "RB Leipzig",
+    "fee": "€3,000,000",
+    "m": 3,
+    "note": "With option to buy"
+   },
+   {
+    "type": "in",
+    "date": "2026-08-19",
+    "pos": "MF",
+    "player": "Diego Moreira",
+    "club": "Strasbourg",
+    "fee": "€45,000,000",
+    "m": 45,
+    "note": "+ €20,000,000 add-ons"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-08-19",
+    "pos": "FW",
+    "player": "Andrej Kostić",
+    "club": "Sparta Rotterdam",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "From Milan Futuro"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-08-18",
+    "pos": "DF",
+    "player": "David Odogu",
+    "club": "Toulouse",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "out",
+    "date": "2026-08-14",
+    "pos": "MF",
+    "player": "Victor Eletu",
+    "club": "Pescara",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "From Milan Futuro"
+   },
+   {
+    "type": "loan-out",
+    "date": "2026-08-14",
+    "pos": "DF",
+    "player": "Zachary Athekame",
+    "club": "Lyon",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "out",
+    "date": "2026-08-12",
+    "pos": "DF",
+    "player": "Gabriele Minotti",
+    "club": "Renate",
+    "fee": "Free",
+    "m": null,
+    "note": "Contract termination, from Milan Futuro"
+   },
+   {
+    "type": "out",
+    "date": "2026-08-07",
+    "pos": "MF",
+    "player": "Ismaël Bennacer",
+    "club": "Al-Gharafa",
+    "fee": "Free",
+    "m": null,
+    "note": "Contract termination, after return from loan"
+   },
+   {
+    "type": "in",
+    "date": "2026-07-29",
+    "pos": "DF",
+    "player": "Sankhoun Diawara",
+    "club": "Troyes",
+    "fee": "€3,000,000",
+    "m": 3,
+    "note": null
+   },
+   {
+    "type": "out",
+    "date": "2026-07-18",
+    "pos": "MF",
+    "player": "Maximilian Ibrahimović",
+    "club": "AZ",
+    "fee": "Undisclosed",
+    "m": null,
+    "note": "After return from loan"
+   },
+   {
+    "type": "in",
+    "date": "2026-07-10",
+    "pos": "DF",
+    "player": "Mario Gila",
+    "club": "Lazio",
+    "fee": "€25,000,000",
+    "m": 25,
+    "note": "+ €5,000,000 add-ons"
+   },
+   {
+    "type": "out",
+    "date": "2026-07-01",
+    "pos": "FW",
+    "player": "Álvaro Morata",
+    "club": "Como",
+    "fee": "€12,000,000",
+    "m": 12,
+    "note": "From loan to definitive purchase"
+   },
+   {
+    "type": "in",
+    "date": "2026-06-30",
+    "pos": "FW",
+    "player": "Gonçalo Ramos",
+    "club": "Paris Saint-Germain",
+    "fee": "€74,000,000",
+    "m": 74,
+    "note": null
+   },
+   {
+    "type": "return",
+    "date": "2026-06-30",
+    "pos": "DF",
+    "player": "Filippo Terracciano",
+    "club": "Cremonese",
+    "fee": "Free",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "return",
+    "date": "2026-06-30",
+    "pos": "MF",
+    "player": "Warren Bondo",
+    "club": "Cremonese",
+    "fee": "Free",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "return",
+    "date": "2026-06-30",
+    "pos": "MF",
+    "player": "Alphadjo Cisse",
+    "club": "Catanzaro",
+    "fee": "Free",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "return",
+    "date": "2026-06-30",
+    "pos": "MF",
+    "player": "Christian Comotto",
+    "club": "Spezia",
+    "fee": "Free",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "return",
+    "date": "2026-06-30",
+    "pos": "MF",
+    "player": "Yunus Musah",
+    "club": "Atalanta",
+    "fee": "Free",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "return",
+    "date": "2026-06-30",
+    "pos": "FW",
+    "player": "Samuel Chukwueze",
+    "club": "Fulham",
+    "fee": "Free",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "out",
+    "date": "2026-06-30",
+    "pos": "MF",
+    "player": "Simone Branca",
+    "club": "Cjarlins Muzane",
+    "fee": "Free",
+    "m": null,
+    "note": "End of contract, from Milan Futuro"
+   },
+   {
+    "type": "out",
+    "date": "2026-06-30",
+    "pos": "FW",
+    "player": "Filippo Scotti",
+    "club": "Avellino",
+    "fee": "Free",
+    "m": null,
+    "note": "End of contract, from Primavera squad"
+   },
+   {
+    "type": "loan-end",
+    "date": "2026-06-30",
+    "pos": "DF",
+    "player": "Magnus Dalpiaz",
+    "club": "Bayern Munich",
+    "fee": "Free",
+    "m": null,
+    "note": "From Milan Futuro"
+   },
+   {
+    "type": "loan-end",
+    "date": "2026-06-30",
+    "pos": "FW",
+    "player": "Niclas Füllkrug",
+    "club": "West Ham United",
+    "fee": "Free",
+    "m": null,
+    "note": null
+   },
+   {
+    "type": "out",
+    "date": "2026-06-29",
+    "pos": "GK",
+    "player": "Alessandro Longoni",
+    "club": "Paris Saint-Germain",
+    "fee": "Free",
+    "m": null,
+    "note": "End of contract, from Primavera squad"
+   },
+   {
+    "type": "out",
+    "date": "2026-06-26",
+    "pos": "FW",
+    "player": "Simone Lontani",
+    "club": "Parma",
+    "fee": "Free",
+    "m": null,
+    "note": "End of contract, from Primavera squad"
+   },
+   {
+    "type": "return",
+    "date": "2026-06-18",
+    "pos": "FW",
+    "player": "Francesco Camarda",
+    "club": "Lecce",
+    "fee": "€1,000,000",
+    "m": 1,
+    "note": "Buy-back clause activated"
+   },
+   {
+    "type": "out",
+    "date": "2026-06-18",
+    "pos": "MF",
+    "player": "Chaka Traorè",
+    "club": "Partizan",
+    "fee": "€100,000",
+    "m": 0.1,
+    "note": "From Milan Futuro"
+   },
+   {
+    "type": "out",
+    "date": "2026-05-04",
+    "pos": "FW",
+    "player": "Lorenzo Colombo",
+    "club": "Genoa",
+    "fee": "€7,000,000",
+    "m": 7,
+    "note": "From loan to definitive purchase"
+   },
+   {
+    "type": "in",
+    "date": "2026-03-31",
+    "pos": "FW",
+    "player": "Andrej Kostić",
+    "club": "Partizan",
+    "fee": "€3,000,000",
+    "m": 3,
+    "note": "Joined Milan Futuro"
+   },
+   {
+    "type": "out",
+    "date": "2026-02-18",
+    "pos": "MF",
+    "player": "Tommaso Pobega",
+    "club": "Bologna",
+    "fee": "€7,000,000",
+    "m": 7,
+    "note": "From loan to definitive purchase"
+   },
+   {
+    "type": "out",
+    "date": "2026-02-08",
+    "pos": "DF",
+    "player": "Álex Jiménez",
+    "club": "Bournemouth",
+    "fee": "€18,500,000",
+    "m": 18.5,
+    "note": "From loan to definitive purchase"
+   }
+  ],
+  "winter": [],
+  "winterOpens": "2027-01-02",
+  "contracts": [
+   {
+    "player": "Pietro Terracciano",
+    "until": 2027,
+    "pos": "GK"
+   },
+   {
+    "player": "Mike Maignan",
+    "until": 2031,
+    "pos": "GK"
+   },
+   {
+    "player": "Lorenzo Torriani",
+    "until": 2030,
+    "pos": "GK"
+   },
+   {
+    "player": "Pervis Estupiñán",
+    "until": 2030,
+    "pos": "LB"
+   },
+   {
+    "player": "Koni De Winter",
+    "until": 2030,
+    "pos": "CB"
+   },
+   {
+    "player": "Sankhoun Diawara",
+    "until": 2031,
+    "pos": "CB"
+   },
+   {
+    "player": "Fikayo Tomori",
+    "until": 2027,
+    "pos": "CB"
+   },
+   {
+    "player": "Strahinja Pavlović",
+    "until": 2031,
+    "pos": "CB"
+   },
+   {
+    "player": "Davide Bartesaghi",
+    "until": 2030,
+    "pos": "LB"
+   },
+   {
+    "player": "Mario Gila",
+    "until": 2031,
+    "pos": "CB"
+   },
+   {
+    "player": "Valeri Vladimirov",
+    "until": 2029,
+    "pos": "CB"
+   },
+   {
+    "player": "Filippo Terracciano",
+    "until": 2029,
+    "pos": "CB"
+   },
+   {
+    "player": "Matteo Gabbia",
+    "until": 2029,
+    "pos": "CB"
+   },
+   {
+    "player": "Ruben Loftus-Cheek",
+    "until": 2027,
+    "pos": "AM"
+   },
+   {
+    "player": "Christian Pulisic",
+    "until": 2031,
+    "pos": "AM"
+   },
+   {
+    "player": "Adrien Rabiot",
+    "until": 2028,
+    "pos": "CM"
+   },
+   {
+    "player": "Luka Modrić",
+    "until": 2027,
+    "pos": "DM"
+   },
+   {
+    "player": "Omari Hutchinson",
+    "until": 2027,
+    "pos": "AM"
+   },
+   {
+    "player": "Diego Moreira",
+    "until": 2031,
+    "pos": "LM"
+   },
+   {
+    "player": "Christian Comotto",
+    "until": 2031,
+    "pos": "CM"
+   },
+   {
+    "player": "Ardon Jashari",
+    "until": 2030,
+    "pos": "DM"
+   },
+   {
+    "player": "Alexis Saelemaekers",
+    "until": 2031,
+    "pos": "RM"
+   },
+   {
+    "player": "Alphadjo Cisse",
+    "until": 2030,
+    "pos": "AM"
+   },
+   {
+    "player": "Yunus Musah",
+    "until": 2028,
+    "pos": "CM"
+   },
+   {
+    "player": "Gonçalo Ramos",
+    "until": 2031,
+    "pos": "ST"
+   },
+   {
+    "player": "Samuel Chukwueze",
+    "until": 2028,
+    "pos": "RW"
+   },
+   {
+    "player": "Francesco Camarda",
+    "until": 2031,
+    "pos": "ST"
+   }
+  ],
+  "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AC_Milan_season#Transfers"
+ },
+ "talk": {
+  "at": "2026-12-31T09:03:43.572Z",
+  "items": [
+   {
+    "title": "Luka Modric Can Negotiate Transfers as Milan Waits",
+    "source": "KarloBag.eu",
+    "time": "2026-12-31T07:01:24.000Z",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa0xBNzZQRkdPX0N6MHJZVHFhUFBBOUlUSXRvTHpvS0tSNDlCQjlaT3hHQmxYUld1OTJOeENDT3pkSHg3U0RubDI3UE5zemtxUkZGY1hrYmRKaTZaZWVhTG1CekpoS0lVWGhPd0NFV25nUklxOGtJM3FUVjJkbElxcmRWM180VVdoa3N3cVZTQnRzYVN0MVhGUEVQMTJyRTdfYmI2eC1ETzZZbEFreHFpYnJpVWdKQVJ1?oc=5"
+   },
+   {
+    "title": "Goncalo Ramos: €74m Milan fee 'triggers speculation' as he scores 5 in 21 games",
+    "source": "懂球帝",
+    "time": "2026-12-31T05:18:00.000Z",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1HRUwtZ0l4M2RPbUZCekU2Y1dRaHVkdWp6TS1CdlhLUzZRclgtcXlSQVlCeVVJS1BuVHBuYVRtOUotajczV3N2cE01YWJ0ejg?oc=5"
+   },
+   {
+    "title": "Transfer rumor: Manu Kone from Gladbach to AC Milan",
+    "source": "footballtransfers.com",
+    "time": "2026-12-30T20:14:27.000Z",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUEstVE5nNUQ3a25HRWM4ckVjbVctNm0weThZMWtTcHdkMDlmMklmSm84aWpMM2lRUjhrS29mNk9hSnhCOFJRemZMeG92bERuTG1lVlN1enJXTm1lVU91UnlGVmVtQ1lSc0lBbjZFSzlaREtUUGk2X0F4c2diZk5oQ3BZWWVMREJsaTlrTW55dEVRcXhGX3A2OGFjMEVzeExBNmc?oc=5"
+   },
+   {
+    "title": "AC Milan striker makes feelings clear about signing Real Madrid youngster Endrick",
+    "source": "Tribuna.com",
+    "time": "2026-12-30T20:03:30.000Z",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTlR4ZXVnWWp6bEJlczZMYnVBTTNVaGFWZVp4dk42RkdZeGQ1d1RCOUZ1S2hxUU1KOUNZdGROTHhkdnd0LVJDOXBjSmdYaUI3UHBYMkFuaVNQN0pRMWxtcEtkTk9PczZCVGtRb2VPMnRrRTMxYk51RjFHZVN0VXI4OWkzeC1XZkRQNDFQcnhXWlA0cDNLVmJCTXZUTnBfVG1oam1MTFZVTTBsdDZ5LU5SbzRza1ZCRHJRa0dTR2JB0gHDAUFVX3lxTE1IQ2tWMHNHcFVfYnZtd3FQRWE1TnR4NWRmb1lxR05lVHNfZ0gtdS0yMXRkRUFjaTl4YnR1ZmlpckRBbUZXbC11MWEtTlU0SlhjVzdVMWI2czZkZXYwcVJCOHFWRFZ5cmxjell0czhUTnRLYU11bERPSFlGYm9DQkhPSEpETF9EMDRyRkI0WDZ2NTMtYm4tZFVrZTdKTEY3aVpSeGtUVkN5MFRMM1N5OGlxeVhUVFRITEN4MmVwT19UdWhUMA?oc=5"
+   },
+   {
+    "title": "Arsenal targets Augsburg midfielder Fabian Rieder amid growing competition from AC Milan",
+    "source": "Soy Futbol",
+    "time": "2026-12-30T19:05:47.000Z",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWXVYNnpNWDFLYlFaUlh2MGVtd0haYVA3bHdqXzRHV2pRSGtDak14NjlBOWZfMWp3cUpfaktLQTBzMmxzdjFSd0FDRGdwNnhpUnhpSGdvbzR6WkJhSkRkdlNkVzdpb3Y4X21LUVdieWtZaTlHU1R1eU9qcGdrV0trSjNpRHIyX01TVlF6UU9TTDY2THJzTkVvTFFncC1DRnF3ZEVrWjlrMFhlMzZ2RHM1cHRPUUcwZmZpSkxDcXRFc01nanIzRlFxUlNFaEltZ2kxc2VBWEtBUko?oc=5"
+   },
+   {
+    "title": "AC Milan prepares £50m bid to sign Manchester United winger Amad Diallo",
+    "source": "Soy Futbol",
+    "time": "2026-12-30T16:29:41.000Z",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUGhpYk8wOXFqVExNbTBYYWxNQ1A0UG16eHFab25ORzdRTXJpSGw5emRYRjRVUEZpbE0zcGF5NHRVaFc0anNXVTFtX1U5a2tDdk1hZjR0SnU3Wkh6Q1ZPRHExYkM5ZkctQXdVdUV3b3B5dTdSOXB5Z0lwd1NWdThRdE1FSy1nUE1PX1duQ1FBZzBqeTEwbjdDY1BzYUhDMTJaTXFEUlJpdkxhVlhGWTRMUGx2S0kxd2NzOWkxWFhfWS0?oc=5"
+   },
+   {
+    "title": "AC Milan renew transfer interest in Amad Diallo signing, Man United's demands revealed – reports",
+    "source": "Tribuna.com",
+    "time": "2026-12-30T16:06:28.000Z",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcHEybVo4LXluelI1bzJxYVJCVzhBRkVVRU84U2JEM1VUZFNqOUtFQ3BfZUdLZWFRdmtMTVhQT2lJNG10b3QyOGhoYVRObU83dVdPbHpoY2RjNXhJMkdUZDVJdU9kT2JvcFNTRW9maVJoMGpvODZlZlZ0S0txcXdzVnJBWTlZb0ZYejROM09hcTg4andQTEtvMFMwLTE1MFk5eUNMMzB5U3Nsc0lsdlozYUVoUGdzcVFuZ3R0QTVTZncteW1Qbk5lRdIBzgFBVV95cUxNalQ2bXk1aUVHOF9DMHIwVkZXemhvSUdpbXQ5UTV1ZFE4YVJfTkRqUUlrNlVEQ09uSl82OWQ2aTl6TU55WXpaRHQzVlNtSmJ4V2tQVlNUZXRzb0NQbDhGRDJDc2JjMlZPaFJmbTBUSnEwNzJzQkRLNWtncHl6UzE5OURKREhrTkUxbk9ndFB1Z3hwdGV4ZEpUQWdZMWdKY3p1LWFabGladE1UNXRLbV80UWN4QTJVd1FUMG1NMG5wZ3A1VVo2a3dHMHpnZ0tkZw?oc=5"
+   },
+   {
+    "title": "AC Milan forward admits he wants Real Madrid star to join the club – “He will help us a lot”",
+    "source": "Yahoo",
+    "time": "2026-12-30T15:55:00.000Z",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRk5FbDdNaGFqdHp3WEFXWkVJNnN4RVpUdThqQUotelpkUDNUMkItMzVucWhsYXNFTUc5eGJuNG1Ud2RKNGZIbXFLLTZ6TGlvb3VGTWdvMG5YNkppeDlqZGpCZEFGWXItYTFNQ1ZaWFI2aXM2czViUnR2SkRxUWFKNnUxWQ?oc=5"
+   },
+   {
+    "title": "AC Milan: why spending €70m on Endrick would not (yet) be a good deal",
+    "source": "TRANSFER market WEB",
+    "time": "2026-12-30T14:46:18.000Z",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSDBseTB6d1doTVlnYlRsVGdvdDhQeXNGaUpqemJ4NWxWQm9NVkJtd3gtaF9oSmpreWMxcXRXQXpIbmUyWXFoTTI5RTFjeC1iSGctQXhRTzVJYmtCV0NiVWZtUmpxZWhrdGlmN1MtVTQ4WUc1U0ZjN1dBNUdSVi1rbllDOFctdkw4TkUyc01uSmE?oc=5"
+   },
+   {
+    "title": "AC Milan and Borussia Dortmund interested in Matteo Palma, but Udinese demand €50m",
+    "source": "TRANSFER market WEB",
+    "time": "2026-12-30T14:38:29.000Z",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOXRnTW9YcVZ6a0VHaHhhOGhteFFiaC1hNGM3TUtRUkJJY0NzSzJCRW1Udlo3U3Y4bjk2NzFqQ3BCYUZkTzNlZTNDc3MtRUtvRUxzSkhIUm9uMG41ckdqWHZ5WG1uNjZiWjdfWXhkLVFhTlBLQWR3Y0RRb3owekRicm5NTl9SVll0Tko1S1doMmFkWV81X1ZlcW1wNUhaVHBpS2czc0VINDlmSklyZEE?oc=5"
+   }
+  ]
+ }
+}

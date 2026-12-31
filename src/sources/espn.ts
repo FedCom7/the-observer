@@ -70,6 +70,7 @@ export function toEvent(e: any, passion: PassionId, sport: string, league: strin
     away,
     place: comp.venue?.fullName ? `${comp.venue.fullName}${city ? ', ' + city : ''}` : city,
     loc: cityLoc(city),
+    neutral: comp.neutralSite || undefined,
     tv: broadcasts(comp),
     link: e.links?.[0]?.href,
     espn: { sport, league: eventLeague, id: String(e.id) },

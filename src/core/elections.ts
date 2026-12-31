@@ -9,18 +9,35 @@ export interface ModelRace {
   margin: number; lo: number; hi: number; pDem: number; poll: number | null; polls: number; trend: number[];
 }
 export interface PollAverage {
-  title: string; a: { label: string; value: number }; b: { label: string; value: number }; margin: number; marginText: string; marginDefinition: string;
+  title: string; source?: string; a: { label: string; value: number }; b: { label: string; value: number }; margin: number; marginText: string; marginDefinition: string;
   updated: string; n: number; url: string; series: { d: string; a: number; b: number }[];
-  latest: { pollster: string; date: string; n: number; type: string; a: number; b: number; margin: number }[];
+  latest: { pollster: string; date: string; n: number | null; type: string; a: number; b: number; margin: number }[];
 }
-export interface SilverSeries { series: { d: string; a: number; b: number }[]; updated: string | null }
+type Party = 'D' | 'R';
+/** One party's primary: average of the recent polls, monthly trend and the last polls. */
+export interface PrimaryPolls { days: number; n: number; updated: string; avg: { name: string; pct: number; n: number }[]; trend: { m: string; n: number; v: Record<string, number | null> }[]; latest: { pollster: string; date: string; n: number | null; type: string; v: Record<string, number> }[] }
+export interface Person { name: string; role: string }
+export interface Field { declared: Person[]; exploring: Person[]; interested: Person[]; mentioned: Person[]; declined: Person[] }
+export interface Seat2028 { st: string; state: string; senator: string; party: 'D' | 'R' | 'I' | null; share: number | null; status: string; special: boolean; running: { name: string; party: string }[] }
+export interface Odds { name: string; p: number }
+/** The next cycle (scripts/collect/race2028.mjs). Every part can be missing on its own. */
+export interface Race2028 {
+  D: PrimaryPolls | null; R: PrimaryPolls | null;
+  matchups: { rep: string; dem: string; r: number; d: number; n: number; updated: string; from: string; last: { pollster: string; r: number; d: number } }[] | null;
+  field: (Record<Party, Field> & { calendar: { date: string; states: string[]; delegates: number; superTuesday: boolean }[] }) | null;
+  senate: Seat2028[] | null;
+  odds: { president: Odds[]; D: Odds[]; R: Odds[]; at: string } | null;
+}
+/** Seats called in the general election; the ones not on the ballot are not included. */
+export interface CalledSeats { D: number; R: number; I: number; open: number }
 export interface ElectionData {
   cycle: number; electionDay: string; updated: string; status: Record<string, string>;
   senate: { current: { D: number; R: number }; majority: number };
   house: { majority: number };
   model: { updated: string; sims: number; chambers: Record<'senate' | 'house' | 'governor', Chamber>; races: ModelRace[]; safeHouse: { D: number; R: number }; url: string } | null;
-  polls: Partial<Record<'approval' | 'generic' | 'track' | 'vance' | 'y2028', PollAverage>> | null;
-  silver: { approval?: SilverSeries; generic?: SilverSeries; issues?: { date: string; net: Record<string, number> }; url: string } | null;
+  polls: Partial<Record<'approval' | 'generic', PollAverage>> | null;
+  race2028?: Race2028 | null;
+  final?: { asOf: string; senate: CalledSeats; house: CalledSeats; governor: CalledSeats } | null;
   ratings: { names: Record<string, string>; senate: Record<string, Record<string, string>>; governor: Record<string, Record<string, string>>; totals: Record<string, Record<string, { democrat: number; republican: number; tossup: number }>>; asOf: string | null } | null;
   calendar: { date: string; title: string; kind: string; civicId?: number }[] | null;
 }

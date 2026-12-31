@@ -1,6 +1,7 @@
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { useMemo, useRef, useState, useEffect } from 'react';
 import { useCountries } from './Theatre';
+import { useGrow } from './charts';
 import { Score } from './common';
 import { dayShort } from '../core/time';
 import type { ObsEvent } from '../core/types';
@@ -23,7 +24,7 @@ export function SeasonMap({ games, next, home, color }: { games: ObsEvent[]; nex
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(420);
   const [tip, setTip] = useState<Spot | null>(null);
-  const H = 230;
+  const H = 230 + useGrow(box);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -56,7 +57,7 @@ export function SeasonMap({ games, next, home, color }: { games: ObsEvent[]; nex
     const cx = (Math.min(...lons) + Math.max(...lons)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
     const hx = Math.max(6, (Math.max(...lons) - Math.min(...lons)) / 2 + 3), hy = Math.max(3.5, (Math.max(...lats) - Math.min(...lats)) / 2 + 2);
     return p.fitExtent([[14, 14], [w - 14, H - 14]], { type: 'MultiPoint', coordinates: [[cx - hx, cy - hy], [cx + hx, cy - hy], [cx - hx, cy + hy], [cx + hx, cy + hy]] });
-  }, [spots, w]);
+  }, [spots, w, H]);
   const path = geoPath(proj);
 
   const fill = (s: Spot) => {
@@ -68,7 +69,7 @@ export function SeasonMap({ games, next, home, color }: { games: ObsEvent[]; nex
   const played = games.filter(g => result(g)).length;
 
   return (
-    <div ref={box} style={{ position: 'relative' }} onPointerLeave={() => setTip(null)}>
+    <div ref={box} data-grow={H - 230} style={{ position: 'relative' }} onPointerLeave={() => setTip(null)}>
       <svg viewBox={`0 0 ${w} ${H}`} width="100%" height={H} role="img" aria-label="Where the season is played">
         <rect width={w} height={H} rx={8} fill="var(--o-bg)" />
         {countries?.features.map(f => <path key={f.properties.name} d={path(f) ?? ''} fill="var(--land)" stroke="var(--land-edge)" strokeWidth={0.6} />)}

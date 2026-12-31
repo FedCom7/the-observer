@@ -25,6 +25,7 @@ import { collectOlympics } from './olympics.mjs';
 import { collectMore } from './more.mjs';
 import { collectNfl } from './nfl.mjs';
 import { collectRosters } from './rosters.mjs';
+import { collectMilan } from './milan.mjs';
 import { collectNbaSeason } from './nbaSeason.mjs';
 import { collectF1Season } from './f1Season.mjs';
 import { collectSkiSeason } from './skiSeason.mjs';
@@ -66,6 +67,7 @@ const JOBS = {
   more: collectMore,
   nfl: collectNfl,
   rosters: collectRosters,
+  milan: collectMilan,
   'nba-season': collectNbaSeason,
   'f1-season': collectF1Season,
   'ski-season': collectSkiSeason,

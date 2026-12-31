@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
 import { DAY, countdown, dayShort, fmt, hhmm } from '../core/time';
-import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, personOf, tmdbImg, type Award, type AwardCategory, type AwardDate, type AwardsData, type Nominee } from '../sources/awards';
+import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, personOf, tmdbImg, type Award, type AwardCategory, type AwardDate, type AwardsData, type Nominee, partial } from '../sources/awards';
 import { filmAttrs } from '../components/filmAttrs';
 
 // What each row of the chart shows: the festival itself, or the announcements and the ceremony
@@ -93,7 +93,7 @@ function EventDetail({ d, a, now }: { d: AwardsData; a: Award; now: number }) {
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
         <h2 style={{ margin: 0 }}>{a.name}</h2>
         <span className="lab" style={{ margin: 0 }}>{GROUPS.find(g => g.id === a.group)!.label}</span>
-        <span style={{ marginLeft: 'auto', fontSize: 12.5, fontWeight: 700, color: a.state === 'pending' ? 'var(--o-ink3)' : a.state === 'winners' ? 'var(--oc-cul)' : colorOf(a.group) }}>{a.state === 'winners' ? '★ Winners out' : a.state === 'nominations' ? '● Nominations out' : 'Not yet announced'}</span>
+        <span style={{ marginLeft: 'auto', fontSize: 12.5, fontWeight: 700, color: a.state === 'pending' ? 'var(--o-ink3)' : a.state === 'winners' ? 'var(--oc-cul)' : colorOf(a.group) }}>{a.state === 'winners' ? '★ Winners out' : a.state === 'nominations' ? (partial(a) ? '● First nominations out' : '● Nominations out') : 'Not yet announced'}</span>
       </div>
       <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', margin: '8px 0 4px', fontSize: 13 }}>
         {dates.map(x => (

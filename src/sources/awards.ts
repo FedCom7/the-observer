@@ -17,6 +17,8 @@ export interface Award {
   official?: { fetched: string; url: string } | null;
   news?: RadarItem[];
 }
+/** Some nominees are out (a single category, say) but the main announcement is still to come. */
+export const partial = (a: Award) => a.state === 'nominations' && a.dates.some(x => x.kind === 'nominations' && Date.parse(x.date) > Date.now());
 export interface MarketRow { name: string; p: number; vol?: number }
 export interface OddsRow { name: string; film: string | null; pct: number; was: number; fraction: string; winner: boolean }
 export interface AwardsData {

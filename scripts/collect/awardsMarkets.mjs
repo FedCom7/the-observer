@@ -8,9 +8,15 @@ const KALSHI_SERIES = { KXOSCARPIC: ['picture', 'winner'], KXOSCARDIR: ['directo
 
 /** { cat: { winner?: [{ name, p }], nom?: [...] } } */
 async function polymarket(C) {
-  const j = await get(`https://gamma-api.polymarket.com/public-search?q=${encodeURIComponent(`oscars ${C}`)}&limit_per_type=60`, { json: true, browser: true });
+  // Since December 2026 a search answers 20 events a page: read on while pages still bring Oscar markets
+  const events = [];
+  for (let page = 1; page <= 5; page++) {
+    const j = await get(`https://gamma-api.polymarket.com/public-search?q=${encodeURIComponent(`oscars ${C}`)}&limit_per_type=20&page=${page}`, { json: true, browser: true });
+    events.push(...(j.events ?? []));
+    if (!j.pagination?.hasMore || !j.events?.some(e => e.title.startsWith(`Oscars ${C}`))) break;
+  }
   const out = {};
-  for (const e of j.events ?? []) {
+  for (const e of events) {
     const m = e.title.match(new RegExp(`Oscars ${C}:\\s*(.+?)\\s+(Winner|Nominations?)\\s*$`, 'i'));
     if (!m) continue;
     const cat = oscarCat(m[1], 'oscars');

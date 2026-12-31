@@ -32,7 +32,7 @@ async function championship(seasons, year) {
     const file = `${e.id}.json`;
     let x = null;
     if (have.has(file)) try { x = JSON.parse(await readFile(new URL(file, dir), 'utf8')); } catch { /* reread */ }
-    if (!x?.race?.length || !x.practice) {
+    if (!(x?.race?.length || x?.cancelled) || !x.practice) {
       const sessions = await get(`${RES}/sessions?eventUuid=${e.id}&categoryUuid=${cat}`, { json: true }).catch(() => []);
       const pick = (type, number) => sessions.find(s => s.type === type && (number == null || s.number === number));
       const read = async s => (s ? classification(s.id).catch(() => []) : []);
@@ -48,7 +48,9 @@ async function championship(seasons, year) {
         if (rows.length) practice.push({ key, name, rows });
       }
       x = { id: e.id, round: i + 1, name: e.name, circuit: e.circuit?.name ?? '', country: e.country?.name ?? e.circuit?.country ?? '', date: e.date_start, grid, sprint, race, practice };
-      if (race.length) await writeFile(new URL(file, dir), JSON.stringify(x));
+      // A race called off (Australia 2026) leaves only the sprint
+      if (!race.length && pick('RAC')?.status === 'CANCELLED') x.cancelled = true;
+      if (race.length || x.cancelled) await writeFile(new URL(file, dir), JSON.stringify(x));
     }
     rounds.push(x);
   }
@@ -77,9 +79,11 @@ async function championship(seasons, year) {
 const PAST = 5;
 
 export async function collectMoreSeason() {
-  const year = new Date().getUTCFullYear();
+  let year = new Date().getUTCFullYear();
   const seasons = await get(`${RES}/seasons`, { json: true });
-  const current = await championship(seasons, year);
+  let current = await championship(seasons, year).catch(() => null);
+  // Until the first Grand Prix of the year the season on show stays the last one raced
+  if (!current?.rounds.length) current = await championship(seasons, --year);
   const past = [];
   for (let y = year - 1; y >= year - PAST; y--) {
     const file = new URL(`motogp-events/${y}/season.json`, DATA);

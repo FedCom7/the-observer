@@ -2,6 +2,7 @@
 // automatically: from Wikipedia edition pages (the title is computed from the
 // year, so next season's page is picked up as soon as someone writes it) or
 // from fixed calendar rules. Nothing here is typed in by hand.
+import { readFile } from 'node:fs/promises';
 import { infobox, iso, ordinal, parseDate, roman, wikitext, zoned } from './lib.mjs';
 import { tennisSlams } from './sports.mjs';
 
@@ -86,8 +87,12 @@ export async function collectCalendar() {
   const jobs = { wikipedia: wikiJob, tennis: tennisSlams, electionRules: async () => electionRules() };
   const settled = await Promise.allSettled(Object.values(jobs).map(f => f()));
   const status = Object.fromEntries(Object.keys(jobs).map((k, i) => [k, settled[i].status === 'fulfilled' ? `${settled[i].value.length} events` : String(settled[i].reason).slice(0, 80)]));
+  // A source that does not answer keeps the dates it gave last time
+  let prev = [];
+  if (settled.some(r => r.status === 'rejected')) try { prev = JSON.parse(await readFile(new URL('../../public/data/calendar.json', import.meta.url), 'utf8')).events ?? []; } catch { /* first run */ }
+  const PREFIX = ['wiki:', 'wta:', 'rule:'];
   const seen = new Set();
-  const events = settled.flatMap(r => (r.status === 'fulfilled' ? r.value : []))
+  const events = settled.flatMap((r, i) => (r.status === 'fulfilled' ? r.value : prev.filter(e => e.id.startsWith(PREFIX[i]))))
     .filter(e => (seen.has(e.id) ? false : (seen.add(e.id), true)))
     .filter(e => Date.parse(e.start) > Date.now() - 30 * 86400e3)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));

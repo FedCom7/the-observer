@@ -448,9 +448,9 @@ export function passionBlocks(events: ObsEvent[], w: Win, now: number, open: (p:
     out.push(def(p, evs, node));
   }
   // F1: one block per race weekend with a session in the window (the whole weekend is shown)
-  for (const r of data.f1?.races ?? []) {
-    const evs = events.filter(e => e.passion === 'f1' && e.id.startsWith(`f1:${data.f1!.season}:${r.round}:`));
-    if (evs.some(e => keep(w, e))) out.push(def(`f1:${r.round}`, evs.filter(e => keep(w, e)), <F1Block r={r} now={now} open={open} />));
+  for (const r of [...(data.f1?.races ?? []), ...(data.f1?.next?.races ?? [])]) {
+    const evs = events.filter(e => e.passion === 'f1' && e.id.startsWith(`f1:${r.season}:${r.round}:`));
+    if (evs.some(e => keep(w, e))) out.push(def(`f1:${r.season}:${r.round}`, evs.filter(e => keep(w, e)), <F1Block r={r} now={now} open={open} />));
   }
   // Tennis and fashion read their own data (matches and shows are not calendar events)
   const tennisEvs = (data.tennis?.draw?.matches ?? []).filter(m => m.state === 'in' || (m.date && inWin(w, Date.parse(m.date))));

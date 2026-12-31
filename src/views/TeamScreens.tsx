@@ -13,14 +13,14 @@ import { TexasPower, TexasSeason, useCfbSeason } from './CfbScreens';
 import { DodgersPower, DodgersSeason, useMlbSeason } from './MlbScreens';
 import { ResultsList } from '../components/Results';
 import type { ResultTeam } from '../sources/results';
-import { MilanPower, MilanSeason, useFootballSeason } from './FootballScreens';
+import { MilanPower, MilanSeason, XgPause, useFootballSeason } from './FootballScreens';
 
 export type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
-export type TeamTab = 'now' | 'season' | 'power' | 'roster';
-const ALL: [TeamTab, string][] = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['roster', 'Roster']];
+export type TeamTab = 'now' | 'season' | 'power' | 'roster' | 'market' | 'club';
+const ALL: [TeamTab, string][] = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['roster', 'Roster'], ['market', 'Transfers'], ['club', 'Club history']];
 /** The screens built so far for each team (Season and Power arrive with each league's section) */
-const BUILT: Record<TeamId, TeamTab[]> = { pats: ['now', 'season', 'power', 'roster'], milan: ['now', 'season', 'power', 'roster'], texas: ['now', 'season', 'power', 'roster'], dodgers: ['now', 'season', 'power', 'roster'] };
-export const teamTabs = (id: TeamId) => ALL.filter(([k]) => BUILT[id].includes(k));
+const BUILT: Record<TeamId, TeamTab[]> = { pats: ['now', 'season', 'power', 'roster'], milan: ['now', 'roster', 'market', 'power', 'club'], texas: ['now', 'season', 'power', 'roster'], dodgers: ['now', 'season', 'power', 'roster'] };
+export const teamTabs = (id: TeamId) => BUILT[id].map((k): [TeamTab, string] => (k === 'roster' && id === 'milan' ? [k, 'Squad'] : ALL.find(([a]) => a === k)!));
 
 /** ESPN's id of each followed team, for its results */
 const ESPN_TEAM: Record<TeamId, ResultTeam> = {
@@ -48,7 +48,7 @@ function TeamScreen({ id, tab }: { id: TeamId; tab: TeamTab }) {
   }
   if (id === 'milan') {
     if (!fb) return wait;
-    return tab === 'season' ? <MilanSeason s={fb} /> : <MilanPower s={fb} />;
+    return <><XgPause s={fb} full={tab === 'power'} />{tab === 'season' ? <MilanSeason s={fb} /> : <MilanPower s={fb} />}</>;
   }
   if (id === 'dodgers') {
     if (!mlb) return wait;

@@ -6,7 +6,7 @@ import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { EventsScreen } from './AwardsEvents';
 import { AwardsTabs, ForecastScreen, RaceScreen, StudyScreen, TrackerScreen, useHistory, type AwardsTab } from './AwardsScreens';
-import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, personOf, sameContender, tmdbImg, type Award, type AwardDate, type AwardsData, type OddsRow, type RadarItem } from '../sources/awards';
+import { GROUPS, KIND_LABEL, PERSON_CATS, colorOf, filmOf, partial, personOf, sameContender, tmdbImg, type Award, type AwardDate, type AwardsData, type OddsRow, type RadarItem } from '../sources/awards';
 import { filmAttrs } from '../components/filmAttrs';
 
 /** Shows that start after midnight in Rome: "the night between Sunday 14 and Monday 15 March, 00:00". */
@@ -107,7 +107,7 @@ export function AwardsPage() {
             return (
               <div key={a.id} style={{ marginBottom: 14 }}>
                 <div className="lab">{a.name}{span ? ` · ${dayShort(Date.parse(span.date))}${span.end ? ` – ${dayShort(Date.parse(span.end))}` : ''}` : ''}</div>
-                {prizes.length ? prizes.map(p => <div key={p.name} style={{ display: 'grid', gridTemplateColumns: '170px 1fr', gap: 8, fontSize: 13, padding: '2px 0', alignItems: 'center' }}><span style={{ color: 'var(--o-ink3)' }}>{p.name}</span><Score><span {...filmAttrs(p.nominees[0].film)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, p.nominees[0].film)?.poster, 'w92')} h={24} /><span><b>{p.nominees[0].film ?? p.nominees[0].people}</b>{p.nominees[0].film && p.nominees[0].people ? <small style={{ color: 'var(--o-ink3)' }}> · {p.nominees[0].people}</small> : null}</span></span></Score></div>)
+                {prizes.length ? prizes.map(p => <div key={p.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 170px) minmax(0, 1fr)', gap: 8, fontSize: 13, padding: '2px 0', alignItems: 'center' }}><span style={{ color: 'var(--o-ink3)' }}>{p.name}</span><Score><span {...filmAttrs(p.nominees[0].film)} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Thumb src={tmdbImg(filmOf(d, p.nominees[0].film)?.poster, 'w92')} h={24} /><span><b>{p.nominees[0].film ?? p.nominees[0].people}</b>{p.nominees[0].film && p.nominees[0].people ? <small style={{ color: 'var(--o-ink3)' }}> · {p.nominees[0].people}</small> : null}</span></span></Score></div>)
                   : a.edition?.lineup?.length ? <Lineup d={d} titles={a.edition.lineup} />
                   : <small style={{ color: 'var(--o-ink3)' }}>No prizes yet.</small>}
               </div>
@@ -140,7 +140,7 @@ export function AwardsPage() {
                 <small>{GROUPS.find(g => g.id === a.group)!.label}</small>
                 <b>{a.short}</b>
                 <span>{nm ? `Noms ${dayShort(Date.parse(nm.date))}` : ''}{nm && cer ? ' · ' : ''}{cer ? `${a.group === 'festival' ? '' : 'Awards '}${dayShort(Date.parse(cer.date))}` : ''}</span>
-                <div className="cy-win" style={{ color: a.state === 'pending' ? 'var(--o-ink3)' : 'var(--o-ink)' }}>{a.state === 'winners' ? 'Winners out' : a.state === 'nominations' ? 'Nominations out' : 'Not yet announced'}</div>
+                <div className="cy-win" style={{ color: a.state === 'pending' ? 'var(--o-ink3)' : 'var(--o-ink)' }}>{a.state === 'winners' ? 'Winners out' : a.state === 'nominations' ? (partial(a) ? 'First nominations out' : 'Nominations out') : 'Not yet announced'}</div>
                 {a.news?.find(n => n.kind !== 'news') && <small style={{ textTransform: 'none', letterSpacing: 0 }}>{a.news.find(n => n.kind !== 'news')!.source}: {a.news.find(n => n.kind !== 'news')!.title.slice(0, 70)}</small>}
               </a>
             );

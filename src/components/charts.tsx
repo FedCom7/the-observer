@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { fmt } from '../core/time';
 
 /** Width of a container, so SVG text keeps its real size instead of scaling with the viewBox. */
@@ -15,13 +15,31 @@ export function useWidth<T extends HTMLElement>(fallback = 640) {
   return [ref, w] as const;
 }
 
+/**
+ * Extra height a chart takes when its card is stretched to close a column (components/lanes.ts):
+ * the drawing gets taller instead of leaving a blank strip. The chart's wrapper carries `data-grow`.
+ */
+export function useGrow(ref: RefObject<HTMLElement | null>): number {
+  const [grow, setGrow] = useState(0);
+  useLayoutEffect(() => {
+    const card = ref.current?.closest<HTMLElement>('.ocard');
+    if (!card) return;
+    const read = () => setGrow(Number(card.dataset.extra) || 0);
+    read();
+    card.addEventListener('lanes', read);
+    return () => card.removeEventListener('lanes', read);
+  });
+  return grow;
+}
+
 export interface Bar { label: string; value: number; tip: string }
 
 /** Margin per game around a zero baseline: wins in the passion color, losses in grey. */
 export function DiffBars({ bars, color }: { bars: Bar[]; color: string }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hover, setHover] = useState<number | null>(null);
-  const H = 240, l = 34, r = 8, t = 20, b = 30;
+  const H = 240 + grow, l = 34, r = 8, t = 20, b = 30;
   const max = Math.max(4, ...bars.map(x => Math.abs(x.value)));
   // Ticks at whole numbers: round the range up to a multiple of 2 (small) or 10 (large).
   const hi = max <= 10 ? Math.ceil(max / 2) * 2 : Math.ceil(max / 10) * 10;
@@ -30,7 +48,7 @@ export function DiffBars({ bars, color }: { bars: Bar[]; color: string }) {
   const ticks = [-hi, -hi / 2, 0, hi / 2, hi];
   const every = Math.ceil(bars.length / Math.max(1, Math.floor((W - l) / 46)));
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}>
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Margin of each game">
         {ticks.map(v => (
           <g key={v}>
@@ -307,7 +325,11 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const narrow = W < 460;
-  const H = 300, l = 40, r = narrow ? 40 : 120, t = 14, b = 26;
+  // Room for the names at the end of the lines: as much as they need, up to a third of the width
+  const need = Math.max(0, ...series.map(s => `${s.name} ${s.values[s.values.length - 1] ?? ''}`.length)) * 6.3 + 16;
+  const H = 300, l = 40, r = narrow ? 40 : Math.min(Math.max(120, need), Math.max(120, W * 0.34)), t = 14, b = 26;
+  const fits = Math.floor((r - 16) / 6.3);
+  const short = (s: string, v: unknown) => (s.length + String(v).length + 1 > fits ? `${s.slice(0, Math.max(3, fits - String(v).length - 2)).trimEnd()}…` : s);
   const n = steps.length;
   const all = series.flatMap(s => s.values.filter((v): v is number => v != null));
   const max = Math.max(10, ...all);
@@ -341,7 +363,7 @@ export function MultiLine({ steps, series, unit = '' }: { steps: string[]; serie
         {ends.map(({ s, i, yy }) => (
           <g key={s.name}>
             <circle cx={x(i)} cy={y(s.values[i]!)} r={4} fill={s.color} stroke="var(--o-card)" strokeWidth={2} />
-            <text className="lbl" x={x(i) + 9} y={yy + 4} style={{ fontSize: 11.5 }}>{narrow ? '' : `${s.name} `}{s.values[i]}</text>
+            <text className="lbl" x={x(i) + 9} y={yy + 4} style={{ fontSize: 11.5 }}>{narrow ? '' : `${short(s.name, s.values[i])} `}{s.values[i]}</text>
           </g>
         ))}
         {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={t} y2={H - b} stroke="var(--o-ink3)" />}

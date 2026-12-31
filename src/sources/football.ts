@@ -39,7 +39,7 @@ const stat = (e: any, n: string) => e.stats?.find((s: any) => s.name === n)?.dis
 
 async function italy(): Promise<ObsEvent[]> {
   const y = new Date().getFullYear();
-  const pages = await Promise.allSettled([`${SITE}/all/teams/${ITALY}/schedule?season=${y}`, `${SITE}/all/teams/${ITALY}/schedule?fixture=true`].map(u => getJSON<any>(u, 30 * MIN)));
+  const pages = await Promise.allSettled([`${SITE}/all/teams/${ITALY}/schedule?season=${y - 1}`, `${SITE}/all/teams/${ITALY}/schedule?season=${y}`, `${SITE}/all/teams/${ITALY}/schedule?fixture=true`].map(u => getJSON<any>(u, 30 * MIN)));
   const seen = new Set<string>();
   return pages.flatMap(p => (p.status === 'fulfilled' ? p.value.events ?? [] : []))
     .map((e: any) => {

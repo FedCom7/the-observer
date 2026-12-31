@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { TrendLine, useWidth, type TrendPoint } from '../components/charts';
+import { useState, type ReactNode } from 'react';
+import { TrendLine, useGrow, useWidth, type TrendPoint } from '../components/charts';
 import { Score } from '../components/common';
 import { placeLabels } from '../components/power';
 import { NextGame } from '../components/NextGame';
@@ -7,13 +7,16 @@ import { SeasonMap } from '../components/SeasonMap';
 import { Hero, Row, ocol } from '../components/sheet';
 import { TrophyTimeline } from '../components/Trophies';
 import { useData } from '../core/store';
-import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
+import { countdown, dayLong, dayShort, hhmm, newsTime } from '../core/time';
 import type { ObsEvent, Side } from '../core/types';
 import type { Rival, Season, TeamData } from '../sources/teams';
 import { DODGERS } from '../sources/mlb';
 import { Bracket, SeriesBox, seriesSentence } from './MlbPage';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { matchAttrs } from '../components/matchAttrs';
+import { useMilan } from '../sources/milan';
+import { Absences, Contracts, MarketScreen, Window } from './MilanBlocks';
+import { MilanByLevel, MilanForm, MilanLegacy } from './MilanForm';
 import { TeamScreens, teamTabs } from './TeamScreens';
 
 type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
@@ -38,61 +41,43 @@ export function TeamPage({ id }: { id: TeamId }) {
   const upcoming = mine.filter(e => e.state === 'pre' && e.start > now);
   const past = mine.filter(e => e.state === 'post').sort((a, b) => b.start - a.start);
   const next = upcoming[0];
-  const myNews = news.filter(n => n.passion === id).slice(0, 8);
+  const allNews = news.filter(n => n.passion === id);
   const tabs = teamTabs(id);
   const [tab, setTab] = useTab(tabs);
   const screens = tabs.length > 1;
+  // A team with a Club screen keeps the home for what is happening now; its map, rivals and history live in the tabs
+  const split = tabs.some(([k]) => k === 'club');
+  const milan = useMilan(id === 'milan');
+  // The transfer rumours are already in the market panel
+  const talk = new Set(split ? milan?.talk?.items.map(i => i.title) : []);
+  const myNews = allNews.filter(n => !talk.has(n.title)).slice(0, split ? 20 : 8);
   if (!t) return <Hero id={id} dek={next ? `Next: ${next.title}, ${dayLong(next.start)}.` : 'Loading the team…'} />;
   const soccer = t.sport === 'soccer';
   const unit = UNIT[t.sport];
   const c = t.card;
+  // Between two seasons the source has no record yet: show the last one played
+  const idle = !soccer && c != null && !c.record;
+  const lastSeason = t.history[t.history.length - 1];
   // The trophies that matter most first (Milan's honours table also lists Serie B and the Supercoppa)
   const PRIORITY = [/^Serie A/, /Champions League|European Cup$|European Cup \//, /^Coppa Italia/, /Intercontinental|Club World/, /Super Bowl/, /World Series/, /AFC/, /pennants/, /Division/, /National/, /Conference/];
   const titles = t.trophies.filter(h => h.type !== 'Seasons').sort((a, b) => (PRIORITY.findIndex(re => re.test(a.competition)) + 99) % 99 - (PRIORITY.findIndex(re => re.test(b.competition)) + 99) % 99).slice(0, 4);
 
-  return (
-    <>
-      <Hero id={id} dek={<>
-        {c?.standing ? `${c.standing}, ${soccer ? `${c.w}-${c.d}-${c.l}` : c.record}. ` : ''}
-        {live ? `Live now: ${live.title}. ` : next ? `Next: ${next.title}, ${dayLong(next.start)} at ${hhmm(next.start)}. ` : ''}
-        {titles[0] ? `${titles.map(h => `${h.titles} ${h.competition}`).slice(0, 2).join(', ')} in ${t.history.length} seasons.` : ''}
-      </>} />
-      {screens && <ScreenTabs tabs={tabs} tab={tab} set={setTab} label={`${PASSION_NAME[id]} screens`} />}
-      {screens && tab !== 'now' ? <TeamScreens id={id} tab={tab} /> : <>
-
-      <section className="s-top">
-        {live ? <LiveCard e={live} /> : next ? (
-          <NextGame e={next} now={now} rival={t.rivals.find(r => r.id === (next.home?.mine ? next.away : next.home)?.id)} />
-        ) : <div className="ocard"><div className="lab">Next up</div><div>Nothing scheduled.</div></div>}
-        <div className="ocard">
-          <div className="lab">This season</div>
-          {c && (
-            <div className="kpis">
-              <div className="kpi"><Score as="b">{soccer ? `${c.pos ?? '–'}${ord(c.pos)}` : c.record}</Score><span>{soccer ? 'Serie A' : c.standing}</span></div>
-              <div className="kpi"><Score as="b">{soccer ? c.pts : id === 'texas' ? (ap ? `#${ap}` : 'NR') : c.seed ? `#${c.seed}` : '–'}</Score><span>{soccer ? 'Points' : id === 'texas' ? 'AP rank' : 'Playoff seed'}</span></div>
-              <div className="kpi"><Score as="b"><span style={{ fontSize: '0.8em', whiteSpace: 'nowrap' }}>{c.pf == null ? '–' : `${c.pf}–${c.pa}`}</span></Score><span>{unit[0].toUpperCase() + unit.slice(1)} for–against</span></div>
-            </div>
-          )}
-          <FormStrip games={past.slice(0, 10).reverse()} />
-        </div>
+  const cabinet = (
         <div className="ocard">
           <div className="lab">Trophy cabinet</div>
           <div className="kpis" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
             {titles.map(h => <div key={h.competition} className="kpi"><b style={{ color: GOLD }}>{h.titles}</b><span>{h.competition.replace('European Cup / UEFA Champions League', 'European Cups')}</span></div>)}
           </div>
         </div>
-      </section>
-
-      {soccer && t.competitions && <Competitions t={t} />}
-
-      {id === 'dodgers' && <DodgersSeason />}
-
-      <section className="ocard">
+  );
+  const seasonMap = (
+      <section className="ocard tm-7">
         <h2>The season on the map</h2>
         <p className="dek">Every game of the season, home and away. Filled dots are played, hollow ones are still to come, the pulsing one is next.</p>
         <SeasonMap games={mine.filter(e => e.home && e.away && (id !== 'dodgers' || !next || new Date(e.start).getFullYear() === new Date(next.start).getFullYear()))} next={next} home={HOME[id]} color={ocol(id)} />
       </section>
-
+  );
+  const compare = !idle && (
       <section className="ocard">
         <h2>{t.name} and the rivals, this season</h2>
         <p className="dek">{soccer ? 'Goals scored and conceded per game in Serie A' : `${unit[0].toUpperCase() + unit.slice(1)} scored and allowed per game`}: the further right and higher, the better. {t.card?.short ?? t.name} in color, the historic rivals in grey, the strongest teams of the moment outlined.</p>
@@ -100,7 +85,8 @@ export function TeamPage({ id }: { id: TeamId }) {
         <CompareTable t={t} />
         <div className="osrc">Source: ESPN, {soccer ? 'league games' : 'regular season'} to date</div>
       </section>
-
+  );
+  const story = <>
       <section className="ocard">
         <h2>{t.history.length} seasons of {t.card?.short ?? t.name}</h2>
         <p className="dek">{soccer ? 'League finish every season since 1899: top-flight seasons on top, Serie B below; gold marks a title.' : id === 'pats' ? 'Winning percentage every season since 1960: playoff seasons in color, the six Super Bowl titles starred, a ring for the conference titles.' : id === 'dodgers' ? `Winning percentage every season since ${t.history[0]?.start ?? 1883}, Brooklyn to Los Angeles: postseason seasons in color, the World Series titles starred, a ring for the other pennants.` : 'Winning percentage every season since 1893: bowl seasons in color, the national titles starred.'}</p>
@@ -117,15 +103,18 @@ export function TeamPage({ id }: { id: TeamId }) {
         </section>
       )}
 
-      <section className="ocard">
+      <section className="ocard" data-full={split || undefined}>
         <h2>The rivals</h2>
         <p className="dek">All-time record from Wikipedia's rivalry pages where one exists; game by game from ESPN since 2001{t.sport === 'baseball' ? ' (regular season)' : ''}.</p>
-        <div className="cy-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
-          {t.rivals.map(r => <RivalCard key={r.id} r={r} soccer={soccer} unit={unit} color={ocol(id)} />)}
-        </div>
+        {/* The rivals with an all-time record have a longer card: a row of their own */}
+        {(split ? [t.rivals.filter(r => r.allTime?.wins != null), t.rivals.filter(r => r.allTime?.wins == null)].filter(l => l.length) : [t.rivals]).map((l, i) => (
+          <div key={i} className={split ? 'tm-rivals' : 'cy-grid'} style={split ? undefined : { gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
+            {l.map(r => <RivalCard key={r.id} r={r} soccer={soccer} unit={unit} color={ocol(id)} />)}
+          </div>
+        ))}
       </section>
-
-      <section className="s-two">
+  </>;
+  const honours = (
         <div className="ocard">
           <h2>Honours</h2>
           <table className="otable">
@@ -134,26 +123,99 @@ export function TeamPage({ id }: { id: TeamId }) {
             ))}</tbody>
           </table>
         </div>
-        <div style={{ display: 'grid', gap: 18, minWidth: 0 }}>
-          <div className="ocard">
-            <div className="lab">Schedule · Rome time</div>
+  );
+  // On the split page the games sit under "Next up" and the played ones have their own list below
+  const ahead = split && !live ? upcoming.slice(1, 15) : upcoming.slice(0, split ? 14 : 6);
+  const schedule = (
+          <div className="ocard tm-1">
+            <div className="lab">Next games · Rome time</div>
             <div className="olist">
-              {upcoming.slice(0, 6).map(e => <Row key={e.id} e={e} right={`in ${countdown(e.start - now)}`} />)}
-              {past.slice(0, 5).map(e => { const m = mineOf(e); return <Row key={e.id} e={e} past right={<Score>{m ? `${m[0].score}–${m[1].score}` : 'Done'}</Score>} />; })}
+              {ahead.map((e, i) => <Extra key={e.id} on={i >= 7}><Row e={e} right={split && e.start - now > 864e5 ? `in ${Math.floor((e.start - now) / 864e5)}d` : `in ${countdown(e.start - now)}`} /></Extra>)}
             </div>
+            {!split && <><div className="lab" style={{ marginTop: 14 }}>Last results</div>
+            <div className="olist">
+              {past.slice(0, 5).map(e => { const m = mineOf(e); return <Row key={e.id} e={e} past right={<Score>{m ? `${m[0].score}–${m[1].score}` : 'Done'}</Score>} />; })}
+            </div></>}
           </div>
-          {myNews.length > 0 && (
-            <div className="ocard">
+  );
+  const wire = myNews.length > 0 && (
+            <div className="ocard tm-4">
               <div className="lab">From the wire</div>
-              <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{now - n.time < DAY ? `Today ${hhmm(n.time)}` : dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
+              <div className="onews">{myNews.map((n, i) => <a key={n.id} data-more={i >= 8 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
+            </div>
+
+  );
+
+  return (
+    <>
+      <Hero id={id} dek={<>
+        {c?.standing ? `${c.standing}, ${soccer ? `${c.w}-${c.d}-${c.l}` : c.record}. ` : ''}
+        {live ? `Live now: ${live.title}. ` : next ? `Next: ${next.title}, ${dayLong(next.start)} at ${hhmm(next.start)}. ` : ''}
+        {titles[0] ? `${titles.map(h => `${h.titles} ${h.competition}`).slice(0, 2).join(', ')} in ${t.history.length} seasons.` : ''}
+      </>} />
+      {screens && <ScreenTabs tabs={tabs} tab={tab} set={setTab} label={`${PASSION_NAME[id]} screens`} />}
+      {split && tab === 'club' ? <>{story}{honours}<MilanLegacy seasons={t.history} now={now} /></>
+        : split && tab === 'market' ? <MarketScreen d={milan} now={now} />
+        : screens && tab !== 'now' ? <>
+          {split && tab === 'roster' && <><Absences d={milan} now={now} /><Contracts d={milan} now={now} /></>}
+          <TeamScreens id={id} tab={tab} />
+          {split && tab === 'power' && <>{compare}<MilanByLevel table={standings.seriea} /></>}
+        </> : <>
+
+      <section className="s-top">
+        {live ? <LiveCard e={live} /> : next ? (
+          <NextGame e={next} now={now} rival={t.rivals.find(r => r.id === (next.home?.mine ? next.away : next.home)?.id)} />
+        ) : <div className="ocard"><div className="lab">Next up</div><div>Nothing scheduled.</div></div>}
+        {split && schedule}
+        <div className="ocard tm-2">
+          <div className="lab">{idle && lastSeason ? `Last season · ${lastSeason.season}` : 'This season'}</div>
+          {idle && lastSeason ? (
+            <div className="kpis" style={{ gridTemplateColumns: '1fr 1fr' }}>
+              <div className="kpi"><Score as="b">{lastSeason.w}-{lastSeason.l}</Score><span>{lastSeason.finish ? `${lastSeason.finish}${ord(lastSeason.finish)} in the ${lastSeason.league ?? ''} ${lastSeason.division ?? ''}` : 'Record'}</span></div>
+              <div className="kpi"><Score as="b"><span style={{ fontSize: '0.55em' }}>{lastSeason.postseason ?? '–'}</span></Score><span>Postseason</span></div>
+            </div>
+          ) : c && (
+            <div className="kpis">
+              <div className="kpi"><Score as="b">{soccer ? `${c.pos ?? '–'}${ord(c.pos)}` : c.record}</Score><span>{soccer ? 'Serie A' : c.standing}</span></div>
+              <div className="kpi"><Score as="b">{soccer ? c.pts : id === 'texas' ? (ap ? `#${ap}` : 'NR') : c.seed ? `#${c.seed}` : '–'}</Score><span>{soccer ? 'Points' : id === 'texas' ? 'AP rank' : 'Playoff seed'}</span></div>
+              <div className="kpi"><Score as="b"><span style={{ fontSize: '0.8em', whiteSpace: 'nowrap', color: 'inherit' }}>{c.pf == null ? '–' : `${c.pf}–${c.pa}`}</span></Score><span>{unit[0].toUpperCase() + unit.slice(1)} for–against</span></div>
             </div>
           )}
+          <FormStrip games={past.slice(0, 10).reverse()} />
+        </div>
+        {!split && cabinet}
+      </section>
+
+      {soccer && t.competitions && <Competitions t={t} />}
+
+      {id === 'dodgers' && <DodgersSeason />}
+
+      {split ? <>
+        {seasonMap}
+        {wire}
+        <Absences d={milan} now={now} className="tm-5" />
+        <Window d={milan} now={now} className="tm-6" />
+        <MilanForm />
+        <TeamScreens id={id} tab="season" />
+      </> : <>
+      {seasonMap}
+      {compare}
+      {story}
+      <section className="s-two">
+        {honours}
+        <div style={{ display: 'grid', gap: 18, minWidth: 0 }}>
+          {schedule}
+          {wire}
         </div>
       </section>
+      </>}
       </>}
     </>
   );
 }
+
+/** A row shown only when its column has room for it (components/lanes.ts). */
+const Extra = ({ on, children }: { on: boolean; children: ReactNode }) => (on ? <div data-more>{children}</div> : <>{children}</>);
 
 const PASSION_NAME: Record<TeamId, string> = { milan: 'AC Milan', pats: 'Patriots', texas: 'Texas Longhorns', dodgers: 'Dodgers' };
 
@@ -175,10 +237,10 @@ function FormStrip({ games }: { games: ObsEvent[] }) {
   const rows = games.map(e => ({ e, m: mineOf(e) })).filter(x => x.m && x.m[0].score !== undefined);
   if (!rows.length) return null;
   return (
-    <div style={{ display: 'flex', gap: 3, marginTop: 12 }} aria-label="Recent form">
+    <div style={{ display: 'flex', gap: 3, marginTop: 12, minHeight: 20 }} aria-label="Recent form">
       {rows.map(({ e, m }) => {
         const d = Number(m![0].score) - Number(m![1].score);
-        return <span key={e.id} {...matchAttrs(e.espn)} title={`${dayShort(e.start)} · ${m![0].name} ${m![0].score}–${m![1].score} ${m![1].name}`} style={{ flex: 1, height: 20, borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10.5, fontWeight: 700, color: '#fff', background: d > 0 ? 'var(--o-s3)' : d < 0 ? 'var(--o-s2)' : 'var(--o-other)' }}>{d > 0 ? 'W' : d < 0 ? 'L' : 'D'}</span>;
+        return <span key={e.id} {...matchAttrs(e.espn)} title={`${dayShort(e.start)} · ${m![0].name} ${m![0].score}–${m![1].score} ${m![1].name}`} style={{ flex: 1, minHeight: 20, borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10.5, fontWeight: 700, color: '#fff', background: d > 0 ? 'var(--o-s3)' : d < 0 ? 'var(--o-s2)' : 'var(--o-other)' }}>{d > 0 ? 'W' : d < 0 ? 'L' : 'D'}</span>;
       })}
     </div>
   );
@@ -186,16 +248,16 @@ function FormStrip({ games }: { games: ObsEvent[] }) {
 
 function Competitions({ t }: { t: TeamData }) {
   return (
-    <section className="ocard">
+    <section className="ocard tm-3">
       <h2>Every competition</h2>
-      <div className="cy-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
+      <div className="cy-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
         {t.competitions!.map(c => {
           const played = c.games.filter(g => g.us != null), next = c.games.find(g => g.us == null);
           return (
             <div key={c.name} className="cy-tile" style={{ borderTopColor: 'var(--oc-mil)' }}>
               <small>{c.phase ?? 'Season'}</small>
               <b>{c.name.replace('Italian ', '')}</b>
-              <span><Score>{c.w}W {c.d}D {c.l}L · goals {c.gf}–{c.ga}</Score></span>
+              <span>{played.length ? <Score>{c.w}W {c.d}D {c.l}L · <span style={{ whiteSpace: 'nowrap', color: 'inherit' }}>goals {c.gf}–{c.ga}</span></Score> : 'Not started yet'}</span>
               <div style={{ display: 'flex', gap: 3, margin: '6px 0' }}>{played.slice(-8).map((g, i) => <i key={i} title={`${g.home ? 'vs' : 'at'} ${g.opp} ${g.us}–${g.them}`} style={{ width: 14, height: 14, borderRadius: 3, background: g.us! > g.them! ? 'var(--o-s3)' : g.us! < g.them! ? 'var(--o-s2)' : 'var(--o-other)' }} />)}</div>
               {next ? <small style={{ textTransform: 'none', letterSpacing: 0 }}>Next: {next.home ? 'vs' : 'at'} {next.opp}, {dayShort(Date.parse(next.date))} {hhmm(Date.parse(next.date))}</small> : <small style={{ textTransform: 'none', letterSpacing: 0 }}>No game scheduled</small>}
             </div>
@@ -209,12 +271,13 @@ function Competitions({ t }: { t: TeamData }) {
 /** Attack against defence per game: one dot per team. */
 function AttackDefense({ t, id }: { t: TeamData; id: TeamId }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hover, setHover] = useState<string | null>(null);
   const pts = [{ id: t.id, name: t.card?.short ?? t.name, card: t.card, kind: 'me' as const }, ...t.rivals.map(r => ({ id: r.id, name: r.name, card: r.card, kind: r.kind }))]
     .map(p => ({ ...p, x: per(p.card?.pf ?? null, p.card?.gp ?? null), y: per(p.card?.pa ?? null, p.card?.gp ?? null) }))
     .filter((p): p is typeof p & { x: number; y: number } => p.x != null && p.y != null);
   if (pts.length < 2) return <p className="dek">The season has not started yet.</p>;
-  const H = 300, l = 44, r = 20, top = 16, b = 34;
+  const H = 300 + grow, l = 44, r = 20, top = 16, b = 34;
   const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
   const pad = (a: number, z: number) => Math.max(0.2, (z - a) * 0.15);
   const x0 = Math.min(...xs) - pad(Math.min(...xs), Math.max(...xs)), x1 = Math.max(...xs) + pad(Math.min(...xs), Math.max(...xs));
@@ -224,7 +287,7 @@ function AttackDefense({ t, id }: { t: TeamData; id: TeamId }) {
   const ticks = (a: number, z: number) => { const s = (z - a) > 10 ? 5 : (z - a) > 4 ? 1 : 0.5; const out = []; for (let v = Math.ceil(a / s) * s; v <= z; v += s) out.push(+v.toFixed(2)); return out; };
   const spot = placeLabels(pts.map(p => ({ id: p.id, label: p.name, x: p.x, y: p.y, color: p.kind === 'me' ? 'me' : undefined })), x, y, { left: l, right: W, top, bottom: H - b }, [], () => 0, true);
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}>
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Scored and conceded per game">
         {ticks(x0, x1).map(v => <g key={`x${v}`}><line x1={x(v)} x2={x(v)} y1={top} y2={H - b} stroke="var(--o-grid)" /><text x={x(v)} y={H - b + 14} textAnchor="middle">{v}</text></g>)}
         {ticks(y0, y1).map(v => <g key={`y${v}`}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v}</text></g>)}
@@ -266,11 +329,12 @@ function CompareTable({ t }: { t: TeamData }) {
 
 function HistoryChart({ t, id }: { t: TeamData; id: TeamId }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hover, setHover] = useState<Season | null>(null);
   const h = t.history;
   if (!h.length) return null;
   const soccer = t.sport === 'soccer';
-  const H = 260, l = 34, r = 10, top = 14, b = 24;
+  const H = 260 + grow, l = 34, r = 10, top = 14, b = 24;
   const y0 = h[0].start, y1 = h[h.length - 1].start;
   const x = (yr: number) => l + ((yr - y0) / Math.max(1, y1 - y0)) * (W - l - r);
   const bw = Math.max(2, (W - l - r) / h.length - 1);
@@ -285,7 +349,7 @@ function HistoryChart({ t, id }: { t: TeamData; id: TeamId }) {
     const isB = (s: Season) => /Serie B/.test(s.division);
     const pts = h.filter(s => s.pos != null);
     return (
-      <div ref={ref} className="ochart" style={{ position: 'relative' }} onPointerLeave={() => setHover(null)}>
+      <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }} onPointerLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="League finish by season">
           {[1, 5, 10, 15, 20].map(p => <g key={p}><line x1={l} x2={W - r} y1={yPos(p)} y2={yPos(p)} stroke="var(--o-grid)" /><text x={l - 6} y={yPos(p) + 4} textAnchor="end">{p}</text></g>)}
           <text x={l - 6} y={yB(10) + 4} textAnchor="end" style={{ fontSize: 10 }}>B</text>

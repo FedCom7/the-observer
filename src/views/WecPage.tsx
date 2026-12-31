@@ -120,7 +120,7 @@ export function WecPage() {
               <table className="otable"><tbody>{st.lmgt3Drivers.slice(0, 8).map(c => <CrewRow key={c.pos + c.names[0]} c={c} />)}</tbody></table>
             </div>
           )}
-          {st && st.lmgt3Teams.length > 0 && <TeamTable title="LMGT3 teams (car number)" rows={st.lmgt3Teams.slice(0, 8)} rounds={st.rounds} />}
+          {st && st.lmgt3Teams.length > 0 && <TeamTable title="LMGT3 teams" rows={st.lmgt3Teams.slice(0, 8)} rounds={st.rounds} />}
         </div>
         <div style={{ display: 'grid', gap: 18, minWidth: 0 }}>
           <div className="ocard">
@@ -292,7 +292,7 @@ function TeamTable({ title, rows, rounds }: { title: string; rows: WecTeam[]; ro
   return (
     <div className="ocard">
       <div className="lab">{title}</div>
-      <ResultsGrid rounds={rounds} rows={rows.map(t => ({ label: t.name, results: t.results, points: t.points }))} />
+      <ResultsGrid rounds={rounds} rows={rows.map(t => ({ label: t.team ? `#${t.name} ${t.team}` : t.name, results: t.results, points: t.points }))} />
     </div>
   );
 }

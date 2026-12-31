@@ -22,6 +22,13 @@ export function countdown(ms: number): string {
   return d > 0 ? `${d}d ${pad(h)}:${pad(m)}` : `${pad(h)}:${pad(m)}:${pad(s % 60)}`;
 }
 
+/** When a story came out: "Today 09:37", "Yesterday 21:07", then the day. Rome calendar days, not the last 24 hours. */
+export function newsTime(ms: number, now: number): string {
+  if (dayShort(ms) === dayShort(now)) return `Today ${hhmm(ms)}`;
+  if (now - ms < 2 * DAY && dayShort(ms) === dayShort(now - DAY)) return `Yesterday ${hhmm(ms)}`;
+  return dayShort(ms);
+}
+
 export const MIN = 60e3;
 export const HOUR = 3600e3;
 export const DAY = 86400e3;

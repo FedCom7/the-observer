@@ -18,7 +18,13 @@ import { countdown, dayShort, hhmm } from '../core/time';
 import { demLead, nightLog, raceDetail, stateRaces, type CountyResult, type LiveData, type LiveRace, type NightLog, type Side } from '../sources/electionsLive';
 
 export const ELEZ_TABS = [['now', 'Now'], ['senate', 'Senate'], ['house', 'House'], ['governors', 'Governors'], ['states', 'States'], ['night', 'The night'], ['measures', 'Ballot measures']] as const;
-export type ElezTab = typeof ELEZ_TABS[number][0];
+export type ElezTab = typeof ELEZ_TABS[number][0] | 'primaries' | 'senate28' | 'results';
+type Tab = readonly [ElezTab, string];
+/** Once the midterm count is over the page looks to 2028; the midterm screens stay under "2026 results". */
+export const ROAD_TABS: readonly Tab[] = [['now', 'Road to 2028'], ['primaries', 'Primaries'], ['senate28', 'Senate 2028'], ['results', '2026 results']];
+export const MIDTERM_TABS: readonly Tab[] = [['results', 'Overview'], ...ELEZ_TABS.slice(1)];
+export const isMidtermTab = (t: ElezTab) => MIDTERM_TABS.some(([k]) => k === t);
+export const elezTabs = (now: number): readonly Tab[] => (now >= RESULTS_WINDOW.to ? [...ROAD_TABS, ...MIDTERM_TABS.slice(1)] : ELEZ_TABS);
 
 const DEM = 'var(--o-dem)', REP = 'var(--o-rep)', IND = 'var(--oc-tech)';
 const colorOf = (p?: Side | null) => (p === 'D' ? DEM : p === 'R' ? REP : p === 'I' ? IND : 'var(--o-other)');
@@ -78,7 +84,7 @@ function SeatRow({ cells, majority, label }: { cells: { fill: string; hatch?: bo
 
 function Kpis({ items }: { items: [ReactNode, string, string?][] }) {
   return (
-    <div className="kpis" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
+    <div className="kpis" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(84px, 1fr))` }}>
       {items.map(([v, l, c], i) => <div key={i} className="kpi"><b style={{ color: c }}><Score>{v}</Score></b><span>{l}</span></div>)}
     </div>
   );
@@ -93,7 +99,8 @@ type MapMode = 'results' | 'forecast' | 'vsf' | 'shift';
 export function ChamberScreen({ e, live, now, office }: { e: ElectionData; live?: LiveData; now: number; office: 'senate' | 'governor' }) {
   const goState = useGoState();
   const c24 = use2024();
-  const [mode, setMode] = useState<MapMode>(live ? 'results' : 'forecast');
+  const [picked, setMode] = useState<MapMode | null>(null);
+  const mode = picked ?? (live ? 'results' : 'forecast');
   const [sort, setSort] = useState<'close' | 'tight' | 'counted'>('close');
   const held = office === 'senate' ? SENATE_HELD : GOV_HELD;
   const model = (e.model?.races ?? []).filter(m => m.office === office);

@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decode, get, infobox, iso, parseDate, wikitext, zoned } from './lib.mjs';
 
-const Y = new Date().getUTCFullYear();
+const Y = new Date().getUTCFullYear(), NOW = Date.now(), DAY = 86400e3;
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '../../public/data/more.json');
 
 /** The previous file: finished rounds keep their results instead of being fetched again. */
@@ -39,6 +39,21 @@ function wikiTable(w, heading) {
     .map(c => c.replace(/^\s*(?:style|align|valign|rowspan|colspan|class|nowrap|data-sort-value)[^|[{]*\|(?!\|)/i, '').trim()));
 }
 
+/**
+ * The season on show and the calendar of the next one: the last season raced stays until
+ * three days before the new one starts, so its tables do not vanish on 1 January.
+ */
+async function season(load, calendar) {
+  const cal = await calendar(Y).catch(() => []);
+  const first = Date.parse(cal[0]?.start ?? ''), last = Date.parse(cal[cal.length - 1]?.end ?? '');
+  const started = first - 3 * DAY < NOW;
+  const out = await load(started ? Y : Y - 1);
+  if (!out) return out;
+  const year = started ? Y + 1 : Y;
+  const rounds = !started ? cal : last + DAY < NOW ? await calendar(year).catch(() => []) : [];
+  return { ...out, next: rounds.length ? { season: year, rounds } : null };
+}
+
 // ---------- MotoGP ----------
 const MGP = 'https://api.pulselive.motogp.com/motogp/v1';
 const RES = 'https://api.motogp.pulselive.com/motogp/v1/results';
@@ -48,31 +63,37 @@ const CLASS = { MGP: 'MotoGP', MT2: 'Moto2', MT3: 'Moto3' };
 const SESSION = { FP1: 'Practice 1', FP2: 'Practice 2', PR: 'Practice', Q1: 'Q1', Q2: 'Q2', SPR: 'Sprint', WUP: 'Warm Up', RAC: 'Race' };
 const titleCase = s => s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\bOf\b/g, 'of').replace(/\bThe\b/g, 'the').replace(/\bAnd\b/g, 'and');
 
-async function motogp(prev) {
-  const [events, seasons] = await Promise.all([get(`${MGP}/events?seasonYear=${Y}`, { json: true }), get(`${RES}/seasons`, { json: true })]);
-  const season = seasons.find(s => s.year === Y);
+/** Rounds of a season with their session times, before the results. */
+async function motogpRounds(year) {
+  const events = await get(`${MGP}/events?seasonYear=${year}`, { json: true });
+  return events.filter(e => e.kind === 'GP').sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start)).map((e, i) => {
+    const sessions = (e.broadcasts ?? []).filter(b => b.type === 'SESSION' && CLASS[b.category?.acronym]).map(b => ({
+      cls: CLASS[b.category.acronym], key: b.shortname?.trim(), name: SESSION[b.shortname?.trim()] ?? b.name, start: iso(b.date_start),
+    })).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+    const name = titleCase((e.name ?? '').replace(/^.*?GRAND PRIX/i, 'Grand Prix').replace(/^Grand Prix of (the )?/i, '')).replace(/\s+/g, ' ').trim();
+    return {
+      id: e.id, round: i + 1, name: `${name} GP`, sponsor: titleCase(e.name ?? ''), circuit: e.circuit?.name ?? '', city: e.circuit?.city ?? '', country: e.circuit?.country ?? '',
+      loc: e.circuit?.lng ? [Number(e.circuit.lng), Number(e.circuit.lat)] : null, start: iso(e.date_start), end: iso(e.date_end), day: e.date_start.slice(0, 10), status: e.status, sessions, results: null,
+    };
+  });
+}
+
+async function motogp(prev, year) {
+  const [cal, seasons] = await Promise.all([motogpRounds(year), get(`${RES}/seasons`, { json: true })]);
+  const season = seasons.find(s => s.year === year);
   const cats = season ? await get(`${RES}/categories?seasonUuid=${season.id}`, { json: true }) : [];
   const catId = name => cats.find(c => c.name.startsWith(name))?.id;
   const done = season ? await get(`${RES}/events?seasonUuid=${season.id}&isFinished=true`, { json: true }) : [];
   const prevRounds = new Map((prev?.motogp?.rounds ?? []).map(r => [r.id, r]));
 
-  const gps = events.filter(e => e.kind === 'GP').sort((a, b) => Date.parse(a.date_start) - Date.parse(b.date_start));
-  const rounds = await Promise.all(gps.map(async (e, i) => {
-    const sessions = (e.broadcasts ?? []).filter(b => b.type === 'SESSION' && CLASS[b.category?.acronym]).map(b => ({
-      cls: CLASS[b.category.acronym], key: b.shortname?.trim(), name: SESSION[b.shortname?.trim()] ?? b.name, start: iso(b.date_start),
-    })).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
-    const name = titleCase((e.name ?? '').replace(/^.*?GRAND PRIX/i, 'Grand Prix').replace(/^Grand Prix of (the )?/i, '')).replace(/\s+/g, ' ').trim();
-    const round = {
-      id: e.id, round: i + 1, name: `${name} GP`, sponsor: titleCase(e.name ?? ''), circuit: e.circuit?.name ?? '', city: e.circuit?.city ?? '', country: e.circuit?.country ?? '',
-      loc: e.circuit?.lng ? [Number(e.circuit.lng), Number(e.circuit.lat)] : null, start: iso(e.date_start), end: iso(e.date_end), status: e.status, sessions, results: null,
-    };
+  const rounds = await Promise.all(cal.map(async ({ day, ...round }) => {
     // Winners: from the previous file when the weekend was already complete, otherwise from the results API
-    const old = prevRounds.get(e.id);
-    if (old?.results?.race?.length) round.results = old.results;
+    const old = prevRounds.get(round.id)?.results;
+    if (old?.race?.length || old?.cancelled) round.results = old;
     else {
-      // The two APIs share the first day of the weekend (local date)
-      const r = done.find(d => !d.test && d.date_start === e.date_start.slice(0, 10));
-      if (r && Date.parse(e.date_start) < Date.now()) round.results = await gpResults(r.id, catId('MotoGP')).catch(() => null);
+      // The two APIs share the first day of the weekend (local date), give or take one
+      const r = done.find(d => !d.test && Math.abs(Date.parse(d.date_start) - Date.parse(day)) <= DAY);
+      if (r && Date.parse(round.start) < NOW) round.results = await gpResults(r.id, catId('MotoGP')).catch(() => null);
     }
     return round;
   }));
@@ -84,7 +105,7 @@ async function motogp(prev) {
     return (j.classification?.rider ?? []).map(c => ({ pos: c.position, name: c.rider?.full_name ?? '', number: c.rider?.number ?? null, nation: c.rider?.country?.iso ?? '', team: c.team_name ?? '', constructor: c.constructor?.name ?? '', points: c.points ?? 0, wins: c.race_wins ?? 0, podiums: c.podiums ?? 0, sprintWins: c.sprint_wins ?? 0 }));
   };
   const [riders, moto2, moto3] = await Promise.all([standings('MotoGP'), standings('Moto2').catch(() => []), standings('Moto3').catch(() => [])]);
-  return { season: Y, rounds, riders, moto2: moto2.slice(0, 5), moto3: moto3.slice(0, 5) };
+  return { season: year, rounds, riders, moto2: moto2.slice(0, 5), moto3: moto3.slice(0, 5) };
 }
 
 async function gpResults(eventId, catId) {
@@ -96,7 +117,9 @@ async function gpResults(eventId, catId) {
     return (j.classification ?? []).slice(0, 3).map(c => ({ pos: c.position, name: c.rider?.full_name ?? '', nation: c.rider?.country?.iso ?? '', team: c.team?.name ?? '' }));
   };
   const [race, sprint] = await Promise.all([top('RAC'), top('SPR')]);
-  return race.length || sprint.length ? { race, sprint } : null;
+  // A race called off (Australia 2026: only the sprint was run) is not a missing result
+  const cancelled = !race.length && sessions.find(x => x.type === 'RAC')?.status === 'CANCELLED';
+  return race.length || sprint.length || cancelled ? { race, sprint, cancelled } : null;
 }
 
 // ---------- Formula 2 and Formula 3 ----------
@@ -113,7 +136,17 @@ function jsonLd(html) {
 
 const cellText = h => decode(h.replace(/<[^>]+>/g, '|')).split('|').map(s => s.trim()).filter(Boolean);
 
-async function feeder(site, series) {
+/** Next season's calendar from Wikipedia (the official site shows one season at a time): race days, no times yet. */
+const feederCalendar = (page, site) => async year => {
+  const w = await wikitext(page(year));
+  return wikiTable(w ?? '', /==\s*Calendar\s*==/).filter(r => /^\d+$/.test(unwiki(r[0]))).map(r => {
+    const a = parseDate(`${unwiki(r[2])} ${year}`, year), b = parseDate(`${unwiki(r[3])} ${year}`, year);
+    const [circuit, city] = unwiki(r[1]).split(/,\s*/);
+    return a && b ? { round: Number(unwiki(r[0])), name: city ?? circuit, city: city ?? circuit, circuit, slug: null, start: iso(zoned(a.y, a.m, a.d, 0, 0, 'UTC')), end: iso(zoned(b.y, b.m, b.d, 0, 0, 'UTC')), sessions: [], url: `https://www.${site}.com/Calendar` } : null;
+  }).filter(Boolean);
+};
+
+async function feeder(site, series, Y) {
   const base = `https://www.${site}.com`;
   const [cal, table] = await Promise.all([get(`${base}/Calendar`, { browser: true }), get(`${base}/en/standings/${Y}/drivers`, { browser: true })]);
   const slugs = [...new Set([...cal.matchAll(new RegExp(`href="/en/racing/${Y}/([a-z-]+)"`, 'g'))].map(m => m[1]))];
@@ -154,8 +187,8 @@ async function feeder(site, series) {
 }
 
 // ---------- WRC ----------
-async function wrc() {
-  for (const year of [Y, Y - 1]) {
+async function wrc(from) {
+  for (const year of [from, from - 1]) {
     const w = await wikitext(`${year} World Rally Championship`);
     if (!w) continue;
     const cal = wikiTable(w, /==\s*Calendar\s*==/).filter(r => /^\d+$/.test(unwiki(r[0])));
@@ -242,10 +275,10 @@ export async function collectMore() {
   const prev = await previous();
   const keep = (key, fallback) => err => { console.error(`more/${key}: ${err.message}`); return prev?.[key] ?? fallback; };
   const [mgp, f2, f3, rally, indy, daytona, vg] = await Promise.all([
-    motogp(prev).catch(keep('motogp', null)),
-    feeder('fiaformula2', 'F2').catch(keep('f2', null)),
-    feeder('fiaformula3', 'F3').catch(keep('f3', null)),
-    wrc().catch(keep('wrc', null)),
+    season(y => motogp(prev, y), motogpRounds).then(m => (m?.next?.rounds.forEach(r => delete r.day), m)).catch(keep('motogp', null)),
+    season(y => feeder('fiaformula2', 'F2', y), feederCalendar(y => `${y} Formula 2 Championship`, 'fiaformula2')).catch(keep('f2', null)),
+    season(y => feeder('fiaformula3', 'F3', y), feederCalendar(y => `${y} FIA Formula 3 Championship`, 'fiaformula3')).catch(keep('f3', null)),
+    season(wrc, async y => { const w = await wrc(y); return w?.season === y ? w.rounds : []; }).catch(keep('wrc', null)),
     classic({ id: 'indy500', name: 'Indianapolis 500', league: 'irl', match: /Indianapolis 500/, page: y => `${y} Indianapolis 500`, rule: indyRule, tz: 'America/Indiana/Indianapolis', hm: [12, 45], place: 'Indianapolis Motor Speedway', loc: [-86.23, 39.79] }).catch(() => prev?.classics?.find(c => c.id === 'indy500') ?? null),
     classic({ id: 'daytona500', name: 'Daytona 500', league: 'nascar-premier', match: /^Daytona 500/, page: y => `${y} Daytona 500`, rule: daytonaRule, tz: 'America/New_York', hm: [14, 30], place: 'Daytona International Speedway', loc: [-81.07, 29.19] }).catch(() => prev?.classics?.find(c => c.id === 'daytona500') ?? null),
     vendee().catch(keep('vendee', null)),

@@ -153,7 +153,7 @@ async function standings(year) {
     hypercarDrivers: crews(standingsTable(w, /=+\s*Hypercar World Endurance Drivers/, true)),
     hypercarManufacturers: standingsTable(w, /=+\s*Hypercar World Endurance Manufacturers/, false),
     lmgt3Drivers: crews(standingsTable(w, /=+\s*FIA Endurance Trophy for LMGT3 Drivers/, true)),
-    lmgt3Teams: standingsTable(w, /=+\s*FIA Endurance Trophy for LMGT3 Teams/, false),
+    lmgt3Teams: standingsTable(w, /=+\s*FIA Endurance Trophy for LMGT3 Teams/, true),
     url: `https://en.wikipedia.org/wiki/${year}_FIA_World_Endurance_Championship#Results_and_standings`,
   };
 }

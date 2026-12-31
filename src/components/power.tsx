@@ -2,7 +2,7 @@
 // NYT conventions: hairline grid, direct labels instead of legends, one colour for
 // the team that matters and grey for the rest, a caption that says what to look at.
 import { useState, type ReactNode } from 'react';
-import { useWidth } from './charts';
+import { useGrow, useWidth } from './charts';
 
 export const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 
@@ -34,11 +34,12 @@ export function QuadrantScatter({ points, xLabel, yLabel, invertY = false, corne
   points: QPoint[]; xLabel: string; yLabel: string; invertY?: boolean; corners: [string, string, string, string]; fmt?: (v: number) => string; fmtX?: (v: number) => string; height?: number;
 }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hot, setHot] = useState<string | null>(null);
   if (!points.length) return null;
   // On a phone the corner names move out of the plot, into a band above and one below it
   const narrow = W < 520;
-  const H = narrow ? Math.max(height, 420) : height, l = narrow ? 48 : 46, r = narrow ? 10 : 16, t = narrow ? 24 : 16, b = narrow ? 54 : 40;
+  const H = narrow ? Math.max(height, 420) + grow : height + grow, l = narrow ? 48 : 46, r = narrow ? 10 : 16, t = narrow ? 24 : 16, b = narrow ? 54 : 40;
   const xs = points.map(p => p.x), ys = points.map(p => p.y);
   const pad = (lo: number, hi: number) => { const d = (hi - lo || 1) * 0.08; return [lo - d, hi + d]; };
   const [x0, x1] = pad(Math.min(...xs), Math.max(...xs)), [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
@@ -54,7 +55,7 @@ export function QuadrantScatter({ points, xLabel, yLabel, invertY = false, corne
   const cornerY = narrow ? [11, H - b + 28] : [t + 12, H - b - 8];
   const cornerX = narrow ? [2, W - 2] : [l + 6, W - r - 4];
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}>
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`${xLabel} against ${yLabel}`}>
         {ticks(x0, x1).map(v => <g key={`x${v}`}><line x1={x(v)} x2={x(v)} y1={t} y2={H - b} stroke="var(--o-grid)" /><text x={x(v)} y={H - b + 14} textAnchor="middle">{(fmtX ?? fmt)(v)}</text></g>)}
         {ticks(y0, y1).map(v => <g key={`y${v}`}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
@@ -162,12 +163,13 @@ export function RankStrips({ metrics, values, me, color, labelOf, compare = [], 
   compare?: { id: string; color: string }[]; axis?: string;
 }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hover, setHover] = useState<{ m: string; id: string } | null>(null);
   const narrow = W < 480;
-  const row = narrow ? 56 : 44, l = narrow ? 8 : Math.min(190, W * 0.34), r = narrow ? 46 : 78, H = metrics.length * row + (narrow ? 14 : 8);
+  const row = (narrow ? 56 : 44) + grow / Math.max(1, metrics.length), l = narrow ? 8 : Math.min(190, W * 0.34), r = narrow ? 46 : 78, H = metrics.length * row + (narrow ? 14 : 8);
   const ids = Object.keys(values);
   return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}>
+    <div ref={ref} className="ochart" data-grow={grow} style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Rank in each metric">
         {metrics.map((m, i) => {
           const vals = ids.map(id => values[id][m.key]).filter((v): v is number => v != null);
@@ -212,10 +214,11 @@ export interface SpaghettiSeries { id: string; label: string; values: (number | 
  */
 export function Spaghetti({ steps, series, fmt = (v: number) => v.toFixed(2), zero = true, height = 300 }: { steps: string[]; series: SpaghettiSeries[]; fmt?: (v: number) => string; zero?: boolean; height?: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hot, setHot] = useState<string | null>(null);
   const all = series.flatMap(s => s.values.filter((v): v is number => v != null));
   if (!all.length || steps.length < 2) return null;
-  const H = height, l = 40, r = 110, t = 12, b = 24;
+  const H = height + grow, l = 40, r = 110, t = 12, b = 24;
   let lo = Math.min(...all), hi = Math.max(...all);
   if (zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
   const s = niceStep((hi - lo) / 5); lo = Math.floor(lo / s) * s; hi = Math.ceil(hi / s) * s;
@@ -229,7 +232,7 @@ export function Spaghetti({ steps, series, fmt = (v: number) => v.toFixed(2), ze
   const ticks: number[] = []; for (let v = lo; v <= hi + 1e-9; v += s) ticks.push(+v.toFixed(6));
   const every = Math.ceil(steps.length / Math.max(1, Math.floor((W - l - r) / 34)));
   return (
-    <div ref={ref} className="ochart">
+    <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Trend for every team">
         {ticks.map(v => <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke={v === 0 && zero ? 'var(--o-ink3)' : 'var(--o-grid)'} /><text x={l - 6} y={y(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
         {steps.map((st, i) => (i % every === 0 || i === steps.length - 1 ? <text key={i} x={x(i)} y={H - 6} textAnchor="middle">{st}</text> : null))}
@@ -240,7 +243,7 @@ export function Spaghetti({ steps, series, fmt = (v: number) => v.toFixed(2), ze
           </g>
         ))}
         {lit.map(z => <path key={z.id} d={path(z.values)} fill="none" stroke={z.color ?? 'var(--o-ink2)'} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" onPointerLeave={() => setHot(null)} />)}
-        {ends.map(({ z, i, yy }) => <g key={z.id}><circle cx={x(i)} cy={y(z.values[i]!)} r={3.5} fill={z.color ?? 'var(--o-ink2)'} /><text className="lbl" x={x(i) + 8} y={yy + 4} style={{ fontSize: 11.5 }}>{z.label} {fmt(z.values[i]!)}</text></g>)}
+        {ends.map(({ z, i, yy }) => <g key={z.id}><circle cx={x(i)} cy={y(z.values[i]!)} r={3.5} fill={z.color ?? 'var(--o-ink2)'} /><text className="lbl" x={x(i) + 8} y={yy + 4} style={{ fontSize: 11.5, paintOrder: 'stroke', stroke: 'var(--panel, var(--o-card))', strokeWidth: 4, strokeLinejoin: 'round' }}>{z.label} {fmt(z.values[i]!)}</text></g>)}
       </svg>
     </div>
   );
@@ -288,16 +291,19 @@ export function Dumbbells({ rows, aLabel, bLabel, aColor, bColor, fmt = (v: numb
   rows: { id: string; label: string; a: number; b: number; me?: boolean }[]; aLabel: string; bLabel: string; aColor: string; bColor: string; fmt?: (v: number) => string; better?: 'high' | 'low';
 }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   if (!rows.length) return null;
-  const row = 20, l = 70, r = 20, t = 22, H = rows.length * row + t + 18;
+  // Room for the longest label; on a narrow panel the legend closes up
+  const row = 20 + grow / rows.length, l = Math.max(70, Math.max(...rows.map(z => z.label.length)) * 6.2 + 8), r = 20, t = 22, H = rows.length * row + t + 18;
+  const k = W < 340 ? Math.min(130, aLabel.length * 6 + 24) : 130;
   const vals = rows.flatMap(z => [z.a, z.b]);
   const lo = Math.min(...vals), hi = Math.max(...vals);
   const x = (v: number) => { const f = (v - lo) / (hi - lo || 1); return l + (better === 'low' ? 1 - f : f) * (W - l - r); };
   return (
-    <div ref={ref} className="ochart">
+    <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`${aLabel} and ${bLabel}`}>
         <circle cx={l} cy={8} r={4.5} fill={aColor} /><text x={l + 8} y={12} style={{ fill: 'var(--o-ink2)' }}>{aLabel}</text>
-        <circle cx={l + 130} cy={8} r={4.5} fill={bColor} /><text x={l + 138} y={12} style={{ fill: 'var(--o-ink2)' }}>{bLabel}</text>
+        <circle cx={l + k} cy={8} r={4.5} fill={bColor} /><text x={l + k + 8} y={12} style={{ fill: 'var(--o-ink2)' }}>{bLabel}</text>
         <text x={W - r} y={12} textAnchor="end" style={{ fontSize: 10 }}>better →</text>
         {rows.map((z, i) => {
           const yy = t + i * row + row / 2;

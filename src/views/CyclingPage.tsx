@@ -147,7 +147,7 @@ export function CyclingPage() {
 
           <JerseyWearers races={races} nationals={cycling.nationals ?? null} now={now} teamOf={teamOf} />
 
-          <section className="ocard cy-1">
+          {inSeason.some(r => Date.parse(r.end) < now) && <section className="ocard cy-1">
             <h2>Winners, {year}</h2>
             <table className="otable">
               <thead><tr><th>Date</th><th>Race</th><th>Winner</th></tr></thead>
@@ -157,7 +157,7 @@ export function CyclingPage() {
               )}</tbody>
             </table>
             <div className="osrc">Sources: Wikipedia, official results of ASO races</div>
-          </section>
+          </section>}
 
           <div className="ocard cy-1">
             <div className="lab">From the wire</div>

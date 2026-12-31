@@ -265,10 +265,13 @@ async function history(prev, upTo) {
 
 export async function collectF1Season() {
   const now = Date.now();
-  const year = new Date(now).getUTCFullYear();
+  let year = new Date(now).getUTCFullYear();
   let prev = null;
   try { prev = JSON.parse(await readFile(new URL('f1-season.json', DATA), 'utf8')); } catch { /* first run */ }
-  const { list, done } = await sessions(year, now);
+  let { list, done } = await sessions(year, now);
+  // Until the first race of the year the season on show stays the last one raced
+  const thisYear = year;
+  if (!done.some(s => s.type === 'Race')) { year--; ({ list, done } = await sessions(year, now)); }
   // Rounds: the meetings with a race, in order (testing excluded)
   const byMeeting = {};
   for (const s of list) (byMeeting[s.meeting_key] ??= []).push(s);
@@ -295,6 +298,6 @@ export async function collectF1Season() {
   return {
     updated: new Date(now).toISOString(), year, meetings, drivers, teams, circuits: CIRCUITS, results, champ,
     power: power(done, teamOf, meetings),
-    history: await history(prev?.history, year - 1),
+    history: await history(prev?.history, thisYear - 1),
   };
 }

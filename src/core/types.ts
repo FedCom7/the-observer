@@ -48,6 +48,8 @@ export interface ObsEvent {
   approx?: boolean;
   /** F1 session whose state comes from the live ESPN feed */
   f1Live?: boolean;
+  /** played on neutral ground (bowls, finals) */
+  neutral?: boolean;
   /** ESPN coordinates for live refresh */
   espn?: { sport: string; league: string; id: string };
 }

@@ -25,7 +25,7 @@ import { OlympicsPage } from './OlympicsPage';
 import { MorePage } from './MorePage';
 import { PASSION } from '../core/passions';
 import { useData } from '../core/store';
-import { DAY, countdown, dayLong, dayShort, hhmm, isNight } from '../core/time';
+import { countdown, dayLong, dayShort, hhmm, isNight, newsTime } from '../core/time';
 import type { ObsEvent, PassionId, Side, Standing } from '../core/types';
 import { ElectionsPage } from './ElectionsPage';
 
@@ -176,7 +176,7 @@ function GenericPage({ id }: { id: PassionId }) {
               <div className="onews">
                 {myNews.map(n => (
                   <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer">
-                    <time>{now - n.time < DAY ? `Today ${hhmm(n.time)}` : dayShort(n.time)} · {n.source}</time>
+                    <time>{newsTime(n.time, now)} · {n.source}</time>
                     <p>{n.title}</p>
                   </a>
                 ))}

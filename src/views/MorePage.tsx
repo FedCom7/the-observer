@@ -2,16 +2,19 @@ import { useState } from 'react';
 import { ClassicsPast, FeederPast, VendeePast, WrcPast } from '../components/Archives';
 import { MultiLine, PointsBars, useWidth } from '../components/charts';
 import { Score, Tbc } from '../components/common';
-import { ScreenTabs, useTab } from '../components/tabs';
+import { Chips, ScreenTabs, useTab } from '../components/tabs';
 import { ClassicsScreen, FeederScreen, MORE_TABS, MotoGPScreen, VendeeScreen, WrcScreen, useMoreSeason } from './MoreScreens';
 import { Hero, ocol } from '../components/sheet';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
+import { raceDay } from '../sources/more';
 import type { Classic, Feeder, MgpRound, MgpSession, MoreData, Vendee, Wrc } from '../sources/more';
 
 const COLORS = ['var(--o-s1)', 'var(--o-s2)', 'var(--o-s3)', 'var(--o-s4)', 'var(--oc-cul)'];
 const SURFACE: Record<string, string> = { Gravel: 'var(--o-s3)', Tarmac: 'var(--o-s1)', Snow: 'var(--o-s2)', Mixed: 'var(--o-s4)' };
-const surname = (n: string) => n.split(' ').slice(-1)[0];
+const surname = (n: string) => n.replace(/,? (Jr\.?|Sr\.?|II|III)$/, '').split(' ').slice(-1)[0];
+/** Surnames, with the initial where two riders share one (the Marquez brothers). */
+const surnames = (names: string[]) => names.map(n => (names.filter(x => surname(x) === surname(n)).length > 1 ? `${n[0]}. ${surname(n)}` : surname(n)));
 
 /** The series that do not need a page of their own: MotoGP, F2, F3, WRC, the two 500s, the Vendée Globe. */
 export function MorePage() {
@@ -120,14 +123,17 @@ function MotoGpTitle({ g, now }: { g: NonNullable<MoreData['motogp']>; now: numb
 }
 
 function MotoGpSection({ g, now }: { g: NonNullable<MoreData['motogp']>; now: number }) {
-  const weekend = g.rounds.find(r => now <= Date.parse(r.end) + 1.5 * DAY) ?? null;
+  const weekend = [...g.rounds, ...(g.next?.rounds ?? [])].find(r => now <= Date.parse(r.end) + 1.5 * DAY) ?? null;
+  const ofNext = Boolean(weekend && g.next?.rounds.includes(weekend));
+  const [pick, setPick] = useState<number | null>(null);
+  const cal = g.next && (pick ?? g.next.season) === g.next.season ? g.next : g;
   const done = g.rounds.filter(r => r.results?.race?.length || r.results?.sprint?.length);
   return (
     <>
       {weekend && (
         <section className="ocard">
           <h2>MotoGP · {weekend.name}</h2>
-          <p className="dek">Round {weekend.round} of {g.rounds.length}, {weekend.circuit}. Every session of the three classes in Rome time; MotoGP in bold.</p>
+          <p className="dek">{ofNext ? `${g.next!.season} season, round` : 'Round'} {weekend.round} of {(ofNext ? g.next!.rounds : g.rounds).length}, {weekend.circuit}. {weekend.sessions.length ? 'Every session of the three classes in Rome time; MotoGP in bold.' : `From ${dayLong(Date.parse(weekend.start))} to ${dayLong(Date.parse(weekend.end))}; session times not published yet.`}</p>
           <MgpWeekend r={weekend} now={now} />
           <div className="osrc">Source: motogp.com</div>
         </section>
@@ -135,7 +141,7 @@ function MotoGpSection({ g, now }: { g: NonNullable<MoreData['motogp']>; now: nu
       <section className="s-two">
         <div className="ocard">
           <div className="lab">MotoGP riders · {g.season}</div>
-          <PointsBars rows={g.riders.slice(0, 12).map(r => ({ name: surname(r.name), value: r.points, sub: `${r.wins} wins` }))} color={ocol('more')} labelWidth={120} />
+          <PointsBars rows={g.riders.slice(0, 12).map((r, i, a) => ({ name: surnames(a.map(x => x.name))[i], value: r.points, sub: `${r.wins} win${r.wins === 1 ? '' : 's'}` }))} color={ocol('more')} labelWidth={120} />
           <div className="s-two" style={{ gap: 18, marginTop: 14, gridTemplateColumns: '1fr 1fr' }}>
             {(['moto2', 'moto3'] as const).map(k => (
               <div key={k}>
@@ -146,14 +152,15 @@ function MotoGpSection({ g, now }: { g: NonNullable<MoreData['motogp']>; now: nu
           </div>
         </div>
         <div className="ocard">
-          <div className="lab">{g.season} calendar · race and sprint winners</div>
+          <div className="lab">{cal.season} calendar{cal === g ? ' · race and sprint winners' : ''}</div>
+          {g.next && <Chips label="MotoGP season" items={[{ k: g.next.season, label: String(g.next.season) }, { k: g.season, label: String(g.season) }]} value={cal.season} set={setPick} />}
           <div className="olist">
-            {g.rounds.map(r => {
-              const t = Date.parse(raceOf(r)?.start ?? r.end);
+            {cal.rounds.map(r => {
+              const t = Date.parse(raceOf(r)?.start ?? raceDay(r));
               return (
                 <div key={r.id} className={`r${t < now ? ' past' : ''}`} style={{ gridTemplateColumns: '64px 1fr' }}>
                   <time>R{r.round}<small>{dayShort(t)}</small></time>
-                  <div><b>{r.name}</b><small>{done.includes(r) ? <Score>{r.results!.race[0] ? `Race ${r.results!.race[0].name}` : ''}{r.results!.sprint[0] ? `${r.results!.race[0] ? ' · ' : ''}Sprint ${r.results!.sprint[0].name}` : ''}</Score> : r.circuit}</small></div>
+                  <div><b>{r.name}</b><small>{done.includes(r) ? <Score>{r.results!.race[0] ? `Race ${r.results!.race[0].name}` : r.results!.cancelled ? 'Race cancelled' : 'Race: result missing at the source'}{r.results!.sprint[0] ? ` · Sprint ${r.results!.sprint[0].name}` : ''}</Score> : r.circuit}</small></div>
                 </div>
               );
             })}
@@ -201,6 +208,7 @@ function FeederSection({ more, now }: { more: MoreData; now: number }) {
   const series = f.drivers.slice(0, 5).map((d, k) => { let acc = 0; return { name: d.name, color: COLORS[k], values: ran.map(i => (acc += d.perRace[i] ?? 0)) }; });
   const next = f.rounds.find(r => r.end && Date.parse(r.end) + DAY > now);
   const complete = !next;
+  const coming = complete ? f.next?.rounds ?? [] : [];
   return (
     <section className="ocard">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
@@ -209,7 +217,7 @@ function FeederSection({ more, now }: { more: MoreData; now: number }) {
           {list.map(x => <button key={x.series} className="btn" aria-pressed={x.series === f.series} onClick={() => setPick(x.series)} style={{ color: 'var(--o-ink)', background: x.series === f.series ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>{x.series}</button>)}
         </div>
       </div>
-      <p className="dek">{complete ? <>Season complete. <Score>{f.drivers[0]?.name} is the champion with {f.drivers[0]?.points} points.</Score></> : <>Round {next.round} of {f.rounds.length}: {next.name}, {next.city}{next.start ? `, ${dayShort(Date.parse(next.start))}` : ''}. Points race by race (sprint and feature) for the top five.</>}</p>
+      <p className="dek">{complete ? <>Season complete. <Score>{f.drivers[0]?.name} is the champion with {f.drivers[0]?.points} points.</Score>{coming[0]?.start ? ` The ${f.next!.season} season starts in ${coming[0].name} on ${dayLong(Date.parse(coming[0].start))}.` : ''}</> : <>Round {next.round} of {f.rounds.length}: {next.name}, {next.city}{next.start ? `, ${dayShort(Date.parse(next.start))}` : ''}. Points race by race (sprint and feature) for the top five.</>}</p>
       <div className="s-two">
         <div>{ran.length > 1 && <MultiLine steps={ran.map((_, i) => String(i + 1))} series={series} unit="points" />}</div>
         <div>
@@ -226,25 +234,37 @@ function FeederSection({ more, now }: { more: MoreData; now: number }) {
               </div>
             </>
           )}
-          <div className="lab">Standings</div>
+          <div className="lab">Standings · {f.season}</div>
           <table className="otable"><tbody>{f.drivers.slice(0, 8).map(d => <tr key={d.name}><td>{d.pos}</td><td><Score>{d.name}</Score></td><td className="n"><Score>{d.points}</Score></td></tr>)}</tbody></table>
         </div>
       </div>
-      <div className="osrc">Source: fiaformula2.com, fiaformula3.com</div>
+      {coming.length > 0 && (
+        <>
+          <div className="lab" style={{ marginTop: 14 }}>{f.next!.season} calendar</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '4px 18px' }}>
+            {coming.map(r => <div key={r.round} style={{ fontSize: 13, padding: '5px 0', borderTop: '1px solid var(--o-line)' }}><span style={{ color: 'var(--o-ink3)' }}>R{r.round} · {r.start && r.end ? `${dayShort(Date.parse(r.start))} – ${dayShort(Date.parse(r.end))}` : ''}</span><br /><b>{r.name}</b></div>)}
+          </div>
+        </>
+      )}
+      <div className="osrc">Source: fiaformula2.com, fiaformula3.com{coming.length ? ' · next calendar: Wikipedia' : ''}</div>
     </section>
   );
 }
 
 // ---------- WRC ----------
 function WrcSection({ w, now }: { w: Wrc; now: number }) {
-  const next = w.rounds.find(r => Date.parse(r.end) + DAY > now);
+  const next = [...w.rounds, ...(w.next?.rounds ?? [])].find(r => Date.parse(r.end) + DAY > now);
+  const over = !w.rounds.some(r => Date.parse(r.end) + DAY > now);
+  const [pick, setPick] = useState<number | null>(null);
+  const cal = w.next && (pick ?? w.next.season) === w.next.season ? w.next : w;
   return (
     <section className="ocard">
       <h2>World Rally Championship · {w.season}</h2>
-      <p className="dek">{next ? `Next: ${next.name}, ${dayShort(Date.parse(next.start))}–${dayShort(Date.parse(next.end))} (${next.surface.toLowerCase()}).` : <Score>Season complete: {w.drivers[0]?.name} champion with {w.drivers[0]?.points} points.</Score>} Each rally by surface, with its winner.</p>
+      <p className="dek">{over && <Score>{w.season} complete: {w.drivers[0]?.name} champion with {w.drivers[0]?.points} points. </Score>}{next ? `Next: ${next.name}, ${dayShort(Date.parse(next.start))}–${dayShort(Date.parse(next.end))} (${next.surface.toLowerCase()}).` : ''} Each rally by surface, with its winner.</p>
       <div className="s-two">
         <div className="olist">
-          {w.rounds.map(r => (
+          {w.next && <Chips label="WRC season" items={[{ k: w.next.season, label: String(w.next.season) }, { k: w.season, label: String(w.season) }]} value={cal.season} set={setPick} />}
+          {cal.rounds.map(r => (
             <div key={r.round} className={`r${Date.parse(r.end) < now ? ' past' : ''}`} style={{ gridTemplateColumns: '64px 1fr auto' }}>
               <time>R{r.round}<small>{dayShort(Date.parse(r.start))}</small></time>
               <div><b>{r.name}</b><small>{r.winner ? <Score>{r.winner.driver} / {r.winner.codriver}</Score> : r.hq}</small></div>
@@ -253,7 +273,7 @@ function WrcSection({ w, now }: { w: Wrc; now: number }) {
           ))}
         </div>
         <div>
-          <div className="lab">Drivers</div>
+          <div className="lab">Drivers · {w.season}</div>
           <PointsBars rows={w.drivers.map(d => ({ name: surname(d.name), value: d.points, sub: d.nation }))} color={ocol('more')} labelWidth={110} />
           <div className="osrc">Source: Wikipedia</div>
         </div>

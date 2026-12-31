@@ -442,6 +442,8 @@ export async function collectCycling() {
   }
 
   await geocodeStages(races, status);
+  // The UCI calendar starts from this year: the season just over stays, as last read, until the next-year calendar comes out
+  if (!races.some(r => r.year === Y + 1)) races.unshift(...(prev.races ?? []).filter(p => p.year === Y - 1 && !races.some(r => r.id === p.id)));
   return { updated: new Date().toISOString(), status, races, nationals, teamCodes };
 }
 

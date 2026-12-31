@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ocol, Hero } from '../components/sheet';
 import { Tbc } from '../components/common';
 import { useData } from '../core/store';
-import { DAY, countdown, dayShort, fmt, hhmm } from '../core/time';
+import { DAY, countdown, dayShort, fmt, hhmm, newsTime } from '../core/time';
 import { CITIES, KIND_NAME, weekEnd, weekName, weekStart, weekState, type FashionCity, type FashionWeek } from '../sources/fashion';
 
 const dayRange = (w: FashionWeek) => `${dayShort(weekStart(w)).replace(/^\w+ /, '')} – ${dayShort(weekEnd(w) - DAY).replace(/^\w+ /, '')}`;
@@ -203,7 +203,7 @@ export function FashionPage() {
               <div className="onews">
                 {myNews.map(n => (
                   <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer">
-                    <time>{now - n.time < DAY ? `Today ${hhmm(n.time)}` : dayShort(n.time)} · {n.source}</time>
+                    <time>{newsTime(n.time, now)} · {n.source}</time>
                     <p>{n.title}</p>
                   </a>
                 ))}
@@ -228,7 +228,7 @@ function Year({ weeks, now }: { weeks: FashionWeek[]; now: number }) {
     <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '74px 1fr', rowGap: 8, fontSize: 12 }}>
       <div />
       <div style={{ position: 'relative', height: 16 }}>
-        {months.map(m => <span key={m} style={{ position: 'absolute', left: pct(m), color: 'var(--o-ink3)', transform: 'translateX(-1px)' }}>{new Date(m).getMonth() === 0 ? String(new Date(m).getFullYear()) : fmt(m, { month: 'narrow' })}</span>)}
+        {months.filter(m => m < b - 12 * DAY).map(m => <span key={m} style={{ position: 'absolute', left: pct(m), color: 'var(--o-ink3)', transform: 'translateX(-1px)' }}>{new Date(m).getMonth() === 0 ? `’${String(new Date(m).getFullYear()).slice(2)}` : fmt(m, { month: 'narrow' })}</span>)}
       </div>
       {CITIES.map(c => (
         <div key={c} style={{ display: 'contents' }}>

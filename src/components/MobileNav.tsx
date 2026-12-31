@@ -6,10 +6,10 @@ import { HOUR } from '../core/time';
 import type { CatId, ObsEvent, PassionId } from '../core/types';
 
 /**
- * Phones only: a bar at the thumb (Home, Live wall, Passions) in place of the chip rail.
+ * Phones only: a bar at the thumb (Home, Live wall, Center, Passions) in place of the chip rail.
  * "Passions" opens a sheet with all of them by category, the 72 h count and the feeds status.
  */
-export function MobileNav({ live, open, active, wall }: { live: ObsEvent[]; open: (p: PassionId) => void; active?: PassionId; wall?: boolean }) {
+export function MobileNav({ live, open, active, wall, center }: { live: ObsEvent[]; open: (p: PassionId) => void; active?: PassionId; wall?: boolean; center?: boolean }) {
   const nav = useNavigate();
   const { events, status, now } = useData();
   const [sheet, setSheet] = useState(false);
@@ -50,12 +50,15 @@ export function MobileNav({ live, open, active, wall }: { live: ObsEvent[]; open
         </div>
       )}
       <nav className="mbar" aria-label="Main">
-        <button aria-current={!wall && !active && !sheet ? 'page' : undefined} onClick={() => go('/')}>
+        <button aria-current={!wall && !center && !active && !sheet ? 'page' : undefined} onClick={() => go('/')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z" /></svg>Home
         </button>
         <button aria-current={wall && !sheet ? 'page' : undefined} onClick={() => go('/live')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5" /><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 19.4a10.5 10.5 0 0 1 0-14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8" /></svg>
           Live{live.length > 0 && <em>{live.length}</em>}
+        </button>
+        <button aria-current={center && !sheet ? 'page' : undefined} onClick={() => go('/center')}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2" /><path d="m15.8 15.8 4.4 4.4" /></svg>Center
         </button>
         <button aria-current={sheet || active ? 'page' : undefined} aria-expanded={sheet} onClick={() => setSheet(s => !s)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" /></svg>Passions

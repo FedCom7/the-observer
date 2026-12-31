@@ -6,7 +6,7 @@ import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { fullHistory, historyTime, productName, upcomingEvents, type AppleData, type AppleRelease, type AppleUpcoming } from '../sources/apple';
 import { EventsScreen, NewsroomScreen, ProductsScreen, RumorsScreen, SoftwareScreen, StockScreen, Ago, KindTag } from './AppleScreens';
 
-const TABS = [['now', 'Now'], ['events', 'Events'], ['products', 'Products'], ['software', 'Software'], ['newsroom', 'Newsroom'], ['rumors', 'Rumours'], ['aapl', 'AAPL']] as const;
+export const TABS = [['now', 'Now'], ['events', 'Events'], ['products', 'Products'], ['software', 'Software'], ['newsroom', 'Newsroom'], ['rumors', 'Rumours'], ['aapl', 'AAPL']] as const;
 type Tab = typeof TABS[number][0];
 const fullDate = (t: number) => fmt(t, { day: 'numeric', month: 'short', year: 'numeric' });
 

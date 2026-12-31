@@ -138,6 +138,14 @@ function teamTotals(t: { games: SaGame[] }) {
   return { games: g.length, pts: sum('pts'), xpts: sum('xpts'), gf: sum('gf'), ga: sum('ga'), xg: sum('xg') / n, xga: sum('xga') / n, npxg: sum('npxg') / n, npxga: sum('npxga') / n, ppda: ppd.reduce((a, x) => a + x, 0) / (ppd.length || 1), deep: sum('deep') / n, deepAllowed: sum('deepAllowed') / n, finishing: (sum('gf') - sum('xg')) / n, keeping: (sum('xga') - sum('ga')) / n, luck: sum('pts') - sum('xpts') };
 }
 
+/** Expected goals come from Understat alone: when it stops, the charts must say where they end. */
+export function XgPause({ s, full }: { s: FootballSeason; full?: boolean }) {
+  const games = s.serieA?.teams.find(t => t.name === MILAN)?.games ?? [];
+  const last = games.length ? Date.parse(games[games.length - 1].date.replace(' ', 'T') + 'Z') : null;
+  if (last == null || Date.now() - last < 25 * 86400e3) return null;
+  return <section className="ocard" data-full={full || undefined} data-fixed><b>Expected goals stop at {new Date(last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.</b><p className="dek" style={{ marginBottom: 0 }}>Understat, their only free source, has been offline since. The xG charts and the title race cover the first {games.length} matchdays and will catch up when it returns.</p></section>;
+}
+
 export function MilanSeason({ s }: { s: FootballSeason }) {
   const sa = s.serieA;
   const m = sa?.teams.find(t => t.name === MILAN);
@@ -160,10 +168,10 @@ export function MilanSeason({ s }: { s: FootballSeason }) {
           <DiffBars color={ROSSO} bars={m.games.map(g => ({ label: (g.opp ?? '').slice(0, 3).toUpperCase(), value: Math.round((g.pts - g.xpts) * 10) / 10, tip: `${g.home ? 'vs' : 'at'} ${g.opp}: ${g.gf}–${g.ga} · xG ${g.xg}–${g.xga} · ${g.pts} pts from ${g.xpts} expected` }))} />
         </div>
       </section>
-      <section className="ocard">
+      <section className="ocard" data-wide>
         <h2>The title race</h2>
         <p className="dek">Points after every matchday; Milan in red, the current top four in colour.</p>
-        <Spaghetti zero={false} fmt={v => String(Math.round(v))} steps={Array.from({ length: n }, (_, i) => `MD${i + 1}`)} series={sa.teams.map(t => ({ id: t.id, label: t.name, values: cum(t), color: t.name === MILAN ? ROSSO : tops.includes(t.name) ? ['var(--o-s1)', 'var(--o-s3)', 'var(--o-s4)', 'var(--o-ink2)'][tops.indexOf(t.name)] : undefined }))} />
+        <Spaghetti height={250} zero={false} fmt={v => String(Math.round(v))} steps={Array.from({ length: n }, (_, i) => `MD${i + 1}`)} series={sa.teams.map(t => ({ id: t.id, label: t.name, values: cum(t), color: t.name === MILAN ? ROSSO : tops.includes(t.name) ? ['var(--o-s1)', 'var(--o-s3)', 'var(--o-s4)', 'var(--o-ink2)'][tops.indexOf(t.name)] : undefined }))} />
         <Src>Source: Understat</Src>
       </section>
     </>

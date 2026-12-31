@@ -2,12 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useMatch, useNavigate } from 'react-router-dom';
 import { PassionTerminal } from './PassionTerminal';
 import { LiveWall } from './LiveWall';
+import { Center } from './Center';
 import { Score, Tag, Tbc, useSpoiler } from '../components/common';
 import { Theatre } from '../components/Theatre';
 import { MobileNav } from '../components/MobileNav';
 import { CATS, PASSION, PASSIONS, catColor, passionColor } from '../core/passions';
 import { useData } from '../core/store';
-import { DAY, HOUR, countdown, dayShort, hhmm, hhmmss } from '../core/time';
+import { DAY, HOUR, countdown, dayShort, hhmm, hhmmss, newsTime } from '../core/time';
 import type { CatId, ObsEvent, PassionId, Standing } from '../core/types';
 import { MarginDots } from '../components/charts';
 import { ElectionNight, hasResults, isElectionNight, joinLive } from '../components/ElectionNight';
@@ -61,17 +62,24 @@ export function ControlRoom() {
   const selected = useMatch('/p/:id')?.params.id as PassionId | undefined;
   const current = selected && selected in PASSION ? selected : undefined;
   const wall = Boolean(useMatch('/live'));
+  const center = Boolean(useMatch('/center'));
   const open = (p: PassionId) => nav(p === current ? '/' : `/p/${p}`);
   useEffect(() => {
-    if (!current && !wall) return;
+    if (!current && !wall && !center) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && nav('/');
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [current, wall, nav]);
+  }, [current, wall, center, nav]);
+  // Cmd+K or Ctrl+K opens the search from anywhere
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); nav('/center'); document.querySelector<HTMLInputElement>('.ctr-search input')?.focus(); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [nav]);
   const live = events.filter(e => e.state === 'in');
   const next72 = events.filter(e => e.state === 'pre' && e.start > now && e.start - now < 72 * HOUR);
 
-  const room = useRoomFit(current);
+  const room = useRoomFit(wall ? 'live' : center ? 'center' : current);
 
   if (wall) {
     return (
@@ -80,6 +88,17 @@ export function ControlRoom() {
         <Rail live={live} open={open} wall />
         <LiveWall open={open} />
         <MobileNav live={live} open={open} wall />
+      </div>
+    );
+  }
+
+  if (center) {
+    return (
+      <div className="room room-term" id="room">
+        <TopBar liveCount={live.length} next72={next72} center />
+        <Rail live={live} open={open} center />
+        <Center />
+        <MobileNav live={live} open={open} center />
       </div>
     );
   }
@@ -115,7 +134,7 @@ export function ControlRoom() {
   );
 }
 
-function TopBar({ liveCount, next72, wall }: { liveCount: number; next72: ObsEvent[]; wall?: boolean }) {
+function TopBar({ liveCount, next72, wall, center }: { liveCount: number; next72: ObsEvent[]; wall?: boolean; center?: boolean }) {
   const { now, status } = useData();
   const nav = useNavigate();
   const spoiler = useSpoiler();
@@ -147,6 +166,7 @@ function TopBar({ liveCount, next72, wall }: { liveCount: number; next72: ObsEve
         <div className="tempo">{tempo.map(([c, v]) => <div key={c} title={`${CATS[c]}: ${v}`} style={{ height: 4 + Math.min(v, 9) * 2.4, background: catColor(c) }} />)}</div>
       </div>
       <div className="top-tools">
+        <button className="btn btn-center" aria-pressed={Boolean(center)} title="Search, favourites and settings (⌘K)" onClick={() => nav(center ? '/' : '/center')}>Center</button>
         <button className="btn" aria-pressed={spoiler.on} onClick={spoiler.toggle}>Spoiler shield</button>
         <span className="sim" title={failing.map(([k, s]) => `${k}: ${s.error}`).join('\n') || 'All sources responding'}>
           {failing.length ? `${failing.length} source${failing.length > 1 ? 's' : ''} offline` : 'All feeds live'}
@@ -156,12 +176,12 @@ function TopBar({ liveCount, next72, wall }: { liveCount: number; next72: ObsEve
   );
 }
 
-function Rail({ live, open, active, wall }: { live: ObsEvent[]; open: (p: PassionId) => void; active?: PassionId; wall?: boolean }) {
+function Rail({ live, open, active, wall, center }: { live: ObsEvent[]; open: (p: PassionId) => void; active?: PassionId; wall?: boolean; center?: boolean }) {
   const liveP = new Set(live.map(e => e.passion));
   const nav = useNavigate();
   return (
     <nav className="rail" aria-label="Show a passion">
-      <span className="rail-lab">{active || wall ? 'SHOWING' : 'OPEN'}</span>
+      <span className="rail-lab">{active || wall || center ? 'SHOWING' : 'OPEN'}</span>
       <button className="pchip pchip-live" aria-pressed={wall} title={wall ? 'Back to the overview' : 'Today and tomorrow, live'} onClick={() => nav(wall ? '/' : '/live')}>
         <span className="live-dot" />Live wall
       </button>
@@ -187,7 +207,7 @@ function Wire({ open }: { open: (p: PassionId) => void }) {
         {items.map((n, i) => (
           <div key={n.id} className={`item${now - n.time < 2 * HOUR && i < 3 ? ' new' : ''}`} data-p={n.passion} tabIndex={0}
             onClick={() => open(n.passion)} onKeyDown={e => e.key === 'Enter' && open(n.passion)}>
-            <div className="h"><time>{now - n.time < DAY ? hhmm(n.time) : dayShort(n.time)}</time><Tag passion={n.passion} /></div>
+            <div className="h"><time>{newsTime(n.time, now).replace('Today ', '')}</time><Tag passion={n.passion} /></div>
             <p>{n.title}</p>
             <div className="src">{n.source}</div>
           </div>
@@ -293,22 +313,42 @@ function Elections({ open }: { open: (p: PassionId) => void }) {
   const c = e?.model?.chambers;
   const gb = e?.polls?.generic, ap = e?.polls?.approval;
   const night = isElectionNight(now) || hasResults(live);
+  // The count is over: the seats of the new Congress and the next date
+  const fin = !night && now > FIRST_CLOSE ? e?.final : null;
+  const nextVote = e?.calendar?.find(x => Date.parse(x.date) > now);
+  const top = (k: 'D' | 'R') => { const x = e?.race2028?.[k]?.avg[0]; return x ? `${x.name.split(' ').slice(-1)[0]} ${Math.round(x.pct)}%` : null; };
+  const lead = top('D') && top('R') ? [top('D'), top('R')] : null;
   const senate = (e?.model?.races ?? []).filter(r => r.office === 'senate');
   const close = senate.filter(r => Math.abs(r.margin) < 8).sort((a, b) => b.margin - a.margin);
   const called = live ? { D: (c?.senate.notUp?.D ?? 34) + tally(live.senate).D + tally(live.senate).I, R: (c?.senate.notUp?.R ?? 31) + tally(live.senate).R } : null;
   return (
     <section className="panel elex" data-p="elez" onClick={() => open('elez')}>
-      <div className="ph"><i style={{ width: 8, height: 8, borderRadius: 2, background: 'var(--c-pol)' }} />Midterms 2026<span className="meta">{e ? `auto ${hhmm(Date.parse(e.updated))} · ` : ''}open ›</span></div>
+      <div className="ph"><i style={{ width: 8, height: 8, borderRadius: 2, background: 'var(--c-pol)' }} />{fin ? 'US elections · road to 2028' : 'Midterms 2026'}<span className="meta">{e ? `auto ${hhmm(Date.parse(e.updated))} · ` : ''}open ›</span></div>
       <div className="elex-body">
         <div className="big-row">
-          <div><div className="k">First polls close</div><div className="v">{now < FIRST_CLOSE ? `T-${countdown(FIRST_CLOSE - now)}` : 'Results night'}</div></div>
-          <div style={{ textAlign: 'right' }}><div className="k">Generic ballot · approval</div><div className="v"><span style={{ color: (gb?.margin ?? 0) >= 0 ? 'var(--dem)' : 'var(--rep)' }}>{gb?.marginText ?? '–'}</span> <span style={{ color: 'var(--ink-3)', fontSize: '0.7em' }}>{ap ? `Trump ${ap.marginText}` : ''}</span></div></div>
+          {fin && nextVote ? <div><div className="k">Next election</div><div className="v">{dayShort(Date.parse(`${nextVote.date}T12:00:00Z`))} {nextVote.date.slice(0, 4)}</div></div>
+            : <div><div className="k">First polls close</div><div className="v">{now < FIRST_CLOSE ? `T-${countdown(FIRST_CLOSE - now)}` : 'Results night'}</div></div>}
+          {fin && lead ? <div style={{ textAlign: 'right' }}><div className="k">Primary polls · leaders</div><div className="v"><span style={{ color: 'var(--dem)' }}>{lead[0]}</span> <span style={{ color: 'var(--rep)' }}>{lead[1]}</span></div></div>
+            : <div style={{ textAlign: 'right' }}><div className="k">Generic ballot · approval</div><div className="v"><span style={{ color: (gb?.margin ?? 0) >= 0 ? 'var(--dem)' : 'var(--rep)' }}>{gb?.marginText ?? '–'}</span> <span style={{ color: 'var(--ink-3)', fontSize: '0.7em' }}>{ap ? `Trump ${ap.marginText}` : ''}</span></div></div>}
         </div>
         {night && called ? (
           <div>
             <div className="big-row"><div className="k" style={{ color: 'var(--signal)' }}>● Senate seats called</div><div className="k">51 for control</div></div>
             <div className="prob" style={{ marginTop: 6 }}><div style={{ flex: called.D, background: 'var(--dem)' }} /><div style={{ flex: Math.max(0, 100 - called.D - called.R), background: 'var(--grid)' }} /><div style={{ flex: called.R, background: 'var(--rep)' }} /></div>
             <div className="prob-lab"><span>DEM {called.D}</span><span>{100 - called.D - called.R} open</span><span>REP {called.R}</span></div>
+          </div>
+        ) : fin ? (
+          <div>
+            <div className="big-row"><div className="k">2026 result · seats</div><div className="k">D / R</div></div>
+            {([['SENATE', fin.senate, c?.senate.notUp ?? { D: 34, R: 31 }, 51], ['HOUSE', fin.house, { D: 0, R: 0 }, 218], ['GOVERNORS', fin.governor, c?.governor.notUp ?? { D: 6, R: 8 }, 0]] as const).map(([name, t, held, maj]) => {
+              const d = t.D + t.I + held.D, r = t.R + held.R;
+              return (
+                <div key={name} style={{ marginTop: 6 }}>
+                  <div className="prob"><div style={{ flex: d, background: 'var(--dem)' }} />{t.open > 0 && <div style={{ flex: t.open, background: 'var(--grid)' }} />}<div style={{ flex: r, background: 'var(--rep)' }} /></div>
+                  <div className="prob-lab"><span>{name} D {d}</span><span>{t.open ? `${t.open} open` : maj ? `${maj} for control` : ''}</span><span>R {r}</span></div>
+                </div>
+              );
+            })}
           </div>
         ) : c && (
           <div>
@@ -325,7 +365,7 @@ function Elections({ open }: { open: (p: PassionId) => void }) {
           <div className="races"><div className="big-row"><div className="k" style={{ color: 'var(--signal)' }}>● Results · closest Senate races</div></div>
             <ElectionNight rows={joinLive(close, live?.senate)} now={now} variant="room" />
           </div>
-        ) : <div className="races"><div className="big-row"><div className="k">Closest Senate races · projected margin</div></div>
+        ) : !fin && <div className="races"><div className="big-row"><div className="k">Closest Senate races · projected margin</div></div>
           {close.length ? <MarginDots races={close.map(r => ({ state: STATE_NAME[r.st], seat: r.incParty ?? 'open', margin: r.margin, dem: r.dem, rep: r.gop, rating: `${Math.round(r.pDem * 100)}% D` }))} tokens={ROOM_TOKENS} compact /> : <div className="foot" style={{ padding: 0 }}>Loading…</div>}
         </div>}
       </div>

@@ -20,7 +20,7 @@ export function SpacePage() {
 
   return (
     <>
-      <Hero id="space" dek={dataMissing ? 'Launch data is being refreshed; NASA news is below.' : `${people.length} people are in orbit right now.${nextCrewed ? ` Next crewed launch: ${nextCrewed.mission}, ${dayLong(Date.parse(nextCrewed.net))}.` : ''}${nextStarship ? ` Next Starship flight ${nextStarship.tbc ? 'expected' : 'set for'} ${dayShort(Date.parse(nextStarship.net))}.` : ''}`} />
+      <Hero id="space" dek={dataMissing ? 'Launch data is being refreshed; NASA news is below.' : `${people.length} people are in orbit right now.${nextCrewed ? ` Next crewed launch: ${nextCrewed.mission}, ${nextCrewed.tbc ? `expected ${netLabel(nextCrewed)}` : dayLong(Date.parse(nextCrewed.net))}.` : ''}${nextStarship ? ` Next Starship flight ${nextStarship.tbc ? 'expected' : 'set for'} ${nextStarship.tbc ? netLabel(nextStarship) : dayShort(Date.parse(nextStarship.net))}.` : ''}`} />
       <SpaceTabs tab={tab} set={setTab} />
       {tab === 'artemis' ? <ArtemisScreen space={space} now={now} />
         : tab === 'iss' ? <IssScreen space={space} now={now} />
@@ -125,7 +125,7 @@ function Overview({ space, upcoming, now, open }: { space: SpaceData; upcoming: 
               <div className="sp-big">{sx.yearCount}<small>launches in {sx.year}</small></div>
               <div>
                 <b>{sxNext ? sxNext.name : '–'}</b>
-                <small>{sxNext ? `${sxNext.rocket} · in ${countdown(Date.parse(sxNext.net) - now)}` : ''}</small>
+                <small>{sxNext ? `${sxNext.rocket} · ${sxNext.tbc ? `NET ${netLabel({ precision: null, ...sxNext })}` : `in ${countdown(Date.parse(sxNext.net) - now)}`}` : ''}</small>
                 <small>{sx.stats.streak} successes in a row</small>
               </div>
             </div>
@@ -161,12 +161,12 @@ function Overview({ space, upcoming, now, open }: { space: SpaceData; upcoming: 
           <div className="olist">
             {upcoming.slice(0, 10).map(l => (
               <div key={l.id} className="r">
-                <time>{dayShort(Date.parse(l.net))}<small>{l.tbc ? l.precision ?? 'TBC' : hhmm(Date.parse(l.net))}</small></time>
+                <time>{l.tbc ? netLabel(l) : dayShort(Date.parse(l.net))}<small>{l.tbc ? 'TBC' : hhmm(Date.parse(l.net))}</small></time>
                 <div>
                   <b>{l.mission}</b> {l.crewed && <span className="tbc">CREW</span>}{l.starship && <span className="tbc">STARSHIP</span>}{l.artemis && <span className="tbc">ARTEMIS</span>}
                   <small>{l.rocket} · {shortAgency(l.provider)}</small>
                 </div>
-                <span className="x" style={{ color: pill(l.status).color }}>{pill(l.status).label}<br /><small style={{ color: 'var(--o-ink3)' }}>in {countdown(Date.parse(l.net) - now)}</small></span>
+                <span className="x" style={{ color: pill(l.status).color }}>{pill(l.status).label}<br />{!l.tbc && <small style={{ color: 'var(--o-ink3)' }}>in {countdown(Date.parse(l.net) - now)}</small>}</span>
               </div>
             ))}
             {!upcoming.length && <div style={{ color: 'var(--o-ink3)' }}>The manifest refreshes hourly from Launch Library.</div>}

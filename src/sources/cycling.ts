@@ -76,8 +76,7 @@ export const sectionOf = (r: CyRace): CySection => r.tag === 'monument' ? 'monum
 
 /** Screen and races of the page: the tab opened (by default the one of the race under way), the races of a year, the Grand Tour on show. */
 export function cyclingFocus(d: CyclingData | null | undefined, now: number, view: { tab: CyTab | null; pick: string | null }) {
-  const year = new Date(now).getUTCFullYear();
-  const all = (d?.races ?? []).filter(r => r.year >= year && r.year <= year + 1).sort((a, b) => a.start.localeCompare(b.start));
+  const all = [...(d?.races ?? [])].sort((a, b) => a.start.localeCompare(b.start));
   const live = all.find(r => Date.parse(r.start) <= now && Date.parse(r.end) > now - 24 * 3600e3);
   const tab: CyTab = view.tab ?? (live ? sectionOf(live) : 'season');
   const grands = all.filter(r => r.tag === 'grand');

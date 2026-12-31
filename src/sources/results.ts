@@ -1,4 +1,5 @@
 // Every game a followed team has played, season by season, from ESPN's team schedule.
+import { isLight } from '../core/look';
 import { MIN } from '../core/time';
 import { memJSON } from './gamecast';
 
@@ -11,7 +12,7 @@ export interface ResultTeam { sport: 'soccer' | 'football' | 'baseball' | 'baske
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const resultSide = (c: any): ResultSide => ({
   id: String(c?.team?.id ?? c?.id ?? ''), name: c?.team?.shortDisplayName ?? c?.team?.displayName ?? '',
-  logo: c?.team?.logos?.[1]?.href ?? c?.team?.logos?.[0]?.href,
+  logo: (isLight() ? undefined : c?.team?.logos?.[1]?.href) ?? c?.team?.logos?.[0]?.href,
   score: c?.score == null || c.score === '' ? null : Number(c.score.value ?? c.score.displayValue ?? c.score),
   pens: c?.score?.shootoutScore ?? null, winner: Boolean(c?.winner),
 });

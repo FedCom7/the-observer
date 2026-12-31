@@ -2,12 +2,14 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useWidth } from '../components/charts';
 import { ElectionNight, hasResults, inResultsWindow, isElectionNight, joinLive } from '../components/ElectionNight';
 import { CountyMap, UsMap, marginFill, type StateCell } from '../components/UsMap';
+import { PollChart, labels } from '../components/PollChart';
 import { Score } from '../components/common';
 import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
-import { ChamberScreen, ELEZ_TABS, HouseScreen, MeasuresScreen, NightScreen, StatesScreen } from './ElectionsScreens';
+import { PrimariesScreen, RoadHero, RoadNow, Senate2028 } from './Elections2028';
+import { ChamberScreen, ELEZ_TABS, HouseScreen, MIDTERM_TABS, ROAD_TABS, MeasuresScreen, NightScreen, StatesScreen, elezTabs, isMidtermTab, type ElezTab } from './ElectionsScreens';
 import {
-  CLOSINGS, FIRST_CLOSE, HOUSE_MAJORITY, RESULTS_WINDOW, HOUSE_SEATS, STATE_NAME, fmtMargin, pct, ratingOf, scoreOf,
+  CLOSINGS, FIRST_CLOSE, GOV_NOT_UP, HOUSE_MAJORITY, RESULTS_WINDOW, HOUSE_SEATS, STATE_NAME, fmtMargin, pct, ratingOf, scoreOf,
   type Chamber, type ElectionData, type ModelRace, type PollAverage,
 } from '../core/elections';
 import { useData } from '../core/store';
@@ -33,36 +35,57 @@ function useFinalResults(on: boolean) {
 /** US elections: forecasts and polls before the vote, live results on the night, polls and the calendar the rest of the time. */
 export function ElectionsPage() {
   const { now, events, elections: e, live: running } = useData();
-  const [tab, setTab] = useTab(ELEZ_TABS);
   const over = now >= RESULTS_WINDOW.to;
-  const final = useFinalResults(over && !running);
+  const [tab, setTab] = useTab<ElezTab>(elezTabs(now));
+  const final = useFinalResults(over && !running && isMidtermTab(tab));
   const live = running ?? final;
   if (!e) return <Hero id="elez" dek="Loading forecasts and polls…" />;
   const eday = Date.parse(e.electionDay);
   const results = inResultsWindow(now) || over || hasResults(live) || (liveForced() && Boolean(live));
   const preseason = !results && eday > now && eday - now < 150 * DAY;
   const upcoming = events.filter(x => x.passion === 'elez' && x.start > now);
+  const loading = <section className="ocard"><p className="dek">Loading the count… If the source does not answer, the page tries again every minute.</p></section>;
+  const midterm = results && !live && tab !== 'measures' ? loading
+    : tab === 'senate' ? <ChamberScreen e={e} live={live} now={now} office="senate" />
+    : tab === 'governors' ? <ChamberScreen e={e} live={live} now={now} office="governor" />
+    : tab === 'house' ? <HouseScreen e={e} live={live} now={now} />
+    : tab === 'states' ? <StatesScreen e={e} live={live} now={now} />
+    : tab === 'night' ? <NightScreen e={e} live={live} now={now} />
+    : tab === 'measures' ? <MeasuresScreen live={live} />
+    : null;
+  // The count is over: the page looks ahead to 2028, and everything about the midterms sits under one tab
+  if (over) {
+    const past = isMidtermTab(tab);
+    return (
+      <>
+        {past ? <NightHero e={e} live={live} now={now} /> : <RoadHero e={e} now={now} cards={tab === 'now'} />}
+        <ScreenTabs<ElezTab> tabs={ROAD_TABS} tab={past ? 'results' : tab} set={setTab} label="Election screens" />
+        {past && <ScreenTabs<ElezTab> tabs={MIDTERM_TABS} tab={tab} set={setTab} label="The 2026 midterms" />}
+        {tab === 'now' ? <><RoadNow e={e} now={now} />{e.polls?.approval && <Approval p={e.polls.approval} />}</>
+          : tab === 'primaries' ? <PrimariesScreen e={e} now={now} />
+          : tab === 'senate28' ? <Senate2028 e={e} />
+          : tab === 'results' ? <>{live ? <Results e={e} live={live} now={now} /> : loading}{live && e.model && <Forecast e={e} live={live} />}{e.polls?.generic && <GenericBallot p={e.polls.generic} over />}</>
+          : midterm}
+      </>
+    );
+  }
   if (tab !== 'now') return (
     <>
       {results ? <NightHero e={e} live={live} now={now} /> : <PreHero e={e} now={now} preseason={preseason} />}
-      <ScreenTabs tabs={ELEZ_TABS} tab={tab} set={setTab} label="Election screens" />
-      {tab === 'senate' ? <ChamberScreen e={e} live={live} now={now} office="senate" />
-        : tab === 'governors' ? <ChamberScreen e={e} live={live} now={now} office="governor" />
-        : tab === 'house' ? <HouseScreen e={e} live={live} now={now} />
-        : tab === 'states' ? <StatesScreen e={e} live={live} now={now} />
-        : tab === 'night' ? <NightScreen e={e} live={live} now={now} />
-        : <MeasuresScreen live={live} />}
+      <ScreenTabs<ElezTab> tabs={ELEZ_TABS} tab={tab} set={setTab} label="Election screens" />
+      {midterm}
     </>
   );
   return (
     <>
       {results ? <NightHero e={e} live={live} now={now} /> : <PreHero e={e} now={now} preseason={preseason} />}
-      <ScreenTabs tabs={ELEZ_TABS} tab={tab} set={setTab} label="Election screens" />
+      <ScreenTabs<ElezTab> tabs={ELEZ_TABS} tab={tab} set={setTab} label="Election screens" />
       {results && live && <Results e={e} live={live} now={now} />}
       {(preseason || results) && e.model && <Forecast e={e} live={results ? live : undefined} />}
-      <Polls e={e} />
+      {e.polls?.approval && <Approval p={e.polls.approval} />}
+      {e.polls?.generic && <GenericBallot p={e.polls.generic} over={false} />}
       <section className="s-two">
-        <div className="ocard">
+        {!over && <div className="ocard">
           <div className="lab">Election night · Rome time</div>
           <h2 style={{ marginBottom: 10 }}>When the polls close</h2>
           <div className="closings">
@@ -71,7 +94,7 @@ export function ElectionsPage() {
               return <div key={c.et} className="r"><b>{hhmm(t)}</b><div>{c.states}{c.note && <><br /><small>{c.note}</small></>}</div></div>;
             })}
           </div>
-        </div>
+        </div>}
         <div className="ocard">
           <div className="lab">Coming up</div>
           <h2 style={{ marginBottom: 10 }}>Election calendar</h2>
@@ -116,7 +139,7 @@ function PreHero({ e, now, preseason }: { e: ElectionData; now: number; preseaso
             {ap && <div className="kpi"><b style={{ color: ap.margin >= 0 ? 'var(--o-dem)' : 'var(--o-rep)' }}>{ap.marginText}</b><span>Trump net approval ({ap.a.value}% / {ap.b.value}%)</span></div>}
             {gb && <div className="kpi"><b style={{ color: gb.margin >= 0 ? 'var(--o-dem)' : 'var(--o-rep)' }}>{gb.marginText}</b><span>Generic ballot</span></div>}
           </div>
-          <div className="osrc">On Point Politics averages{e.silver?.approval?.series.length ? ` · Silver Bulletin approve ${e.silver.approval.series[e.silver.approval.series.length - 1].a}%` : ''}</div>
+          <div className="osrc">{ap?.source ?? 'Poll'} averages</div>
         </div>
       </section>
     </>
@@ -134,17 +157,20 @@ function ChanceBar({ label, p, seats, total }: { label: string; p: number; seats
 }
 
 function NightHero({ e, live, now }: { e: ElectionData; live?: LiveData; now: number }) {
-  const sen = senateCount(e, live), house = live ? tally(live.house) : null;
+  const sen = senateCount(e, live), house = live ? tally(live.house) : e.final?.house ?? null;
+  const gov = live ? tally(live.governor) : e.final?.governor ?? null, known = Boolean(live || e.final);
+  const over = now >= RESULTS_WINDOW.to;
+  const next = e.calendar?.find(x => Date.parse(x.date) > now);
   return (
     <>
       <Hero id="elez" dek={<>
         {isElectionNight(now) ? <span style={{ color: '#ff453a' }}>● Live. </span> : null}
-        {live ? `Senate: Democrats ${sen.D}, Republicans ${sen.R}, ${sen.open} races uncalled. House: ${house!.D} D, ${house!.R} R called, ${house!.open} still counting.` : now >= RESULTS_WINDOW.to ? 'Loading the final results…' : 'Waiting for the first results…'}
+        {known ? `Senate: Democrats ${sen.D}, Republicans ${sen.R}${over && !sen.open ? '' : `, ${sen.open} races uncalled`}. House: ${house!.D + house!.I} D, ${house!.R} R${over && !house!.open ? '' : ` called, ${house!.open} still counting`}.${over && next ? ` Next: ${next.title}, ${dayLong(Date.parse(`${next.date}T12:00:00Z`))} ${next.date.slice(0, 4)}.` : ''}` : now >= RESULTS_WINDOW.to ? 'Loading the final results…' : 'Waiting for the first results…'}
       </>} />
       <section className="s-top">
-        <div className="ocard"><div className="lab">Senate · 51 for control</div><SeatBar d={sen.D} r={sen.R} total={100} majority={51} /></div>
-        <div className="ocard"><div className="lab">House · {HOUSE_MAJORITY} for control</div>{house ? <SeatBar d={house.D} r={house.R} total={HOUSE_SEATS} majority={HOUSE_MAJORITY} /> : '–'}</div>
-        <div className="ocard"><div className="lab">Governors</div>{live && e.model ? (() => { const g = tally(live.governor), n = e.model.chambers.governor.notUp!; return <SeatBar d={g.D + n.D} r={g.R + n.R} total={50} majority={26} />; })() : '–'}</div>
+        <div className="ocard"><div className="lab">Senate · 51 for control</div>{known ? <SeatBar d={sen.D} r={sen.R} total={100} majority={51} /> : '–'}</div>
+        <div className="ocard"><div className="lab">House · {HOUSE_MAJORITY} for control</div>{house ? <SeatBar d={house.D + house.I} r={house.R} total={HOUSE_SEATS} majority={HOUSE_MAJORITY} /> : '–'}</div>
+        <div className="ocard"><div className="lab">Governors</div>{gov ? (() => { const up = Object.values(GOV_NOT_UP), n = e.model?.chambers.governor.notUp ?? { D: up.filter(x => x === 'D').length, R: up.filter(x => x === 'R').length }; return <SeatBar d={gov.D + gov.I + n.D} r={gov.R + n.R} total={50} majority={26} />; })() : '–'}</div>
       </section>
     </>
   );
@@ -153,7 +179,7 @@ function NightHero({ e, live, now }: { e: ElectionData; live?: LiveData; now: nu
 /** Senate seats: those not up this year plus the races called so far. */
 function senateCount(e: ElectionData, live?: LiveData) {
   const n = e.model?.chambers.senate.notUp ?? { D: 34, R: 31 };
-  const t = live ? tally(live.senate) : { D: 0, R: 0, I: 0, O: 0, open: 35 };
+  const t = live ? tally(live.senate) : e.final?.senate ?? { D: 0, R: 0, I: 0, O: 0, open: 35 };
   // Independents such as Nebraska's Osborn are counted with the Democrats, as the model does
   return { D: n.D + t.D + t.I, R: n.R + t.R, open: t.open };
 }
@@ -169,7 +195,7 @@ function SeatBar({ d, r, total, majority }: { d: number; r: number; total: numbe
         <div style={{ width: `${(d / total) * 100}%`, background: 'var(--o-dem)' }} /><div style={{ flex: 1 }} /><div style={{ width: `${(r / total) * 100}%`, background: 'var(--o-rep)' }} />
         <div style={{ position: 'absolute', left: `${(majority / total) * 100}%`, top: 0, bottom: 0, width: 2, background: 'var(--o-ink)' }} />
       </div>
-      <small style={{ color: 'var(--o-ink3)' }}>{total - d - r} not called · line at {majority}</small>
+      <small style={{ color: 'var(--o-ink3)' }}>{total - d - r ? `${total - d - r} not called · ` : ''}line at {majority}</small>
     </>
   );
 }
@@ -365,7 +391,7 @@ function Forecast({ e, live }: { e: ElectionData; live?: LiveData }) {
           <p className="dek">The 24 districts the model sees as nearest to a tie. {m.safeHouse.D + m.safeHouse.R} of 435 seats are rated safe.</p>
           <div className="olist">
             {m.races.filter(r => r.office === 'house').sort((a, b) => Math.abs(a.margin) - Math.abs(b.margin)).slice(0, 24).map(r => (
-              <div key={r.id} className="r" style={{ gridTemplateColumns: '120px 1fr 120px' }}>
+              <div key={r.id} className="r" style={{ gridTemplateColumns: '64px minmax(0, 1fr) auto' }}>
                 <time>{r.st}-{String(r.district ?? 0).padStart(2, '0')}<small>{r.incParty ? `${r.incParty} held` : 'open'}</small></time>
                 <div><b>{r.dem} vs {r.gop}</b><small>{ratingOf(r.margin).label}</small></div>
                 <span className="x" style={{ color: r.margin >= 0 ? 'var(--o-dem)' : 'var(--o-rep)', fontWeight: 600 }}>{fmtMargin(r.margin)} · {pct(r.pDem)}</span>
@@ -404,51 +430,37 @@ function ForecastCard({ r, raters, names }: { r: ModelRace; raters?: Record<stri
 
 // ---------- polls ----------
 
-function Polls({ e }: { e: ElectionData }) {
-  const p = e.polls ?? {};
-  const sb = e.silver;
-  const fresh = (d?: string | null) => Boolean(d && Date.now() - Date.parse(d) < 45 * DAY);
+/** Trump's approval: the average and the last polls behind it. */
+export function Approval({ p }: { p: PollAverage }) {
   return (
     <>
-      <section className="s-two">
-        {p.approval && (
-          <div className="ocard">
-            <h2>Trump job approval: {p.approval.a.value}% approve, {p.approval.b.value}% disapprove</h2>
-            <p className="dek">On Point Politics average of {p.approval.n} polls{sb?.approval && fresh(sb.approval.updated) ? ', with the Silver Bulletin average dashed' : ''}. Updated {dayShort(Date.parse(p.approval.updated))}.</p>
-            <PollChart avg={p.approval} alt={sb?.approval && fresh(sb.approval.updated) ? sb.approval : undefined} colors={['var(--o-s3)', 'var(--o-s2)']} />
-          </div>
-        )}
-        {p.generic && (
-          <div className="ocard">
-            <h2>Generic ballot: {p.generic.marginText}</h2>
-            <p className="dek">Which party voters would back for Congress, On Point Politics average of {p.generic.n} polls{sb?.generic && fresh(sb.generic.updated) ? ', Silver Bulletin dashed' : ''}. Updated {dayShort(Date.parse(p.generic.updated))}.</p>
-            <PollChart avg={p.generic} alt={sb?.generic && fresh(sb.generic.updated) ? sb.generic : undefined} colors={['var(--o-dem)', 'var(--o-rep)']} />
-          </div>
-        )}
+      <section className="ocard">
+        <h2>Trump job approval: {p.a.value}% approve, {p.b.value}% disapprove</h2>
+        <p className="dek">{p.source ?? 'Poll'} average of {p.n.toLocaleString('en-US')} polls since January 2025. Updated {dayShort(Date.parse(p.updated))}.</p>
+        <PollChart avg={p} colors={['var(--o-s3)', 'var(--o-s2)']} />
+        <div className="osrc"><a href={p.url} target="_blank" rel="noreferrer">{p.source ?? 'Source'}</a> public charts</div>
       </section>
-      <section className="s-two">
-        <div className="ocard">
-          {sb?.issues && (
-            <>
-              <h2>Trump's net approval by issue</h2>
-              <p className="dek">Approve minus disapprove on each issue, Silver Bulletin average as of {dayShort(Date.parse(sb.issues.date))}.</p>
-              <IssueBars net={sb.issues.net} />
-              <div className="osrc"><a href={sb.url} target="_blank" rel="noreferrer">Silver Bulletin</a> public charts</div>
-            </>
-          )}
-          {p.track && <div style={{ marginTop: 18 }}><div className="lab">Right direction / wrong track</div><div className="kpis" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}><div className="kpi"><b>{p.track.a.value}%</b><span>{p.track.a.label}</span></div><div className="kpi"><b>{p.track.b.value}%</b><span>{p.track.b.label}</span></div><div className="kpi"><b>{p.track.marginText}</b><span>Net · {dayShort(Date.parse(p.track.updated))}</span></div></div></div>}
-          {p.y2028 && <div style={{ marginTop: 18 }}><div className="lab">Looking to 2028</div><div className="kpis" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}><div className="kpi"><b>{p.y2028.a.value}%</b><span>{p.y2028.a.label}</span></div><div className="kpi"><b>{p.y2028.b.value}%</b><span>{p.y2028.b.label}</span></div><div className="kpi"><b>{p.y2028.marginText}</b><span>Polls to {dayShort(Date.parse(p.y2028.updated))}</span></div></div></div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">Latest approval polls</div>
-          <table className="otable">
-            <thead><tr><th>Pollster</th><th>Date</th><th className="n">App.</th><th className="n">Dis.</th><th className="n">Net</th></tr></thead>
-            <tbody>{(p.approval?.latest ?? []).map(x => <tr key={x.pollster + x.date}><td>{x.pollster}<br /><small style={{ color: 'var(--o-ink3)' }}>{x.n.toLocaleString('en-US')} {x.type}</small></td><td>{dayShort(Date.parse(x.date))}</td><td className="n">{x.a}</td><td className="n">{x.b}</td><td className="n" style={{ color: x.margin >= 0 ? 'var(--o-dem)' : 'var(--o-rep)' }}>{x.margin > 0 ? '+' : ''}{x.margin}</td></tr>)}</tbody>
-          </table>
-          <div className="osrc">On Point Politics public poll feed</div>
-        </div>
+      <section className="ocard">
+        <h2>Latest approval polls</h2>
+        <p className="dek">The most recent poll of each pollster.</p>
+        <table className="otable">
+          <thead><tr><th>Pollster</th><th>Date</th><th className="n">App.</th><th className="n">Dis.</th><th className="n">Net</th></tr></thead>
+          <tbody>{p.latest.filter((x, i) => p.latest.findIndex(y => y.pollster === x.pollster) === i).slice(0, 8).map(x => <tr key={x.pollster + x.date + x.a}><td>{x.pollster}<br /><small style={{ color: 'var(--o-ink3)' }}>{x.n?.toLocaleString('en-US')} {x.type}</small></td><td style={{ whiteSpace: 'nowrap' }}>{dayShort(Date.parse(x.date))}</td><td className="n">{x.a}</td><td className="n">{x.b}</td><td className="n" style={{ color: x.margin >= 0 ? 'var(--o-s3)' : 'var(--o-s2)' }}>{x.margin > 0 ? '+' : ''}{x.margin}</td></tr>)}</tbody>
+        </table>
+        <div className="osrc">Sample in people; LV likely voters, RV registered voters, A all adults</div>
       </section>
     </>
+  );
+}
+
+function GenericBallot({ p, over }: { p: PollAverage; over: boolean }) {
+  return (
+    <section className="ocard">
+      <h2>{over ? `The final generic ballot: ${p.marginText}` : `Generic ballot: ${p.marginText}`}</h2>
+      <p className="dek">Which party voters {over ? 'said they would back' : 'would back'} for Congress, {p.source ?? 'poll'} average of {p.n} polls. {over ? 'Last updated' : 'Updated'} {dayShort(Date.parse(p.updated))}.</p>
+      <PollChart avg={p} colors={['var(--o-dem)', 'var(--o-rep)']} />
+      <div className="osrc"><a href={p.url} target="_blank" rel="noreferrer">{p.source ?? 'Source'}</a> public charts</div>
+    </section>
   );
 }
 
@@ -530,13 +542,6 @@ function TrendLines({ series, unit, min, max }: { series: { name: string; color:
   );
 }
 
-/** End-of-line labels pushed apart so they never overlap. */
-function labels<T extends { yy: number }>(xs: T[]): T[] {
-  const out = [...xs].sort((a, b) => a.yy - b.yy).map(x => ({ ...x }));
-  for (let k = 1; k < out.length; k++) if (out[k].yy - out[k - 1].yy < 13) out[k].yy = out[k - 1].yy + 13;
-  return out;
-}
-
 function Spark({ values }: { values: number[] }) {
   const [ref, W] = useWidth<HTMLDivElement>(200);
   const H = 44, x = (i: number) => 4 + (i / Math.max(1, values.length - 1)) * (W - 50), y = (v: number) => 4 + ((100 - v) / 100) * (H - 8);
@@ -547,59 +552,5 @@ function Spark({ values }: { values: number[] }) {
       <path d={values.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(' ')} fill="none" stroke={last >= 50 ? 'var(--o-dem)' : 'var(--o-rep)'} strokeWidth={2} />
       <text x={W - 42} y={y(last) + 4} style={{ fontSize: 11, fill: 'var(--o-ink2)' }}>{Math.round(last)}%</text>
     </svg></div>
-  );
-}
-
-/** Two lines over time (approve/disapprove, D/R) with an optional second source dashed. */
-function PollChart({ avg, alt, colors }: { avg: PollAverage; alt?: { series: { d: string; a: number; b: number }[] }; colors: [string, string] }) {
-  const [ref, W] = useWidth<HTMLDivElement>();
-  const [hover, setHover] = useState<number | null>(null);
-  const H = 230, l = 30, r = 96, t = 10, b = 22;
-  const s = avg.series;
-  const t0 = Date.parse(s[0].d), t1 = Date.parse(s[s.length - 1].d);
-  const vals = [...s.flatMap(p => [p.a, p.b]), ...(alt?.series.flatMap(p => [p.a, p.b]) ?? [])];
-  const lo = Math.floor(Math.min(...vals) / 5) * 5, hi = Math.ceil(Math.max(...vals) / 5) * 5;
-  const x = (d: string) => l + ((Date.parse(d) - t0) / (t1 - t0)) * (W - l - r);
-  const y = (v: number) => t + ((hi - v) / (hi - lo)) * (H - t - b);
-  const line = (pts: { d: string; v: number }[]) => pts.filter(p => Date.parse(p.d) >= t0).map((p, i) => `${i ? 'L' : 'M'}${x(p.d)},${y(p.v)}`).join(' ');
-  const years = [...new Set(s.map(p => p.d.slice(0, 4)))];
-  const last = s[s.length - 1];
-  const hp = hover != null ? s[hover] : null;
-  return (
-    <div ref={ref} className="ochart" style={{ position: 'relative' }}
-      onPointerMove={ev => { const bx = ev.currentTarget.getBoundingClientRect(); const tt = t0 + ((ev.clientX - bx.left - l) / (W - l - r)) * (t1 - t0); let k = 0; s.forEach((p, i) => { if (Math.abs(Date.parse(p.d) - tt) < Math.abs(Date.parse(s[k].d) - tt)) k = i; }); setHover(k); }}
-      onPointerLeave={() => setHover(null)}>
-      <div className="olegend"><span><i style={{ background: colors[0] }} />{avg.a.label}</span><span><i style={{ background: colors[1] }} />{avg.b.label}</span>{alt && <span><i style={{ background: 'var(--o-ink3)' }} />Silver Bulletin (dashed)</span>}</div>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={avg.title}>
-        {Array.from({ length: (hi - lo) / 5 + 1 }, (_, k) => lo + k * 5).map(v => <g key={v}><line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke="var(--o-grid)" /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v}</text></g>)}
-        {years.map(yr => { const d = `${yr}-01-01`; return Date.parse(d) > t0 ? <text key={yr} x={x(d)} y={H - 4} textAnchor="middle">{yr}</text> : null; })}
-        {alt && <>
-          <path d={line(alt.series.map(p => ({ d: p.d, v: p.a })))} fill="none" stroke={colors[0]} strokeWidth={1.5} strokeDasharray="4 3" opacity={0.7} />
-          <path d={line(alt.series.map(p => ({ d: p.d, v: p.b })))} fill="none" stroke={colors[1]} strokeWidth={1.5} strokeDasharray="4 3" opacity={0.7} />
-        </>}
-        <path d={line(s.map(p => ({ d: p.d, v: p.a })))} fill="none" stroke={colors[0]} strokeWidth={2} />
-        <path d={line(s.map(p => ({ d: p.d, v: p.b })))} fill="none" stroke={colors[1]} strokeWidth={2} />
-        <text x={W - r + 6} y={y(last.a) + 4} style={{ fill: 'var(--o-ink2)', fontSize: 11 }}>{avg.a.label} {last.a}</text>
-        <text x={W - r + 6} y={y(last.b) + 4} style={{ fill: 'var(--o-ink2)', fontSize: 11 }}>{avg.b.label} {last.b}</text>
-        {hp && <line x1={x(hp.d)} x2={x(hp.d)} y1={t} y2={H - b} stroke="var(--o-ink3)" />}
-      </svg>
-      {hp && <div className="tip obs" style={{ position: 'absolute', left: Math.min(x(hp.d) + 10, W - 180), top: 24 }}><b>{dayShort(Date.parse(hp.d))} {hp.d.slice(0, 4)}</b><div>{avg.a.label} {hp.a} · {avg.b.label} {hp.b}</div></div>}
-    </div>
-  );
-}
-
-function IssueBars({ net }: { net: Record<string, number> }) {
-  const rows = Object.entries(net).sort((a, b) => b[1] - a[1]);
-  const max = Math.max(...rows.map(r => Math.abs(r[1])), 10);
-  return (
-    <div style={{ display: 'grid', gap: 8 }}>
-      {rows.map(([k, v]) => (
-        <div key={k} style={{ display: 'grid', gridTemplateColumns: '130px 1fr 52px', alignItems: 'center', gap: 8, fontSize: 13 }}>
-          <span>{k}</span>
-          <div style={{ height: 12 }}><div style={{ width: `${(Math.abs(v) / max) * 100}%`, height: 12, borderRadius: 3, background: v >= 0 ? 'var(--o-s3)' : 'var(--o-s2)' }} /></div>
-          <Score><b>{v > 0 ? '+' : ''}{v.toFixed(1)}</b></Score>
-        </div>
-      ))}
-    </div>
   );
 }

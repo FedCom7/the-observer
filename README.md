@@ -17,6 +17,14 @@ npm run preview    # serve dist/ on http://localhost:4173
 
 `/live` (the **Live wall** chip or **LIVE NOW ›** in the top bar): every event of today and tomorrow, Rome time, with the night up to 07:00 counted with the evening before. My teams' games and title games (World Series, Super Bowl…) get a block of their own with what ESPN's game summary knows before kick-off (form, season leaders, injuries, probable pitchers, lineups, odds, Matchup Predictor, weather, preview) and during the game (situation, win probability, line score, goals with assists, scoring plays, team stats, game leaders, box score, recap), refreshed every 20 seconds. Each league (NFL, college Top 25, MLB, NBA, Serie A) is one block with all its games; a click on a game opens its summary. The other passions have their own blocks: the F1 weekend, the royal diary with portraits and the Palace's photographs, the Apple event and then the Newsroom, launches, ski races, stages, the order of play, the shows of a fashion week, award nominees. `?at=2026-10-28T16:00Z` previews another day.
 
+## The Center
+
+`/center` (the **Center** button in the top bar, the magnifier on phones, or ⌘K / Ctrl+K): one place to look for anything followed and to choose how the app looks.
+
+- **Search** understands plain questions in Italian and English: "quando gioca il Milan", "partite giocate Milan", "Milan Inter", "Patriots results", "domani". It answers with the next game, the whole schedule, the results (a click opens the match report), the table, the news and the sections of the page. Any other team of Serie A, NFL, NBA, MLB, college football and the big European leagues works too, read from ESPN on demand (`src/sources/teamFinder.ts`). The words it knows are in `src/core/search.ts`.
+- **Favourites**: ★ keeps a passion at the top of the page. `?p=milan` and `?q=…` can be linked.
+- **Look & layout** (`src/core/look.ts`): three styles (Control room, the original; Daylight; Gazette) and three layouts (Mosaic, the original; Reading; Compact). They are the attributes `data-style` and `data-layout` on `<html>`, read by the last part of `app.css`, and are saved on the device (`obs:look`).
+
 ## How it works
 
 Nothing is typed in by hand. Two layers keep the data fresh:
@@ -34,7 +42,8 @@ Nothing is typed in by hand. Two layers keep the data fresh:
 | NBA league-wide (tonight's games, standings, leaders), playoff bracket | ESPN | live |
 | F1: every session, live order, standings with points per round | ESPN | live |
 | ISS position and day-night line | wheretheiss.at | live |
-| US elections: forecast model, polling averages, forecasters' ratings, calendar | On Point Politics (public JSON), Silver Bulletin (public charts), civicAPI | collector `elections` |
+| US elections: Trump approval and generic ballot averages with every poll, forecasters' ratings, calendar, the 2026 forecast as it closed | Silver Bulletin (public charts), civicAPI, On Point Politics (until the 2026 vote) | collector `elections` |
+| Road to 2028: primary polls, match-ups, possible candidates, primary calendar, Senate seats, odds | Wikipedia (2028 pages), Polymarket | collector `elections` (`race2028.mjs`) |
 | US elections: live results, calls, county maps, official state counts | civicAPI, Open America | browser, every minute on election night |
 | WEC and Le Mans: session times, official classifications, championships | fiawec.com (JSON-LD), Al Kamel Systems (CSV), Wikipedia | collector `wec` |
 | Alpine skiing: races with run times, World Championships, results, Cup standings | FIS website | collector `ski` |
@@ -45,6 +54,7 @@ Nothing is typed in by hand. Two layers keep the data fresh:
 | America's Cup: regattas, standings, points and time of every race | americascup.com results feeds | collector `ac` |
 | Fashion weeks (New York, London, Milan, Paris): dates, runway and presentation schedule, collections reviewed | CFDA (NYFW dates), British Fashion Council (LFW schedule API), Camera Nazionale della Moda Italiana (calendar), FHCM (final calendar), WWD Runway, Vogue Runway | collector `fashion` |
 | Tennis Slams, Super Bowl, Election Day | WTA API, Wikipedia, rules | collector `calendar` |
+| Milan: injured and suspended players, transfers by window, contracts, transfer talk | Fantacalcio.it, Wikipedia (season page), Google News | collector `milan` |
 | Milan, Patriots, Texas: full history, trophies, rivals' all-time and recent records, this season vs rivals | Wikipedia season lists and rivalry pages, ESPN | collector `teams` |
 | Tennis: Slam dates, men's draw, ATP ranking, all-time champions | WTA calendar, ESPN, Wikipedia | collector `tennis` (draw live from the browser during a Slam) |
 | Awards season: dates of every award and Oscar step, nominees and winners, Oscar odds | Gold Derby (season calendar, public odds API), Wikipedia edition pages | collector `awards` |

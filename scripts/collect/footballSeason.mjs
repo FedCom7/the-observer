@@ -13,6 +13,8 @@ async function elo() {
   const [world, names] = await Promise.all([get(`${ELO}/World.tsv`), get(`${ELO}/en.teams.tsv`)]);
   const N = Object.fromEntries(names.split('\n').map(l => l.split('\t')).filter(x => x.length >= 2).map(([c, n]) => [c, n]));
   const table = world.split('\n').map(l => l.split('\t')).filter(c => c.length > 10).slice(0, 80).map(c => ({ rank: +c[0], code: c[2], name: N[c[2]] ?? c[2], rating: +c[3], peak: +c[5] }));
+  // The site now and then answers with a page that is not the table: keep the last good one
+  if (table.length < 20) throw new Error('no Elo table');
   const history = {};
   const italy = [];
   for (const [code, file] of Object.entries(RIVALS)) {
@@ -28,6 +30,7 @@ async function elo() {
     // The points exchanged are written for the first team listed: turn them round when Italy is the second
     if (code === 'IT') for (const c of rows.slice(-40)) italy.push({ date: `${c[0]}-${c[1]}-${c[2]}`, home: c[3], away: c[4], hs: +c[5], as: +c[6], type: c[7], venue: c[8] || null, change: c[3] === 'IT' ? num(c[9]) : -num(c[9]), after: +(c[3] === 'IT' ? c[10] : c[11]), opp: N[c[3] === 'IT' ? c[4] : c[3]] ?? (c[3] === 'IT' ? c[4] : c[3]) });
   }
+  if (!italy.length) throw new Error('no Elo history');
   return { table, history, italy: italy.reverse() };
 }
 
@@ -52,6 +55,6 @@ async function serieA() {
 export async function collectFootballSeason() {
   let prev = null;
   try { prev = JSON.parse(await readFile(new URL('../../public/data/football-season.json', import.meta.url), 'utf8')); } catch { /* first run */ }
-  const [e, s] = await Promise.all([elo().catch(() => prev?.elo ?? null), serieA().catch(() => prev?.serieA ?? null)]);
+  const [e, s] = await Promise.all([elo().catch(() => (prev?.elo?.table?.length ? prev.elo : null)), serieA().catch(() => prev?.serieA ?? null)]);
   return { updated: new Date().toISOString(), elo: e, serieA: s };
 }

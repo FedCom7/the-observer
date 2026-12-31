@@ -12,7 +12,7 @@ export const MORE_TABS = [['now', 'Now'], ['motogp', 'MotoGP'], ['feeder', 'F2 &
 export type MoreTab = typeof MORE_TABS[number][0];
 
 interface MgpRow { pos: number | null; rider: string; number: number | null; nation: string; team: string; make: string; laps: number | null; time: string | null; gap: string | null; speed: number | null; points: number; status: string | null; grid?: number }
-interface MgpEvent { id: string; round: number; name: string; circuit: string; country: string; date: string; grid: MgpRow[]; sprint: MgpRow[]; race: MgpRow[]; practice?: { key: string; name: string; rows: MgpRow[] }[] }
+interface MgpEvent { id: string; round: number; name: string; circuit: string; country: string; date: string; grid: MgpRow[]; sprint: MgpRow[]; race: MgpRow[]; practice?: { key: string; name: string; rows: MgpRow[] }[]; /** the Grand Prix was called off */ cancelled?: boolean }
 export interface MoreSeason {
   updated: string; year: number; rounds: { id: string; round: number; name: string; circuit: string; country: string; date: string }[];
   riders: { rider: string; number: number | null; nation: string; team: string; make: string; grid: number | null; race: number | null; sprint: number | null; gained: number | null; racePts: number; sprintPts: number; dnf: number; starts: number; wins: number; podiums: number }[];
@@ -54,6 +54,7 @@ export function MotoGPScreen({ s: current, more }: { s: MoreSeason; more: MoreDa
   const timed = kind === 'grid' || Boolean(practice);
   const sessions = [...(ev?.practice ?? []).filter(p => p.key !== 'wup').map(p => ({ k: p.key, label: p.name })), { k: 'grid', label: 'Grid (qualifying)' }, { k: 'sprint', label: 'Sprint' },
     ...(ev?.practice ?? []).filter(p => p.key === 'wup').map(p => ({ k: p.key, label: p.name })), { k: 'race', label: 'Grand Prix' }];
+  const off = kind === 'race' && ev?.cancelled;
   const list = !ev ? [] : practice ? practice.rows : kind === 'sprint' ? ev.sprint : kind === 'grid' ? ev.grid.map(g => ({ ...g, pos: g.grid ?? g.pos })) : ev.race;
   const riders = s.riders.filter(x => x.starts >= 5);
   return (
@@ -65,10 +66,10 @@ export function MotoGPScreen({ s: current, more }: { s: MoreSeason; more: MoreDa
         <Chips label="Session" items={sessions} value={kind} set={setKind} />
         {!ev ? <p className="dek">{r ? 'Loading…' : 'No round yet.'}</p> : <>
           <p className="dek">{title(ev.name)} · {ev.circuit} · {dayLong(Date.parse(`${ev.date}T12:00:00Z`))}</p>
-          <table className="otable" style={{ fontSize: 12.5 }}>
+          {off ? <p className="dek">The Grand Prix was cancelled: only the sprint counted for the championship.</p> : <table className="otable" style={{ fontSize: 12.5 }}>
             <thead><tr><th className="n">Pos</th><th>Rider</th><th>Team</th><th>Bike</th>{!timed && <th className="n">Laps</th>}<th className="n">{timed ? 'Best lap' : 'Time / gap'}</th>{!timed && <th className="n">Avg km/h</th>}{!timed && <th className="n">Pts</th>}</tr></thead>
             <tbody>{list.map((x, i) => <tr key={x.rider + i}><td className="n">{x.pos ?? (x.status === 'OUTSTND' ? '–' : 'R')}</td><td><b>{x.number}</b> {x.rider} <small style={{ color: 'var(--o-ink3)' }}>{x.nation}</small></td><td>{x.team}</td><td><span style={{ display: 'inline-block', width: 4, height: 12, background: makeInk(x.make), marginRight: 5, verticalAlign: -1 }} />{x.make}</td>{!timed && <td className="n">{x.laps}</td>}<td className="n">{kind === 'grid' ? x.time : x.pos === 1 ? x.time : x.gap && x.gap !== '0.000' ? `+${x.gap}` : ''}</td>{!timed && <td className="n">{x.speed}</td>}{!timed && <td className="n">{x.points || ''}</td>}</tr>)}</tbody>
-          </table>
+          </table>}
         </>}
         <Src>Source: MotoGP results API</Src>
       </section>

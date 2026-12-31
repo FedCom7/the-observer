@@ -9,7 +9,7 @@ import { PERSON_CATS, filmOf, personOf, tmdbImg, type Award, type AwardsData } f
 import { filmAttrs } from '../components/filmAttrs';
 
 export type AwardsTab = 'overview' | 'events' | 'tracker' | 'forecast' | 'race' | 'study';
-const TABS: [AwardsTab, string][] = [['overview', 'Overview'], ['events', 'Events'], ['tracker', 'Tracker'], ['forecast', 'Forecast'], ['race', 'The race'], ['study', 'The study']];
+export const TABS: [AwardsTab, string][] = [['overview', 'Overview'], ['events', 'Events'], ['tracker', 'Tracker'], ['forecast', 'Forecast'], ['race', 'The race'], ['study', 'The study']];
 const MAIN = ['picture', 'director', 'actor', 'actress', 'supActor', 'supActress', 'origScreenplay', 'adaptScreenplay'];
 const SRC = { model: 'var(--o-ink)', gd: 'var(--oc-cul)', poly: 'var(--o-s1)', kalshi: 'var(--o-s3)', zz: 'var(--o-s4)' };
 const pct = (p: number | null | undefined) => (p == null ? '–' : `${Math.round(p * 100)}%`);

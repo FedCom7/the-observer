@@ -165,24 +165,25 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
   const labelled = new Set<string>();
   const merged = stops(route);
   const ink = only ? passionColor(only) : 'var(--signal)';
-  // On a phone a name that would cover another is left out (tap the dot to read it)
-  const narrow = size.w < 520;
+  // A name never covers another name or a dot: it tries right, left, above and below its own dot,
+  // and is left out when there is no room (hover or tap the dot to read it)
   const taken: number[][] = [];
-  const place = (p: [number, number], text: string, gap: number): number | null => {
-    if (!narrow) return p[0] + gap;
-    const w = text.length * 6;
-    for (const x of [p[0] + gap, p[0] - gap - w]) {
-      if (x < 2 || x + w > size.w - 2 || taken.some(([a, b, c, d]) => x < c && x + w > a && p[1] - 5 < d && p[1] + 5 > b)) continue;
-      taken.push([x, p[1] - 5, x + w, p[1] + 5]);
-      return x;
+  const place = (p: [number, number], text: string, gap: number): [number, number] | null => {
+    const w = text.length * 6.2;
+    for (const [x, y] of [[p[0] + gap, p[1]], [p[0] - gap - w, p[1]], [p[0] - w / 2, p[1] - gap - 4], [p[0] - w / 2, p[1] + gap + 4]]) {
+      if (x < 2 || x + w > size.w - 2 || y < 8 || y > size.h - 8 || taken.some(([a, b, c, d]) => x < c && x + w > a && y - 5 < d && y + 5 > b)) continue;
+      taken.push([x, y - 5, x + w, y + 5]);
+      return [x, y + 3.5];
     }
     return null;
   };
-  if (narrow && local) {
-    // The dots and the stage numbers keep their room
-    for (const r of merged) { const p = proj(r.loc); if (p) taken.push([p[0] - 5, p[1] - 5, p[0] + 5, p[1] + 5]); }
-    for (const l of lines?.filter(l => !l.dashed) ?? []) { const p = proj(l.coords[Math.floor(l.coords.length / 2)]); if (p) taken.push([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8]); }
-  }
+  const reserve = (loc: [number, number], r: number) => { const p = proj(loc); if (p) taken.push([p[0] - r, p[1] - r, p[0] + r, p[1] + r]); };
+  // The dots and the stage numbers keep their room
+  if (local) {
+    for (const r of merged) reserve(r.loc, 5);
+    for (const l of lines?.filter(l => !l.dashed) ?? []) reserve(l.coords[Math.floor(l.coords.length / 2)], 8);
+  } else for (const e of markers) reserve(e.loc!, 3);
+  if (showIss && iss) { const p = proj(iss.pos); if (p) taken.push([p[0] - 9, p[1] - 9, p[0] + 30, p[1] + 9]); }
   // Countries the route crosses stand out from their neighbours
   const lit = (name: string) => (country ? name === country : !!hosts?.includes(name));
 
@@ -220,7 +221,7 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
                   <g key={r.label} className="marker" onPointerMove={ev => setTip({ x: ev.clientX, y: ev.clientY, k: only ? PASSION[only].name : '', t: r.label, w: r.n ?? '' })}>
                     {r.hot && <circle className="ring" cx={p[0]} cy={p[1]} r={7} stroke={ink} />}
                     <circle cx={p[0]} cy={p[1]} r={4.5} fill={ink} stroke="var(--bg)" strokeWidth={1.5} />
-                    {lx != null && <text className="mk-label" x={lx} y={p[1] + 3.5}>{text}</text>}
+                    {lx && <text className="mk-label" x={lx[0]} y={lx[1]}>{text}</text>}
                     <circle cx={p[0]} cy={p[1]} r={12} fill="transparent" />
                   </g>
                 );
@@ -245,7 +246,7 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
             </>
           )}
           {!local && night && <path d={path(night) ?? ''} fill="var(--night)" />}
-          {showIss && iss && iss.track.length > 1 && <path d={path({ type: 'LineString', coordinates: iss.track }) ?? ''} fill="none" stroke="#fff" strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 3" />}
+          {showIss && iss && iss.track.length > 1 && <path d={path({ type: 'LineString', coordinates: iss.track }) ?? ''} fill="none" stroke="var(--iss)" strokeOpacity={0.35} strokeWidth={1} strokeDasharray="2 3" />}
           {markers.map(e => {
             const p = proj(e.loc!);
             if (!p) return null;
@@ -261,7 +262,7 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
               <g key={e.id} className="marker" onPointerMove={ev => hover(ev, e)} onClick={() => open(e.passion)}>
                 {isLive && <circle className="ring" cx={p[0]} cy={p[1]} r={r + 2} stroke={color} />}
                 <circle cx={p[0]} cy={p[1]} r={r} fill={color} stroke="var(--bg)" strokeWidth={1.5} />
-                {lx != null && <text className="mk-label" x={lx} y={p[1] + 3.5}>{label}</text>}
+                {lx && <text className="mk-label" x={lx[0]} y={lx[1]}>{label}</text>}
                 <circle cx={p[0]} cy={p[1]} r={12} fill="transparent" />
               </g>
             );
@@ -272,9 +273,9 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
             return (
               <g className="marker" onClick={() => open('space')}
                 onPointerMove={ev => setTip({ x: ev.clientX, y: ev.clientY, k: 'Space · live position', t: 'International Space Station', w: orbit ? `${orbit.total} people in orbit now` : '' })}>
-                <circle cx={p[0]} cy={p[1]} r={9} fill="#fff" fillOpacity={0.15} />
-                <circle cx={p[0]} cy={p[1]} r={3.5} fill="#fff" />
-                <text className="mk-label" x={p[0] + 10} y={p[1] + 3.5} style={{ fill: '#fff' }}>ISS</text>
+                <circle cx={p[0]} cy={p[1]} r={9} fill="var(--iss)" fillOpacity={0.15} />
+                <circle cx={p[0]} cy={p[1]} r={3.5} fill="var(--iss)" />
+                <text className="mk-label" x={p[0] + 10} y={p[1] + 3.5} style={{ fill: 'var(--iss)' }}>ISS</text>
               </g>
             );
           })()}
@@ -283,7 +284,7 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
           <span><i style={{ background: 'var(--signal)' }} />Live</span>
           <span><i style={{ background: 'var(--ink-2)' }} />{only ? 'Coming up' : 'Next 14 days'}</span>
           {withPast && <span><i style={{ background: 'var(--ink-3, #777)' }} />Already run</span>}
-          {showIss && iss && <span><i style={{ background: '#fff', boxShadow: '0 0 6px #fff' }} />ISS (live)</span>}
+          {showIss && iss && <span><i style={{ background: 'var(--iss)', boxShadow: '0 0 6px var(--iss)' }} />ISS (live)</span>}
           <span>Shaded: night</span>
         </div>}
       </div>

@@ -11,7 +11,7 @@ export const STATUS: Record<string, { label: string; color: string }> = {
 export const pill = (s: string) => STATUS[s] ?? { label: s, color: 'var(--o-ink3)' };
 
 export type SpaceTab = 'overview' | 'artemis' | 'iss' | 'spacex' | 'class';
-const TABS: [SpaceTab, string][] = [['overview', 'Overview'], ['artemis', 'Artemis'], ['iss', 'ISS'], ['spacex', 'SpaceX'], ['class', 'Astronaut class']];
+export const TABS: [SpaceTab, string][] = [['overview', 'Overview'], ['artemis', 'Artemis'], ['iss', 'ISS'], ['spacex', 'SpaceX'], ['class', 'Astronaut class']];
 
 /** The open Space screen lives in the URL (?tab=iss), so the terminal can drop its map off the overview. */
 export function useSpaceTab(): [SpaceTab, (t: SpaceTab) => void] {

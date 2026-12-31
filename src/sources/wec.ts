@@ -8,7 +8,7 @@ export interface WecRace { slug: string; name: string; year: number; url: string
 export interface WecRow { pos: number; number: string; team: string; vehicle: string; cls: string; drivers: string[]; laps: number | null; gap: string; time?: string; status: string; bestLap: string }
 export interface WecResult { session: string; kind: WecSession['kind']; hour: number | null; final: boolean; rows: WecRow[] }
 export interface WecCrew { pos: number; names: string[]; team: string; points: number | null; results: string[] }
-export interface WecTeam { pos: number; name: string; points: number | null; results: string[]; results2?: string[] }
+export interface WecTeam { pos: number; name: string; team?: string; points: number | null; results: string[]; results2?: string[] }
 export interface WecData {
   updated: string;
   season: number;

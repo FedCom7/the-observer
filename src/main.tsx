@@ -4,9 +4,12 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SpoilerProvider } from './components/common';
 import { FilmSheet } from './components/FilmSheet';
 import { MatchSheet } from './components/MatchSheet';
+import { applyLook } from './core/look';
 import { DataProvider } from './core/store';
 import './styles/app.css';
 import { ControlRoom } from './views/ControlRoom';
+
+applyLook();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -17,6 +20,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/" element={<ControlRoom />}>
               <Route path="p/:id" element={null} />
               <Route path="live" element={null} />
+              <Route path="center" element={null} />
             </Route>
           </Routes>
           <FilmSheet />

@@ -1,6 +1,6 @@
 // Roster screens of the team pages: who is on the team, who plays, who produces.
 import { Fragment, useState, type ReactNode } from 'react';
-import { useWidth } from '../components/charts';
+import { useGrow, useWidth } from '../components/charts';
 import { QuadrantScatter, goodBad, goodBadInk } from '../components/power';
 import { Chips } from '../components/tabs';
 import type { CfbRosterPlayer, Depth, NflRosterPlayer, RostersFile, SoccerRosterPlayer } from '../sources/rosters';
@@ -18,14 +18,15 @@ function Face({ src, size = 30 }: { src: string | null; size?: number }) {
 /** Dots of one value (age…) for each group, with the group's average: a strip plot. */
 function AgeStrips({ groups, unit = 'yrs' }: { groups: { label: string; values: { v: number; name: string }[] }[]; unit?: string }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const [hot, setHot] = useState<string | null>(null);
   const all = groups.flatMap(g => g.values.map(x => x.v));
   if (!all.length) return null;
   const lo = Math.floor(Math.min(...all)), hi = Math.ceil(Math.max(...all));
-  const row = 34, l = W < 420 ? 88 : 120, r = W < 420 ? 52 : 60, H = groups.length * row + 24;
+  const row = 34 + grow / Math.max(1, groups.length), l = W < 420 ? 88 : 120, r = W < 420 ? 52 : 60, H = groups.length * row + 24;
   const x = (v: number) => l + ((v - lo) / (hi - lo || 1)) * (W - l - r);
   return (
-    <div ref={ref} className="ochart">
+    <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Distribution by group">
         {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter(v => v % Math.max(1, Math.ceil(22 / ((W - l - r) / (hi - lo || 1)))) === 0).map(v => <g key={v}><line x1={x(v)} x2={x(v)} y1={4} y2={H - 18} stroke="var(--o-grid)" /><text x={x(v)} y={H - 4} textAnchor="middle">{v}</text></g>)}
         {groups.map((g, i) => {
@@ -352,14 +353,15 @@ const POS: [string, string][] = [['G', 'Goalkeepers'], ['D', 'Defenders'], ['M',
 export function MilanRoster({ r }: { r: RostersFile['milan'] }) {
   const P = r.players;
   const played = P.filter(p => p.xg && p.xg.min > 0);
+  const xg = played.length > 0;
   const totalMin = Math.max(1, ...played.map(p => p.xg!.min));
   const attackers = played.filter(p => p.xg!.shots > 0 || p.xg!.xa > 0.2);
-  const nations = Object.entries(P.reduce<Record<string, number>>((a, p) => { const n = p.nation ?? '–'; a[n] = (a[n] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
+  const nations = Object.entries(P.reduce<Record<string, number>>((a, p) => { const n = p.nation ?? 'Not listed'; a[n] = (a[n] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
   const st = (p: SoccerRosterPlayer, k: string) => p.stats?.[k] ?? null;
   const maxApps = Math.max(1, ...P.map(p => st(p, 'appearances') ?? 0));
   return (
     <>
-      <section className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
+      {played.length > 0 && <section className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
         <div className="ocard">
           <h2>Finishing</h2>
           <p className="dek">Serie A goals against expected goals (xG, the quality of the chances). Green: at least one goal more than the chances were worth; orange: at least one fewer.</p>
@@ -379,32 +381,14 @@ export function MilanRoster({ r }: { r: RostersFile['milan'] }) {
           })}
           <div className="olegend" style={{ marginTop: 6 }}><span><i style={{ background: 'color-mix(in srgb, #fb090b 35%, var(--o-card))' }} />xG chain</span><span><i style={{ background: '#fb090b' }} />of which build-up</span></div>
         </div>
-      </section>
+      </section>}
+      {!played.length && <SquadLeaders players={P} />}
       <section className="ocard">
         <h2>Squad profile</h2>
         {/* Understat sometimes has no minutes: then appearances measure who plays */}
         <p className="dek">Age against Serie A {played.length ? 'minutes played' : 'appearances'}. A squad in good shape has its regulars in the peak years, roughly 24 to 29.</p>
         <QuadrantScatter height={340} xLabel="Age" yLabel={played.length ? 'Serie A minutes' : 'Serie A appearances'} fmt={v => v.toFixed(0)} corners={['Experienced regulars', 'Young regulars', 'Experienced, little used', 'Young, little used']}
           points={P.filter(p => p.age).map(p => { const use = played.length ? p.xg?.min ?? 0 : st(p, 'appearances') ?? 0; return { id: p.espn, label: p.short.split(' ').slice(-1)[0], x: p.age!, y: use, color: use > (played.length ? totalMin : maxApps) * 0.6 ? '#fb090b' : undefined, tip: <><div className="k">{p.name} · {p.pos}</div>{p.age} years · {p.nation} · {played.length ? `${p.xg?.min ?? 0} minutes in ${p.xg?.games ?? 0} games` : `${use} appearances`}</> }; })} />
-      </section>
-      <section className="ocard">
-        <h2>The squad</h2>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="otable" style={{ fontSize: 12 }}>
-            <thead><tr><th className="n">#</th><th>Player</th><th className="n">Age</th><th>Nation</th><th className="n">Apps</th><th className="n">Min</th><th className="n">Goals</th><th className="n">xG</th><th className="n">Assists</th><th className="n">xA</th><th className="n">Shots</th><th className="n">Key passes</th><th className="n">Cards</th><th className="n">Saves</th></tr></thead>
-            <tbody>{POS.map(([k, label]) => (
-              <Fragment key={k}>
-                <tr><td colSpan={14} style={{ fontWeight: 700, background: 'var(--o-grid)' }}>{label}</td></tr>
-                {P.filter(p => p.pos === k).sort((a, b) => (b.xg?.min ?? 0) - (a.xg?.min ?? 0)).map(p => (
-                  <tr key={p.espn}><td className="n">{p.jersey}</td><td style={{ whiteSpace: 'nowrap' }}>{p.name}{p.injury && <small style={{ color: 'var(--o-s2)' }}> · {p.injury.status}</small>}</td><td className="n">{p.age}</td><td>{p.nation}</td>
-                    <td className="n">{n0(st(p, 'appearances'))}{st(p, 'subIns') ? <small style={{ color: 'var(--o-ink3)' }}> ({st(p, 'subIns')})</small> : ''}</td><td className="n">{p.xg?.min ?? '–'}</td><td className="n">{n0(st(p, 'totalGoals'))}</td><td className="n">{p.xg ? p.xg.xg.toFixed(1) : '–'}</td><td className="n">{n0(st(p, 'goalAssists'))}</td><td className="n">{p.xg ? p.xg.xa.toFixed(1) : '–'}</td><td className="n">{n0(st(p, 'totalShots'))}</td><td className="n">{p.xg?.keyPasses ?? '–'}</td>
-                    <td className="n">{st(p, 'yellowCards') || st(p, 'redCards') ? `${st(p, 'yellowCards') ?? 0}${st(p, 'redCards') ? `+${st(p, 'redCards')}R` : ''}` : ''}</td><td className="n">{k === 'G' ? n0(st(p, 'saves')) : ''}</td></tr>
-                ))}
-              </Fragment>
-            ))}</tbody>
-          </table>
-        </div>
-        <Src>Sources: ESPN (Serie A appearances, goals, cards), Understat (minutes, xG, xA, key passes)</Src>
       </section>
       <section className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
         <div className="ocard">
@@ -413,11 +397,47 @@ export function MilanRoster({ r }: { r: RostersFile['milan'] }) {
         </div>
         <div className="ocard">
           <h2>Nationalities</h2>
-          <p className="dek">{nations.length} countries in a squad of {P.length}.</p>
+          <p className="dek">{nations.filter(([n]) => n !== 'Not listed').length} countries in a squad of {P.length}.</p>
           {nations.map(([n, c]) => <div key={n} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 24px', gap: 8, alignItems: 'center', fontSize: 12, margin: '2px 0' }}><span>{n}</span><span style={{ height: 9, width: `${(c / nations[0][1]) * 100}%`, background: n === 'Italy' ? '#fb090b' : 'var(--o-other)', borderRadius: 2 }} /><b>{c}</b></div>)}
         </div>
+      </section>
+      <section className="ocard" data-full>
+        <h2>The squad</h2>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="otable" style={{ fontSize: 12 }}>
+            <thead><tr><th className="n">#</th><th>Player</th><th className="n">Age</th><th>Nation</th><th className="n">Apps</th>{xg && <th className="n">Min</th>}<th className="n">Goals</th>{xg && <th className="n">xG</th>}<th className="n">Assists</th>{xg && <th className="n">xA</th>}<th className="n">Shots</th>{xg && <th className="n">Key passes</th>}<th className="n">Cards</th><th className="n">Saves</th></tr></thead>
+            <tbody>{POS.map(([k, label]) => (
+              <Fragment key={k}>
+                <tr><td colSpan={xg ? 14 : 10} style={{ fontWeight: 700, background: 'var(--o-grid)' }}>{label}</td></tr>
+                {P.filter(p => p.pos === k).sort((a, b) => (b.xg?.min ?? 0) - (a.xg?.min ?? 0)).map(p => (
+                  <tr key={p.espn}><td className="n">{p.jersey}</td><td style={{ whiteSpace: 'nowrap' }}>{p.name}{p.injury && <small style={{ color: 'var(--o-s2)' }}> · {p.injury.status}</small>}</td><td className="n">{p.age}</td><td>{p.nation}</td>
+                    <td className="n">{n0(st(p, 'appearances'))}{st(p, 'subIns') ? <small style={{ color: 'var(--o-ink3)' }}> ({st(p, 'subIns')})</small> : ''}</td>{xg && <td className="n">{p.xg?.min ?? '–'}</td>}<td className="n">{n0(st(p, 'totalGoals'))}</td>{xg && <td className="n">{p.xg ? p.xg.xg.toFixed(1) : '–'}</td>}<td className="n">{n0(st(p, 'goalAssists'))}</td>{xg && <td className="n">{p.xg ? p.xg.xa.toFixed(1) : '–'}</td>}<td className="n">{n0(st(p, 'totalShots'))}</td>{xg && <td className="n">{p.xg?.keyPasses ?? '–'}</td>}
+                    <td className="n">{st(p, 'yellowCards') || st(p, 'redCards') ? `${st(p, 'yellowCards') ?? 0}${st(p, 'redCards') ? `+${st(p, 'redCards')}R` : ''}` : ''}</td><td className="n">{k === 'G' ? n0(st(p, 'saves')) : ''}</td></tr>
+                ))}
+              </Fragment>
+            ))}</tbody>
+          </table>
+        </div>
+        <Src>Sources: ESPN (Serie A appearances, goals, cards){xg ? ', Understat (minutes, xG, xA, key passes)' : ''}</Src>
       </section>
     </>
   );
 }
 
+
+/** Without Understat the squad still has ESPN's counts: goals, assists, shots, cards. */
+function SquadLeaders({ players }: { players: SoccerRosterPlayer[] }) {
+  const cols: [string, string][] = [['totalGoals', 'Goals'], ['goalAssists', 'Assists'], ['totalShots', 'Shots'], ['yellowCards', 'Yellow cards']];
+  return (
+    <section className="ocard">
+      <h2>Season leaders</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 18, alignContent: 'stretch' }}>
+        {cols.map(([k, label]) => {
+          const top = players.filter(p => (p.stats?.[k] ?? 0) > 0).sort((a, b) => b.stats![k] - a.stats![k]).slice(0, 5);
+          return top.length > 0 && <div key={k} style={{ display: 'flex', flexDirection: 'column' }}><div className="lab">{label}</div>{top.map(p => <div key={p.espn} style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: 13, padding: '3px 0', borderBottom: '1px solid var(--o-line)' }}><span>{p.name}</span><b>{p.stats![k]}</b></div>)}</div>;
+        })}
+      </div>
+      <Src>Source: ESPN, Serie A</Src>
+    </section>
+  );
+}
