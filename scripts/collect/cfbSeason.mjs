@@ -102,7 +102,7 @@ export async function collectCfbSeason() {
         hwp: round(g.homePostgameWinProbability ?? g.home_post_win_prob), helo: g.homePregameElo ?? null, aelo: g.awayPregameElo ?? null,
       }));
       const polls = rk ? [] : prev?.polls ?? [];
-      for (const w of rk ?? []) for (const p of w.polls ?? []) if (/AP Top 25|Coaches Poll|Playoff Committee/i.test(p.poll)) polls.push({ week: w.week, type: w.seasonType, poll: /AP/.test(p.poll) ? 'AP' : /Coaches/.test(p.poll) ? 'Coaches' : 'CFP', ranks: p.ranks.map(r => [r.rank, r.school, r.firstPlaceVotes ?? 0, r.points ?? 0]) });
+      for (const w of rk ?? []) for (const p of w.polls ?? []) if (/^(AP Top 25|Coaches Poll|Playoff Committee)/i.test(p.poll)) polls.push({ week: w.week, type: w.seasonType, poll: /AP/.test(p.poll) ? 'AP' : /Coaches/.test(p.poll) ? 'Coaches' : 'CFP', ranks: p.ranks.map(r => [r.rank, r.school, r.firstPlaceVotes ?? 0, r.points ?? 0]) });
       const power = ppa && adv && sp ? teamPower(ppa, adv, sp) : prev?.power ?? teamPower(ppa ?? [], adv ?? [], sp ?? []);
       base = { ...base, teams, games, power, polls, qbs: !qbs ? prev?.qbs ?? [] : qbs.map(q => ({ name: q.name, team: q.team, conf: q.conference, avg: round(q.averagePPA?.all), pass: round(q.averagePPA?.pass), rush: round(q.averagePPA?.rush), total: round(q.totalPPA?.all, 1) })).sort((x, y) => (y.total ?? 0) - (x.total ?? 0)).slice(0, 60), cfbdAt: new Date(now).toISOString() };
     } catch (err) {

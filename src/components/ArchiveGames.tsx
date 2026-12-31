@@ -34,7 +34,7 @@ export function CupArchive() {
   }, [k]);
   const now = data?.k === k ? data : null;
   return (
-    <section className="ocard arc">
+    <section className="ocard arc" data-full>
       <h2>Past tournaments, match by match</h2>
       <p className="dek">World Cups and Euros: open a match for the line-ups, the goals and the numbers.</p>
       <Chips label="Tournament" items={CUPS} value={k} set={setK} />

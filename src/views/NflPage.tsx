@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { LeaguePast } from '../components/Archives';
-import { useWidth } from '../components/charts';
+import { useGrow, useWidth } from '../components/charts';
 import { NflLogo, Score } from '../components/common';
 import { Hero } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { useData } from '../core/store';
-import { countdown, dayLong, fmt, hhmm } from '../core/time';
+import { countdown, dayLong, fmt, hhmm, newsTime } from '../core/time';
+import { NflHome, Seeds } from './NflBlocks';
 import { useNflSeason } from '../sources/nflData';
 import { nflLeaders, nflStandings, nflWeek, type NflGame, type NflLeader, type NflStandingRow, type NflWeek } from '../sources/nflLeague';
-import { HistoryScreen, HowScreen, LeadersScreen, NFL_TABS, PowerScreen, RaceScreen, SeasonScreen, TeamsScreen } from './NflScreens';
+import { evenGrid, HistoryScreen, HowScreen, LeadersScreen, NFL_TABS, PowerScreen, RaceScreen, SeasonScreen, TeamsScreen } from './NflScreens';
 
 const DIVS = ['East', 'North', 'South', 'West'];
 
@@ -42,7 +43,7 @@ function useNfl() {
 
 /** The NFL: the weekend's games live, the season so far (standings, playoff picture, point differential, leaders). */
 export function NflPage() {
-  const { now } = useData();
+  const { now, news } = useData();
   const { week, lastWeek, table, leaders } = useNfl();
   const live = week?.games.filter(g => g.state === 'in') ?? [];
   const next = week?.games.find(g => g.state === 'pre');
@@ -50,7 +51,18 @@ export function NflPage() {
   const unbeaten = table?.filter(r => r.l === 0 && r.w > 0).map(r => r.abbr) ?? [];
   const winless = table?.filter(r => r.w === 0 && r.l > 0).map(r => r.abbr) ?? [];
   const [tab, setTab] = useTab(NFL_TABS);
-  const season = useNflSeason(tab !== 'now');
+  const season = useNflSeason();
+  const mine = news.filter(n => n.passion === 'nfl');
+  const kickoff = (
+        <div className="ocard s-next">
+          <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now</span> : 'Next kickoff'}</div>
+          {live[0] ? <GameLine g={live[0]} big /> : next ? <>
+            <h3><NflLogo abbr={next.away.abbr} />{next.away.short} @ <NflLogo abbr={next.home.abbr} />{next.home.short}</h3>
+            <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}</div>
+            <div className="s-cd">{countdown(next.start - now)}<small>T-minus</small></div>
+          </> : <div>No game scheduled this week.</div>}
+        </div>
+  );
   return (
     <>
       <Hero id="nfl" dek={<>
@@ -60,23 +72,26 @@ export function NflPage() {
       </>} />
       <ScreenTabs tabs={NFL_TABS} tab={tab} set={setTab} label="NFL screens" />
 
-      {tab !== 'now' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
-        : tab === 'season' ? <SeasonScreen d={season} />
+      {tab === 'home' ? <NflHome d={season} week={week} table={table} leaders={leaders} news={mine} now={now} go={setTab} next={kickoff} /> : tab !== 'now' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
         : tab === 'power' ? <PowerScreen d={season} />
         : tab === 'teams' ? <TeamsScreen d={season} />
         : tab === 'leaders' ? <LeadersScreen d={season} />
-        : tab === 'race' ? <RaceScreen d={season} />
-        : tab === 'history' ? <><LeaguePast id="nfl" /><HistoryScreen d={season} /></>
+        : tab === 'race' ? <RaceScreen d={season} now={now} />
+        : tab === 'history' ? <><HistoryScreen d={season} /><LeaguePast id="nfl" /></>
         : <HowScreen d={season} />) : <>
+      {week && (
+        <section className="ocard" data-full>
+          <h2>{week.label}: every game</h2>
+          <p className="dek">Kickoffs in Rome time. Live games refresh every 30 seconds with the score by quarter, possession, down and distance.</p>
+          <div style={evenGrid(week.games.length, [6, 5, 4], 210)}>
+            {week.games.map(g => <GameCard key={g.id} g={g} />)}
+          </div>
+          <div className="osrc">Source: ESPN</div>
+        </section>
+      )}
+
       <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now</span> : 'Next kickoff'}</div>
-          {live[0] ? <GameLine g={live[0]} big /> : next ? <>
-            <h3><NflLogo abbr={next.away.abbr} />{next.away.short} @ <NflLogo abbr={next.home.abbr} />{next.home.short}</h3>
-            <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}</div>
-            <div className="s-cd">{countdown(next.start - now)}<small>T-minus</small></div>
-          </> : <div>No game scheduled this week.</div>}
-        </div>
+        {kickoff}
         <div className="ocard">
           <div className="lab">The best record</div>
           {best && <><h3 style={{ margin: 0 }}><NflLogo abbr={best.abbr} />{best.name}</h3><div className="kpis" style={{ gridTemplateColumns: '1fr 1fr 1fr', marginTop: 8 }}>
@@ -95,34 +110,16 @@ export function NflPage() {
         </div>
       </section>
 
-      {week && (
-        <section className="ocard">
-          <h2>{week.label}: every game</h2>
-          <p className="dek">Kickoffs in Rome time. Live games refresh every 30 seconds with the score by quarter, possession, down and distance.</p>
-          {groupByDay(week.games).map(([day, games]) => (
-            <div key={day} style={{ marginBottom: 14 }}>
-              <div className="lab">{day}</div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 10 }}>
-                {games.map(g => <GameCard key={g.id} g={g} />)}
-              </div>
-            </div>
-          ))}
-          <div className="osrc">Source: ESPN</div>
-        </section>
-      )}
-
-      {table && <Playoffs table={table} />}
+      {table && (['AFC', 'NFC'] as const).map(c => <Seeds key={c} conf={c} table={table} detail />)}
 
       {table && (
-        <section className="ocard">
+        <section className="ocard" data-wide>
           <h2>Point differential, all 32 teams</h2>
           <p className="dek">Points scored minus points allowed so far, the best single measure of how good a team has been. Grouped by division; bars in each team's conference colour.</p>
           <DiffChart table={table} />
           <div className="osrc">Source: ESPN standings</div>
         </section>
       )}
-
-      {table && <Divisions table={table} />}
 
       <section className="s-two">
         {leaders && (
@@ -141,20 +138,20 @@ export function NflPage() {
         {lastWeek && (
           <div className="ocard">
             <h2>{lastWeek.label} results</h2>
-            <div style={{ display: 'grid', gap: 6 }}>{lastWeek.games.map(g => <GameLine key={g.id} g={g} />)}</div>
+            <div style={{ display: 'grid', gap: 6 }}>{lastWeek.games.map((g, i) => <div key={g.id} data-more={i >= 5 || undefined}><GameLine g={g} /></div>)}</div>
           </div>
         )}
       </section>
+      {mine.length > 0 && <section className="ocard">
+        <h2>From the wire</h2>
+        <div className="onews">{mine.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
+      </section>}
+      {table && <Divisions table={table} />}
+      {season && <SeasonScreen d={season} />}
       </>}
     </>
   );
 }
-
-const groupByDay = (games: NflGame[]) => {
-  const m = new Map<string, NflGame[]>();
-  for (const g of games) { const k = fmt(g.start, { weekday: 'long', day: 'numeric', month: 'long' }); m.set(k, [...(m.get(k) ?? []), g]); }
-  return [...m.entries()];
-};
 
 function GameLine({ g, big }: { g: NflGame; big?: boolean }) {
   const row = (t: NflGame['home'], other: NflGame['home']) => (
@@ -165,7 +162,7 @@ function GameLine({ g, big }: { g: NflGame; big?: boolean }) {
   return (
     <div style={{ fontSize: big ? 16 : 13 }}>
       {row(g.away, g.home)}{row(g.home, g.away)}
-      <div style={{ fontSize: 11, color: g.state === 'in' ? '#ff453a' : 'var(--o-ink3)' }}>{g.state === 'pre' ? `${hhmm(g.start)} Rome${g.tv ? ` · ${g.tv}` : ''}` : g.shortDetail}{g.downDistance ? ` · ${g.downDistance}` : ''}</div>
+      <div style={{ fontSize: 11, color: g.state === 'in' ? '#ff453a' : 'var(--o-ink3)' }}>{g.state === 'pre' ? `${big ? '' : `${fmt(g.start, { weekday: 'short', day: 'numeric' })} · `}${hhmm(g.start)} Rome${g.tv ? ` · ${g.tv}` : ''}` : g.shortDetail}{g.downDistance ? ` · ${g.downDistance}` : ''}</div>
     </div>
   );
 }
@@ -187,39 +184,16 @@ function GameCard({ g }: { g: NflGame }) {
   );
 }
 
-function Playoffs({ table }: { table: NflStandingRow[] }) {
-  return (
-    <section className="ocard">
-      <h2>If the season ended today</h2>
-      <p className="dek">The seven playoff teams in each conference: four division leaders, then three wild cards. The top seed has a bye.</p>
-      <div className="s-two" style={{ gap: 24 }}>
-        {(['AFC', 'NFC'] as const).map(conf => {
-          const seeds = table.filter(r => r.conf === conf && r.seed && r.seed <= 7).sort((a, b) => a.seed! - b.seed!);
-          const hunt = table.filter(r => r.conf === conf && (!r.seed || r.seed > 7)).sort((a, b) => b.pct - a.pct || b.diff - a.diff).slice(0, 3);
-          return (
-            <div key={conf}>
-              <div className="lab">{conf}</div>
-              <table className="otable"><tbody>
-                {seeds.map(r => <tr key={r.id}><td style={{ width: 24 }}><b>{r.seed}</b></td><td><NflLogo abbr={r.abbr} />{r.name}<small style={{ color: 'var(--o-ink3)' }}>{r.seed! <= 4 ? ` · ${r.div.replace(`${conf} `, '')} leader` : ' · wild card'}{r.seed === 1 ? ' · bye' : ''}</small></td><td className="n"><Score>{r.w}-{r.l}{r.t ? `-${r.t}` : ''}</Score></td></tr>)}
-                {hunt.map(r => <tr key={r.id} style={{ color: 'var(--o-ink3)' }}><td /><td><NflLogo abbr={r.abbr} />{r.name} <small>· in the hunt</small></td><td className="n">{r.w}-{r.l}</td></tr>)}
-              </tbody></table>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 function DiffChart({ table }: { table: NflStandingRow[] }) {
   const [ref, W] = useWidth<HTMLDivElement>();
+  const grow = useGrow(ref);
   const order = (['AFC', 'NFC'] as const).flatMap(c => DIVS.flatMap(d => table.filter(r => r.div === `${c} ${d}`).sort((a, b) => b.diff - a.diff)));
   const max = Math.max(10, ...order.map(r => Math.abs(r.diff)));
-  const H = 260, l = 34, b = 46, t = 10;
+  const H = 260 + grow, l = 34, b = 46, t = 10;
   const band = (W - l) / order.length, bw = Math.min(18, band * 0.7);
   const y = (v: number) => t + ((max - v) / (2 * max)) * (H - t - b);
   return (
-    <div ref={ref} className="ochart">
+    <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Point differential by team">
         {[-max, 0, max].map(v => <g key={v}><line x1={l} x2={W} y1={y(v)} y2={y(v)} stroke={v === 0 ? 'var(--o-ink3)' : 'var(--o-grid)'} /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v > 0 ? `+${Math.round(v)}` : Math.round(v)}</text></g>)}
         {order.map((r, i) => {
@@ -240,7 +214,7 @@ function DiffChart({ table }: { table: NflStandingRow[] }) {
 
 function Divisions({ table }: { table: NflStandingRow[] }) {
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>The eight divisions</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: 16 }}>
         {(['AFC', 'NFC'] as const).flatMap(c => DIVS.map(d => `${c} ${d}`)).map(div => (

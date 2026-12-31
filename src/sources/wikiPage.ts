@@ -24,7 +24,7 @@ export async function loadWikiPage(title: string): Promise<WikiPage | null> {
   const j = await memJSON<{ parse?: { title: string; text: string }; error?: unknown }>(`https://en.wikipedia.org/w/api.php?${params}`, DAY);
   if (!j.parse) return null;
   const doc = new DOMParser().parseFromString(j.parse.text, 'text/html');
-  doc.querySelectorAll('style, sup, .mw-editsection, .sortkey, [style*="display:none"], [style*="display: none"]').forEach(x => x.remove());
+  doc.querySelectorAll('style, sup, .navbar, .mw-editsection, .sortkey, [style*="display:none"], [style*="display: none"]').forEach(x => x.remove());
   doc.querySelectorAll('br').forEach(x => x.replaceWith('\n'));
   const sections: WikiSection[] = [];
   let h2 = 'Summary', h3 = '';

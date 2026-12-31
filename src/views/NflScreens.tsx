@@ -7,9 +7,10 @@ import { NflLogo, Score } from '../components/common';
 import { Dumbbells, PercentileGrid, ProbCell, QuadrantScatter, RankStrips, Spaghetti, WinProb, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
 import { Chips, usePick } from '../components/tabs';
 import { dayLong, dayShort, fmt, hhmm } from '../core/time';
+import { Best, Decisive, EverySuperBowl, Schedules, SuperBowlRecords, Titles } from './NflBlocks';
 import { nflBox, standingsByWeek, winPct, type NflBox, type NflSeasonFile, type NflSeasonGame, type NflTeamInfo } from '../sources/nflData';
 
-export const NFL_TABS = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['teams', 'Teams'], ['leaders', 'Leaders'], ['race', 'Playoff race'], ['history', 'History'], ['how', 'How it works']] as const;
+export const NFL_TABS = [['home', 'Home'], ['now', 'Now'], ['race', 'Playoff race'], ['power', 'Power'], ['teams', 'Teams'], ['leaders', 'Leaders'], ['history', 'History'], ['how', 'How it works']] as const;
 export type NflTab = typeof NFL_TABS[number][0];
 
 const ME = 'NE';
@@ -50,35 +51,31 @@ export function SeasonScreen({ d }: { d: NflSeasonFile }) {
   const [pick, setPick] = usePick('week');
   const wk = pick ?? `r${currentWeek(d)}`;
   const games = d.games.filter(g => `${g.type === 3 ? 'p' : 'r'}${g.wk}` === wk || (wk === 'p' && g.type === 3));
+  const shown = games.filter(g => g.h !== 'TBD' || wk === 'p');
   const weeks = [...Array.from({ length: 18 }, (_, i) => ({ k: `r${i + 1}`, label: String(i + 1) })), { k: 'p', label: 'Playoffs' }];
   const upTo = playedWeeks(d);
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Every game of {d.season}</h2>
         <p className="dek">Pick a week. Open a game for the box score, the scoring plays and how the chance of winning moved. Kickoffs in Rome time.</p>
         <Chips label="Week" items={weeks} value={wk} set={k => setPick(k)} />
-        {groupByDay(games.filter(g => g.h !== 'TBD' || wk === 'p')).map(([day, gs]) => (
-          <div key={day} style={{ marginBottom: 14 }}>
-            <div className="lab">{day}</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 10, alignItems: 'start' }}>
-              {gs.map(g => <SeasonGame key={g.id} g={g} T={T} />)}
-            </div>
-          </div>
-        ))}
+        <div style={evenGrid(shown.length, [4, 3], 300)}>
+          {shown.map(g => <div key={g.id}><div className="lab">{fmt(Date.parse(g.start), { weekday: 'long', day: 'numeric', month: 'long' })}</div><SeasonGame g={g} T={T} /></div>)}
+        </div>
         {!games.length && <p className="dek">No games scheduled yet.</p>}
         <Src>Source: ESPN</Src>
       </section>
-      {upTo >= 2 && <ResultsGrid d={d} upTo={upTo} />}
       {upTo >= 2 && <StandingsRace d={d} upTo={upTo} />}
+      {upTo >= 2 && <ResultsGrid d={d} upTo={upTo} />}
     </>
   );
 }
 
-const groupByDay = (games: NflSeasonGame[]) => {
-  const m = new Map<string, NflSeasonGame[]>();
-  for (const g of games) { const k = fmt(Date.parse(g.start), { weekday: 'long', day: 'numeric', month: 'long' }); m.set(k, [...(m.get(k) ?? []), g]); }
-  return [...m.entries()];
+/** A grid whose last row is as full as it can be: of the numbers of columns allowed, the one that leaves fewest empty places. */
+export const evenGrid = (n: number, columns: number[], min: number) => {
+  const c = columns.reduce((a, b) => ((b - (n % b)) % b < (a - (n % a)) % a ? b : a));
+  return { display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(max(${min}px, calc((100% - ${(c - 1) * 10}px) / ${c} - 1px)), 1fr))`, gap: 10, alignItems: 'start' } as const;
 };
 
 export function SeasonGame({ g, T, open: start = false }: { g: NflSeasonGame; T: Record<string, NflTeamInfo>; open?: boolean }) {
@@ -241,7 +238,7 @@ function StandingsRace({ d, upTo }: { d: NflSeasonFile; upTo: number }) {
   const now = rk.at(-1)!;
   const lit = new Set([ME, ...Object.entries(now).filter(([, r]) => r <= 3).map(([k]) => k)]);
   return (
-    <section className="ocard">
+    <section className="ocard" data-wide>
       <h2>The conference table, week by week</h2>
       <p className="dek">Rank in the conference by record (then point differential) after every week. The current top three and the Patriots in colour; the top seven make the playoffs.</p>
       <Chips label="Conference" items={[{ k: 'AFC', label: 'AFC' }, { k: 'NFC', label: 'NFC' }]} value={conf} set={setConf} />
@@ -415,7 +412,7 @@ export function TeamsScreen({ d }: { d: NflSeasonFile }) {
   const abbr = d.teams.some(t => t.abbr === pick) ? pick! : ME;
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Pick a team</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
           {(['AFC', 'NFC'] as const).flatMap(c => DIVS.map(dv => `${c} ${dv}`)).map(div => (
@@ -493,10 +490,10 @@ export function TeamSeason({ d, abbr, list = true }: { d: NflSeasonFile; abbr: s
             rows={w.filter(x => x.off != null && x.def != null).map(x => ({ id: String(x.wk), label: `Wk ${x.wk} ${x.opp}`, a: x.def!, b: x.off! }))} />
         </div>}
       </section>}
-      {list && <section className="ocard">
+      {list && <section className="ocard" data-full>
         <h2>Schedule and results</h2>
         <p className="dek">Open a game for the box score and the chance of winning, play by play.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 10, alignItems: 'start' }}>
+        <div style={evenGrid(games.length, [4, 3], 300)}>
           {games.map(g => <div key={g.id}><div className="lab">{g.type === 3 ? g.note ?? 'Playoffs' : `Week ${g.wk}`} · {dayShort(Date.parse(g.start))}</div><SeasonGame g={g} T={T} /></div>)}
         </div>
         <Src>Source: ESPN</Src>
@@ -525,44 +522,39 @@ export function LeadersScreen({ d }: { d: NflSeasonFile }) {
   const qbs = d.pbp?.qbs.filter(q => q.cpoe != null) ?? [];
   return (
     <>
-      {qbs.length > 0 && <section className="ocard">
+      {qbs.length > 0 && <section className="ocard" data-full><div className="tm-pair"><div>
         <h2>The quarterbacks</h2>
         <p className="dek">Value per dropback (EPA, including sacks and scrambles) against accuracy: completion percentage above what the throws' difficulty would predict (CPOE). The best sit top right. Quarterbacks with at least 60 dropbacks.</p>
-        <QuadrantScatter xLabel="Completion % over expected" yLabel="EPA per dropback" fmt={v => v.toFixed(1)} corners={['Elite', 'Productive, less accurate', 'Accurate, little value', 'Struggling']}
+        <QuadrantScatter height={620} xLabel="Completion % over expected" yLabel="EPA per dropback" fmt={v => v.toFixed(1)} corners={['Elite', 'Productive, less accurate', 'Accurate, little value', 'Struggling']}
           points={qbs.map(q => ({ id: q.name + q.team, label: q.name, x: q.cpoe!, y: q.epa, color: q.team === ME ? teamInk(T[ME]) : undefined, tip: <><div className="k">{q.name} · {q.team}</div>EPA/dropback {sign(q.epa)} · CPOE {sign(q.cpoe!, 1)} · success {pct(q.sr)} · {q.dropbacks} dropbacks</> }))} />
-        <table className="otable" style={{ marginTop: 10 }}>
+        <Src>Source: nflverse play-by-play</Src>
+        </div><div>
+        <h2>The twenty best, dropback by dropback</h2>
+        <table className="otable">
           <thead><tr><th>#</th><th>Quarterback</th><th className="n">Dropbacks</th><th className="n">EPA/db</th><th className="n">CPOE</th><th className="n">Success</th></tr></thead>
           <tbody>{qbs.slice(0, 20).map((q, i) => <tr key={q.name + q.team} className={q.team === ME ? 'me' : ''}><td>{i + 1}</td><td><NflLogo abbr={q.team} />{q.name}</td><td className="n">{q.dropbacks}</td><td className="n">{sign(q.epa)}</td><td className="n">{sign(q.cpoe!, 1)}</td><td className="n">{pct(q.sr)}</td></tr>)}</tbody>
         </table>
-        <Src>Source: nflverse play-by-play</Src>
-      </section>}
-      <section className="ocard">
-        <h2>Statistical leaders</h2>
-        {!L ? <p className="dek">Loading…</p> : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 18 }}>
-            {L.map(c => (
-              <div key={c.cat}>
-                <div className="lab">{c.label}</div>
-                {c.rows.map((r, i) => (
-                  <div key={r.name} style={{ display: 'grid', gridTemplateColumns: i === 0 ? '44px 1fr auto' : '16px 1fr auto', gap: 8, alignItems: 'center', fontSize: i === 0 ? 13.5 : 12.5, padding: '3px 0', borderBottom: '1px solid var(--o-line)', fontWeight: r.team === ME ? 700 : 400 }}>
-                    {i === 0 && r.photo ? <img src={r.photo} alt="" style={{ width: 44, height: 32, objectFit: 'cover', objectPosition: 'top' }} loading="lazy" /> : <span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span>}
-                    <span>{r.name} <small style={{ color: 'var(--o-ink3)' }}><NflLogo abbr={r.team} />{r.team}</small></span>
-                    <Score as="b">{r.value}</Score>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
-        <Src>Source: ESPN</Src>
-      </section>
+      </div></div></section>}
+      {!L ? <section className="ocard"><p className="dek">Loading…</p></section> : L.map(c => (
+        <section key={c.cat} className="ocard">
+          <h2>{c.label}</h2>
+          {c.rows.map((r, i) => (
+            <div key={r.name} data-more={i >= 5 || undefined} style={{ display: 'grid', gridTemplateColumns: i === 0 ? '44px 1fr auto' : '16px 1fr auto', gap: 8, alignItems: 'center', fontSize: i === 0 ? 13.5 : 12.5, padding: '3px 0', borderBottom: '1px solid var(--o-line)', fontWeight: r.team === ME ? 700 : 400 }}>
+              {i === 0 && r.photo ? <img src={r.photo} alt="" style={{ width: 44, height: 32, objectFit: 'cover', objectPosition: 'top' }} loading="lazy" /> : <span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span>}
+              <span>{r.name} <small style={{ color: 'var(--o-ink3)' }}><NflLogo abbr={r.team} />{r.team}</small></span>
+              <Score as="b">{r.value}</Score>
+            </div>
+          ))}
+          <Src>Source: ESPN</Src>
+        </section>
+      ))}
     </>
   );
 }
 
 /* ───────────────────────────── Playoff race ───────────────────────────── */
 
-export function RaceScreen({ d }: { d: NflSeasonFile }) {
+export function RaceScreen({ d, now }: { d: NflSeasonFile; now: number }) {
   const T = useTeams(d);
   const upTo = playedWeeks(d);
   const table = upTo ? standingsByWeek(d.games, d.teams, upTo).at(-1)!.table : null;
@@ -570,10 +562,10 @@ export function RaceScreen({ d }: { d: NflSeasonFile }) {
   const top = Object.entries(d.fpi).sort((a, b) => b[1].title - a[1].title).slice(0, 6).map(([k]) => k);
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>The race to the Super Bowl</h2>
         <p className="dek">ESPN simulates the rest of the season thousands of times with its power index. Each column is the share of simulations in which the team gets that far. Seven teams per conference make the playoffs; the top seed skips the first round.</p>
-        <div className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
+        <div className="tm-pair">
           {(['AFC', 'NFC'] as const).map(conf => (
             <div key={conf} style={{ overflowX: 'auto' }}>
               <div className="lab">{conf}</div>
@@ -596,7 +588,7 @@ export function RaceScreen({ d }: { d: NflSeasonFile }) {
         </div>
         <Src>Source: ESPN Football Power Index · “Conf. title” = reaching the Super Bowl</Src>
       </section>
-      <section className="ocard">
+      <section className="ocard" data-wide>
         <h2>Title chances over the season</h2>
         {hist.length >= 2 ? <>
           <p className="dek">Chance of winning the Super Bowl after each week, for the six current favourites and the Patriots.</p>
@@ -604,6 +596,8 @@ export function RaceScreen({ d }: { d: NflSeasonFile }) {
         </> : <p className="dek">The Observer started recording ESPN's odds after week {hist[0]?.wk ?? upTo}; this chart fills in from next week.</p>}
         <Src>Source: ESPN Football Power Index, one reading per week</Src>
       </section>
+      <Decisive d={d} now={now} />
+      <Schedules d={d} />
     </>
   );
 }
@@ -613,37 +607,23 @@ export function RaceScreen({ d }: { d: NflSeasonFile }) {
 // Wikipedia names → today's franchise
 const MOVED: Record<string, string> = { Redskins: 'WSH', 'Football Team': 'WSH', Commanders: 'WSH', Raiders: 'LV', Colts: 'IND', Rams: 'LAR', Chargers: 'LAC', Oilers: 'TEN', Titans: 'TEN' };
 
+export const franchiseOf = (d: NflSeasonFile, name: string) => { const nick = Object.keys(MOVED).find(k => name.endsWith(k)); return nick ? MOVED[nick] : d.teams.find(t => name.endsWith(t.short))?.abbr ?? name; };
+
+/** A past season's final record; moved teams are filed under the initials of their old city. */
+const OLD_ABBR: Record<string, string> = { LAR: 'STL', LAC: 'SD', LV: 'OAK' };
+export const pastSeason = (d: NflSeasonFile, y: number | string, abbr: string) => { const s = d.history.seasons[+y]; return s?.[abbr] ?? s?.[OLD_ABBR[abbr]]; };
+
 export function HistoryScreen({ d }: { d: NflSeasonFile }) {
-  const T = useTeams(d);
   const [conf, setConf] = useState<'AFC' | 'NFC'>('AFC');
   const sb = d.history.superBowls;
-  const franchise = (name: string) => { const nick = Object.keys(MOVED).find(k => name.endsWith(k)); return nick ? MOVED[nick] : d.teams.find(t => name.endsWith(t.short))?.abbr ?? name; };
-  const tally = d.teams.map(t => ({ t, w: sb.filter(s => franchise(s.winner) === t.abbr).length, l: sb.filter(s => franchise(s.loser) === t.abbr).length })).sort((a, b) => b.w - a.w || b.l - a.l);
   const seasons = Object.keys(d.history.seasons).map(Number).sort((a, b) => a - b);
-  const champ = Object.fromEntries(sb.map(s => [s.season, franchise(s.winner)]));
-  const loser = Object.fromEntries(sb.map(s => [s.season, franchise(s.loser)]));
-  const afc = sb.filter(s => s.n > 4 && s.wConf === 'A').length, nfc = sb.filter(s => s.n > 4 && s.wConf === 'N').length;
-  const maxW = Math.max(1, ...tally.map(x => x.w + x.l));
+  const champ = Object.fromEntries(sb.map(s => [s.season, franchiseOf(d, s.winner)]));
+  const loser = Object.fromEntries(sb.map(s => [s.season, franchiseOf(d, s.loser)]));
   return (
     <>
-      <section className="ocard">
-        <h2>Super Bowls by franchise</h2>
-        <p className="dek">{sb.length} Super Bowls since January 1967. Since the 1970 merger the NFC has won {nfc}, the AFC {afc}. Solid bars are titles, light bars lost Super Bowls. Teams that moved are counted with today's franchise.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))', columnGap: 30 }}>
-          {tally.map(({ t, w, l }) => (
-            <div key={t.abbr} style={{ display: 'grid', gridTemplateColumns: '120px 1fr 48px', gap: 8, alignItems: 'center', fontSize: 12, padding: '2px 0', fontWeight: t.abbr === ME ? 700 : 400 }}>
-              <span style={{ whiteSpace: 'nowrap' }}><NflLogo abbr={t.abbr} />{t.short}</span>
-              <span style={{ display: 'flex', height: 10 }}>
-                <span style={{ width: `${(w / maxW) * 100}%`, background: teamInk(t), borderRadius: '2px 0 0 2px' }} />
-                <span style={{ width: `${(l / maxW) * 100}%`, background: teamInk(t), opacity: 0.3 }} />
-              </span>
-              <span style={{ color: 'var(--o-ink2)', textAlign: 'right' }}>{w}–{l}</span>
-            </div>
-          ))}
-        </div>
-        <Src>Source: Wikipedia, List of Super Bowl champions</Src>
-      </section>
-
+      <Titles d={d} head={<h2>Super Bowls by franchise</h2>} />
+      <SuperBowlRecords d={d} />
+      <Best d={d} shown={16} head={<h2>The best since 2002</h2>} />
       {seasons.length > 0 && <section className="ocard">
         <h2>Every team since 2002</h2>
         <p className="dek">Winning percentage of every season since the league went to 32 teams and eight divisions. Deep blue is a great season, deep orange a terrible one; ★ won the Super Bowl, ◆ lost it, a small number is the playoff seed. Dynasties show up as long blue rows.</p>
@@ -655,7 +635,7 @@ export function HistoryScreen({ d }: { d: NflSeasonFile }) {
               <tr key={t.abbr} className={t.abbr === ME ? 'me' : ''} style={{ borderTop: i % 4 === 0 ? '2px solid var(--o-line)' : undefined }}>
                 <td style={{ whiteSpace: 'nowrap' }}><NflLogo abbr={t.abbr} />{t.short}</td>
                 {seasons.map(y => {
-                  const s = d.history.seasons[y]?.[t.abbr];
+                  const s = pastSeason(d, y, t.abbr);
                   if (!s) return <td key={y} />;
                   const mark = champ[y] === t.abbr ? '★' : loser[y] === t.abbr ? '◆' : s.seed && s.seed <= 7 ? String(s.seed) : '';
                   return <td key={y} className="n" title={`${y}: ${s.w}-${s.l}${s.t ? `-${s.t}` : ''}${s.seed && s.seed <= 7 ? `, seed ${s.seed}` : ''}${mark === '★' ? ', Super Bowl champions' : mark === '◆' ? ', lost the Super Bowl' : ''}`}
@@ -668,17 +648,7 @@ export function HistoryScreen({ d }: { d: NflSeasonFile }) {
         <Src>Source: ESPN standings</Src>
       </section>}
 
-      <section className="ocard">
-        <h2>Every Super Bowl</h2>
-        <table className="otable" style={{ fontSize: 12 }}>
-          <thead><tr><th>Game</th><th>Date</th><th>Champion</th><th className="n">Score</th><th>Runner-up</th><th>Venue</th></tr></thead>
-          <tbody>{[...sb].reverse().map(s => {
-            const w = franchise(s.winner), l = franchise(s.loser);
-            return <tr key={s.n} className={w === ME || l === ME ? 'me' : ''}><td>{s.roman}</td><td style={{ whiteSpace: 'nowrap' }}>{fmt(Date.parse(s.date), { day: 'numeric', month: 'short', year: 'numeric' })}</td><td>{T[w] && <NflLogo abbr={w} />}{s.winner}</td><td className="n">{s.ws}–{s.ls}</td><td>{T[l] && <NflLogo abbr={l} />}{s.loser}</td><td style={{ color: 'var(--o-ink3)' }}>{s.venue}</td></tr>;
-          })}</tbody>
-        </table>
-        <Src>Source: Wikipedia, List of Super Bowl champions</Src>
-      </section>
+      <EverySuperBowl d={d} />
     </>
   );
 }
@@ -697,10 +667,11 @@ export function HowScreen({ d }: { d: NflSeasonFile }) {
     ['Conference championships', cc ? Date.parse(cc.start) : null, 'AFC and NFC titles'],
     ['Super Bowl', sbg ? Date.parse(sbg.start) : null, 'One game, neutral site'],
   ];
-  const P = ({ children }: { children: ReactNode }) => <p style={{ margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const P = ({ children }: { children: ReactNode }) => <p style={{ breakInside: 'avoid', margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const H = { breakAfter: 'avoid' as const };
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>The {d.season} season at a glance</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
           {steps.map(([name, t, what], i) => (
@@ -713,29 +684,21 @@ export function HowScreen({ d }: { d: NflSeasonFile }) {
         </div>
         <Src>Dates: ESPN schedule</Src>
       </section>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>The league</h2>
+      <section className="ocard" data-full>
+        <div style={{ columns: '360px 3', columnGap: 36 }}>
+          <h2 style={H}>The league</h2>
           <P><b>32 teams, two conferences</b> (AFC and NFC), each split into four divisions of four: East, North, South and West.</P>
           <P><b>The schedule is a formula.</b> Each team plays its three division rivals twice (6 games), all four teams of one division in its own conference (4) and of one in the other conference (4), the two teams that finished in the same place in the remaining divisions of its conference (2), and one more team from the other conference (1): 17 games, plus one week off, the bye.</P>
           <P><b>Standings</b> go by winning percentage; a tie counts as half a win. When teams are level, tiebreakers decide, in this order: head-to-head, record within the division (for division rivals) or the conference, record against common opponents, strength of victory, strength of schedule, then points.</P>
-        </div>
-        <div className="ocard">
-          <h2>The playoffs</h2>
+          <h2 style={H}>The playoffs</h2>
           <P><b>Seven teams per conference.</b> The four division winners are seeded 1 to 4 by record, whatever it is; the three best other teams are the wild cards, seeds 5 to 7.</P>
           <P><b>Only the top seed rests</b> in the first round, so finishing first matters: the bye and home field until the Super Bowl. In each round the higher seed hosts. After every round the top seed left plays the lowest one left.</P>
           <P><b>Single elimination.</b> One game per round, no series; the Super Bowl is played at a site chosen years ahead.</P>
-        </div>
-      </section>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>Rules worth knowing</h2>
+          <h2 style={H}>Rules worth knowing</h2>
           <P><b>Overtime:</b> 10 minutes in the regular season, 15 in the playoffs. Since 2025 both teams get the ball at least once, even if the first scores a touchdown; after that, next score wins. Regular-season games can still end tied; playoff games cannot.</P>
           <P><b>Kickoffs:</b> since 2024 the “dynamic kickoff” lines both teams up close together, so more kicks are returned. A touchback brings the ball to the 35.</P>
           <P><b>Two-point conversion:</b> after a touchdown, a kick from the 15 is worth one point, a play from the 2 is worth two.</P>
-        </div>
-        <div className="ocard">
-          <h2>Reading the numbers in this section</h2>
+          <h2 style={H}>Reading the numbers in this section</h2>
           <P><b>EPA (expected points added):</b> every down-distance-field position has an expected value in points. A play's EPA is how much it moved that value. Summed or averaged, it is the best single measure of how good an offence or a defence is, because it accounts for situation, not just yards.</P>
           <P><b>Success rate:</b> share of plays with positive EPA. It rewards consistency; EPA also rewards big plays.</P>
           <P><b>CPOE:</b> a quarterback's completion percentage minus what an average passer would complete on the same throws.</P>

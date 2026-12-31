@@ -48,7 +48,7 @@ export function WikiArchive({ title, intro, editions, event }: { title: string; 
   ));
   const open = (t: string) => { setTrail(x => [...x, t]); setSection(null); };
   return (
-    <section className="ocard arc">
+    <section className="ocard arc" data-full>
       <h2>{title}</h2>
       <p className="dek">{intro}</p>
       <Chips label="Edition" items={editions.map(e => ({ k: e.k, label: e.label }))} value={edition.k} set={k => { setPick(k); setTrail([]); setSection(null); }} />

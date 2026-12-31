@@ -7,10 +7,11 @@ import { PercentileGrid, ProbCell, QuadrantScatter, RankStrips, ordinal, ranks, 
 import { Chips, usePick } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
 import { dayShort, fmt, hhmm } from '../core/time';
-import { FootballBox } from './NflScreens';
+import { ChampionRecords, Champions, ConferenceFinals, ConferenceStrength, EverySeason, HeismanMarket, OutsideRecord, Podiums, PollWeeks, QbList, TitlesByConference } from './CfbBlocks';
+import { FootballBox, evenGrid } from './NflScreens';
 import { TexasDeserved } from './TexasBlocks';
 
-export const CFB_TABS = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['rankings', 'Rankings'], ['conferences', 'Conferences'], ['heisman', 'Heisman'], ['history', 'History'], ['how', 'How it works']] as const;
+export const CFB_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['rankings', 'Rankings'], ['conferences', 'Conferences'], ['heisman', 'Heisman'], ['history', 'History'], ['how', 'How it works']] as const;
 export type CfbTab = typeof CFB_TABS[number][0];
 
 export interface CfbTeam { id: string; school: string; mascot: string; abbr: string; conference: string; color: string | null; alt: string | null; logo: string | null }
@@ -24,9 +25,11 @@ export interface CfbFile {
   markets: { heisman: { title: string; rows: { name: string; p: number }[] } | null; title: { title: string; rows: { name: string; p: number }[] } | null };
   history: { champions: { year: number; champion: string; conference: string | null; second: string | null; third: string | null }[] };
 }
+/** The lower divisions have a coaches' poll too: only the rankings of top-division teams count here. */
+const topDivision = (x: CfbFile) => { const top = new Set(x.teams.map(t => t.school)); return x.polls.filter(p => p.ranks.filter(r => top.has(r[1])).length > p.ranks.length / 2); };
 export function useCfbSeason(enabled = true) {
   const [d, setD] = useState<CfbFile | null>(null);
-  useEffect(() => { if (!enabled) return; let on = true; getJSON<CfbFile>(`${import.meta.env.BASE_URL}data/cfb-season.json`, 15 * 60e3).then(x => on && setD(x)).catch(() => {}); return () => { on = false; }; }, [enabled]);
+  useEffect(() => { if (!enabled) return; let on = true; getJSON<CfbFile>(`${import.meta.env.BASE_URL}data/cfb-season.json`, 15 * 60e3).then(x => on && setD({ ...x, polls: topDivision(x) })).catch(() => {}); return () => { on = false; }; }, [enabled]);
   return d;
 }
 
@@ -48,9 +51,9 @@ export const CfbLogo = ({ t }: { t?: CfbTeam }) => {
     </>
   );
 };
-const ink = (t?: CfbTeam) => {
+export const cfbInk = (t?: CfbTeam) => {
   const lum = (h: string | null) => { if (!h) return -1; const n = parseInt(h.replace('#', ''), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
-  for (const c of [t?.color ?? null, t?.alt ?? null]) { const l = lum(c); if (l > 0.12 && l < 0.75) return c!; }
+  for (const c of [t?.color ?? null, t?.alt ?? null]) { const l = lum(c); if (l > 0.17 && l < 0.79) return c!; }
   return 'var(--o-accent)';
 };
 /** AP rank of every team in a given week (latest poll up to that week). */
@@ -77,21 +80,16 @@ export function SeasonScreen({ d }: { d: CfbFile }) {
   const games = d.games.filter(g => (wk === 'post' ? g.type === 'postseason' : g.type === 'regular' && g.week === wk))
     .filter(g => filter === 'all' || (filter === 'top' ? rk[g.h] || rk[g.a] || g.h === ME || g.a === ME : P4.includes(g.hc ?? '') || P4.includes(g.ac ?? '')))
     .sort((a, b) => a.start.localeCompare(b.start));
-  const days = new Map<string, CfbGame[]>();
-  for (const g of games) { const k = fmt(Date.parse(g.start), { weekday: 'long', day: 'numeric', month: 'long' }); days.set(k, [...(days.get(k) ?? []), g]); }
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Every game of {d.season}</h2>
         <p className="dek">Pick a week. Open a finished game for the box score, the drives and how the chance of winning moved. Kickoffs in Rome time; AP rank before the game.</p>
         <Chips label="Week" items={[...weeks.map(w => ({ k: String(w), label: String(w) })), ...(d.games.some(g => g.type === 'postseason') ? [{ k: 'post', label: 'Bowls & playoff' }] : [])]} value={String(wk)} set={setPick} />
         <Chips label="Filter" items={[{ k: 'top', label: 'Top 25 and Texas' }, { k: 'p4', label: 'Power four' }, { k: 'all', label: 'All FBS' }]} value={filter} set={setFilter} />
-        {[...days.entries()].map(([day, gs]) => (
-          <div key={day} style={{ marginBottom: 12 }}>
-            <div className="lab">{day}</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 8, alignItems: 'start' }}>{gs.map(g => <CfbGameCard key={g.id} g={g} T={T} rk={rk} />)}</div>
-          </div>
-        ))}
+        <div style={evenGrid(games.length, [4, 3], 300)}>
+          {games.map(g => <div key={g.id}><div className="lab">{fmt(Date.parse(g.start), { weekday: 'long', day: 'numeric', month: 'long' })}</div><CfbGameCard g={g} T={T} rk={rk} /></div>)}
+        </div>
         {!games.length && <p className="dek">No games for this filter.</p>}
         <Src>Sources: CollegeFootballData, ESPN (box scores)</Src>
       </section>
@@ -115,7 +113,7 @@ export function CfbGameCard({ g, T, rk }: { g: CfbGame; T: Record<string, CfbTea
         {row(g.a, g.as, g.done && !hw)}{row(g.h, g.hs, hw)}
         <div style={{ fontSize: 11, color: 'var(--o-ink3)', marginTop: 2 }}>{g.done ? `Final${g.hwp != null ? ` · post-game win expectancy ${pc(hw ? g.hwp : 1 - g.hwp)}` : ''}` : `${hhmm(Date.parse(g.start))} Rome`}{g.neutral ? ' · neutral site' : ''}{g.done && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}</div>
       </button>
-      {open && <FootballBox id={g.id} live={false} league="college-football" away={{ abbr: T[g.a]?.abbr ?? g.a, name: g.a, color: ink(T[g.a]) }} home={{ abbr: T[g.h]?.abbr ?? g.h, name: g.h, color: ink(T[g.h]) }} Logo={ab => <CfbLogo t={Object.values(T).find(t => t.abbr === ab)} />} />}
+      {open && <FootballBox id={g.id} live={false} league="college-football" away={{ abbr: T[g.a]?.abbr ?? g.a, name: g.a, color: cfbInk(T[g.a]) }} home={{ abbr: T[g.h]?.abbr ?? g.h, name: g.h, color: cfbInk(T[g.h]) }} Logo={ab => <CfbLogo t={Object.values(T).find(t => t.abbr === ab)} />} />}
     </div>
   );
 }
@@ -159,8 +157,8 @@ export function PowerScreen({ d }: { d: CfbFile }) {
   const confs = [...new Set(d.teams.map(t => t.conference))].sort();
   const rowsOf = (list: string[]) => list.map(s => ({ id: s, label: <><CfbLogo t={T[s]} />{rk[s] ? <small style={{ color: 'var(--o-ink3)' }}>{rk[s]} </small> : null}{s}</>, values: V[s], me: s === ME }));
   const list = conf === 'Top 40' ? bySp.slice(0, 40) : d.teams.filter(t => t.conference === conf).map(t => t.school).filter(s => V[s]);
-  const confAvg = confs.map(c => { const xs = d.teams.filter(t => t.conference === c).map(t => V[t.school]?.sp).filter((x): x is number => x != null); return { c, avg: xs.reduce((a, b) => a + b, 0) / (xs.length || 1), n: xs.length, xs }; }).filter(x => x.n).sort((a, b) => b.avg - a.avg);
-  const lo = Math.min(...confAvg.flatMap(c => c.xs)), hi = Math.max(...confAvg.flatMap(c => c.xs));
+  const chances = d.teams.filter(t => (d.fpi[t.id]?.playoff ?? 0) > 0).sort((a, b) => d.fpi[b.id].playoff - d.fpi[a.id].playoff || d.fpi[b.id].title - d.fpi[a.id].title || d.fpi[b.id].fpi - d.fpi[a.id].fpi).slice(0, 20);
+  const seeded = chances.length === 12 && chances.every(t => d.fpi[t.id].playoff >= 100);
   const lit = new Set([ME, ...bySp.slice(0, 6)]);
   return (
     <>
@@ -173,7 +171,7 @@ export function PowerScreen({ d }: { d: CfbFile }) {
         <h2>Offence against defence</h2>
         <p className="dek">Every FBS team. Right gains more per play, up allows less. Labels on the AP Top 25 and Texas; in colour the top six by SP+ and Texas.</p>
         <QuadrantScatter height={480} invertY xLabel="Offence: EPA per play" yLabel="Defence: EPA allowed (less ↑)" corners={['Contenders', 'Defence first', 'Offence first', 'Rebuilding']}
-          points={Object.entries(V).filter(([, v]) => v.epaOff != null && v.epaDef != null).map(([s, v]) => ({ id: s, label: rk[s] || s === ME ? (T[s]?.abbr ?? s) : '', x: v.epaOff!, y: v.epaDef!, color: lit.has(s) ? (s === ME ? BURNT : ink(T[s])) : undefined, tip: <><div className="k">{s} · {T[s]?.conference}</div>EPA off {sg(v.epaOff!)} · def {sg(v.epaDef!)} · SP+ {v.sp != null ? sg(v.sp, 1) : '–'}</> }))} />
+          points={Object.entries(V).filter(([, v]) => v.epaOff != null && v.epaDef != null).map(([s, v]) => ({ id: s, label: rk[s] || s === ME ? (T[s]?.abbr ?? s) : '', x: v.epaOff!, y: v.epaDef!, color: lit.has(s) ? (s === ME ? BURNT : cfbInk(T[s])) : undefined, tip: <><div className="k">{s} · {T[s]?.conference}</div>EPA off {sg(v.epaOff!)} · def {sg(v.epaDef!)} · SP+ {v.sp != null ? sg(v.sp, 1) : '–'}</> }))} />
         <Src>Source: CollegeFootballData</Src>
       </section>
       <section className="ocard">
@@ -183,34 +181,20 @@ export function PowerScreen({ d }: { d: CfbFile }) {
         <PercentileGrid rows={rowsOf(list)} cols={COLS} initial="sp" />
         <Src>Sources: CollegeFootballData (SP+, PPA, advanced stats), ESPN FPI</Src>
       </section>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>The strongest conferences</h2>
-          <p className="dek">Every team's SP+ (dots) and the conference average (line).</p>
-          {confAvg.map(c => (
-            <div key={c.c} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 46px', gap: 8, alignItems: 'center', fontSize: 12, margin: '6px 0' }}>
-              <span style={{ fontWeight: P4.includes(c.c) ? 700 : 400 }}>{c.c}</span>
-              <span style={{ position: 'relative', height: 14, borderTop: '1px solid var(--o-grid)', marginTop: 7 }}>
-                {c.xs.map((x, i) => <span key={i} style={{ position: 'absolute', left: `${((x - lo) / (hi - lo || 1)) * 100}%`, top: -5, width: 7, height: 7, borderRadius: '50%', background: 'var(--o-other)', opacity: 0.7 }} />)}
-                <span style={{ position: 'absolute', left: `${((c.avg - lo) / (hi - lo || 1)) * 100}%`, top: -9, width: 2, height: 16, background: 'var(--o-ink)' }} />
-              </span>
-              <b>{sg(c.avg, 1)}</b>
-            </div>
-          ))}
-        </div>
+      <ConferenceStrength d={d} head={<h2>The strongest conferences</h2>} />
         <div className="ocard">
           <h2>Résumé against strength</h2>
           <p className="dek">AP rank against SP+ rank for the ranked teams. Above the diagonal: ranked higher than their play says.</p>
           <QuadrantScatter height={360} invertY xLabel="SP+ rank (better →)" yLabel="AP rank (better ↑)" fmt={v => String(Math.round(Math.abs(v)))} corners={['Earned it', 'Overrated by voters', 'Underrated', '']}
             points={Object.entries(rk).filter(([s]) => bySp.includes(s)).map(([s, r]) => ({ id: s, label: T[s]?.abbr ?? s, x: -(bySp.indexOf(s) + 1), y: r, color: s === ME ? BURNT : undefined, tip: <><div className="k">{s}</div>AP {r} · SP+ {bySp.indexOf(s) + 1}</> }))} />
+          <Src>Sources: AP, CollegeFootballData</Src>
         </div>
-      </section>
-      {Object.keys(d.fpi).length > 0 && <section className="ocard">
-        <h2>Playoff chances</h2>
-        <p className="dek">ESPN's Football Power Index simulates the rest of the season: the teams most likely to make the 12-team playoff.</p>
+      {chances.length > 0 && <section className="ocard" data-full>
+        <h2>{seeded ? 'The twelve teams of the playoff' : 'Playoff chances'}</h2>
+        <p className="dek">ESPN's Football Power Index simulates the rest of the season: {seeded ? 'the chance of winning the title for each of the twelve.' : 'the teams most likely to make the 12-team playoff.'}</p>
         <table className="otable" style={{ fontSize: 12.5 }}>
           <thead><tr><th>Team</th><th className="n">Record</th><th className="n">FPI</th><th className="n">Proj. W-L</th><th className="n">Win conference</th><th className="n">Make playoff</th><th className="n">Win title</th></tr></thead>
-          <tbody>{d.teams.filter(t => d.fpi[t.id]).sort((a, b) => (d.fpi[b.id].playoff ?? 0) - (d.fpi[a.id].playoff ?? 0)).slice(0, 20).map(t => { const f = d.fpi[t.id], r = record(d, t.school); return <tr key={t.id} className={t.school === ME ? 'me' : ''}><td><CfbLogo t={t} />{t.school}</td><td className="n">{r.w}-{r.l}</td><td className="n">{sg(f.fpi, 1)}</td><td className="n">{f.projW}-{f.projL}</td><ProbCell p={f.conf} /><ProbCell p={f.playoff} /><ProbCell p={f.title} color="var(--o-s4)" /></tr>; })}</tbody>
+          <tbody>{chances.map(t => { const f = d.fpi[t.id], r = record(d, t.school); return <tr key={t.id} className={t.school === ME ? 'me' : ''}><td><CfbLogo t={t} />{t.school}</td><td className="n">{r.w}-{r.l}</td><td className="n">{sg(f.fpi, 1)}</td><td className="n">{f.projW}-{f.projL}</td><ProbCell p={f.conf} /><ProbCell p={f.playoff} /><ProbCell p={f.title} color="var(--o-s4)" /></tr>; })}</tbody>
         </table>
         <Src>Source: ESPN FPI</Src>
       </section>}
@@ -229,23 +213,24 @@ export function RankingsScreen({ d }: { d: CfbFile }) {
   const top = new Set([ME, ...(last?.ranks.slice(0, 6).map(r => r[1]) ?? [])]);
   const prev = ps.at(-2);
   const prevRank = Object.fromEntries((prev?.ranks ?? []).map(r => [r[1], r[0]]));
-  const all = ['AP', 'Coaches', 'CFP'].map(k => d.polls.filter(p => p.poll === k).sort((a, b) => a.week - b.week).at(-1));
+  const all = ['AP', 'Coaches', 'CFP'].map(k => d.polls.filter(p => p.poll === k).sort((a, b) => (a.type === b.type ? a.week - b.week : a.type === 'regular' ? -1 : 1)).at(-1));
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>The polls, week by week</h2>
         <Chips label="Poll" items={(['AP', 'Coaches', 'CFP'] as const).filter(k => d.polls.some(p => p.poll === k)).map(k => ({ k, label: k === 'CFP' ? 'Playoff committee' : `${k} poll` }))} value={poll} set={setPoll} />
         <p className="dek">Rank in every {poll === 'CFP' ? 'committee ranking' : 'poll'} of the season; the current top six and Texas in colour.</p>
-        {ps.length > 1 && <BumpChart weeks={ps.map(p => p.week)} maxRank={25} series={teams.map(s => ({ id: s, name: s, ranks: ps.map(p => p.ranks.find(r => r[1] === s)?.[0] ?? null), color: top.has(s) ? (s === ME ? BURNT : ink(T[s])) : undefined }))} />}
+        {ps.length > 1 && <BumpChart weeks={ps.map(p => p.week)} maxRank={25} series={teams.map(s => ({ id: s, name: s, ranks: ps.map(p => p.ranks.find(r => r[1] === s)?.[0] ?? null), color: top.has(s) ? (s === ME ? BURNT : cfbInk(T[s])) : undefined }))} />}
         <Src>Source: CollegeFootballData</Src>
       </section>
       <section className="s-two">
         <div className="ocard">
-          <h2>{poll === 'CFP' ? 'Committee ranking' : `${poll} Top 25`}, week {last?.week}</h2>
+          <h2>{poll === 'CFP' ? 'Committee ranking' : `${poll} Top 25`}, {last?.type === 'regular' ? `week ${last.week}` : 'final'}</h2>
           <table className="otable" style={{ fontSize: 12.5 }}>
             <thead><tr><th className="n">#</th><th>Team</th><th className="n">Record</th><th className="n">Move</th><th className="n">1st</th><th className="n">Points</th></tr></thead>
             <tbody>{last?.ranks.map(([r, s, fp, pts]) => { const was = prevRank[s], rec = record(d, s); return <tr key={s} className={s === ME ? 'me' : ''}><td className="n">{r}</td><td><CfbLogo t={T[s]} />{s}</td><td className="n">{rec.w}-{rec.l}</td><td className="n" style={{ color: !was ? 'var(--o-s1)' : was > r ? 'var(--o-s3)' : was < r ? 'var(--o-s2)' : 'var(--o-ink3)' }}>{!was ? 'new' : was > r ? `▲${was - r}` : was < r ? `▼${r - was}` : '–'}</td><td className="n">{fp || ''}</td><td className="n">{pts || ''}</td></tr>; })}</tbody>
           </table>
+          <Src>Source: CollegeFootballData; records up to today</Src>
         </div>
         <div className="ocard">
           <h2>The polls side by side</h2>
@@ -254,8 +239,11 @@ export function RankingsScreen({ d }: { d: CfbFile }) {
             <thead><tr><th>Team</th>{all.map((p, i) => p && <th key={i} className="n">{['AP', 'Coaches', 'CFP'][i]}</th>)}</tr></thead>
             <tbody>{(all[0]?.ranks ?? []).map(([, s]) => <tr key={s} className={s === ME ? 'me' : ''}><td><CfbLogo t={T[s]} />{s}</td>{all.map((p, i) => p && <td key={i} className="n">{p.ranks.find(r => r[1] === s)?.[0] ?? '–'}</td>)}</tr>)}</tbody>
           </table>
+          <Src>Source: CollegeFootballData</Src>
         </div>
       </section>
+      <PollWeeks d={d} polls={ps} first />
+      <PollWeeks d={d} polls={ps} first={false} />
     </>
   );
 }
@@ -270,7 +258,8 @@ export function ConferencesScreen({ d }: { d: CfbFile }) {
     .sort((a, b) => (b.c.w - b.c.l) - (a.c.w - a.c.l) || b.c.w - a.c.w || (b.o.w - b.o.l) - (a.o.w - a.o.l));
   const titleGame = d.games.find(g => g.notes && new RegExp(`${conf.replace('+', '\\+')}.*Championship`, 'i').test(g.notes));
   return (
-    <section className="ocard">
+    <>
+    <section className="ocard" data-wide>
       <h2>Conference standings</h2>
       <Chips label="Conference" items={confs.map(c => ({ k: c, label: c }))} value={conf} set={setConf} />
       <p className="dek">Conference record first (it decides who plays the championship game), then overall.{titleGame ? ` Championship game: ${dayShort(Date.parse(titleGame.start))}${titleGame.venue ? `, ${titleGame.venue}` : ''}.` : ''}</p>
@@ -280,6 +269,17 @@ export function ConferencesScreen({ d }: { d: CfbFile }) {
       </table>
       <Src>Computed from CollegeFootballData results; tiebreakers not applied</Src>
     </section>
+    <section className="ocard">
+      <h2>Scored and allowed</h2>
+      <p className="dek">Points per game of the {/Independent/.test(conf) ? 'independents' : `${conf} teams`}: right scores more, up allows less.</p>
+      <QuadrantScatter height={330} invertY xLabel="Points scored per game" yLabel="Points allowed (less is better)" fmt={v => String(Math.round(v))} corners={['Both sides', 'Defence first', 'Offence first', 'Struggling']}
+        points={rows.filter(r => r.o.w + r.o.l > 0).map(({ t, o }) => { const n = o.w + o.l; return { id: t.school, label: t.abbr, x: o.pf / n, y: o.pa / n, color: t.school === ME ? BURNT : undefined, tip: <><div className="k">{t.school} · {o.w}-{o.l}</div>{(o.pf / n).toFixed(1)} scored · {(o.pa / n).toFixed(1)} allowed per game</> }; })} />
+      <Src>Source: CollegeFootballData</Src>
+    </section>
+    <ConferenceFinals d={d} />
+    <OutsideRecord d={d} />
+    <ConferenceStrength d={d} head={<h2>The strongest conferences</h2>} />
+    </>
   );
 }
 
@@ -287,27 +287,29 @@ export function ConferencesScreen({ d }: { d: CfbFile }) {
 
 export function HeismanScreen({ d }: { d: CfbFile }) {
   const T = useT(d);
-  const m = d.markets.heisman;
+  const m = d.markets.heisman, qbs = d.qbs.filter(q => T[q.team]);
   return (
     <>
-      <section className="ocard">
-        <h2>The Heisman race</h2>
-        <p className="dek">The Heisman Trophy goes to the season's best player, voted by journalists and former winners; the ceremony is in New York in December. It is almost always a quarterback (or a running back) from a top team.</p>
-        {m ? m.rows.slice(0, 10).map(r => <div key={r.name} style={{ display: 'grid', gridTemplateColumns: '200px 1fr 44px', gap: 8, alignItems: 'center', fontSize: 13, margin: '4px 0' }}><span>{r.name}</span><span style={{ height: 10, width: `${(r.p / m.rows[0].p) * 100}%`, background: 'var(--o-s1)', borderRadius: 2 }} /><b>{Math.round(r.p)}%</b></div>)
-          : <p className="dek" style={{ fontSize: 12.5 }}>No betting market is open on Kalshi right now: below, the numbers that usually decide the vote.</p>}
-        {m && <Src>Source: Kalshi</Src>}
-      </section>
-      {d.qbs.length > 0 && <section className="ocard">
-        <h2>The quarterbacks</h2>
-        <p className="dek">Value per play (predicted points added) against total value this season. The Heisman favourites are usually top right: efficient and on the field a lot. Quarterbacks with at least 80 plays.</p>
-        <QuadrantScatter xLabel="EPA per play" yLabel="Total EPA" fmt={v => v.toFixed(1)} fmtX={v => v.toFixed(2)} corners={['Heisman territory', 'Volume', 'Efficient, fewer plays', 'Struggling']}
-          points={d.qbs.map(q => ({ id: q.name + q.team, label: q.total >= (d.qbs[8]?.total ?? 0) || q.team === ME ? q.name.split(' ').slice(-1)[0] : '', x: q.avg, y: q.total, color: q.team === ME ? BURNT : undefined, tip: <><div className="k">{q.name} · {q.team}</div>{sg(q.avg)} per play · total {q.total.toFixed(1)} · passing {sg(q.pass)} · rushing {sg(q.rush)}</> }))} />
-        <table className="otable" style={{ fontSize: 12.5, marginTop: 10 }}>
-          <thead><tr><th>#</th><th>Quarterback</th><th>Team</th><th className="n">EPA/play</th><th className="n">Passing</th><th className="n">Rushing</th><th className="n">Total</th></tr></thead>
-          <tbody>{d.qbs.slice(0, 20).map((q, i) => <tr key={q.name + q.team} className={q.team === ME ? 'me' : ''}><td>{i + 1}</td><td>{q.name}</td><td><CfbLogo t={T[q.team]} />{q.team}</td><td className="n">{sg(q.avg)}</td><td className="n">{sg(q.pass)}</td><td className="n">{sg(q.rush)}</td><td className="n"><b>{q.total.toFixed(1)}</b></td></tr>)}</tbody>
-        </table>
-        <Src>Source: CollegeFootballData (PPA, garbage time excluded)</Src>
-      </section>}
+      {qbs.length > 0 && <section className="ocard" data-full><div className="tm-pair">
+        <div>
+          <h2>The quarterbacks</h2>
+          <p className="dek">Value per play (predicted points added) against total value this season. The Heisman favourites are usually top right: efficient and on the field a lot. Quarterbacks with at least 80 plays.</p>
+          <QuadrantScatter height={600} xLabel="EPA per play" yLabel="Total EPA" fmt={v => v.toFixed(1)} fmtX={v => v.toFixed(2)} corners={['Heisman territory', 'Volume', 'Efficient, fewer plays', 'Struggling']}
+            points={qbs.map(q => ({ id: q.name + q.team, label: q.total >= (qbs[14]?.total ?? 0) || q.team === ME ? q.name.split(' ').slice(-1)[0] : '', x: q.avg, y: q.total, color: q.team === ME ? BURNT : undefined, tip: <><div className="k">{q.name} · {q.team}</div>{sg(q.avg)} per play · total {q.total.toFixed(1)} · passing {sg(q.pass)} · rushing {sg(q.rush)}</> }))} />
+          <Src>Source: CollegeFootballData (PPA, garbage time excluded)</Src>
+        </div>
+        <div>
+          <h2>The twenty most valuable</h2>
+          <table className="otable" style={{ fontSize: 12.5 }}>
+            <thead><tr><th>#</th><th>Quarterback</th><th>Team</th><th className="n">EPA/play</th><th className="n">Passing</th><th className="n">Rushing</th><th className="n">Total</th></tr></thead>
+            <tbody>{qbs.slice(0, 20).map((q, i) => <tr key={q.name + q.team} className={q.team === ME ? 'me' : ''}><td>{i + 1}</td><td>{q.name}</td><td><CfbLogo t={T[q.team]} />{q.team}</td><td className="n">{sg(q.avg)}</td><td className="n">{sg(q.pass)}</td><td className="n">{sg(q.rush)}</td><td className="n"><b>{q.total.toFixed(1)}</b></td></tr>)}</tbody>
+          </table>
+        </div>
+      </div></section>}
+      {m ? <HeismanMarket d={d} shown={10} head={<><h2>{m.title.replace(/ Winner$/, '')}: the favourites</h2><p className="dek">The trophy goes to the season's best player, voted by journalists and former winners and handed over in New York in December. It is almost always a quarterback, or a running back, from a top team.</p></>} />
+        : <section className="ocard"><h2>The Heisman race</h2><p className="dek">The trophy goes to the season's best player, voted by journalists and former winners and handed over in New York in December. No betting market is open on Kalshi right now: the numbers here are the ones that usually decide the vote.</p></section>}
+      <QbList d={d} by="pass" head="The best passers" dek="Points added by every pass play, sacks included." />
+      <QbList d={d} by="rush" head="The best runners at quarterback" dek="Points added by every run of theirs." />
     </>
   );
 }
@@ -315,31 +317,13 @@ export function HeismanScreen({ d }: { d: CfbFile }) {
 /* ───────────────────────────── History ───────────────────────────── */
 
 export function HistoryScreen({ d }: { d: CfbFile }) {
-  const T = useT(d);
-  const ch = d.history.champions;
-  const count = Object.entries(ch.reduce<Record<string, number>>((a, c) => { a[c.champion] = (a[c.champion] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
-  const confs = Object.entries(ch.reduce<Record<string, number>>((a, c) => { const k = c.conference ?? '–'; a[k] = (a[k] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
   return (
     <>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>Champions since 1998</h2>
-          <p className="dek">The final AP number one of every season of the BCS (1998–2013) and Playoff (since 2014) eras.</p>
-          {count.map(([s, n]) => <div key={s} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 24px', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '3px 0', fontWeight: s === ME ? 700 : 400 }}><span><CfbLogo t={T[s]} />{s}</span><span style={{ height: 10, width: `${(n / count[0][1]) * 100}%`, background: s === ME ? BURNT : ink(T[s]), borderRadius: 2 }} /><b>{n}</b></div>)}
-        </div>
-        <div className="ocard">
-          <h2>By conference</h2>
-          {confs.map(([c, n]) => <div key={c} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 24px', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '3px 0' }}><span>{c}</span><span style={{ height: 10, width: `${(n / confs[0][1]) * 100}%`, background: 'var(--o-s1)', borderRadius: 2 }} /><b>{n}</b></div>)}
-        </div>
-      </section>
-      <section className="ocard">
-        <h2>Every season</h2>
-        <table className="otable" style={{ fontSize: 12.5 }}>
-          <thead><tr><th>Season</th><th>Champion</th><th>Second</th><th>Third</th></tr></thead>
-          <tbody>{[...ch].reverse().map(c => <tr key={c.year} className={c.champion === ME ? 'me' : ''}><td>{c.year}</td><td><CfbLogo t={T[c.champion]} /><b>{c.champion}</b> <small style={{ color: 'var(--o-ink3)' }}>{c.conference}</small></td><td>{c.second}</td><td>{c.third}</td></tr>)}</tbody>
-        </table>
-        <Src>Source: CollegeFootballData (final AP poll)</Src>
-      </section>
+      <Champions d={d} head={<h2>Champions since {d.history.champions[0]?.year}</h2>} />
+      <Podiums d={d} />
+      <TitlesByConference d={d} />
+      <ChampionRecords d={d} />
+      <EverySeason d={d} />
     </>
   );
 }
@@ -347,37 +331,26 @@ export function HistoryScreen({ d }: { d: CfbFile }) {
 /* ───────────────────────────── How it works ───────────────────────────── */
 
 export function HowScreen({ d }: { d: CfbFile }) {
-  const P = ({ children }: { children: ReactNode }) => <p style={{ margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const P = ({ children }: { children: ReactNode }) => <p style={{ breakInside: 'avoid', margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const H = { breakAfter: 'avoid' as const };
   return (
-    <>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>The sport</h2>
+      <section className="ocard" data-full>
+        <div style={{ columns: '360px 3', columnGap: 36 }}>
+          <h2 style={H}>The sport</h2>
           <P><b>{d.teams.length} teams</b> in the top division (FBS), grouped in conferences. The four biggest, the “power four”, are the SEC, the Big Ten, the Big 12 and the ACC.</P>
           <P><b>Twelve games</b> from late August to late November, most against conference rivals; the conference champions are decided by a championship game in early December.</P>
           <P><b>Rosters</b> change fast: players stay three to five years, can transfer through the portal and are paid for their name, image and likeness (NIL).</P>
-        </div>
-        <div className="ocard">
-          <h2>The College Football Playoff</h2>
+          <h2 style={H}>The College Football Playoff</h2>
           <P><b>Twelve teams</b>, chosen and seeded by a 13-member selection committee: the five best-ranked conference champions are guaranteed a place, the other seven are at-large picks.</P>
           <P><b>First round</b> on campus, at the better seed's stadium, in December; the four best-seeded teams skip it. <b>Quarterfinals and semifinals</b> rotate among the six New Year's Six bowls (Rose, Sugar, Orange, Cotton, Peach, Fiesta); the <b>final</b> is in January.</P>
           <P>The other <b>bowls</b>, about 40, are one-off games for teams with at least six wins.</P>
+          <h2 style={H}>The rankings and the numbers</h2>
+          <P><b>AP poll:</b> 60-odd journalists vote a Top 25 every week; <b>Coaches poll:</b> the same, by head coaches. Neither picks the playoff.</P>
+          <P><b>Committee ranking:</b> from November, the playoff committee publishes its own Top 25 every Tuesday; the last one, after the conference championships, sets the bracket.</P>
+          <P><b>SP+</b> (by Bill Connelly) rates teams by efficiency and explosiveness, adjusted for opponents: the number is points better than an average team. <b>FPI</b> is ESPN's equivalent, and drives its playoff odds.</P>
+          <P><b>EPA (PPA)</b> is the expected points a play adds; <b>success rate</b> the share of plays that keep the offence on schedule; <b>havoc</b> the share of plays where the defence makes a tackle for loss, an interception, a forced fumble or a break-up.</P>
         </div>
       </section>
-      <section className="ocard">
-        <h2>The rankings and the numbers</h2>
-        <div className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
-          <div>
-            <P><b>AP poll:</b> 60-odd journalists vote a Top 25 every week; <b>Coaches poll:</b> the same, by head coaches. Neither picks the playoff.</P>
-            <P><b>Committee ranking:</b> from November, the playoff committee publishes its own Top 25 every Tuesday; the last one, after the conference championships, sets the bracket.</P>
-          </div>
-          <div>
-            <P><b>SP+</b> (by Bill Connelly) rates teams by efficiency and explosiveness, adjusted for opponents: the number is points better than an average team. <b>FPI</b> is ESPN's equivalent, and drives its playoff odds.</P>
-            <P><b>EPA (PPA)</b> is the expected points a play adds; <b>success rate</b> the share of plays that keep the offence on schedule; <b>havoc</b> the share of plays where the defence makes a tackle for loss, an interception, a forced fumble or a break-up.</P>
-          </div>
-        </div>
-      </section>
-    </>
   );
 }
 

@@ -260,7 +260,7 @@ async function fpi(season, byId) {
 const strip = s => s.replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g, '').replace(/\{\{refn[\s\S]*?\}\}\}\}/g, '}}');
 
 /** Super Bowl results from Wikipedia's list of champions. */
-async function superBowls() {
+export async function superBowls() {
   const w = await wikitext('List of Super Bowl champions');
   if (!w) return [];
   const body = w.slice(w.indexOf('|+ Super Bowl championships'), w.indexOf('=== Upcoming games ==='));
@@ -270,7 +270,8 @@ async function superBowls() {
     const num = r.match(/\{\{Sort\|(\d{2})\|\[\[Super Bowl ([IVXLC]+|50)\|/);
     const date = r.match(/\{\{Dts\|(\d{4})\|(\w{3})\w*\|(\d{1,2})/);
     const teams = [...r.matchAll(/\{\{Sort\|([^|]+?) \d+\|\[\[[^|\]]+\|([^\]]+)\]\]<sup>([ANan])/g)].map(m => ({ name: m[2], conf: m[3] }));
-    const scores = [...r.matchAll(/^\|\s*(?:'''(\d+)'''|(\d+))\s*$/gm)].map(m => +(m[1] ?? m[2]));
+    // One cell for both scores, winner first: "{{nowrap|35–10}}" (overtime may add a note)
+    const scores = r.match(/^\|[^\n]*?(?:\||\s)'*(\d{1,2})'*\s*[–-]\s*'*(\d{1,2})'*(?=\D|$)/m)?.slice(1).map(Number) ?? [];
     const venue = r.match(/^\|\{\{Sort\|[^|]+\|\[\[([^\]|]+)/m)?.[1] ?? null;
     if (!num || !date || teams.length < 2 || scores.length < 2) continue;
     out.push({ n: +num[1], roman: num[2], date: `${date[1]}-${String(new Date(`${date[2]} 1 2000`).getMonth() + 1).padStart(2, '0')}-${date[3].padStart(2, '0')}`, season: +date[1] - 1, winner: teams[0].name, loser: teams[1].name, wConf: teams[0].conf.toUpperCase(), ws: scores[0], ls: scores[1], venue });
@@ -331,8 +332,10 @@ export async function collectNfl() {
   if (Object.keys(f).length) fpiHistory.push({ wk: played, at: new Date(now).toISOString(), t: Object.fromEntries(Object.entries(f).map(([k, x]) => [k, [x.fpi, x.playoff, x.title]])) });
   fpiHistory.sort((a, b) => a.wk - b.wk);
 
+  // A shorter list means the page changed shape: the last good copy stays
+  const sb = await superBowls().catch(() => []), oldSb = prev?.history?.superBowls ?? [];
   const history = {
-    superBowls: (await superBowls().catch(() => null)) ?? prev?.history?.superBowls ?? [],
+    superBowls: sb.length >= oldSb.length ? sb : oldSb,
     seasons: await pastSeasons(2002, season - 1, prev?.history?.seasons),
   };
 
