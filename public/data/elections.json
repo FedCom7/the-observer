@@ -1,14 +1,14 @@
 {
  "cycle": 2026,
  "electionDay": "2026-11-03T11:00:00.000Z",
- "updated": "2026-12-31T10:43:21.343Z",
+ "updated": "2026-12-31T18:40:27.369Z",
  "status": {
   "2028-odds": "ok",
   "civicapi-ratings": "ok",
-  "civicapi-final": "ok",
   "onpoint-model": "failed: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
-  "silver-bulletin": "ok",
+  "civicapi-final": "ok",
   "calendar": "ok",
+  "silver-bulletin": "ok",
   "2028-D": "ok",
   "2028-R": "ok",
   "2028-matchups": "ok",
@@ -11542,7 +11542,7 @@
    "margin": -23.2,
    "marginText": "-23.2",
    "marginDefinition": "Approve minus Disapprove",
-   "updated": "2026-12-30",
+   "updated": "2026-12-31",
    "n": 1590,
    "url": "https://www.natesilver.net/p/trump-approval-ratings-nate-silver-bulletin",
    "series": [
@@ -12568,6 +12568,11 @@
     },
     {
      "d": "2026-12-30",
+     "a": 36.6,
+     "b": 59.8
+    },
+    {
+     "d": "2026-12-31",
      "a": 36.6,
      "b": 59.8
     }
@@ -15931,23 +15936,23 @@
    "president": [
     {
      "name": "Jon Ossoff",
-     "p": 0.168
+     "p": 0.17
     },
     {
      "name": "Marco Rubio",
-     "p": 0.099
+     "p": 0.098
     },
     {
      "name": "JD Vance",
-     "p": 0.082
+     "p": 0.084
     },
     {
      "name": "Gavin Newsom",
-     "p": 0.065
+     "p": 0.07
     },
     {
      "name": "Pete Buttigieg",
-     "p": 0.064
+     "p": 0.061
     },
     {
      "name": "Ron DeSantis",
@@ -15955,11 +15960,11 @@
     },
     {
      "name": "John McEntee",
-     "p": 0.038
+     "p": 0.037
     },
     {
      "name": "Kamala Harris",
-     "p": 0.034
+     "p": 0.033
     },
     {
      "name": "Abdul El-Sayed",
@@ -15967,17 +15972,17 @@
     },
     {
      "name": "Josh Shapiro",
-     "p": 0.03
+     "p": 0.028
     }
    ],
    "D": [
     {
      "name": "Jon Ossoff",
-     "p": 0.267
+     "p": 0.268
     },
     {
      "name": "Gavin Newsom",
-     "p": 0.116
+     "p": 0.119
     },
     {
      "name": "Pete Buttigieg",
@@ -15993,11 +15998,11 @@
     },
     {
      "name": "Abdul El-Sayed",
-     "p": 0.046
+     "p": 0.047
     },
     {
      "name": "Andy Beshear",
-     "p": 0.037
+     "p": 0.038
     },
     {
      "name": "J.B. Pritzker",
@@ -16009,25 +16014,25 @@
     },
     {
      "name": "Mark Kelly",
-     "p": 0.028
+     "p": 0.027
     }
    ],
    "R": [
     {
      "name": "J.D. Vance",
-     "p": 0.311
+     "p": 0.312
     },
     {
      "name": "Marco Rubio",
-     "p": 0.237
+     "p": 0.236
     },
     {
      "name": "Ron DeSantis",
-     "p": 0.106
+     "p": 0.107
     },
     {
      "name": "John McEntee",
-     "p": 0.064
+     "p": 0.068
     },
     {
      "name": "Thomas Massie",
@@ -16044,13 +16049,9 @@
     {
      "name": "Glenn Youngkin",
      "p": 0.017
-    },
-    {
-     "name": "Josh Hawley",
-     "p": 0.016
     }
    ],
-   "at": "2026-12-31T10:42:49.907Z"
+   "at": "2026-12-31T18:39:54.248Z"
   }
  },
  "ratings": {
@@ -16774,7 +16775,7 @@
   }
  ],
  "final": {
-  "asOf": "2026-12-31T10:42:49.577Z",
+  "asOf": "2026-12-31T18:39:53.195Z",
   "senate": {
    "D": 22,
    "R": 13,
