@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31T09:12:51.203Z",
- "llAt": "2026-12-31T08:32:08.335Z",
- "llBlockedUntil": "2026-12-31T09:20:54.956Z",
+ "updated": "2026-12-31T10:43:37.729Z",
+ "llAt": "2026-12-31T10:43:37.729Z",
+ "llBlockedUntil": null,
  "crewed": [
   {
    "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
@@ -1542,7 +1542,7 @@
   }
  ],
  "iss": {
-  "at": "2026-12-30T07:52:56.674Z",
+  "at": "2026-12-31T10:43:37.609Z",
   "station": {
    "name": "International Space Station",
    "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/international2520space2520station_image_20190220215716.jpeg",
@@ -1577,7 +1577,7 @@
      "age": 48,
      "firstFlight": "2021-04-09T07:42:41Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P523DT3H16M47S",
+     "inSpace": "P524DT3H20M58S",
      "evaTime": "P1DT5H49M"
     },
     {
@@ -1589,8 +1589,8 @@
      "age": 50,
      "firstFlight": "2026-07-14T14:47:43Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P167DT23H31M39S",
-     "evaTime": "P1DT22H8M"
+     "inSpace": "P168DT23H35M51S",
+     "evaTime": "P2DT4H35M"
     },
     {
      "name": "Joshua Kutryk",
@@ -1601,8 +1601,8 @@
      "age": 44,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P88DT23H9M4S",
-     "evaTime": "P1DT2H39M"
+     "inSpace": "P89DT23H13M14S",
+     "evaTime": "P1DT9H6M"
     },
     {
      "name": "Luke Delaney",
@@ -1613,7 +1613,7 @@
      "age": 47,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P88DT23H9M16S",
+     "inSpace": "P89DT23H13M27S",
      "evaTime": "P0D"
     },
     {
@@ -1625,7 +1625,7 @@
      "age": 38,
      "firstFlight": "2026-10-01T15:10:06Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P88DT23H9M42S",
+     "inSpace": "P89DT23H13M55S",
      "evaTime": "P0D"
     },
     {
@@ -1637,7 +1637,7 @@
      "age": 42,
      "firstFlight": "2022-10-05T16:00:57Z",
      "lastFlight": "2026-07-14T14:47:43Z",
-     "inSpace": "P325DT9H32M31S",
+     "inSpace": "P326DT9H36M41S",
      "evaTime": "P0D"
     },
     {
@@ -1649,7 +1649,7 @@
      "age": 38,
      "firstFlight": "2022-04-27T07:52:55Z",
      "lastFlight": "2026-10-01T15:10:06Z",
-     "inSpace": "P259DT12H11M2S",
+     "inSpace": "P260DT12H15M13S",
      "evaTime": "P0D"
     }
    ]
@@ -1704,6 +1704,12 @@
     "since": null
    },
    {
+    "name": "Nauka nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
+   },
+   {
     "name": "Destiny forward",
     "vehicle": null,
     "mission": null,
@@ -1716,19 +1722,7 @@
     "since": "2026-12-01T07:54:00Z"
    },
    {
-    "name": "Nauka nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
     "name": "Pirs nadir",
-    "vehicle": null,
-    "mission": null,
-    "since": null
-   },
-   {
-    "name": "Harmony forward",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1740,7 +1734,7 @@
     "since": "2026-04-28T00:00:48Z"
    },
    {
-    "name": "Zarya nadir",
+    "name": "Harmony forward",
     "vehicle": null,
     "mission": null,
     "since": null
@@ -1750,6 +1744,12 @@
     "vehicle": "Progress MS-35",
     "mission": "Progress MS-35 (96P)",
     "since": "2026-09-19T13:44:20Z"
+   },
+   {
+    "name": "Zarya nadir",
+    "vehicle": null,
+    "mission": null,
+    "since": null
    },
    {
     "name": "Harmony nadir",
