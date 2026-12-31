@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BumpChart, DiffBars } from '../components/charts';
 import { NflLogo, Score } from '../components/common';
 import { Dumbbells, PercentileGrid, ProbCell, QuadrantScatter, RankStrips, Spaghetti, WinProb, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
+import { evenGrid } from '../components/evenGrid';
 import { Chips, usePick } from '../components/tabs';
 import { dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { Best, Decisive, EverySuperBowl, Schedules, SuperBowlRecords, Titles } from './NflBlocks';
@@ -71,12 +72,6 @@ export function SeasonScreen({ d }: { d: NflSeasonFile }) {
     </>
   );
 }
-
-/** A grid whose last row is as full as it can be: of the numbers of columns allowed, the one that leaves fewest empty places. */
-export const evenGrid = (n: number, columns: number[], min: number) => {
-  const c = columns.reduce((a, b) => ((b - (n % b)) % b < (a - (n % a)) % a ? b : a));
-  return { display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(max(${min}px, calc((100% - ${(c - 1) * 10}px) / ${c} - 1px)), 1fr))`, gap: 10, alignItems: 'start' } as const;
-};
 
 export function SeasonGame({ g, T, open: start = false }: { g: NflSeasonGame; T: Record<string, NflTeamInfo>; open?: boolean }) {
   const [open, setOpen] = useState(start);

@@ -4,11 +4,12 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BumpChart, DiffBars } from '../components/charts';
 import { PercentileGrid, ProbCell, QuadrantScatter, RankStrips, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
+import { evenGrid } from '../components/evenGrid';
 import { Chips, usePick } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
 import { dayShort, fmt, hhmm } from '../core/time';
 import { ChampionRecords, Champions, ConferenceFinals, ConferenceStrength, EverySeason, HeismanMarket, OutsideRecord, Podiums, PollWeeks, QbList, TitlesByConference } from './CfbBlocks';
-import { FootballBox, evenGrid } from './NflScreens';
+import { FootballBox } from './NflScreens';
 import { TexasDeserved } from './TexasBlocks';
 
 export const CFB_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['rankings', 'Rankings'], ['conferences', 'Conferences'], ['heisman', 'Heisman'], ['history', 'History'], ['how', 'How it works']] as const;

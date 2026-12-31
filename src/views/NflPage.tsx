@@ -1,3 +1,4 @@
+import { evenGrid } from '../components/evenGrid';
 import { useEffect, useState } from 'react';
 import { LeaguePast } from '../components/Archives';
 import { useGrow, useWidth } from '../components/charts';
@@ -9,7 +10,7 @@ import { countdown, dayLong, fmt, hhmm, newsTime } from '../core/time';
 import { NflHome, Seeds } from './NflBlocks';
 import { useNflSeason } from '../sources/nflData';
 import { nflLeaders, nflStandings, nflWeek, type NflGame, type NflLeader, type NflStandingRow, type NflWeek } from '../sources/nflLeague';
-import { evenGrid, HistoryScreen, HowScreen, LeadersScreen, NFL_TABS, PowerScreen, RaceScreen, SeasonScreen, TeamsScreen } from './NflScreens';
+import { HistoryScreen, HowScreen, LeadersScreen, NFL_TABS, PowerScreen, RaceScreen, SeasonScreen, TeamsScreen } from './NflScreens';
 
 const DIVS = ['East', 'North', 'South', 'West'];
 

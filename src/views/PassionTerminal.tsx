@@ -14,10 +14,10 @@ import { useLanes, type LanePlan } from '../components/lanes';
 const MAP_PASSIONS: Partial<Record<PassionId, 'atl' | 'world'>> = { space: 'world', wec: 'world', dakar: 'world', cicl: 'world', sci: 'atl', f1: 'world', more: 'world' };
 
 /** Sections already reorganised: the year strip stays on their first screen, the others keep only their own subject. */
-const REORGANISED = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'elez']);
+const REORGANISED = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'elez']);
 
 /** Sections whose cards fill balanced columns, with no holes. Milan: the places the user chose for the first screen. */
-const LANES = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb']);
+const LANES = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb']);
 const PLAN: LanePlan = {
   when: '.tm-3',
   pins: [['.s-next, .s-last, .tm-1', [0, 0, 0]], ['.tm-2, .tm-7', [1, 1, 1]], ['.tm-3', [2, 1, 1]], ['.tm-5', [2, 1, null]], ['.tm-4', [3, 2, null]]],

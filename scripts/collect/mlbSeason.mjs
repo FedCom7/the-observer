@@ -151,8 +151,10 @@ export async function collectMlbSeason() {
     .map(x => ({ date: x.date, type: x.typeDesc, team: x.toTeam?.id ?? x.fromTeam?.id ?? null, from: x.fromTeam?.id ?? null, to: x.toTeam?.id ?? null, player: x.person?.fullName ?? null, text: x.description }))
     .filter((x, i, all) => all.findIndex(y => y.text === x.text && y.date === x.date) === i).reverse().slice(0, 150);
   const markets = await kalshiAwards().catch(() => prev?.markets ?? {});
+  // A shorter list means the page changed shape: the last good copy stays
+  const ws = await worldSeries().catch(() => []), oldWs = prev?.history?.worldSeries ?? [];
   const history = {
-    worldSeries: (await worldSeries().catch(() => null)) ?? prev?.history?.worldSeries ?? [],
+    worldSeries: ws.length >= oldWs.length ? ws : oldWs,
     seasons: await pastStandings(2000, season - 1, prev?.history?.seasons),
   };
   return {

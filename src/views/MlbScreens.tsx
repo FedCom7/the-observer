@@ -8,10 +8,12 @@ import { PercentileGrid, QuadrantScatter, RankStrips, Spaghetti, WinProb, ordina
 import { Chips, usePick } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
 import { DAY, dayLong, dayShort, fmt, hhmm, sportsDay } from '../core/time';
+import { evenGrid } from '../components/evenGrid';
 import { memJSON } from '../sources/gamecast';
 import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
+import { Best, BusyClubs, ByDecade, DivisionRace, EverySeries, SeriesRecords, SomeMoves, StatBars, TeamSplits, Titles, WarLeaders } from './MlbBlocks';
 
-export const MLB_TABS = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['offseason', 'Off-season'], ['history', 'History'], ['how', 'How it works']] as const;
+export const MLB_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['offseason', 'Off-season'], ['history', 'History'], ['how', 'How it works']] as const;
 export type MlbTab = typeof MLB_TABS[number][0];
 
 export interface MlbTeam { id: number; abbr: string; name: string; short: string; league: 'AL' | 'NL'; division: string; espn: string | null; color: string | null; alt: string | null }
@@ -68,7 +70,7 @@ export function SeasonScreen({ d, now }: { d: MlbFile; now: number }) {
   const go = (t: number) => setPick(ymd(t + 12 * 3600e3));
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full={(games?.length ?? 9) > 2 || undefined}>
         <h2>Day by day</h2>
         <p className="dek">Every game of {d.season}. A day runs from 07:00 to 07:00 Rome time. Open a finished game for the box score and the chance of winning through it.</p>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '4px 0 12px', flexWrap: 'wrap' }}>
@@ -77,11 +79,10 @@ export function SeasonScreen({ d, now }: { d: MlbFile; now: number }) {
           <button className="btn" onClick={() => go(day + DAY)}>Next ›</button>
         </div>
         {!games ? <p className="dek">Loading…</p> : !games.length ? <p className="dek">No games on this day.</p> : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 10, alignItems: 'start' }}>{games.map(g => <DayGame key={g.id} g={g} />)}</div>
+          <div style={games.length > 2 ? evenGrid(games.length, [4, 3], 300) : { display: 'grid', gap: 10, alignContent: 'start' }}>{games.map(g => <DayGame key={g.id} g={g} />)}</div>
         )}
         <Src>Source: ESPN</Src>
       </section>
-      <AboveFive d={d} />
     </>
   );
 }
@@ -156,10 +157,10 @@ export function AboveFiveChart({ d, lg, only }: { d: MlbFile; lg: 'AL' | 'NL'; o
   if (only) lit.add(only);
   return <Spaghetti fmt={v => (v > 0 ? `+${v}` : String(v))} steps={Array.from({ length: n }, (_, i) => String(i + 1))} series={series.map(s => ({ id: String(s.t.id), label: s.t.short, values: Array.from({ length: n }, (_, i) => s.vals[i] ?? null), color: lit.has(s.t.id) ? mlbInk(s.t) : undefined }))} />;
 }
-function AboveFive({ d }: { d: MlbFile }) {
+export function AboveFive({ d }: { d: MlbFile }) {
   const [lg, setLg] = useState<'AL' | 'NL'>('NL');
   return (
-    <section className="ocard">
+    <section className="ocard" data-wide>
       <h2>The race, game by game</h2>
       <p className="dek">Wins minus losses after every game of the regular season. Division winners in colour.</p>
       <Chips label="League" items={[{ k: 'NL', label: 'National League' }, { k: 'AL', label: 'American League' }]} value={lg} set={setLg} />
@@ -224,7 +225,7 @@ export function PowerScreen({ d }: { d: MlbFile }) {
       <section className="ocard">
         <h2>Runs scored against runs allowed</h2>
         <p className="dek">Per game. Right scores more, up allows fewer. Over a season, run differential predicts the record better than the record itself.</p>
-        <QuadrantScatter invertY xLabel="Runs scored per game" yLabel="Runs allowed per game (fewer ↑)" corners={['Complete teams', 'Pitching first', 'Slugging first', 'Struggling']}
+        <QuadrantScatter invertY height={360} xLabel="Runs scored per game" yLabel="Runs allowed per game (fewer ↑)" corners={['Complete teams', 'Pitching first', 'Slugging first', 'Struggling']}
           points={pts(v => v.rsg, v => v.rag, t => <>{d.standings[t.id]?.w}-{d.standings[t.id]?.l} · {V[t.id].rsg} scored, {V[t.id].rag} allowed per game</>)} />
         <Src>Source: MLB Stats API</Src>
       </section>
@@ -234,12 +235,14 @@ export function PowerScreen({ d }: { d: MlbFile }) {
           <p className="dek">Hitting (wRC+, 100 = average) against pitching (FIP, lower is better).</p>
           <QuadrantScatter height={360} invertY xLabel="Team wRC+" yLabel="Team FIP (lower ↑)" fmt={v => v.toFixed(1)} fmtX={v => v.toFixed(0)} corners={['Both', 'Arms', 'Bats', 'Neither']}
             points={pts(v => v.wrc, v => v.fip, t => <>wRC+ {V[t.id].wrc} · FIP {f2(V[t.id].fip)} · ERA {f2(V[t.id].era)}</>)} />
+          <Src>Source: MLB Stats API</Src>
         </div>
         <div className="ocard">
           <h2>Rotation against bullpen</h2>
           <p className="dek">Starters' ERA against relievers' ERA: top right is deep everywhere.</p>
           <QuadrantScatter height={360} invertY xLabel="Starters' ERA (lower →)" yLabel="Bullpen ERA (lower ↑)" fmt={v => Math.abs(v).toFixed(2)} corners={['Deep staff', 'Bullpen saves it', 'Rotation carries it', 'Thin']}
             points={pts(v => (v.spEra != null ? -v.spEra : null), v => v.rpEra, t => <>Starters {f2(V[t.id].spEra)} ERA ({V[t.id].spIp} IP) · bullpen {f2(V[t.id].rpEra)}</>)} />
+          <Src>Source: MLB Stats API</Src>
         </div>
       </section>
       <section className="ocard">
@@ -252,11 +255,13 @@ export function PowerScreen({ d }: { d: MlbFile }) {
         <h2>When they win</h2>
         <p className="dek">Winning percentage in close games, extra innings, against winning teams, at home and away and in the last ten; hitting against left- and right-handed pitching; and “luck”, the wins above what the runs scored and allowed predict.</p>
         <PercentileGrid rows={rows} cols={SIT_COLS} initial="oneRun" />
+        <Src>Source: MLB Stats API</Src>
       </section>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Lucky and unlucky</h2>
         <p className="dek">Actual wins minus the wins the run differential predicts (Pythagorean expectation). Teams far right won more close games than their play deserved.</p>
         <DiffBars color="var(--o-s1)" bars={luck.map(t => ({ label: t.abbr, value: Math.round((V[t.id].luck ?? 0) * 162), tip: `${t.name}: ${d.standings[t.id]?.w} wins, ${Math.round((V[t.id].pyth ?? 0) * 162)} expected` }))} />
+        <Src>Computed from MLB results</Src>
       </section>
     </>
   );
@@ -333,9 +338,9 @@ export function TeamsScreen({ d }: { d: MlbFile }) {
   const id = d.teams.some(t => String(t.id) === pick) ? Number(pick) : LAD;
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Pick a team</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
           {(['AL', 'NL'] as const).flatMap(lg => DIVS.map(dv => [lg, dv] as const)).map(([lg, dv]) => (
             <div key={lg + dv}><div className="lab">{lg} {dv}</div>
               {d.teams.filter(t => t.league === lg && t.division === dv).map(t => <button key={t.id} className="btn" aria-pressed={t.id === id} onClick={() => setPick(String(t.id))} style={{ display: 'block', width: '100%', textAlign: 'left', marginBottom: 3, textTransform: 'none', letterSpacing: 0, fontSize: 12, color: 'var(--o-ink)', background: t.id === id ? 'var(--o-accent-soft)' : 'transparent', borderColor: t.id === id ? 'var(--o-accent)' : 'var(--o-line)' }}><MlbLogo t={t} />{t.short}</button>)}
@@ -344,6 +349,8 @@ export function TeamsScreen({ d }: { d: MlbFile }) {
         </div>
       </section>
       <TeamProfile d={d} id={id} />
+      <DivisionRace d={d} id={id} />
+      <TeamSplits d={d} id={id} />
     </>
   );
 }
@@ -355,32 +362,49 @@ export function PlayersScreen({ d }: { d: MlbFile }) {
   const [lg, setLg] = useState<'all' | 'AL' | 'NL'>('all');
   const inLg = (team: number) => lg === 'all' || T[team]?.league === lg;
   const bats = d.batters.filter(b => b.pa >= 400 && inLg(b.team)), arms = d.pitchers.filter(p => inLg(p.team));
+  const everyBat = d.batters.filter(b => inLg(b.team));
+  const by = <P extends { id: number; name: string; team: number }>(list: P[], v: (p: P) => number) => list.map(p => ({ id: p.id, name: p.name, team: p.team, v: v(p) })).filter(r => r.v > 0).sort((a, b) => b.v - a.v).slice(0, 18);
   const sp = arms.filter(p => p.gs >= 15 && p.ip >= 100), rp = arms.filter(p => p.gs < 5 && p.ip >= 40);
   return (
     <>
-      <section className="ocard">
-        <h2>The best hitters</h2>
+      <section className="ocard" data-full>
         <Chips label="League" items={[{ k: 'all', label: 'MLB' }, { k: 'AL', label: 'American League' }, { k: 'NL', label: 'National League' }]} value={lg} set={setLg} />
-        <p className="dek">Runs created (wRC+, 100 = average) against wins above replacement: WAR adds defence and base running to the bat. Regulars with 400+ plate appearances; Dodgers in colour.</p>
-        <QuadrantScatter xLabel="wRC+" yLabel="WAR" fmt={v => v.toFixed(1)} fmtX={v => v.toFixed(0)} corners={['MVP class', 'Glove and legs', 'Bat only', 'Below par']}
-          points={bats.map(b => ({ id: String(b.id), label: b.war >= 5 ? b.name.split(' ').slice(-1)[0] : '', x: b.wrc, y: b.war, color: b.team === LAD ? mlbInk(T[LAD]) : b.war >= 6 ? 'var(--o-s1)' : undefined, tip: <><div className="k">{b.name} · {T[b.team]?.abbr} · {b.pos}</div>{f3(b.avg)}/{f3(b.obp)}/{f3(b.slg)}, {b.hr} HR, {b.sb} SB · wRC+ {b.wrc} · WAR {b.war}</> }))} />
-        <table className="otable" style={{ fontSize: 12, marginTop: 10 }}><thead><tr><th>#</th><th>Player</th><th>Team</th><th className="n">PA</th><th className="n">AVG/OBP/SLG</th><th className="n">HR</th><th className="n">SB</th><th className="n">wRC+</th><th className="n">Bat</th><th className="n">Field</th><th className="n">Run</th><th className="n">WAR</th></tr></thead>
-          <tbody>{bats.slice(0, 25).map((b, i) => <tr key={b.id} className={b.team === LAD ? 'me' : ''}><td>{i + 1}</td><td>{b.name} <small style={{ color: 'var(--o-ink3)' }}>{b.pos}</small></td><td><MlbLogo t={T[b.team]} />{T[b.team]?.abbr}</td><td className="n">{b.pa}</td><td className="n">{f3(b.avg)}/{f3(b.obp)}/{f3(b.slg)}</td><td className="n">{b.hr}</td><td className="n">{b.sb}</td><td className="n">{b.wrc}</td><td className="n">{b.bat}</td><td className="n">{b.fld}</td><td className="n">{b.run}</td><td className="n"><b>{b.war}</b></td></tr>)}</tbody></table>
-        <Src>Source: MLB Stats API (sabermetrics)</Src>
-      </section>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>Starters</h2>
-          <p className="dek">ERA against FIP: below the diagonal a pitcher was helped by his defence or luck.</p>
-          <QuadrantScatter height={360} invertY xLabel="WAR" yLabel="FIP (lower ↑)" fmt={v => v.toFixed(2)} fmtX={v => v.toFixed(1)} corners={['Aces', 'Good, few innings', 'Workhorses', '']}
-            points={sp.map(p => ({ id: String(p.id), label: p.war >= 4 ? p.name.split(' ').slice(-1)[0] : '', x: p.war, y: p.fip, color: p.team === LAD ? mlbInk(T[LAD]) : undefined, tip: <><div className="k">{p.name} · {T[p.team]?.abbr}</div>{p.ip} IP, {p.w} W, ERA {f2(p.era)}, FIP {f2(p.fip)}, {p.so} K · WAR {p.war}</> }))} />
-        </div>
-        <div className="ocard">
-          <h2>Relievers</h2>
-          <table className="otable stick1" style={{ fontSize: 12 }}><thead><tr><th>Pitcher</th><th>Team</th><th className="n">IP</th><th className="n">SV</th><th className="n">ERA</th><th className="n">FIP</th><th className="n">K/9</th><th className="n">WAR</th></tr></thead>
-            <tbody>{rp.slice(0, 15).map(p => <tr key={p.id} className={p.team === LAD ? 'me' : ''}><td>{p.name}</td><td>{T[p.team]?.abbr}</td><td className="n">{p.ip}</td><td className="n">{p.sv || ''}</td><td className="n">{f2(p.era)}</td><td className="n">{f2(p.fip)}</td><td className="n">{p.k9?.toFixed(1)}</td><td className="n"><b>{p.war}</b></td></tr>)}</tbody></table>
+        <div className="tm-pair" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(600px, 100%), 1fr))' }}>
+          <div>
+            <h2>The best hitters</h2>
+            <p className="dek">Runs created (wRC+, 100 = average) against wins above replacement: WAR adds defence and base running to the bat. Regulars with 400+ plate appearances; Dodgers in colour.</p>
+            <QuadrantScatter height={640} xLabel="wRC+" yLabel="WAR" fmt={v => v.toFixed(1)} fmtX={v => v.toFixed(0)} corners={['MVP class', 'Glove and legs', 'Bat only', 'Below par']}
+              points={bats.map(b => ({ id: String(b.id), label: b.war >= 5 ? surname(b.name) : '', x: b.wrc, y: b.war, color: b.team === LAD ? mlbInk(T[LAD]) : b.war >= 6 ? 'var(--o-s1)' : undefined, tip: <><div className="k">{b.name} · {T[b.team]?.abbr} · {b.pos}</div>{f3(b.avg)}/{f3(b.obp)}/{f3(b.slg)}, {b.hr} HR, {b.sb} SB · wRC+ {b.wrc} · WAR {b.war}</> }))} />
+            <Src>Source: MLB Stats API (sabermetrics)</Src>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <h2>The twenty best, by WAR</h2>
+            <table className="otable" style={{ fontSize: 12 }}><thead><tr><th>#</th><th>Player</th><th className="n">PA</th><th className="n">AVG/OBP/SLG</th><th className="n">HR</th><th className="n">SB</th><th className="n">wRC+</th><th className="n">Bat</th><th className="n">Field</th><th className="n">Run</th><th className="n">WAR</th></tr></thead>
+              <tbody>{bats.slice(0, 20).map((b, i) => <tr key={b.id} className={b.team === LAD ? 'me' : ''}><td>{i + 1}</td><td style={{ whiteSpace: 'nowrap' }}><MlbLogo t={T[b.team]} />{b.name} <small style={{ color: 'var(--o-ink3)' }}>{b.pos}</small></td><td className="n">{b.pa}</td><td className="n" style={{ whiteSpace: 'nowrap' }}>{f3(b.avg)}/{f3(b.obp)}/{f3(b.slg)}</td><td className="n">{b.hr}</td><td className="n">{b.sb}</td><td className="n">{b.wrc}</td><td className="n">{b.bat}</td><td className="n">{b.fld}</td><td className="n">{b.run}</td><td className="n"><b>{b.war}</b></td></tr>)}</tbody></table>
+          </div>
         </div>
       </section>
+      <section className="ocard">
+        <h2>Starters</h2>
+        <p className="dek">WAR against FIP, what the ERA would be from strikeouts, walks and home runs alone. Top right are the aces.</p>
+        <QuadrantScatter height={360} invertY xLabel="WAR" yLabel="FIP (lower ↑)" fmt={v => v.toFixed(2)} fmtX={v => v.toFixed(1)} corners={['Aces', 'Good, few innings', 'Workhorses', '']}
+          points={sp.map(p => ({ id: String(p.id), label: p.war >= 4 ? surname(p.name) : '', x: p.war, y: p.fip, color: p.team === LAD ? mlbInk(T[LAD]) : undefined, tip: <><div className="k">{p.name} · {T[p.team]?.abbr}</div>{p.ip} IP, {p.w} W, ERA {f2(p.era)}, FIP {f2(p.fip)}, {p.so} K · WAR {p.war}</> }))} />
+        <Src>Source: MLB Stats API</Src>
+      </section>
+      {([['The best starters', sp, false], ['The best relievers', rp, true]] as const).map(([title, list, relief]) => (
+        <section key={title} className="ocard">
+          <h2>{title}</h2>
+          <table className="otable stick1" style={{ fontSize: 12 }}><thead><tr><th>Pitcher</th><th className="n">IP</th><th className="n">{relief ? 'SV' : 'W'}</th><th className="n">ERA</th><th className="n">FIP</th><th className="n">K/9</th><th className="n">WAR</th></tr></thead>
+            <tbody>{list.slice(0, 20).map((p, i) => <tr key={p.id} data-more={i >= 10 || undefined} className={p.team === LAD ? 'me' : ''}><td><MlbLogo t={T[p.team]} />{p.name}</td><td className="n">{p.ip}</td><td className="n">{(relief ? p.sv : p.w) || ''}</td><td className="n">{f2(p.era)}</td><td className="n">{f2(p.fip)}</td><td className="n">{p.k9?.toFixed(1)}</td><td className="n"><b>{p.war}</b></td></tr>)}</tbody></table>
+          <Src>Source: MLB Stats API</Src>
+        </section>
+      ))}
+      <StatBars d={d} title="Home runs" dek="The season's best." rows={by(everyBat, b => b.hr)} />
+      <StatBars d={d} title="Stolen bases" dek="The season's best." rows={by(everyBat, b => b.sb)} />
+      <StatBars d={d} title="Strikeouts" dek="By pitchers." rows={by(arms, p => p.so)} />
+      <StatBars d={d} title="Hitting for average" dek="Regulars with 400+ plate appearances." rows={by(bats, b => b.avg).map(r => ({ ...r, text: f3(r.v) }))} />
+      <StatBars d={d} title="Wins" dek="By pitchers." rows={by(arms, p => p.w)} />
+      <StatBars d={d} title="Saves" dek="By relievers." rows={by(arms, p => p.sv)} />
     </>
   );
 }
@@ -388,30 +412,21 @@ export function PlayersScreen({ d }: { d: MlbFile }) {
 /* ───────────────────────────── Awards race ───────────────────────────── */
 
 export function AwardsScreen({ d }: { d: MlbFile }) {
-  const T = useT(d);
   const m = Object.values(d.markets);
-  const top = (lg: 'AL' | 'NL', arms: boolean) => (arms ? d.pitchers.filter(p => T[p.team]?.league === lg && p.gs >= 15) : d.batters.filter(b => T[b.team]?.league === lg)).slice(0, 6);
   return (
     <>
       <section className="ocard">
         <h2>The awards</h2>
-        <p className="dek">MVP, Cy Young and Rookie of the Year are voted by the Baseball Writers before the postseason ends and announced in November. Postseason games do not count.{m.length ? '' : ' No betting market is open right now: below, the WAR leaders that usually decide the vote.'}</p>
-        {m.length > 0 && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 18 }}>
-          {m.map(x => <div key={x.label}><div className="lab">{x.label}</div>{x.rows.slice(0, 6).map(r => <div key={r.name} style={{ display: 'grid', gridTemplateColumns: '1fr 80px 40px', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '3px 0' }}><span>{r.name}</span><span style={{ height: 9, width: `${r.p}%`, background: 'var(--o-s1)', borderRadius: 2 }} /><b>{Math.round(r.p)}%</b></div>)}</div>)}
-        </div>}
-        {m.length > 0 && <Src>Source: Kalshi</Src>}
+        <p className="dek">MVP, Cy Young and Rookie of the Year are voted by the Baseball Writers before the postseason ends and announced in November. Postseason games do not count.{m.length ? ' First what the betting market says, then the WAR leaders that usually decide the vote.' : ' No betting market is open right now: here are the WAR leaders that usually decide the vote.'}</p>
       </section>
-      <section className="ocard">
-        <h2>The WAR leaders</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 18 }}>
-          {([['AL', false, 'AL MVP'], ['NL', false, 'NL MVP'], ['AL', true, 'AL Cy Young'], ['NL', true, 'NL Cy Young']] as const).map(([lg, arms, label]) => (
-            <div key={label}><div className="lab">{label}</div>
-              {top(lg, arms).map((x, i) => <div key={x.id} style={{ display: 'grid', gridTemplateColumns: '16px 1fr auto', gap: 6, fontSize: 12.5, padding: '3px 0', borderBottom: '1px solid var(--o-line)', fontWeight: x.team === LAD ? 700 : 400 }}><span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span><span>{x.name} <small style={{ color: 'var(--o-ink3)' }}><MlbLogo t={T[x.team]} />{T[x.team]?.abbr}</small></span><b>{x.war}</b></div>)}
-            </div>
-          ))}
-        </div>
-        <Src>Source: MLB Stats API</Src>
-      </section>
+      {m.map(x => { const rows = x.rows.filter(r => !/^Tie/.test(r.name)), top = Math.max(1, rows[0]?.p ?? 1); return (
+        <section key={x.label} className="ocard">
+          <h2>{x.label.replace(/^Pro Baseball /, '')}: the market</h2>
+          {rows.map((r, i) => <div key={r.name} data-more={(i >= 3 && r.p <= 1) || i >= 6 || undefined} style={{ display: 'grid', gridTemplateColumns: '156px 1fr 44px', gap: 8, alignItems: 'center', fontSize: 13, padding: '3px 0' }}><span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.name}</span><span style={{ height: 10, width: `${(r.p / top) * 100}%`, minWidth: 3, background: 'var(--o-s1)', borderRadius: 2 }} /><b style={{ textAlign: 'right' }}>{r.p > 99 ? '>99' : Math.round(r.p)}%</b></div>)}
+          <Src>Source: Kalshi</Src>
+        </section>
+      ); })}
+      {([['AL', false, 'American League hitters'], ['NL', false, 'National League hitters'], ['AL', true, 'American League starters'], ['NL', true, 'National League starters']] as const).map(([lg, arms, label]) => <WarLeaders key={label} d={d} lg={lg} arms={arms} shown={8} head={<><h2>{label}</h2><p className="dek">{arms ? 'The Cy Young field.' : 'The MVP field.'}</p></>} />)}
     </>
   );
 }
@@ -423,15 +438,19 @@ export function OffseasonScreen({ d }: { d: MlbFile }) {
   const [kind, setKind] = useState('all');
   const kinds = [...new Set(d.transactions.map(x => x.type))];
   const list = d.transactions.filter(x => kind === 'all' || x.type === kind);
-  const lad = d.transactions.filter(x => x.team === LAD || x.from === LAD || x.to === LAD);
   return (
-    <section className="ocard">
+    <>
+    <SomeMoves d={d} of="trades" title="The trades" dek="Players exchanged in the last 30 days, latest first." />
+    <SomeMoves d={d} of="dodgers" title="The Dodgers" dek="Every move of theirs in the last 30 days." />
+    <BusyClubs d={d} />
+    <section className="ocard" data-full>
       <h2>The moves of the last 30 days</h2>
-      <p className="dek">Trades, free-agent signings, releases and waiver claims of the 30 major league clubs, latest first. From November free agency opens: this is where the market shows up.{lad.length ? ` The Dodgers: ${lad.length} moves.` : ''}</p>
+      <p className="dek">Trades, free-agent signings, releases and waiver claims of the 30 major league clubs, latest first. From November free agency opens: this is where the market shows up.</p>
       <Chips label="Type" items={[{ k: 'all', label: 'All' }, ...kinds.map(k => ({ k, label: k }))]} value={kind} set={setKind} />
-      <table className="otable" style={{ fontSize: 12.5 }}><tbody>{list.slice(0, 80).map((x, i) => <tr key={i} className={x.team === LAD || x.to === LAD || x.from === LAD ? 'me' : ''}><td style={{ whiteSpace: 'nowrap' }}>{dayShort(Date.parse(`${x.date}T12:00:00Z`))}</td><td><MlbLogo t={x.team ? T[x.team] : undefined} /></td><td>{x.text}</td></tr>)}</tbody></table>
+      <div style={{ columns: '400px', columnGap: 28 }}>{list.map((x, i) => <div key={i} style={{ display: 'grid', gridTemplateColumns: '74px minmax(0, 1fr)', gap: 10, padding: '6px 4px', borderTop: '1px solid var(--o-line)', fontSize: 12.5, breakInside: 'avoid', background: x.team === LAD || x.to === LAD || x.from === LAD ? 'var(--o-accent-soft)' : undefined }}><small style={{ color: 'var(--o-ink3)' }}>{dayShort(Date.parse(`${x.date}T12:00:00Z`))}</small><span><MlbLogo t={x.team ? T[x.team] : undefined} />{x.text}</span></div>)}</div>
       <Src>Source: MLB Stats API transactions</Src>
     </section>
+    </>
   );
 }
 
@@ -440,25 +459,23 @@ export function OffseasonScreen({ d }: { d: MlbFile }) {
 // Old names → today's franchise
 const MOVED: [RegExp, string][] = [[/Brooklyn/, 'Dodgers'], [/New York Giants/, 'Giants'], [/Philadelphia Athletics|Oakland Athletics|Kansas City Athletics/, 'Athletics'], [/Boston Braves|Milwaukee Braves/, 'Braves'], [/Washington Senators/, 'Twins'], [/St. Louis Browns/, 'Orioles'], [/Florida Marlins/, 'Marlins'], [/Anaheim Angels/, 'Angels'], [/Boston Americans/, 'Red Sox'], [/Cleveland Indians/, 'Guardians']];
 
+/** "Bobby Witt Jr." is Witt on a chart, not Jr. */
+const surname = (name: string) => name.replace(/ (Jr\.|Sr\.|I{2,3}|IV)$/, '').split(' ').slice(1).join(' ') || name;
+
+export const franchise = (d: MlbFile, name: string) => { const key = MOVED.find(([re]) => re.test(name))?.[1] ?? name; return d.teams.find(t => key === t.name || key.endsWith(t.short) || t.short === key); };
+
 export function HistoryScreen({ d }: { d: MlbFile }) {
   const ws = d.history.worldSeries;
-  const fr = (name: string) => { const m = MOVED.find(([re]) => re.test(name))?.[1]; const key = m ?? name; return d.teams.find(t => key === t.name || key.endsWith(t.short) || t.short === key); };
-  const tally = d.teams.map(t => ({ t, w: ws.filter(x => fr(x.winner)?.id === t.id).length, l: ws.filter(x => fr(x.loser)?.id === t.id).length })).sort((a, b) => b.w - a.w || b.l - a.l);
-  const max = Math.max(1, ...tally.map(x => x.w + x.l));
   const [lg, setLg] = useState<'NL' | 'AL'>('NL');
   const seasons = Object.keys(d.history.seasons).map(Number).sort((a, b) => a - b);
-  const champ = Object.fromEntries(ws.map(x => [x.year, fr(x.winner)?.id])), lost = Object.fromEntries(ws.map(x => [x.year, fr(x.loser)?.id]));
+  const champ = Object.fromEntries(ws.map(x => [x.year, franchise(d, x.winner)?.id])), lost = Object.fromEntries(ws.map(x => [x.year, franchise(d, x.loser)?.id]));
   return (
     <>
-      <section className="ocard">
-        <h2>World Series by franchise</h2>
-        <p className="dek">{ws.length} World Series since 1903 (none in 1904 and 1994). The American League has won {ws.filter(x => x.league === 'AL').length}, the National League {ws.filter(x => x.league === 'NL').length}. Solid bars are titles, light bars lost Series.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))', columnGap: 30 }}>
-          {tally.map(({ t, w, l }) => <div key={t.id} style={{ display: 'grid', gridTemplateColumns: '120px 1fr 48px', gap: 8, alignItems: 'center', fontSize: 12, padding: '2px 0', fontWeight: t.id === LAD ? 700 : 400 }}><span><MlbLogo t={t} />{t.short}</span><span style={{ display: 'flex', height: 10 }}><span style={{ width: `${(w / max) * 100}%`, background: mlbInk(t) }} /><span style={{ width: `${(l / max) * 100}%`, background: mlbInk(t), opacity: 0.3 }} /></span><span style={{ textAlign: 'right', color: 'var(--o-ink2)' }}>{w}–{l}</span></div>)}
-        </div>
-        <Src>Source: Wikipedia, List of World Series champions</Src>
-      </section>
-      {seasons.length > 0 && <section className="ocard">
+      <Titles d={d} head={<h2>World Series by franchise</h2>} />
+      <SeriesRecords d={d} />
+      <ByDecade d={d} />
+      <Best d={d} head={<h2>The best since 2000</h2>} />
+      {seasons.length > 0 && <section className="ocard" data-full>
         <h2>Every team since 2000</h2>
         <p className="dek">Winning percentage of every season; ★ won the World Series, ◆ lost it, • won the division.</p>
         <Chips label="League" items={[{ k: 'NL', label: 'National League' }, { k: 'AL', label: 'American League' }]} value={lg} set={setLg} />
@@ -474,11 +491,7 @@ export function HistoryScreen({ d }: { d: MlbFile }) {
         </div>
         <Src>Source: MLB Stats API standings</Src>
       </section>}
-      <section className="ocard">
-        <h2>Every World Series</h2>
-        <table className="otable" style={{ fontSize: 12 }}><thead><tr><th>Year</th><th>Champion</th><th className="n">Games</th><th>Runner-up</th></tr></thead>
-          <tbody>{[...ws].reverse().map(x => <tr key={x.year} className={fr(x.winner)?.id === LAD || fr(x.loser)?.id === LAD ? 'me' : ''}><td>{x.year}</td><td><MlbLogo t={fr(x.winner)} />{x.winner} <small style={{ color: 'var(--o-ink3)' }}>{x.league}</small></td><td className="n">{x.games}</td><td>{x.loser}</td></tr>)}</tbody></table>
-      </section>
+      <EverySeries d={d} />
     </>
   );
 }
@@ -486,24 +499,21 @@ export function HistoryScreen({ d }: { d: MlbFile }) {
 /* ───────────────────────────── How it works ───────────────────────────── */
 
 export function HowScreen() {
-  const P = ({ children }: { children: ReactNode }) => <p style={{ margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const P = ({ children }: { children: ReactNode }) => <p style={{ breakInside: 'avoid', margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const H = { breakAfter: 'avoid' as const };
   return (
-    <>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>The season</h2>
+      <section className="ocard" data-full>
+        <div style={{ columns: '360px 3', columnGap: 36 }}>
+          <h2 style={H}>The season</h2>
           <P><b>30 teams</b> in two leagues (American and National), each with three divisions of five. <b>162 games</b> from late March to late September, mostly in three- or four-game series; every team now plays every other team at least once.</P>
           <P><b>The playoffs:</b> six teams per league, the three division winners and three wild cards. The two best division winners skip the Wild Card Series (best of three); then the Division Series (best of five), the League Championship Series and the World Series (best of seven).</P>
           <P><b>Rules since 2023:</b> a pitch clock (15 seconds with the bases empty, 18 with runners), bigger bases, limits on defensive shifts and pick-off throws. In extra innings each half starts with a runner on second.</P>
-        </div>
-        <div className="ocard">
-          <h2>Reading the numbers</h2>
+          <h2 style={H}>Reading the numbers</h2>
           <P><b>OPS</b> = on-base percentage + slugging. <b>wRC+</b> measures a hitter's runs created against the league, adjusted for ballpark: 100 is average, 150 is star level.</P>
           <P><b>WAR</b> (wins above replacement) sums batting, base running, defence and position into the wins a player adds over a freely available replacement. 2 is a regular, 5 an All-Star, 8 an MVP season.</P>
           <P><b>FIP</b> rebuilds a pitcher's ERA from what he controls alone: strikeouts, walks, hit batters and home runs. A pitcher with an ERA well below his FIP has been lucky or well defended.</P>
           <P><b>Pythagorean record:</b> the wins a team “should” have from its runs scored and allowed. The gap to the real record is mostly luck in close games.</P>
         </div>
       </section>
-    </>
   );
 }

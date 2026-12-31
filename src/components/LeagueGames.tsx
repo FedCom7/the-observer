@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { DAY, MIN, hhmm, isNight, sportsDay } from '../core/time';
 import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
+import { evenGrid } from './evenGrid';
 import { Score, inOrder } from './common';
 import { Crest } from './NextGame';
 
@@ -55,7 +56,7 @@ export function LeagueGameCard({ g }: { g: LeagueGame }) {
 /** A day of games as a grid of cards. */
 export function LeagueGameGrid({ games }: { games: LeagueGame[] }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10 }}>
+    <div style={{ ...evenGrid(games.length, [6, 5, 4], 220), alignItems: 'stretch' }}>
       {games.map(g => <LeagueGameCard key={g.id} g={g} />)}
     </div>
   );

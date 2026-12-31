@@ -1,13 +1,15 @@
-import { useWidth } from '../components/charts';
+import { useGrow, useWidth } from '../components/charts';
 import { LeaguePast } from '../components/Archives';
 import { Score } from '../components/common';
 import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
 import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
-import { AwardsScreen, HistoryScreen, HowScreen, MLB_TABS, OffseasonScreen, PlayersScreen, PowerScreen, SeasonScreen, TeamsScreen, useMlbSeason } from './MlbScreens';
+import { AboveFive, AwardsScreen, HistoryScreen, HowScreen, MLB_TABS, MlbLogo, OffseasonScreen, PlayersScreen, PowerScreen, SeasonScreen, TeamsScreen, useMlbSeason, type MlbFile } from './MlbScreens';
+import { evenGrid } from '../components/evenGrid';
+import { FinalGames, MlbHome, Moves, Seeds, teamOf, type LeagueRow } from './MlbBlocks';
 import { useData } from '../core/store';
-import { countdown, dayLong, dayShort, hhmm } from '../core/time';
-import { DODGERS, type Division, type DivisionRow, type MlbData, type Series } from '../sources/mlb';
+import { countdown, dayLong, dayShort, hhmm, newsTime } from '../core/time';
+import { DODGERS, type Division, type MlbData, type Series } from '../sources/mlb';
 
 const ROUNDS = ['Wild Card', 'Division Series', 'Championship Series', 'World Series'];
 const DIVS = ['East', 'Central', 'West'];
@@ -19,7 +21,7 @@ export function MlbPage() {
   const { mlb, news, now } = useData();
   const day = useLeagueGames('mlb', now);
   const [tab, setTab] = useTab(MLB_TABS);
-  const season = useMlbSeason(tab !== 'now');
+  const season = useMlbSeason();
   const series = mlb?.series ?? [];
   const october = series.length > 0;
   const ws = series.find(s => s.round === 'World Series');
@@ -30,7 +32,7 @@ export function MlbPage() {
   const all = (mlb?.divisions ?? []).flatMap(d => d.rows.map(r => ({ ...r, league: d.league, div: d.name })));
   const best = [...all].sort((a, b) => pct(b) - pct(a) || b.diff - a.diff)[0];
   const upcoming = (mlb?.postseasonEvents ?? []).filter(e => e.state !== 'post').slice(0, 8);
-  const myNews = news.filter(n => n.passion === 'mlb').slice(0, 8);
+  const myNews = news.filter(n => n.passion === 'mlb').slice(0, 16);
 
   const dek = !mlb ? 'Loading the league…'
     : mlb.phase === 'off' && ws ? `The ${nameOf(mlb, ws.winner)} won the ${mlb.season} World Series, ${ws.teams.map(t => t.wins).sort((a, b) => b - a).join('–')} over the ${nameOf(mlb, ws.teams.find(t => t.id !== ws.winner)?.id)}.`
@@ -38,102 +40,109 @@ export function MlbPage() {
     : mlb.phase === 'pre' && mlb.regStart ? `Opening day is ${dayLong(mlb.regStart)}.`
     : `Week ${mlb.week ?? '–'} of the regular season.${best ? ` Best record: ${best.name}, ${best.w}–${best.l}.` : ''}${day ? ` ${day.today.length} games today.` : ''}`;
 
+  const lead = (
+    <section className="ocard">
+      <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now · {live.length}</span> : 'Next first pitch'}</div>
+      {live[0] ? <LiveLine g={live[0]} /> : next ? <>
+        <h3 style={{ margin: '4px 0' }}>{next.title}</h3>
+        <div className="when" style={{ fontSize: 13, color: 'var(--o-ink2)' }}>{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}{next.sub ? ` · ${next.sub}` : ''}</div>
+        <div className="s-cd">{countdown(next.start - now)}<small>T-minus</small></div>
+      </> : mlb?.phase === 'pre' && mlb.regStart ? <><h3 style={{ margin: '4px 0' }}>Opening day</h3><div style={{ fontSize: 13, color: 'var(--o-ink2)' }}>{dayLong(mlb.regStart)}</div><div className="s-cd">{countdown(mlb.regStart - now)}<small>T-minus</small></div></>
+        : mlb?.phase === 'off' ? <><h3 style={{ margin: '4px 0' }}>Season over</h3><div style={{ fontSize: 13, color: 'var(--o-ink2)' }}>Spring training starts in February, the season in late March.</div></> : <div>No game today.</div>}
+    </section>
+  );
+  const series_ = mlb && (
+    <section className="ocard">
+      <div className="lab">{october ? (mlb?.phase === 'off' ? `World Series ${mlb.season}` : `Postseason · ${spotlight?.round}`) : 'The season'}</div>
+      {october && spotlight ? <SeriesBox s={spotlight} big /> : mlb && (
+        <div className="kpis">
+          <div className="kpi"><b>{mlb.week ?? '–'}</b><span>Week</span></div>
+          <div className="kpi"><b>{day?.today.length ?? '–'}</b><span>Games today</span></div>
+          <div className="kpi"><b>{mlb.regEnd ? Math.max(0, Math.ceil((mlb.regEnd - now) / 86400e3)) : '–'}</b><span>Days to October</span></div>
+        </div>
+      )}
+    </section>
+  );
+
   return (
     <>
       <Hero id="mlb" dek={dek} />
       <ScreenTabs tabs={MLB_TABS} tab={tab} set={setTab} label="MLB screens" />
-      {tab !== 'now' ? (tab === 'how' ? <HowScreen /> : !season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
-        : tab === 'season' ? <SeasonScreen d={season} now={now} />
+      {tab === 'home' ? <MlbHome d={season} mlb={mlb ?? undefined} all={all} news={myNews} now={now} go={setTab} next={lead} spotlight={series_} />
+        : tab !== 'now' ? (tab === 'how' ? <HowScreen /> : !season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
         : tab === 'power' ? <PowerScreen d={season} />
         : tab === 'teams' ? <TeamsScreen d={season} />
         : tab === 'players' ? <PlayersScreen d={season} />
         : tab === 'awards' ? <AwardsScreen d={season} />
         : tab === 'offseason' ? <OffseasonScreen d={season} />
-        : <><LeaguePast id="mlb" /><HistoryScreen d={season} /></>) : <>
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now · {live.length}</span> : 'Next first pitch'}</div>
-          {live[0] ? <LiveLine g={live[0]} /> : next ? <>
-            <h3>{next.title}</h3>
-            <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}{next.sub ? ` · ${next.sub}` : ''}</div>
-            <div className="s-cd">{countdown(next.start - now)}<small>T-minus</small></div>
-          </> : <div>{mlb?.phase === 'off' ? 'Season over. Spring training in February.' : 'No game today.'}</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">{october ? (mlb?.phase === 'off' ? 'World Series' : `Postseason · ${spotlight?.round}`) : 'The season'}</div>
-          {october && spotlight ? <SeriesBox s={spotlight} big /> : mlb && (
-            <div className="kpis">
-              <div className="kpi"><b>{mlb.week ?? '–'}</b><span>Week</span></div>
-              <div className="kpi"><b>{day?.today.length ?? '–'}</b><span>Games today</span></div>
-              <div className="kpi"><b>{mlb.regEnd ? Math.max(0, Math.ceil((mlb.regEnd - now) / 86400e3)) : '–'}</b><span>Days to October</span></div>
-            </div>
-          )}
-        </div>
-        <div className="ocard">
-          <div className="lab">The best record</div>
-          {best && <><h3 style={{ margin: 0 }}>{best.name}</h3><div className="kpis" style={{ marginTop: 8 }}>
-            <div className="kpi"><Score as="b">{best.w}–{best.l}</Score><span>{best.league} {best.div}</span></div>
-            <div className="kpi"><Score as="b">{best.diff > 0 ? '+' : ''}{best.diff}</Score><span>Run diff.</span></div>
-            <div className="kpi"><Score as="b">{best.streak || '–'}</Score><span>Streak</span></div>
-          </div></>}
-        </div>
-      </section>
-
-      {october && (
-        <section className="ocard">
-          <h2>The road to the World Series</h2>
-          <p className="dek">Every postseason series, with wins as filled dots. Seeds on the left.</p>
-          <Bracket series={series} />
-        </section>
-      )}
-
-      {upcoming.length > 0 && (
-        <section className="ocard">
-          <div className="lab">Postseason schedule · Rome time</div>
-          <div className="olist">{upcoming.map(e => <Row key={e.id} e={e} right={e.state === 'in' ? <Score>{e.away?.abbr} {e.away?.score} – {e.home?.score} {e.home?.abbr}</Score> : `in ${countdown(e.start - now)}`} />)}</div>
-        </section>
-      )}
-
+        : <><HistoryScreen d={season} /><LeaguePast id="mlb" /></>) : <>
       {day && day.today.length > 0 && (
-        <section className="ocard">
+        <section className="ocard" data-full>
           <h2>Today's games</h2>
           <p className="dek">First pitch in Rome time; the night up to 07:00 counts with the evening before. Live games refresh every 30 seconds with count, outs and runners.</p>
           <LeagueGameGrid games={day.today} />
           <div className="osrc">Source: ESPN</div>
         </section>
       )}
+      {october && (
+        <section className="ocard" data-full>
+          <h2>The road to the World Series</h2>
+          <p className="dek">Every postseason series, with wins as filled dots. Seeds on the left.</p>
+          <Bracket series={series} />
+          <div className="osrc">Source: ESPN</div>
+        </section>
+      )}
 
-      {!october && all.length > 0 && <Picture all={all} />}
-
-      {all.some(r => r.w + r.l > 0) && (
+      {lead}
+      {series_}
+      {best && <section className="ocard">
+        <div className="lab">The best record</div>
+        <><h3 style={{ margin: 0 }}><MlbLogo t={teamOf(season, best)} />{best.name}</h3><div className="kpis" style={{ marginTop: 8 }}>
+          <div className="kpi"><Score as="b">{best.w}–{best.l}</Score><span>{best.league} {best.div}</span></div>
+          <div className="kpi"><Score as="b">{best.diff > 0 ? '+' : ''}{best.diff}</Score><span>Run diff.</span></div>
+          <div className="kpi"><Score as="b">{best.streak || '–'}</Score><span>Streak</span></div>
+        </div></>
+      </section>}
+      {upcoming.length > 0 && (
         <section className="ocard">
+          <h2>Postseason schedule</h2>
+          <div className="olist">{upcoming.map(e => <Row key={e.id} e={e} right={e.state === 'in' ? <Score>{e.away?.abbr} {e.away?.score} – {e.home?.score} {e.home?.abbr}</Score> : `in ${countdown(e.start - now)}`} />)}</div>
+          <div className="osrc">Rome time. Source: ESPN</div>
+        </section>
+      )}
+      {season && <FinalGames d={season} />}
+      {(['AL', 'NL'] as const).map(lg => <Seeds key={lg} lg={lg} all={all} d={season} phase={mlb?.phase} />)}
+      {all.some(r => r.w + r.l > 0) && (
+        <section className="ocard" data-wide>
           <h2>Run differential, all 30 teams</h2>
           <p className="dek">Runs scored minus runs allowed{mlb?.phase === 'regular' ? ' so far' : ' over the regular season'}, the best single measure of how good a team has been. Grouped by division; American League in red, National League in blue.</p>
           <DiffChart all={all} />
           <div className="osrc">Source: ESPN standings</div>
         </section>
       )}
-
+      {season && <AboveFive d={season} />}
       <section className="ocard">
+        <h2>From the wire</h2>
+        <div className="onews">{myNews.map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
+      </section>
+      {season && mlb?.phase !== 'regular' && mlb?.phase !== 'post' && <Moves d={season} shown={4} head={<h2>The latest moves</h2>} />}
+      {season && <SeasonScreen d={season} now={now} />}
+
+      {day && day.yesterday.length > 0 && (
+        <section className="ocard" data-full>
+          <h2>Last night's results</h2>
+          <LeagueGameGrid games={day.yesterday} />
+          <div className="osrc">Source: ESPN</div>
+        </section>
+      )}
+      {(mlb?.divisions ?? []).length > 0 && <section className="ocard" data-full>
         <h2>The six divisions</h2>
         <p className="dek">{mlb?.phase === 'regular' ? 'Standings to date.' : 'Final regular-season standings.'} The three division winners and three wild cards in each league reach the postseason; seeds in brackets.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 18 }}>
-          {(mlb?.divisions ?? []).slice().sort((a, b) => (a.league === b.league ? DIVS.indexOf(a.name) - DIVS.indexOf(b.name) : a.league === 'AL' ? -1 : 1)).map(d => <DivisionTable key={d.league + d.name} d={d} />)}
+        <div style={{ ...evenGrid(6, [3], 300), rowGap: 18 }}>
+          {(mlb?.divisions ?? []).slice().sort((a, b) => (a.league === b.league ? DIVS.indexOf(a.name) - DIVS.indexOf(b.name) : a.league === 'AL' ? -1 : 1)).map(d => <DivisionTable key={d.league + d.name} d={d} file={season} />)}
         </div>
-      </section>
-
-      <section className="s-two">
-        {day && day.yesterday.length > 0 && (
-          <div className="ocard">
-            <div className="lab">Last night's results</div>
-            <LeagueGameGrid games={day.yesterday} />
-          </div>
-        )}
-        <div className="ocard">
-          <div className="lab">From the wire</div>
-          <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-        </div>
-      </section>
+        <div className="osrc">Source: ESPN standings</div>
+      </section>}
       </>}
     </>
   );
@@ -215,44 +224,17 @@ export function Bracket({ series }: { series: Series[] }) {
   );
 }
 
-type Team = DivisionRow & { league: 'AL' | 'NL'; div: string };
-
-/** If the season ended today: three division winners and three wild cards per league. */
-function Picture({ all }: { all: Team[] }) {
-  return (
-    <section className="ocard">
-      <h2>If the season ended today</h2>
-      <p className="dek">Six teams per league: the three division leaders, then three wild cards. Seeds 1 and 2 skip the Wild Card Series.</p>
-      <div className="s-two" style={{ gap: 24 }}>
-        {(['AL', 'NL'] as const).map(lg => {
-          const teams = all.filter(r => r.league === lg);
-          const seeds = teams.filter(r => r.seed && r.seed <= 6).sort((a, b) => a.seed! - b.seed!);
-          const hunt = teams.filter(r => !r.seed || r.seed > 6).sort((a, b) => pct(b) - pct(a)).slice(0, 3);
-          const cut = seeds[seeds.length - 1];
-          return (
-            <div key={lg}>
-              <div className="lab">{lg === 'AL' ? 'American League' : 'National League'}</div>
-              <table className="otable"><tbody>
-                {seeds.map(r => <tr key={r.id} className={r.mine ? 'me' : ''}><td style={{ width: 24 }}><b>{r.seed}</b></td><td>{r.name}<small style={{ color: 'var(--o-ink3)' }}>{r.seed! <= 3 ? ` · ${r.div} leader` : ' · wild card'}{r.seed! <= 2 ? ' · bye' : ''}</small></td><td className="n"><Score>{r.w}–{r.l}</Score></td></tr>)}
-                {hunt.map(r => <tr key={r.id} className={r.mine ? 'me' : ''} style={{ color: 'var(--o-ink3)' }}><td /><td>{r.name} <small>· {cut ? `${((cut.w - r.w + r.l - cut.l) / 2).toFixed(1).replace('.0', '')} back` : 'in the hunt'}</small></td><td className="n">{r.w}–{r.l}</td></tr>)}
-              </tbody></table>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
+type Team = LeagueRow;
 
 function DiffChart({ all }: { all: Team[] }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const order = (['AL', 'NL'] as const).flatMap(lg => DIVS.flatMap(d => all.filter(r => r.league === lg && r.div === d).sort((a, b) => b.diff - a.diff)));
   const max = Math.max(10, ...order.map(r => Math.abs(r.diff)));
-  const H = 260, l = 38, b = 46, t = 10;
+  const grow = useGrow(ref), H = 260 + grow, l = 38, b = 46, t = 10;
   const band = (W - l) / Math.max(1, order.length), bw = Math.min(18, band * 0.7);
   const y = (v: number) => t + ((max - v) / (2 * max)) * (H - t - b);
   return (
-    <div ref={ref} className="ochart">
+    <div ref={ref} className="ochart" data-grow={grow}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Run differential by team">
         {[-max, 0, max].map(v => <g key={v}><line x1={l} x2={W} y1={y(v)} y2={y(v)} stroke={v === 0 ? 'var(--o-ink3)' : 'var(--o-grid)'} /><text x={l - 6} y={y(v) + 4} textAnchor="end">{v > 0 ? `+${Math.round(v)}` : Math.round(v)}</text></g>)}
         {order.map((r, i) => {
@@ -271,7 +253,7 @@ function DiffChart({ all }: { all: Team[] }) {
   );
 }
 
-function DivisionTable({ d }: { d: Division }) {
+function DivisionTable({ d, file }: { d: Division; file: MlbFile | null }) {
   return (
     <div>
       <div className="lab">{d.league} {d.name}</div>
@@ -280,7 +262,7 @@ function DivisionTable({ d }: { d: Division }) {
         <tbody>
           {d.rows.map(r => (
             <tr key={r.id} className={r.mine ? 'me' : ''}>
-              <td>{r.name}{r.seed ? <small style={{ color: 'var(--o-ink3)' }}> ({r.seed})</small> : null}</td>
+              <td><MlbLogo t={teamOf(file, r)} />{r.name}{r.seed ? <small style={{ color: 'var(--o-ink3)' }}> ({r.seed})</small> : null}</td>
               <td className="n">{r.w}</td><td className="n">{r.l}</td><td className="n">{r.gb}</td><td className="n">{r.diff > 0 ? '+' : ''}{r.diff}</td><td className="n">{r.streak}</td>
             </tr>
           ))}
