@@ -5,14 +5,16 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BumpChart, DiffBars } from '../components/charts';
 import { Score } from '../components/common';
 import { ShotCourt, ZONES } from '../components/court';
-import { PercentileGrid, ProbCell, QuadrantScatter, RankStrips, Spaghetti, WinProb, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
+import { PercentileGrid, QuadrantScatter, RankStrips, Spaghetti, WinProb, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
 import { Chips, usePick } from '../components/tabs';
 import { DAY, dayLong, fmt, hhmm, sportsDay } from '../core/time';
+import { evenGrid } from '../components/evenGrid';
 import { memJSON } from '../sources/gamecast';
 import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
 import { seasonLabel, type NbaPower, type NbaSeasonFile, type NbaTeamInfo } from '../sources/nbaSeason';
+import { Award, Best, ByDecade, EveryFinals, FinalsRecords, MarketLines, Outlook, Splits, StatBars, TitleOdds, Titles, regulars } from './NbaBlocks';
 
-export const NBA_TABS = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['history', 'History'], ['how', 'How it works']] as const;
+export const NBA_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['history', 'History'], ['how', 'How it works']] as const;
 export type NbaTab = typeof NBA_TABS[number][0];
 
 const sg = (v: number, d = 1) => `${v > 0 ? '+' : ''}${v.toFixed(d)}`;
@@ -44,7 +46,10 @@ export function SeasonScreen({ d, now }: { d: NbaSeasonFile; now: number }) {
   const [pick, setPick] = usePick('day');
   const today = sportsDay(now);
   const first = d.schedule.start ? sportsDay(Date.parse(d.schedule.start) + 6 * 3600e3) : today;
-  const day = pick ? sportsDay(Date.parse(`${pick}T12:00:00Z`)) : today;
+  // Opens on last night, or on the last day played when the league is resting
+  const lastGame = d.results.length ? sportsDay(Date.parse(d.results[d.results.length - 1].date)) : today;
+  const start = today - lastGame > 3 * DAY ? lastGame : Math.max(first, today - DAY);
+  const day = pick ? sportsDay(Date.parse(`${pick}T12:00:00Z`)) : start;
   const [games, setGames] = useState<LeagueGame[] | null>(null);
   useEffect(() => {
     let on = true;
@@ -55,27 +60,26 @@ export function SeasonScreen({ d, now }: { d: NbaSeasonFile; now: number }) {
     const t = day === today ? setInterval(load, 30e3) : 0;
     return () => { on = false; if (t) clearInterval(t); };
   }, [day, today]);
-  const go = (t: number) => setPick(t === today ? null : ymd(t + 12 * 3600e3));
+  const go = (t: number) => setPick(t === start ? null : ymd(t + 12 * 3600e3));
   return (
     <>
-      <section className="ocard">
-        <h2>Day by day</h2>
+      <section className="ocard" data-full={(games?.length ?? 9) > 2 || undefined}>
+        <h2>Last night and every other day</h2>
         <p className="dek">Every game of the {seasonLabel(d.season)} season. A day runs from 07:00 to 07:00 Rome time, so the night games count with the evening before. Open a finished game for the box score and the chance of winning through it.</p>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '4px 0 12px', flexWrap: 'wrap' }}>
           <button className="btn" onClick={() => go(day - DAY)} disabled={day <= first}>‹ Previous</button>
           <b style={{ minWidth: 200, textAlign: 'center' }}>{dayLong(day + 12 * 3600e3)}</b>
           <button className="btn" onClick={() => go(day + DAY)}>Next ›</button>
-          {day !== today && <button className="btn" onClick={() => go(today)}>Today</button>}
+          {day !== start && <button className="btn" onClick={() => go(start)}>Last games</button>}
         </div>
         {!games ? <p className="dek">Loading…</p> : !games.length ? <p className="dek">No games on this day.</p> : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 10, alignItems: 'start' }}>
+          <div style={games.length > 2 ? evenGrid(games.length, [4, 3], 300) : { display: 'grid', gap: 10, alignContent: 'start' }}>
             {games.map(g => <DayGame key={g.id} g={g} />)}
           </div>
         )}
         <Src>Source: ESPN</Src>
       </section>
       {d.results.length > 10 && <ResultsGrid d={d} />}
-      {d.results.length > 30 && <StandingsRace d={d} />}
     </>
   );
 }
@@ -92,6 +96,7 @@ function DayGame({ g }: { g: LeagueGame }) {
             <span style={{ flex: 1 }}><NbaLogo abbr={s.abbr} />{s.name}</span>{g.state !== 'pre' && <Score as="b">{s.score}</Score>}
           </div>
         ))}
+        {g.state !== 'pre' && g.line.leaders && <div style={{ fontSize: 11.5, color: 'var(--o-ink2)', marginTop: 2 }}><Score>{g.line.leaders}</Score></div>}
         <div style={{ fontSize: 11, color: live ? '#ff453a' : 'var(--o-ink3)', marginTop: 2 }}>
           {g.state === 'pre' ? `${hhmm(g.start)} Rome${g.tv ? ` · ${g.tv}` : ''}` : g.clock ?? (live ? 'Live' : 'Final')}
           {g.state !== 'pre' && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}
@@ -176,7 +181,7 @@ function ResultsGrid({ d }: { d: NbaSeasonFile }) {
   const teams = d.teams.filter(t => t.conf === conf).sort((x, y) => (d.power[y.abbr]?.w ?? 0) / Math.max(1, d.power[y.abbr]?.g ?? 1) - (d.power[x.abbr]?.w ?? 0) / Math.max(1, d.power[x.abbr]?.g ?? 1) || (d.power[y.abbr]?.net ?? 0) - (d.power[x.abbr]?.net ?? 0));
   const n = Math.max(...d.teams.map(t => byTeam(t.abbr).length));
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>The season, result by result</h2>
       <p className="dek">Each team's games in order, by record. Blue a win, orange a loss; the deeper the colour, the wider the margin. “@” is on the road.</p>
       <Chips label="Conference" items={[{ k: 'East', label: 'East' }, { k: 'West', label: 'West' }]} value={conf} set={setConf} />
@@ -195,7 +200,7 @@ function ResultsGrid({ d }: { d: NbaSeasonFile }) {
   );
 }
 
-function StandingsRace({ d }: { d: NbaSeasonFile }) {
+export function StandingsRace({ d }: { d: NbaSeasonFile }) {
   const [conf, setConf] = useState<'East' | 'West'>('East');
   const T = useT(d);
   const reg = d.results.filter(r => r.type === 2);
@@ -211,11 +216,12 @@ function StandingsRace({ d }: { d: NbaSeasonFile }) {
   const rk = Array.from({ length: weeks }, (_, i) => rankAt(t0 + (i + 1) * 7 * DAY));
   const lit = new Set(Object.entries(rk.at(-1) ?? {}).filter(([, r]) => r <= 3).map(([k]) => k));
   return (
-    <section className="ocard">
+    <section className="ocard" data-wide>
       <h2>The conference table, week by week</h2>
       <p className="dek">Rank by winning percentage at the end of each week. 1–6 go to the playoffs, 7–10 to the play-in.</p>
       <Chips label="Conference" items={[{ k: 'East', label: 'East' }, { k: 'West', label: 'West' }]} value={conf} set={setConf} />
       <BumpChart weeks={rk.map((_, i) => i + 1)} maxRank={15} series={teams.map(t => ({ id: t.abbr, name: t.short, ranks: rk.map(r => r[t.abbr]), color: lit.has(t.abbr) ? nbaInk(T[t.abbr]) : undefined }))} />
+      <Src>Computed from ESPN results</Src>
     </section>
   );
 }
@@ -304,7 +310,7 @@ export function PowerScreen({ d }: { d: NbaSeasonFile }) {
       <section className="ocard">
         <h2>Offence against defence</h2>
         <p className="dek">Points scored and allowed per 100 possessions. Right scores more, up allows less: the complete teams sit top right. In colour: the top three by net rating and by ESPN's index.</p>
-        <QuadrantScatter invertY xLabel="Offensive rating" yLabel="Defensive rating (less allowed ↑)" fmt={v => v.toFixed(0)} corners={['Contenders', 'Defence first', 'Offence first', 'Rebuilding']}
+        <QuadrantScatter invertY xLabel="Offensive rating" height={360} yLabel="Defensive rating (less allowed ↑)" fmt={v => v.toFixed(0)} corners={['Contenders', 'Defence first', 'Offence first', 'Rebuilding']}
           points={pts(p => p.ortg, p => p.drtg, (t, p) => <>Off {p.ortg.toFixed(1)} · Def {p.drtg.toFixed(1)} · Net {sg(p.net)} · {p.w}-{p.l}{d.bpi[t.abbr] ? ` · BPI ${sg(d.bpi[t.abbr].bpi)}` : ''}</>)} />
         <Src>Computed from ESPN box scores; BPI from ESPN</Src>
       </section>
@@ -315,12 +321,14 @@ export function PowerScreen({ d }: { d: NbaSeasonFile }) {
           <p className="dek">Two of the four factors: shooting (eFG%) against ball security (turnovers per possession). Top right shoot well and rarely give it away.</p>
           <QuadrantScatter height={360} invertY xLabel="Effective FG%" yLabel="Turnover rate (fewer ↑)" fmt={v => pc(v)} corners={['Efficient', 'Careful', 'Shoot well, sloppy', 'Struggling']}
             points={pts(p => p.off.efg, p => p.off.tov, (_, p) => <>eFG {pc1(p.off.efg)} · TOV {pc1(p.off.tov)} · OREB {pc1(p.off.orb)} · FT rate {p.off.ftr.toFixed(3)}</>)} />
+          <Src>Computed from ESPN box scores</Src>
         </div>
         <div className="ocard">
           <h2>How they play</h2>
           <p className="dek">Style, not quality: pace (possessions per 48 minutes) against the share of shots taken from three.</p>
           <QuadrantScatter height={360} xLabel="Pace" yLabel="Share of shots from three" fmt={v => (v > 1 ? v.toFixed(0) : pc(v))} corners={['Fast, from deep', 'Slow, from deep', 'Fast, inside', 'Slow, inside']}
             points={pts(p => p.pace, p => p.off.tpRate, (_, p) => <>Pace {p.pace.toFixed(1)} · {pc(p.off.tpRate)} of shots from three, {pc1(p.off.tpPct)} made</>)} />
+          <Src>Computed from ESPN box scores</Src>
         </div>
       </section>
 
@@ -342,12 +350,14 @@ export function PowerScreen({ d }: { d: NbaSeasonFile }) {
         <h2>When they are strongest</h2>
         <p className="dek">Average margin quarter by quarter, the last five minutes of close games (clutch), and net rating at home, on the road, rested and on the second night of a back-to-back.</p>
         <PercentileGrid rows={rows} cols={PHASE_COLS} initial="clutch" />
+        <Src>Computed from ESPN box scores and play-by-play</Src>
       </section>
 
-      {maxG >= 3 && <section className="ocard">
+      {maxG >= 3 && <section className="ocard" data-wide>
         <h2>Who is getting better</h2>
         <p className="dek">Net rating over each team's last five games, game by game. Grey lines are the rest of the league.</p>
         <Spaghetti fmt={v => sg(v, 0)} steps={Array.from({ length: maxG }, (_, i) => `G${i + 1}`)} series={d.teams.map(t => ({ id: t.abbr, label: t.short, values: rolling(t.abbr), color: lit.has(t.abbr) ? nbaInk(t) : undefined }))} />
+        <Src>Computed from ESPN box scores</Src>
       </section>}
 
       {Object.keys(d.bpi).length > 0 && <section className="ocard">
@@ -395,9 +405,9 @@ export function TeamsScreen({ d }: { d: NbaSeasonFile }) {
   const allOpp = Object.fromEntries(Object.entries(d.power).map(([k, v]) => [k, v.oppShots]));
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Pick a team</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
           {[...new Set(d.teams.map(x => x.div))].sort((a, c) => (d.teams.find(x => x.div === a)!.conf === 'East' ? 0 : 1) - (d.teams.find(x => x.div === c)!.conf === 'East' ? 0 : 1)).map(div => (
             <div key={div}><div className="lab">{div}</div>
               {d.teams.filter(x => x.div === div).map(x => <button key={x.abbr} className="btn" aria-pressed={x.abbr === abbr} onClick={() => setPick(x.abbr)} style={{ display: 'block', width: '100%', textAlign: 'left', marginBottom: 3, textTransform: 'none', letterSpacing: 0, fontSize: 12, color: 'var(--o-ink)', background: x.abbr === abbr ? 'var(--o-accent-soft)' : 'transparent', borderColor: x.abbr === abbr ? 'var(--o-accent)' : 'var(--o-line)' }}><NbaLogo abbr={x.abbr} />{x.short}</button>)}
@@ -424,25 +434,31 @@ export function TeamsScreen({ d }: { d: NbaSeasonFile }) {
         <h2>Shot chart</h2>
         <p className="dek">{mode === 'pct' ? 'How often shots go in, zone by zone, coloured by rank in the league (blue among the best).' : 'Where the shots come from: the darker the zone, the more the team uses it compared with the league.'} Hover a zone for the detail.</p>
         <Chips label="Mode" items={[{ k: 'pct', label: 'Accuracy' }, { k: 'freq', label: 'Frequency' }]} value={mode} set={setMode} />
-        <div className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
+        <div style={{ display: 'grid', gap: 14 }}>
           <div><div className="lab">{t?.short} shooting</div><ShotCourt all={allShots} me={abbr} side="off" mode={mode} /></div>
           <div><div className="lab">Opponents against the {t?.short}</div><ShotCourt all={allOpp} me={abbr} side="def" mode={mode} /></div>
         </div>
+        <table className="otable" style={{ fontSize: 12 }}>
+          <thead><tr><th>Zone</th><th className="n">Shots</th><th className="n">Made</th><th className="n">Opp. shots</th><th className="n">Allowed</th></tr></thead>
+          <tbody>{ZONES.map(([k, l]) => <tr key={k}><td>{l}</td>{[p.shots[k]?.freq, p.shots[k]?.pct, p.oppShots[k]?.freq, p.oppShots[k]?.pct].map((v, i) => <td key={i} className="n">{v == null ? '–' : pc(v)}</td>)}</tr>)}</tbody>
+        </table>
         <Src>Computed from ESPN play-by-play coordinates</Src>
       </section>}
-      {p && p.log.length > 0 && <section className="s-two">
-        <div className="ocard">
-          <h2>Game by game</h2>
-          <DiffBars color={nbaInk(t)} bars={p.log.map(g => ({ label: `${g.home ? '' : '@'}${g.opp}`, value: g.pts - g.opp_pts, tip: `${fmt(Date.parse(g.date), { day: 'numeric', month: 'short' })} ${g.home ? 'vs' : 'at'} ${T[g.opp]?.name}: ${g.pts}–${g.opp_pts} · off ${g.ortg} def ${g.drtg}` }))} />
-        </div>
-        <div className="ocard">
-          <h2>The rotation</h2>
+      {p && p.log.length > 0 && <section className="ocard" data-wide>
+        <h2>Game by game</h2>
+        <p className="dek">Points won or lost by, in order. “@” is on the road.</p>
+        <DiffBars color={nbaInk(t)} bars={p.log.map(g => { const o = T[g.opp] ?? d.teams.find(x => x.id === g.opp); return { label: `${g.home ? '' : '@'}${o?.abbr ?? ''}`, value: g.pts - g.opp_pts, tip: `${fmt(Date.parse(g.date), { day: 'numeric', month: 'short' })} ${g.home ? 'vs' : 'at'} ${o?.name ?? g.opp}: ${g.pts}–${g.opp_pts} · off ${g.ortg} def ${g.drtg}` }; })} />
+        <Src>Source: ESPN box scores</Src>
+      </section>}
+      {t && <Outlook d={d} t={t} />}
+      {t && <Splits d={d} t={t} />}
+      {roster.length > 0 && <section className="ocard" data-full>
+        <h2>The rotation</h2>
           <table className="otable stick1" style={{ fontSize: 12 }}>
             <thead><tr><th>Player</th><th className="n">G</th><th className="n">MIN</th><th className="n">PTS</th><th className="n">REB</th><th className="n">AST</th><th className="n">TS%</th><th className="n">USG%</th><th className="n">+/-</th></tr></thead>
             <tbody>{roster.slice(0, 12).map(x => <tr key={x.id}><td style={{ whiteSpace: 'nowrap' }}><span style={{ color: 'var(--o-ink3)' }}>{x.pos}</span> {x.name}</td><td className="n">{x.g}</td><td className="n">{(x.min / x.g).toFixed(1)}</td><td className="n">{(x.pts / x.g).toFixed(1)}</td><td className="n">{(x.reb / x.g).toFixed(1)}</td><td className="n">{(x.ast / x.g).toFixed(1)}</td><td className="n">{x.ts != null ? pc1(x.ts) : '–'}</td><td className="n">{x.usg?.toFixed(1) ?? '–'}</td><td className="n">{x.pm > 0 ? '+' : ''}{x.pm}</td></tr>)}</tbody>
           </table>
-          <Src>Per game; computed from ESPN box scores</Src>
-        </div>
+        <Src>Per game; computed from ESPN box scores</Src>
       </section>}
     </>
   );
@@ -451,36 +467,29 @@ const byBest = (d: NbaSeasonFile) => Object.entries(d.bpi).sort((a, b) => b[1].b
 
 /* ───────────────────────────── Players ───────────────────────────── */
 
-const PER: [string, string][] = [['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['stl', 'Steals'], ['blk', 'Blocks'], ['tpm', 'Threes made']];
-
 export function PlayersScreen({ d }: { d: NbaSeasonFile }) {
   const T = useT(d);
-  const maxG = Math.max(1, ...d.players.map(p => p.g));
-  const minG = Math.max(2, Math.round(maxG * 0.6));
-  // Regulars only: enough games, minutes and shots for the rates to mean something
-  const qual = d.players.filter(p => p.g >= Math.min(minG, maxG) && p.min / p.g >= 20 && p.fga / p.g >= 5);
+  const { minG, list: qual } = useMemo(() => regulars(d), [d]);
   const [sortKey, setSort] = useState<string>('pts');
   const per = (p: typeof qual[number], k: string) => (p as unknown as Record<string, number>)[k] / p.g;
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-wide>
         <h2>Volume against efficiency</h2>
         <p className="dek">Points per game against true shooting (points per shot, free throws included). The stars who score a lot without wasting shots sit top right. Players with at least {minG} games and 20 minutes a night; bubble labels are the top scorers.</p>
         <QuadrantScatter xLabel="Points per game" yLabel="True shooting %" fmtX={v => v.toFixed(0)} fmt={v => pc(v)} corners={['Efficient stars', 'Efficient role players', 'Volume, inefficient', 'Struggling']}
-          points={qual.filter(p => p.ts != null && p.ts <= 1).map(p => ({ id: p.id, label: p.pts / p.g >= 22 ? p.name.split(' ').slice(-1)[0] : '', x: p.pts / p.g, y: p.ts!, color: p.pts / p.g >= 25 ? nbaInk(T[p.team]) : undefined, tip: <><div className="k">{p.name} · {p.team}</div>{(p.pts / p.g).toFixed(1)} pts, {(p.reb / p.g).toFixed(1)} reb, {(p.ast / p.g).toFixed(1)} ast · TS {pc1(p.ts!)} · usage {p.usg?.toFixed(1)}%</> }))} />
+          points={qual.filter(p => p.ts != null && p.ts <= 1).map(p => ({ id: p.id, label: p.pts / p.g >= 22 ? p.name.replace(/ (Jr\.|Sr\.|I{2,3}|IV)$/, '').split(' ').slice(-1)[0] : '', x: p.pts / p.g, y: p.ts!, color: p.pts / p.g >= 25 ? nbaInk(T[p.team]) : undefined, tip: <><div className="k">{p.name} · {p.team}</div>{(p.pts / p.g).toFixed(1)} pts, {(p.reb / p.g).toFixed(1)} reb, {(p.ast / p.g).toFixed(1)} ast · TS {pc1(p.ts!)} · usage {p.usg?.toFixed(1)}%</> }))} />
         <Src>Computed from ESPN box scores</Src>
       </section>
-      <section className="ocard">
-        <h2>Leaders per game</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 18 }}>
-          {PER.map(([k, label]) => (
-            <div key={k}><div className="lab">{label}</div>
-              {[...qual].sort((a, b) => per(b, k) - per(a, k)).slice(0, 8).map((p, i) => <div key={p.id} style={{ display: 'grid', gridTemplateColumns: '16px 1fr auto', gap: 6, fontSize: 12.5, padding: '3px 0', borderBottom: '1px solid var(--o-line)' }}><span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span><span>{p.name} <small style={{ color: 'var(--o-ink3)' }}><NbaLogo abbr={p.team} />{p.team}</small></span><b>{per(p, k).toFixed(1)}</b></div>)}
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="ocard">
+      <StatBars d={d} head={<h2>Points</h2>} dek="Per game." v={p => p.pts / p.g} />
+      <StatBars d={d} head={<h2>Rebounds</h2>} dek="Per game." v={p => p.reb / p.g} />
+      <StatBars d={d} head={<h2>Assists</h2>} dek="Per game." v={p => p.ast / p.g} />
+      <StatBars d={d} head={<h2>Threes made</h2>} dek="Per game." v={p => p.tpm / p.g} />
+      <StatBars d={d} head={<h2>Steals</h2>} dek="Per game." v={p => p.stl / p.g} />
+      <StatBars d={d} head={<h2>Blocks</h2>} dek="Per game." v={p => p.blk / p.g} />
+      <StatBars d={d} head={<h2>True shooting</h2>} dek="Points per shot, threes and free throws included." v={p => p.ts ?? 0} text={pc1} />
+      <StatBars d={d} head={<h2>Plus-minus</h2>} dek="Points won by the team with the player on the floor, all season." v={p => p.pm} text={v => `+${v}`} />
+      <section className="ocard" data-full>
         <h2>All qualified players</h2>
         <Chips label="Sort" items={[['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['ts', 'True shooting'], ['usg', 'Usage'], ['pm', 'Plus-minus']].map(([k, l]) => ({ k, label: l }))} value={sortKey} set={setSort} />
         <div style={{ overflowX: 'auto' }}>
@@ -499,50 +508,18 @@ export function PlayersScreen({ d }: { d: NbaSeasonFile }) {
 
 /* ───────────────────────────── Awards race ───────────────────────────── */
 
+/** Kalshi names a team by its city: "Los Angeles L" are the Lakers. */
+export const marketTeam = (d: NbaSeasonFile, name: string) => (name === 'Los Angeles C' ? d.teams.find(t => t.abbr === 'LAC') : d.teams.find(t => t.name.startsWith(name) || name.startsWith(t.short)));
+
 export function AwardsScreen({ d }: { d: NbaSeasonFile }) {
-  const champ = d.markets.KXNBA;
-  const teamOf = (name: string) => d.teams.find(t => t.name.startsWith(name) || t.name === name || name.startsWith(t.short));
-  const order = ['KXNBAMVP', 'KXNBAROY', 'KXNBADPOY', 'KXNBASIXTH', 'KXNBAMIMP', 'KXNBACLUTCH', 'KXNBACOY'];
-  const hist = d.marketHistory;
+  const order = ['KXNBAMVP', 'KXNBADPOY', 'KXNBAROY', 'KXNBASIXTH', 'KXNBAMIMP', 'KXNBACLUTCH', 'KXNBACOY'];
+  if (!Object.keys(d.markets).length) return <section className="ocard"><h2>The awards race</h2><p className="dek">No market is open right now.</p></section>;
   return (
     <>
-      {champ && <section className="ocard">
-        <h2>Who wins the title</h2>
-        <p className="dek">Two forecasts side by side: the price traders pay on Kalshi (a prediction market) and ESPN's BPI simulations. Where they disagree, one of them is wrong.</p>
-        <table className="otable stick1" style={{ fontSize: 12.5 }}>
-          <thead><tr><th>Team</th><th className="n">Market</th><th className="n">ESPN BPI</th><th className="n">Record</th></tr></thead>
-          <tbody>{champ.rows.slice(0, 12).map(r => { const t = teamOf(r.name); return <tr key={r.name}><td>{t ? <><NbaLogo abbr={t.abbr} />{t.name}</> : r.name}</td><ProbCell p={r.p} color="var(--o-s4)" /><ProbCell p={t ? d.bpi[t.abbr]?.title : null} /><td className="n">{t && d.power[t.abbr] ? `${d.power[t.abbr].w}-${d.power[t.abbr].l}` : '–'}</td></tr>; })}</tbody>
-        </table>
-        <Src>Sources: Kalshi (midpoint of bid and ask), ESPN BPI</Src>
-      </section>}
-      <section className="ocard">
-        <h2>The awards race</h2>
-        <p className="dek">The market's chance for each candidate. Awards need 65 games played, so injuries can end a race in March.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 22 }}>
-          {order.filter(k => d.markets[k]).map(k => {
-            const m = d.markets[k], max = Math.max(...m.rows.map(r => r.p));
-            const stats = (name: string) => d.players.find(p => p.name === name);
-            return (
-              <div key={k}>
-                <div className="lab">{m.label}</div>
-                {m.rows.slice(0, 8).map(r => { const s = stats(r.name); return (
-                  <div key={r.name} style={{ display: 'grid', gridTemplateColumns: '1fr 90px 40px', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '4px 0' }}>
-                    <span>{r.name}{s && <small style={{ color: 'var(--o-ink3)' }}> <NbaLogo abbr={s.team} />{(s.pts / s.g).toFixed(1)}/{(s.reb / s.g).toFixed(1)}/{(s.ast / s.g).toFixed(1)}</small>}</span>
-                    <span style={{ height: 10, background: 'var(--o-grid)', borderRadius: 2 }}><span style={{ display: 'block', height: '100%', width: `${(r.p / max) * 100}%`, background: 'var(--o-s1)', borderRadius: 2 }} /></span>
-                    <b style={{ textAlign: 'right' }}>{r.p < 1 ? '<1' : Math.round(r.p)}%</b>
-                  </div>
-                ); })}
-              </div>
-            );
-          })}
-        </div>
-        <Src>Source: Kalshi prediction markets · player line: points/rebounds/assists per game</Src>
-      </section>
-      <section className="ocard">
-        <h2>How the MVP race moves</h2>
-        {hist.length >= 2 ? <Spaghetti zero={false} fmt={v => `${Math.round(v)}%`} steps={hist.map(h => `Wk ${h.wk}`)} series={(d.markets.KXNBAMVP?.rows ?? []).slice(0, 8).map((r, i) => ({ id: r.name, label: r.name.split(' ').slice(-1)[0], values: hist.map(h => h.t.KXNBAMVP?.[r.name] ?? null), color: i < 5 ? ['var(--o-s1)', 'var(--o-s2)', 'var(--o-s3)', 'var(--o-s4)', 'var(--o-ink2)'][i] : undefined }))} />
-          : <p className="dek">The Observer records the market once a week; the chart fills in from next week.</p>}
-      </section>
+      <TitleOdds d={d} shown={10} head={<><h2>Who wins the title</h2><p className="dek">Two forecasts side by side: the price traders pay on a prediction market and ESPN's simulations. Where they disagree, one of them is wrong.</p></>} />
+      <MarketLines d={d} k="KXNBA" title="How the title race moves" dek="The market's chance for the eight favourites, week by week." />
+      <MarketLines d={d} k="KXNBAMVP" title="How the MVP race moves" dek="The market's chance for the leading candidates, week by week. Awards need 65 games played, so injuries can end a race in March." />
+      {order.map(k => <Award key={k} d={d} k={k} shown={5} />)}
     </>
   );
 }
@@ -552,33 +529,21 @@ export function AwardsScreen({ d }: { d: NbaSeasonFile }) {
 // Old names → today's franchise
 const MOVED: [RegExp, string][] = [[/Minneapolis Lakers/, 'LAL'], [/(Philadelphia|San Francisco) Warriors/, 'GS'], [/Syracuse Nationals/, 'PHI'], [/St\. Louis Hawks/, 'ATL'], [/Rochester Royals/, 'SAC'], [/Washington Bullets/, 'WSH'], [/Seattle SuperSonics/, 'OKC'], [/Fort Wayne Pistons/, 'DET'], [/New Jersey Nets/, 'BKN'], [/Kansas City Kings/, 'SAC'], [/Baltimore Bullets|Chicago Stags|Washington Capitols/, '—']];
 
-export function HistoryScreen({ d }: { d: NbaSeasonFile }) {
-  const T = useT(d);
+export const franchise = (d: NbaSeasonFile, name: string) => { const a = MOVED.find(([re]) => re.test(name))?.[1]; return d.teams.find(t => (a ? t.abbr === a : name === t.name || name.endsWith(t.name.split(' ').slice(-1)[0]))); };
+
+export function HistoryScreen({ d, bracket }: { d: NbaSeasonFile; bracket?: ReactNode }) {
   const [conf, setConf] = useState<'East' | 'West'>('West');
   const fin = d.history.finals;
-  const fr = (name: string) => MOVED.find(([re]) => re.test(name))?.[1] ?? d.teams.find(t => name === t.name || name.endsWith(t.name.split(' ').slice(-1)[0]))?.abbr ?? '—';
-  const tally = d.teams.map(t => ({ t, w: fin.filter(f => fr(f.winner) === t.abbr).length, l: fin.filter(f => fr(f.loser) === t.abbr).length })).sort((a, b) => b.w - a.w || b.l - a.l);
-  const maxW = Math.max(1, ...tally.map(x => x.w + x.l));
   const seasons = Object.keys(d.history.seasons).map(Number).sort((a, b) => a - b);
-  const champ = Object.fromEntries(fin.map(f => [f.year, fr(f.winner)])), lost = Object.fromEntries(fin.map(f => [f.year, fr(f.loser)]));
-  const east = fin.filter(f => f.year >= 1971 && f.conf === 'East').length, west = fin.filter(f => f.year >= 1971 && f.conf === 'West').length;
+  const champ = Object.fromEntries(fin.map(f => [f.year, franchise(d, f.winner)?.abbr])), lost = Object.fromEntries(fin.map(f => [f.year, franchise(d, f.loser)?.abbr]));
   return (
     <>
-      <section className="ocard">
-        <h2>Titles by franchise</h2>
-        <p className="dek">{fin.length} Finals since 1947. Since the conferences began (1971) the East has won {east}, the West {west}. Solid bars are titles, light bars lost Finals; teams that moved count with today's franchise.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))', columnGap: 30 }}>
-          {tally.map(({ t, w, l }) => (
-            <div key={t.abbr} style={{ display: 'grid', gridTemplateColumns: '130px 1fr 48px', gap: 8, alignItems: 'center', fontSize: 12, padding: '2px 0' }}>
-              <span style={{ whiteSpace: 'nowrap' }}><NbaLogo abbr={t.abbr} />{t.short}</span>
-              <span style={{ display: 'flex', height: 10 }}><span style={{ width: `${(w / maxW) * 100}%`, background: nbaInk(t) }} /><span style={{ width: `${(l / maxW) * 100}%`, background: nbaInk(t), opacity: 0.3 }} /></span>
-              <span style={{ color: 'var(--o-ink2)', textAlign: 'right' }}>{w}–{l}</span>
-            </div>
-          ))}
-        </div>
-        <Src>Source: Wikipedia, List of NBA champions</Src>
-      </section>
-      {seasons.length > 0 && <section className="ocard">
+      <Titles d={d} head={<h2>Titles by franchise</h2>} />
+      <Best d={d} head={<h2>The best since 2004–05</h2>} />
+      <FinalsRecords d={d} />
+      <ByDecade d={d} />
+      {bracket}
+      {seasons.length > 0 && <section className="ocard" data-full>
         <h2>Every team since 2004–05</h2>
         <p className="dek">Winning percentage of every season since the league reached 30 teams. ★ champions, ◆ lost the Finals, a small number is the playoff seed.</p>
         <Chips label="Conference" items={[{ k: 'West', label: 'West' }, { k: 'East', label: 'East' }]} value={conf} set={setConf} />
@@ -594,14 +559,7 @@ export function HistoryScreen({ d }: { d: NbaSeasonFile }) {
         </div>
         <Src>Source: ESPN standings</Src>
       </section>}
-      <section className="ocard">
-        <h2>Every Finals</h2>
-        <table className="otable" style={{ fontSize: 12 }}>
-          <thead><tr><th>Year</th><th>Champion</th><th className="n">Series</th><th>Runner-up</th></tr></thead>
-          <tbody>{[...fin].reverse().map(f => { const w = fr(f.winner), l = fr(f.loser); return <tr key={f.year}><td>{f.year}</td><td>{T[w] && <NbaLogo abbr={w} />}{f.winner}</td><td className="n">{f.games}</td><td>{T[l] && <NbaLogo abbr={l} />}{f.loser}</td></tr>; })}</tbody>
-        </table>
-        <Src>Source: Wikipedia, List of NBA champions</Src>
-      </section>
+      <EveryFinals d={d} />
     </>
   );
 }
@@ -609,10 +567,11 @@ export function HistoryScreen({ d }: { d: NbaSeasonFile }) {
 /* ───────────────────────────── How it works ───────────────────────────── */
 
 export function HowScreen({ d }: { d: NbaSeasonFile }) {
-  const P = ({ children }: { children: ReactNode }) => <p style={{ margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const P = ({ children }: { children: ReactNode }) => <p style={{ breakInside: 'avoid', margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const H = { breakAfter: 'avoid' as const };
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>The {seasonLabel(d.season)} season at a glance</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
           {([
@@ -629,33 +588,23 @@ export function HowScreen({ d }: { d: NbaSeasonFile }) {
           ))}
         </div>
       </section>
-      <section className="s-two">
-        <div className="ocard">
-          <h2>The league</h2>
+      <section className="ocard" data-full>
+        <div style={{ columns: '360px 3', columnGap: 36 }}>
+          <h2 style={H}>The league</h2>
           <P><b>30 teams, two conferences</b> of 15 (East and West), each split into three divisions of five. Every team plays 82 games: four against each division rival, three or four against the other conference teams, two against every team in the other conference.</P>
           <P><b>Standings</b> go by winning percentage. Ties are broken by head-to-head, then division winner, division record, conference record and record against playoff teams.</P>
           <P><b>The NBA Cup</b> (the in-season tournament) uses some November and December games: groups of five, eight teams to the knockout rounds. Its games count in the standings, except the final.</P>
-        </div>
-        <div className="ocard">
-          <h2>Play-in and playoffs</h2>
+          <h2 style={H}>Play-in and playoffs</h2>
           <P><b>Seeds 1–6</b> in each conference go straight to the playoffs. <b>Seeds 7–10</b> play the play-in: 7 against 8 (the winner is the 7th seed), 9 against 10 (the loser is out), then the loser of 7–8 against the winner of 9–10 for the 8th seed.</P>
           <P><b>Four rounds, all best of seven:</b> first round (1 v 8, 2 v 7, 3 v 6, 4 v 5), conference semifinals, conference finals, NBA Finals. The better record has home court: games 1, 2, 5 and 7.</P>
           <P><b>Awards</b> (MVP and the others) need at least 65 games played. The <b>draft lottery</b> draws the top four picks among the 14 teams that missed the playoffs; the three worst records each have a 14% chance at the first pick.</P>
-        </div>
-      </section>
-      <section className="ocard">
-        <h2>Reading the numbers in this section</h2>
-        <div className="s-two" style={{ gridTemplateColumns: '1fr 1fr' }}>
-          <div>
-            <P><b>Possessions</b> are estimated from the box score: field-goal attempts − offensive rebounds + turnovers + 0.44 × free-throw attempts. <b>Pace</b> is possessions per 48 minutes.</P>
-            <P><b>Offensive and defensive rating:</b> points scored and allowed per 100 possessions. <b>Net rating</b> is the difference: the best single measure of how good a team has been.</P>
-            <P><b>The four factors</b> (Dean Oliver) explain most of that: shooting (eFG%, where a three is worth 1.5 makes), turnovers per possession, offensive rebounding (share of own misses grabbed) and free-throw rate (free throws made per field-goal attempt). Each has a defensive mirror.</P>
-          </div>
-          <div>
-            <P><b>True shooting %</b> is points per shot, counting threes and free throws. <b>Usage</b> estimates the share of team possessions a player ends with a shot, free throws or a turnover while on the floor.</P>
-            <P><b>Clutch time</b> is the last five minutes of the fourth quarter or overtime with the score within five points.</P>
-            <P><b>BPI</b> is ESPN's Basketball Power Index: how many points a team is better than average, offence and defence, blending results with preseason expectations. It drives ESPN's playoff and title odds.</P>
-          </div>
+          <h2 style={H}>Reading the numbers in this section</h2>
+          <P><b>Possessions</b> are estimated from the box score: field-goal attempts − offensive rebounds + turnovers + 0.44 × free-throw attempts. <b>Pace</b> is possessions per 48 minutes.</P>
+          <P><b>Offensive and defensive rating:</b> points scored and allowed per 100 possessions. <b>Net rating</b> is the difference: the best single measure of how good a team has been.</P>
+          <P><b>The four factors</b> (Dean Oliver) explain most of that: shooting (eFG%, where a three is worth 1.5 makes), turnovers per possession, offensive rebounding (share of own misses grabbed) and free-throw rate (free throws made per field-goal attempt). Each has a defensive mirror.</P>
+          <P><b>True shooting %</b> is points per shot, counting threes and free throws. <b>Usage</b> estimates the share of team possessions a player ends with a shot, free throws or a turnover while on the floor.</P>
+          <P><b>Clutch time</b> is the last five minutes of the fourth quarter or overtime with the score within five points.</P>
+          <P><b>BPI</b> is ESPN's Basketball Power Index: how many points a team is better than average, offence and defence, blending results with preseason expectations. It drives ESPN's playoff and title odds.</P>
         </div>
       </section>
     </>

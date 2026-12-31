@@ -31,6 +31,9 @@ function zone(c, pts) {
   return 'mid';
 }
 
+// The NBA Cup final counts neither in the standings nor in the statistics: it gets a type of its own (6)
+const CUP_FINAL = /NBA Cup (Championship|Final$)/i;
+
 /** One finished game, compact: team boxes, quarters, clutch, shot zones, players. */
 function compact(j, ev) {
   const comp = j.header.competitions[0];
@@ -74,7 +77,7 @@ function compact(j, ev) {
     }
   }
   return {
-    id: ev.id, date: ev.date, type: ev.season?.type ?? 2, h: H.team.id, a: A.team.id, hs: +H.score, as: +A.score,
+    id: ev.id, date: ev.date, type: CUP_FINAL.test(s.header?.gameNote ?? '') ? 6 : ev.season?.type ?? 2, h: H.team.id, a: A.team.id, hs: +H.score, as: +A.score,
     hl: (H.linescores ?? []).map(l => +(l.displayValue ?? l.value)), al: (A.linescores ?? []).map(l => +(l.displayValue ?? l.value)),
     box, clutch: clutch.on ? { h: clutch.h, a: clutch.a } : null, shots, players,
   };
@@ -146,7 +149,7 @@ function power(gs, T) {
       last[tid] = day;
       for (const [k, [m, a]] of Object.entries(g.shots[me] ?? {})) { const x = (t.shots[k] ??= [0, 0]); x[0] += m; x[1] += a; }
       for (const [k, [m, a]] of Object.entries(g.shots[op] ?? {})) { const x = (t.oppShots[k] ??= [0, 0]); x[0] += m; x[1] += a; }
-      t.log.push({ id: g.id, date: g.date, opp: g[op], home: me === 'h', pts, opp_pts: opp, ortg: round((100 * pts) / P, 1), drtg: round((100 * opp) / P, 1) });
+      t.log.push({ id: g.id, date: g.date, opp: T[g[op]] ?? g[op], home: me === 'h', pts, opp_pts: opp, ortg: round((100 * pts) / P, 1), drtg: round((100 * opp) / P, 1) });
     }
   }
   const out = {};
@@ -293,8 +296,10 @@ export async function collectNbaSeason() {
   const marketHistory = (prev?.marketHistory ?? []).filter(h => h.wk !== week);
   if (Object.keys(mk).length) marketHistory.push({ wk: week, t: Object.fromEntries(Object.entries(mk).map(([k, v]) => [k, Object.fromEntries(v.rows.slice(0, 10).map(r => [r.name, r.p]))])) });
 
+  // A shorter list means the page changed shape: the last good copy stays
+  const fin = await finals().catch(() => []), oldFin = prev?.history?.finals ?? [];
   const history = {
-    finals: (await finals().catch(() => null)) ?? prev?.history?.finals ?? [],
+    finals: fin.length >= oldFin.length ? fin : oldFin,
     seasons: await pastSeasons(2005, season - 1, prev?.history?.seasons, T),
   };
   return {

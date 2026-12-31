@@ -191,7 +191,7 @@ export function RankStrips({ metrics, values, me, color, labelOf, compare = [], 
               {compare.map(c => values[c.id]?.[m.key] == null ? null : <circle key={c.id} cx={x(values[c.id][m.key]!)} cy={yy} r={5} fill={c.color} stroke="var(--o-card)" strokeWidth={1.5} onPointerEnter={() => setHover({ m: m.key, id: c.id })} onPointerLeave={() => setHover(null)} />)}
               {mine != null && <>
                 <circle cx={x(mine)} cy={yy} r={7} fill={color} stroke="var(--o-card)" strokeWidth={2} onPointerEnter={() => setHover({ m: m.key, id: me })} onPointerLeave={() => setHover(null)} />
-                <text x={W} y={yy + 4} textAnchor="end" style={{ fill: 'var(--o-ink)', fontWeight: 700, fontSize: 12 }}>{ordinal(rk[me])}{m.neutral ? ' most' : ''}</text>
+                <text x={W} y={yy + 4} textAnchor="end" style={{ fill: 'var(--o-ink)', fontWeight: 700, fontSize: 12 }}>{ordinal(rk[me])}{m.neutral && !narrow ? ' most' : ''}</text>
                 <text x={Math.min(Math.max(x(mine), 20), W - r - 12)} y={yy + 18} textAnchor="middle" style={{ fill: 'var(--o-ink2)', fontSize: 10.5, fontWeight: 600 }}>{m.fmt(mine)}</text>
               </>}
               {hover?.m === m.key && values[hover.id]?.[m.key] != null && (

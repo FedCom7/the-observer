@@ -53,7 +53,7 @@ export function ShotCourt({ all, me, side, mode }: { all: Record<string, Zones>;
       {label('rim', 25, 8.6)}
       <g style={{ pointerEvents: 'none' }}>
         <text x={1.5} y={11} textAnchor="middle" style={{ fontSize: 2, fontWeight: 700, fill: ink('corner3') }}>{z.corner3 ? `${Math.round((mode === 'pct' ? z.corner3.pct : z.corner3.freq) * 100)}%` : ''}</text>
-        <text x={48.5} y={11} textAnchor="middle" style={{ fontSize: 1.5, fill: ink('corner3') }}>corners</text>
+        <text x={48.5} y={11} textAnchor="middle" style={{ fontSize: 1.5, fill: ink('corner3') }}>{rank('corner3').rk ? ordinal(rank('corner3').rk) : ''}</text>
       </g>
     </svg>
   );

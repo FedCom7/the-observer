@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { LeaguePast } from '../components/Archives';
 import { Score } from '../components/common';
 import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
+import { evenGrid } from '../components/evenGrid';
 import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { useData } from '../core/store';
-import { countdown, dayLong, dayShort, hhmm } from '../core/time';
+import { countdown, dayLong, dayShort, hhmm, newsTime } from '../core/time';
 import { nbaLeaders, type Conference, type NbaLeader, type Series } from '../sources/nba';
 import { useNbaSeason } from '../sources/nbaSeason';
-import { AwardsScreen, HistoryScreen, HowScreen, NBA_TABS, PlayersScreen, PowerScreen, SeasonScreen, TeamsScreen } from './NbaScreens';
+import { Bubble, Form, NbaHome } from './NbaBlocks';
+import { AwardsScreen, HistoryScreen, HowScreen, NBA_TABS, NbaLogo, PlayersScreen, PowerScreen, SeasonScreen, StandingsRace, TeamsScreen } from './NbaScreens';
 
 const ROUNDS = ['Play-In', 'First Round', 'Conference Semifinals', 'Conference Finals', 'NBA Finals'];
 const seasonLabel = (y: number) => `${y - 1}–${String(y).slice(2)}`;
@@ -32,7 +34,7 @@ export function NbaPage() {
   const day = useLeagueGames('nba', now);
   const leaders = useLeaders();
   const [tab, setTab] = useTab(NBA_TABS);
-  const season = useNbaSeason(tab !== 'now');
+  const season = useNbaSeason();
   if (!nba) return <Hero id="nba" dek="Loading the NBA…" />;
   const inPlayoffs = nba.series.length > 0;
   const bracketSeries = inPlayoffs ? nba.series : nba.last?.series ?? [];
@@ -49,7 +51,7 @@ export function NbaPage() {
   const unbeaten = nba.started ? teams.filter(r => r.l === 0 && r.w > 0).map(r => r.abbr) : [];
   const winless = nba.started ? teams.filter(r => r.w === 0 && r.l > 0).map(r => r.abbr) : [];
   const playoffGames = events.filter(e => e.passion === 'nba' && e.state !== 'post').slice(0, 8);
-  const myNews = news.filter(n => n.passion === 'nba').slice(0, 8);
+  const myNews = news.filter(n => n.passion === 'nba').slice(0, 16);
   const spotlight = inPlayoffs ? [...nba.series].reverse().find(s => !s.done) ?? nba.series[nba.series.length - 1] : null;
 
   const dek = nba.phase === 'pre'
@@ -58,20 +60,8 @@ export function NbaPage() {
     : spotlight ? seriesSentence(spotlight, nameOf)
     : <>Week {nba.week ?? '–'} of the {seasonLabel(nba.season)} regular season.{day ? ` ${day.today.length} games tonight.` : ''}{unbeaten.length ? ` Still unbeaten: ${unbeaten.join(', ')}.` : ''}{winless.length ? ` Still winless: ${winless.join(', ')}.` : ''}</>;
 
-  return (
-    <>
-      <Hero id="nba" dek={dek} />
-      <ScreenTabs tabs={NBA_TABS} tab={tab} set={setTab} label="NBA screens" />
-      {tab !== 'now' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
-        : tab === 'season' ? <SeasonScreen d={season} now={now} />
-        : tab === 'power' ? <PowerScreen d={season} />
-        : tab === 'teams' ? <TeamsScreen d={season} />
-        : tab === 'players' ? <PlayersScreen d={season} />
-        : tab === 'awards' ? <AwardsScreen d={season} />
-        : tab === 'history' ? <><LeaguePast id="nba" /><HistoryScreen d={season} /></>
-        : <HowScreen d={season} />) : <>
-      <section className="s-top">
-        <div className="ocard s-next">
+  const lead = (
+    <section className="ocard s-next">
           <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now · {live.length}</span> : 'Next tip-off'}</div>
           {live[0] ? <>
             <Score as="div" className="s-cd">{live[0].away?.abbr} {live[0].away?.score} – {live[0].home?.score} {live[0].home?.abbr}</Score>
@@ -81,8 +71,10 @@ export function NbaPage() {
             <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}</div>
             <div className="s-cd">{countdown(next.start - now)}<small>T-minus{new Date(next.start).getUTCHours() < 6 ? ' · night viewing' : ''}</small></div>
           </> : <div>No game tonight.</div>}
-        </div>
-        <div className="ocard">
+    </section>
+  );
+  const seasonCard = (
+    <section className="ocard">
           <div className="lab">{inPlayoffs ? 'Playoffs' : 'The season'}</div>
           {spotlight ? <SeriesBox s={spotlight} big /> : (
             <div className="kpis">
@@ -91,37 +83,32 @@ export function NbaPage() {
               <div className="kpi"><b>{teams.reduce((a, r) => a + r.w, 0)}</b><span>Games played</span></div>
             </div>
           )}
-        </div>
-        <div className="ocard">
-          <div className="lab">{best ? 'The best record' : champ ? `${seasonLabel(bracketSeason)} champions` : 'Title race'}</div>
-          {best ? <><h3 style={{ margin: 0 }}>{best.name}</h3><div className="kpis" style={{ marginTop: 8 }}>
-            <div className="kpi"><Score as="b">{best.w}–{best.l}</Score><span>{best.conf}</span></div>
-            <div className="kpi"><Score as="b">{best.diff > 0 ? '+' : ''}{best.diff}</Score><span>Point diff. per game</span></div>
-            <div className="kpi"><Score as="b">{best.streak || '–'}</Score><span>Streak</span></div>
-          </div></> : champ ? <>
-            <h3 style={{ margin: 0, fontSize: 28 }}><Score>{nameOf(champ.id)}</Score></h3>
-            {finals && <div className="when">Finals vs {nameOf(finals.teams.find(t => t.id !== champ.id)?.id)}, <Score>{finals.teams.map(t => t.wins).sort((a, b) => b - a).join('–')}</Score></div>}
-          </> : null}
-        </div>
-      </section>
+    </section>
+  );
+  const bracket = bracketSeries.length > 0 && (
+    <section className="ocard" data-full>
+      <h2>{inPlayoffs ? 'The road to the Finals' : `How the ${seasonLabel(bracketSeason)} playoffs went`}</h2>
+      <p className="dek">Play-in, four best-of-seven rounds, the Finals. Seeds on the left, wins as filled dots.{inPlayoffs ? '' : " This season's bracket appears in April."}</p>
+      <Bracket series={bracketSeries} />
+      <div className="osrc">Source: ESPN</div>
+    </section>
+  );
 
-      {inPlayoffs && (
-        <section className="ocard">
-          <h2>The road to the Finals</h2>
-          <p className="dek">Play-in, four best-of-seven rounds, the Finals. Seeds on the left, wins as filled dots.</p>
-          <Bracket series={bracketSeries} />
-        </section>
-      )}
-
-      {playoffGames.length > 0 && (
-        <section className="ocard">
-          <div className="lab">Playoff schedule · Rome time</div>
-          <div className="olist">{playoffGames.map(e => <Row key={e.id} e={e} right={e.state === 'in' ? <Score>{e.away?.abbr} {e.away?.score} – {e.home?.score} {e.home?.abbr}</Score> : `in ${countdown(e.start - now)}`} />)}</div>
-        </section>
-      )}
-
+  return (
+    <>
+      <Hero id="nba" dek={dek} />
+      <ScreenTabs tabs={NBA_TABS} tab={tab} set={setTab} label="NBA screens" />
+      {tab === 'home' ? <NbaHome d={season} nba={nba} confs={standings} final={!nba.started || nba.phase !== 'regular'} news={myNews} now={now} go={setTab} next={lead} spotlight={seasonCard} />
+        : tab !== 'now' ? (!season ? <section className="ocard"><p className="dek">Loading the season…</p></section>
+        : tab === 'power' ? <PowerScreen d={season} />
+        : tab === 'teams' ? <TeamsScreen d={season} />
+        : tab === 'players' ? <PlayersScreen d={season} />
+        : tab === 'awards' ? <AwardsScreen d={season} />
+        : tab === 'history' ? <><HistoryScreen d={season} bracket={inPlayoffs ? null : bracket} /><LeaguePast id="nba" /></>
+        : <HowScreen d={season} />) : <>
+      {inPlayoffs && bracket}
       {day && day.today.length > 0 && (
-        <section className="ocard">
+        <section className="ocard" data-full>
           <h2>Tonight's games</h2>
           <p className="dek">Tip-off in Rome time; the night up to 07:00 counts with the evening before. Live games refresh every 30 seconds with the top scorer of each side.</p>
           <LeagueGameGrid games={day.today} />
@@ -129,19 +116,40 @@ export function NbaPage() {
         </section>
       )}
 
+      {lead}
+      {seasonCard}
+      {(best || champ) && <section className="ocard">
+          <div className="lab">{best ? 'The best record' : champ ? `${seasonLabel(bracketSeason)} champions` : 'Title race'}</div>
+          {best ? <><h3 style={{ margin: 0 }}><NbaLogo abbr={best.abbr} />{best.name}</h3><div className="kpis" style={{ marginTop: 8 }}>
+            <div className="kpi"><Score as="b">{best.w}–{best.l}</Score><span>{best.conf}</span></div>
+            <div className="kpi"><Score as="b">{best.diff > 0 ? '+' : ''}{best.diff}</Score><span>Point diff. per game</span></div>
+            <div className="kpi"><Score as="b">{best.streak || '–'}</Score><span>Streak</span></div>
+          </div></> : champ ? <>
+            <h3 style={{ margin: 0, fontSize: 28 }}><Score>{nameOf(champ.id)}</Score></h3>
+            {finals && <div className="when">Finals vs {nameOf(finals.teams.find(t => t.id !== champ.id)?.id)}, <Score>{finals.teams.map(t => t.wins).sort((a, b) => b - a).join('–')}</Score></div>}
+          </> : null}
+      </section>}
+      {playoffGames.length > 0 && (
+        <section className="ocard">
+          <h2>Playoff schedule</h2>
+          <div className="olist">{playoffGames.map(e => <Row key={e.id} e={e} right={e.state === 'in' ? <Score>{e.away?.abbr} {e.away?.score} – {e.home?.score} {e.home?.abbr}</Score> : `in ${countdown(e.start - now)}`} />)}</div>
+          <div className="osrc">Rome time. Source: ESPN</div>
+        </section>
+      )}
+      {season && season.results.length > 30 && <StandingsRace d={season} />}
+      {season && nba.phase === 'regular' && <Form d={season} />}
+      {season && nba.phase === 'regular' && <Bubble d={season} />}
       <section className="ocard">
-        <h2>{nba.started ? 'Conference standings' : `Final standings, ${seasonLabel(standingsSeason)}`}</h2>
-        <p className="dek">Seeds 1–6 go straight to the playoffs, 7–10 play in the play-in tournament.</p>
-        <div className="s-two" style={{ gap: 24 }}>
-          {standings.map(c => <ConfTable key={c.name} c={c} />)}
-        </div>
+        <h2>From the wire</h2>
+        <div className="onews">{myNews.map((n, i) => <a key={n.id} data-more={i >= 5 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>
 
+      {season && season.results.length > 0 && <SeasonScreen d={season} now={now} />}
       {leaders && leaders.length > 0 && nba.started && (
-        <section className="ocard">
+        <section className="ocard" data-full>
           <h2>Statistical leaders</h2>
           <p className="dek">Per game, regular season.{nba.week && nba.week <= 3 ? ' Early in the season a single big night tops the list.' : ''}</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 14 }}>
+          <div style={{ ...evenGrid(leaders.length, [6], 165), gap: '14px 10px' }}>
             {leaders.map(c => (
               <div key={c.cat}>
                 <div className="lab">{c.label}</div>
@@ -152,27 +160,14 @@ export function NbaPage() {
           <div className="osrc">Source: ESPN</div>
         </section>
       )}
-
-      <section className="s-two">
-        {day && day.yesterday.length > 0 && (
-          <div className="ocard">
-            <div className="lab">Last night's results</div>
-            <LeagueGameGrid games={day.yesterday} />
-          </div>
-        )}
-        <div className="ocard">
-          <div className="lab">From the wire</div>
-          <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
+      <section className="ocard" data-full>
+        <h2>{nba.started ? 'Conference standings' : `Final standings, ${seasonLabel(standingsSeason)}`}</h2>
+        <p className="dek">Seeds 1–6 go straight to the playoffs, 7–10 play in the play-in tournament.</p>
+        <div className="tm-pair" style={{ gap: 28 }}>
+          {standings.map(c => <ConfTable key={c.name} c={c} />)}
         </div>
+        <div className="osrc">Source: ESPN standings</div>
       </section>
-
-      {!inPlayoffs && bracketSeries.length > 0 && (
-        <section className="ocard">
-          <h2>How the {seasonLabel(bracketSeason)} playoffs went</h2>
-          <p className="dek">Play-in, four best-of-seven rounds, the Finals. Seeds on the left, wins as filled dots. This season's bracket appears in April.</p>
-          <Bracket series={bracketSeries} />
-        </section>
-      )}
       </>}
     </>
   );
@@ -247,7 +242,7 @@ function ConfTable({ c }: { c: Conference }) {
             const zone = seed <= 6 ? 'color-mix(in srgb, var(--oc-out) 12%, transparent)' : seed <= 10 ? 'color-mix(in srgb, var(--oc-usa) 12%, transparent)' : 'transparent';
             return (
               <tr key={r.id} style={{ background: zone }}>
-                <td>{seed}</td><td>{r.name}{r.clinch ? <small style={{ color: 'var(--o-ink3)' }}> {r.clinch}</small> : null}</td>
+                <td>{seed}</td><td><NbaLogo abbr={r.abbr} />{r.name}{r.clinch ? <small style={{ color: 'var(--o-ink3)' }}> {r.clinch}</small> : null}</td>
                 <td className="n">{r.w}</td><td className="n">{r.l}</td><td className="n">{r.gb}</td><td className="n">{r.last10}</td><td className="n">{r.streak}</td>
               </tr>
             );

@@ -56,7 +56,7 @@ export function LeagueGameCard({ g }: { g: LeagueGame }) {
 /** A day of games as a grid of cards. */
 export function LeagueGameGrid({ games }: { games: LeagueGame[] }) {
   return (
-    <div style={{ ...evenGrid(games.length, [6, 5, 4], 220), alignItems: 'stretch' }}>
+    <div style={{ ...evenGrid(games.length, [6, 5, 4, 3], 220), alignItems: 'stretch' }}>
       {games.map(g => <LeagueGameCard key={g.id} g={g} />)}
     </div>
   );
