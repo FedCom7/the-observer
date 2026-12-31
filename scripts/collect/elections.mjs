@@ -187,6 +187,8 @@ export async function collectElections() {
   const prev = await readFile(new URL('../../public/data/elections.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
   const [fresh, sb, y2028, ratings, cal, seats] = await Promise.all([step('onpoint-model', forecast), step('silver-bulletin', silver), race2028(prev.race2028 ?? {}, status), step('civicapi-ratings', raters), step('calendar', calendar), Date.now() > FINAL_FROM ? step('civicapi-final', finalSeats) : null]);
   const model = fresh ?? (prev.cycle === CYCLE ? prev.model : null) ?? null;
+  // A state with one seat has no district number, as in the results
+  for (const r of model?.races ?? []) if (r.office === 'house' && /at-large/i.test(r.name)) r.district = null;
   const averages = { approval: prev.polls?.approval, generic: prev.polls?.generic, ...sb };
   const final = seats ?? (prev.cycle === CYCLE ? prev.final : null) ?? null;
   if (!model && !averages.approval) throw new Error(`no data: ${JSON.stringify(status)}`);

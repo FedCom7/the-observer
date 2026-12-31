@@ -1,3 +1,4 @@
+import { challenger } from '../sources/electionsLive';
 import { ELECTION_NIGHT, RESULTS_WINDOW, fmtMargin, pollsClose, STATE_NAME, type ModelRace } from '../core/elections';
 import { countdown, hhmm } from '../core/time';
 import type { LiveData, LiveRace } from '../sources/electionsLive';
@@ -29,7 +30,7 @@ export function ElectionNight({ rows, now, variant }: { rows: { m: ModelRace; r?
   return (
     <div style={{ display: 'grid', fontFamily: t.font, fontSize: variant === 'room' ? 11.5 : 13 }}>
       {sorted.map(({ m, r, close }) => {
-        const dem = r?.cands.find(c => c.party === 'D') ?? r?.cands.find(c => c.party === 'I');
+        const dem = r && challenger(r.cands);
         const rep = r?.cands.find(c => c.party === 'R');
         const counted = Boolean(r && r.reporting > 0 && (dem?.pct || rep?.pct));
         const status = r?.winnerName

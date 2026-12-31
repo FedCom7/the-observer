@@ -7,21 +7,24 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { useSearchParams } from 'react-router-dom';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
+import { cut, flow, line } from '../components/cards';
+import { evenGrid } from '../components/evenGrid';
 import { Chips } from '../components/tabs';
-import { CountyChoropleth, UsMap, marginFill, norm, type StateCell } from '../components/UsMap';
+import { StateList } from './ElectionsPage';
+import { CountyChoropleth, countyFips, UsMap, marginFill, norm, type StateCell } from '../components/UsMap';
 import {
   CLOSINGS, GOV_HELD, GOV_NOT_UP, HOUSE_MAJORITY, HOUSE_SEATS, RESULTS_WINDOW, SENATE_HELD, STATE_NAME, fmtMargin, pct, pollsClose, ratingOf, scoreOf,
   type ElectionData, type ModelRace,
 } from '../core/elections';
 import { getJSON } from '../core/fetcher';
 import { countdown, dayShort, hhmm } from '../core/time';
-import { demLead, nightLog, raceDetail, stateRaces, type CountyResult, type LiveData, type LiveRace, type NightLog, type Side } from '../sources/electionsLive';
+import { challenger, demLead, nightLog, raceDetail, stateRaces, type CountyResult, type LiveData, type LiveRace, type NightLog, type Side } from '../sources/electionsLive';
 
 export const ELEZ_TABS = [['now', 'Now'], ['senate', 'Senate'], ['house', 'House'], ['governors', 'Governors'], ['states', 'States'], ['night', 'The night'], ['measures', 'Ballot measures']] as const;
-export type ElezTab = typeof ELEZ_TABS[number][0] | 'primaries' | 'senate28' | 'results';
+export type ElezTab = typeof ELEZ_TABS[number][0] | 'home' | 'primaries' | 'senate28' | 'results' | 'history';
 type Tab = readonly [ElezTab, string];
 /** Once the midterm count is over the page looks to 2028; the midterm screens stay under "2026 results". */
-export const ROAD_TABS: readonly Tab[] = [['now', 'Road to 2028'], ['primaries', 'Primaries'], ['senate28', 'Senate 2028'], ['results', '2026 results']];
+export const ROAD_TABS: readonly Tab[] = [['home', 'Home'], ['now', 'Now'], ['primaries', 'Primaries'], ['senate28', 'Senate 2028'], ['results', '2026 results'], ['history', 'History']];
 export const MIDTERM_TABS: readonly Tab[] = [['results', 'Overview'], ...ELEZ_TABS.slice(1)];
 export const isMidtermTab = (t: ElezTab) => MIDTERM_TABS.some(([k]) => k === t);
 export const elezTabs = (now: number): readonly Tab[] => (now >= RESULTS_WINDOW.to ? [...ROAD_TABS, ...MIDTERM_TABS.slice(1)] : ELEZ_TABS);
@@ -62,7 +65,7 @@ function statusOf(r: LiveRace | undefined, st: string, now: number) {
 }
 
 function LeadBar({ r, h = 8 }: { r: LiveRace; h?: number }) {
-  const d = r.cands.find(c => c.party === 'D') ?? r.cands.find(c => c.party === 'I'), g = r.cands.find(c => c.party === 'R');
+  const d = challenger(r.cands), g = r.cands.find(c => c.party === 'R');
   return (
     <div style={{ display: 'flex', height: h, gap: 2, borderRadius: 3, overflow: 'hidden', background: 'var(--o-grid)' }}>
       <div style={{ width: `${d?.pct ?? 0}%`, background: colorOf(d?.party) }} /><div style={{ flex: 1 }} /><div style={{ width: `${g?.pct ?? 0}%`, background: REP }} />
@@ -85,7 +88,7 @@ function SeatRow({ cells, majority, label }: { cells: { fill: string; hatch?: bo
 function Kpis({ items }: { items: [ReactNode, string, string?][] }) {
   return (
     <div className="kpis" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(84px, 1fr))` }}>
-      {items.map(([v, l, c], i) => <div key={i} className="kpi"><b style={{ color: c }}><Score>{v}</Score></b><span>{l}</span></div>)}
+      {items.map(([v, l, c], i) => <div key={i} className="kpi"><b style={{ color: c }}><Score as="div">{v}</Score></b><span>{l}</span></div>)}
     </div>
   );
 }
@@ -151,7 +154,7 @@ export function ChamberScreen({ e, live, now, office }: { e: ElectionData; live?
   const name = office === 'senate' ? 'Senate' : 'governors';
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div className="lab">{office === 'senate' ? `Senate · ${majority} for control, the Vice President breaks a 50–50 tie for the Republicans` : `Governors · ${majority} for a majority`}</div>
         <Kpis items={[
           [notUp.D + won.D, `Democratic ${office === 'senate' ? 'seats' : 'governors'} in hand`, DEM],
@@ -164,16 +167,19 @@ export function ChamberScreen({ e, live, now, office }: { e: ElectionData; live?
         <p className="dek" style={{ marginTop: 6 }}>Pale tiles at the ends: {office === 'senate' ? 'seats' : 'governors'} not on the ballot. Solid: called races, in the order of the margin; hatched: a seat that changes party. Light tint: still counting, by who is ahead; grey: no votes yet. {gains.D || gains.R ? `Flips so far: ${gains.D} Democratic, ${gains.R} Republican.` : 'No seat has changed party yet.'}</p>
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h2 style={{ marginRight: 'auto' }}>The {name} map</h2>
           <Chips label="Map view" value={mode} set={setMode} items={[{ k: 'results', label: 'Results' }, { k: 'forecast', label: 'Forecast' }, { k: 'vsf', label: 'vs forecast' }, { k: 'shift', label: 'Shift vs 2024' }]} />
         </div>
         <p className="dek">{mode === 'results' ? 'Solid: called; tint: the leader so far, deeper the wider the lead; outlined: a flip.' : mode === 'forecast' ? "The pre-election forecast's margin (On Point Politics model)." : mode === 'vsf' ? 'How the count so far compares with the forecast: blue, better for the Democrats than expected; red, better for the Republicans.' : "The margin counted so far against Harris–Trump 2024 in the same state: blue, a shift toward the Democrats."} Click a state for its counties and every race on its ballot.</p>
-        <UsMap cells={mapCells} onPick={st => goState(st, rows.find(x => x.st === st)?.r?.id)} />
+        <div className="tm-pair">
+          <UsMap cells={mapCells} onPick={st => goState(st, rows.find(x => x.st === st)?.r?.id)} />
+          <StateList onPick={st => goState(st, rows.find(x => x.st === st)?.r?.id)} rows={rows.map(x => ({ st: x.st, m: mode === 'forecast' ? x.m?.margin ?? null : x.lead ?? null, text: mode === 'forecast' ? (x.m ? `${x.m.dem} vs ${x.m.gop}` : '') : `${x.r?.winnerName ?? x.r?.cands[0]?.name ?? ''}${x.flip ? ' · flip' : ''}`, called: mode !== 'forecast' && Boolean(x.win) }))} />
+        </div>
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h2 style={{ marginRight: 'auto' }}>Every {office === 'senate' ? 'Senate' : "governor's"} race</h2>
           <Chips label="Order" value={sort} set={setSort} items={[{ k: 'close', label: 'Poll closing' }, { k: 'tight', label: 'Closest' }, { k: 'counted', label: 'Most counted' }]} />
@@ -219,84 +225,73 @@ export function HouseScreen({ e, live, now }: { e: ElectionData; live?: LiveData
   const order = (x: typeof seats[number]) => (x.win === 'D' ? 1000 + (x.lead ?? 0) : x.win === 'R' ? -1000 + (x.lead ?? 0) : x.lead ?? (x.m?.margin ?? 0) / 4);
   const tiles = [...seats].sort((a, b) => order(b) - order(a));
   const byState = Object.entries(seats.reduce<Record<string, typeof seats>>((acc, x) => { (acc[x.r.st] ??= []).push(x); return acc; }, {})).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-  const close = seats.filter(x => !x.win && x.lead != null).sort((a, b) => Math.abs(a.lead!) - Math.abs(b.lead!)).slice(0, 25);
+  // Once every seat is called, the list keeps the closest results
+  const counting = seats.filter(x => !x.win && x.lead != null), close = [...(now < RESULTS_WINDOW.to ? counting : seats.filter(x => x.lead != null && x.r.cands.length > 1 && x.r.cands[0].pct > 0))].sort((a, b) => Math.abs(a.lead!) - Math.abs(b.lead!)).slice(0, 25);
   const trailing = seats.filter(x => x.inc && x.r.reporting > 0 && x.r.cands[0]?.name !== x.inc.name);
   const watch = [...model.values()].sort((a, b) => Math.abs(a.margin) - Math.abs(b.margin)).slice(0, 40);
   const liveOf = (m: ModelRace) => seats.find(x => x.r.st === m.st && (x.r.district ?? 0) === (m.district ?? 0));
+  const [gridRef, gridW] = useWidth<HTMLDivElement>();
+  const perCol = gridW > 900 ? 7 : gridW > 600 ? 10 : 15, tile = Math.min(24, Math.floor(gridW / Math.ceil(HOUSE_SEATS / perCol)) - 2);
   const label = (st: string, d: number | null) => `${st}-${d ? String(d).padStart(2, '0') : 'AL'}`;
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div className="lab">House · {HOUSE_MAJORITY} of {HOUSE_SEATS} for control · every seat on the ballot</div>
         <Kpis items={[[won.D, 'Democratic seats called', DEM], [ahead.D, 'Democrats ahead', DEM], [HOUSE_SEATS - won.D - won.R, 'To call'], [ahead.R, 'Republicans ahead', REP], [won.R, 'Republican seats called', REP]]} />
         {seats.length ? (
-          <div style={{ display: 'grid', gridTemplateRows: 'repeat(15, 10px)', gridAutoFlow: 'column', gridAutoColumns: '10px', gap: 2, overflowX: 'auto', margin: '10px 0' }}>
+          <div ref={gridRef} style={{ display: 'grid', gridTemplateRows: `repeat(${perCol}, ${tile}px)`, gridAutoFlow: 'column', gridAutoColumns: `${tile}px`, justifyContent: 'space-between', gap: 2, margin: '10px 0' }}>
             {tiles.map(x => <i key={x.r.id} title={`${label(x.r.st, x.r.district)}: ${x.r.winnerName ? `${x.r.winnerName} (${x.win})${x.flip ? ', flip' : ''}` : x.lead != null ? `${x.r.cands[0]?.name} leads ${fmtMargin(x.lead)}, ${Math.round(x.r.reporting)}% in` : 'no votes yet'}`}
               onClick={() => goState(x.r.st, x.r.id)}
               style={{ cursor: 'pointer', borderRadius: 2, background: x.win ? colorOf(x.win) : x.lead != null ? pale(x.lead >= 0 ? DEM : REP, 40) : 'var(--o-grid)', backgroundImage: x.flip ? HATCH : undefined }} />)}
           </div>
         ) : <p className="dek">The seat-by-seat count starts when the first polls close, at {hhmm(Date.parse('2026-11-03T18:00:00-05:00'))} Rome time.</p>}
-        <p className="dek">Each square is a seat, from the Democratic wins on the left to the Republican ones on the right: solid, called; tint, ahead in the count; grey, no votes yet; hatched, a flip. Click a seat for its state. {flips.length ? `${flips.filter(x => x.win === 'D').length} Democratic and ${flips.filter(x => x.win === 'R').length} Republican gains so far.` : ''}</p>
+        <p className="dek">Each square is a seat, from the Democratic wins on the left to the Republican ones on the right: solid, called; tint, ahead in the count; grey, no votes yet; hatched, a flip. Click a seat for its state. {flips.length ? `${flips.filter(x => x.win === 'D').length} Democratic and ${flips.filter(x => x.win === 'R').length} Republican gains recognised${now >= RESULTS_WINDOW.to ? '; the real number is higher, as the source does not say who held the open seats' : ' so far'}.` : ''}</p>
         <Src>civicAPI · a seat is a flip when its winner beats the sitting member's party (open seats: the party in the forecast, where known; maps redrawn in 2025–26 make some of these approximate)</Src>
       </section>
 
-      <section className="s-two">
         <div className="ocard">
-          <h2>Closest races still counting</h2>
-          {close.length ? <table className="otable"><tbody>{close.map(x => (
-            <tr key={x.r.id} onClick={() => goState(x.r.st, x.r.id)} style={{ cursor: 'pointer' }}>
+          <h2>{now < RESULTS_WINDOW.to ? 'Closest races still counting' : 'The closest finishes'}</h2>
+          {close.length ? <table className="otable"><tbody>{close.map((x, i) => (
+            <tr key={x.r.id} data-more={i >= 12 || undefined} onClick={() => goState(x.r.st, x.r.id)} style={{ cursor: 'pointer' }}>
               <td><b>{label(x.r.st, x.r.district)}</b><br /><small style={ink3}>{x.r.cands.slice(0, 2).map(c => c.name).join(' vs ')}</small></td>
               <td style={{ minWidth: 110 }}><LeadBar r={x.r} /></td>
               <td className="n"><Score><b style={{ color: x.lead! >= 0 ? DEM : REP }}>{fmtMargin(x.lead!)}</b><br /><small style={ink3}>{Math.round(x.r.reporting)}% in</small></Score></td>
             </tr>))}</tbody></table> : <p className="dek">No close race being counted right now.</p>}
         </div>
-        <div style={{ display: 'grid', gap: 18, minWidth: 0, alignContent: 'start' }}>
           <div className="ocard">
             <h2>Seats that changed party</h2>
-            {flips.length ? <div className="olist">{flips.map(x => <div key={x.r.id} className="r" style={{ gridTemplateColumns: '70px 1fr auto' }}><time>{label(x.r.st, x.r.district)}</time><div><b>{x.r.winnerName}</b><small>gain from the {x.held === 'D' ? 'Democrats' : 'Republicans'}</small></div><span className="x" style={{ color: colorOf(x.win) }}>{x.win} gain</span></div>)}</div> : <p className="dek">None so far.</p>}
+            {flips.length ? flips.map(x => <div key={x.r.id} onClick={() => goState(x.r.st, x.r.id)} style={{ ...line, gridTemplateColumns: '58px minmax(0, 1fr) auto auto', cursor: 'pointer' }}><span style={ink3}>{label(x.r.st, x.r.district)}</span><b style={cut}>{x.r.winnerName}</b><small style={ink3}>{x.lead == null ? '' : fmtMargin(x.lead)}</small><b style={{ color: colorOf(x.win) }}>{x.win} gain</b></div>) : <p className="dek">None so far.</p>}
           </div>
-          <div className="ocard">
+          {seats.some(x => x.inc) && <div className="ocard">
             <h2>Incumbents trailing</h2>
             {trailing.length ? <div className="olist">{trailing.map(x => <div key={x.r.id} className="r" style={{ gridTemplateColumns: '70px 1fr auto' }}><time>{label(x.r.st, x.r.district)}</time><div><b>{x.inc!.name}</b><small>behind {x.r.cands[0]?.name} · {Math.round(x.r.reporting)}% in</small></div><span className="x" style={{ color: colorOf(x.inc!.party) }}>{x.r.winner ? 'lost' : 'trailing'}</span></div>)}</div> : <p className="dek">Every sitting member running is ahead or not yet counted.</p>}
-          </div>
-        </div>
-      </section>
+          </div>}
 
-      <section className="s-two">
-        <div className="ocard">
+        <div className="ocard" data-full>
           <h2>State by state</h2>
-          <div style={{ maxHeight: 560, overflowY: 'auto' }}>
-            <table className="otable">
-              <thead><tr><th>State</th><th className="n">Seats</th><th className="n">D won</th><th className="n">D ahead</th><th className="n">R ahead</th><th className="n">R won</th></tr></thead>
-              <tbody>{byState.map(([st, xs]) => (
-                <tr key={st} onClick={() => goState(st)} style={{ cursor: 'pointer' }}>
-                  <td>{STATE_NAME[st]}</td><td className="n">{xs.length}</td>
-                  <td className="n" style={{ color: DEM }}><Score>{xs.filter(x => x.win === 'D').length || ''}</Score></td>
-                  <td className="n" style={{ color: DEM, opacity: 0.7 }}><Score>{xs.filter(x => !x.win && (x.lead ?? 0) > 0).length || ''}</Score></td>
-                  <td className="n" style={{ color: REP, opacity: 0.7 }}><Score>{xs.filter(x => !x.win && (x.lead ?? 0) < 0).length || ''}</Score></td>
-                  <td className="n" style={{ color: REP }}><Score>{xs.filter(x => x.win === 'R').length || ''}</Score></td>
-                </tr>))}</tbody>
-            </table>
-          </div>
+          <p className="dek">Seats won in each state; a tint is a seat not called yet, on the side of the leader.</p>
+          <div style={flow(300)}>{byState.map(([st, xs]) => { const n = (f: (x: typeof xs[number]) => boolean) => xs.filter(f).length, d = n(x => x.win === 'D'), r = n(x => x.win === 'R'), da = n(x => !x.win && (x.lead ?? 0) > 0), ra = n(x => !x.win && (x.lead ?? 0) < 0); return (
+            <div key={st} onClick={() => goState(st)} title={`${STATE_NAME[st]}: ${xs.length} seats, ${d} Democratic, ${r} Republican${da + ra ? `, ${da + ra} not called` : ''}`} style={{ ...line, gridTemplateColumns: '112px 22px minmax(0, 1fr) 22px', padding: '4px 0', breakInside: 'avoid', cursor: 'pointer' }}>
+              <span style={cut}>{STATE_NAME[st]}</span><Score as="b"><span style={{ color: DEM }}>{d || ''}</span></Score>
+              <Score><span style={{ display: 'flex', height: 10, borderRadius: 2, overflow: 'hidden', background: 'var(--o-grid)' }}><i style={{ flex: d, background: DEM }} /><i style={{ flex: da, background: pale(DEM) }} /><i style={{ flex: xs.length - d - r - da - ra }} /><i style={{ flex: ra, background: pale(REP) }} /><i style={{ flex: r, background: REP }} /></span></Score>
+              <Score as="b"><span style={{ color: REP, display: 'block', textAlign: 'right' }}>{r || ''}</span></Score>
+            </div>); })}</div>
         </div>
         <div className="ocard">
           <h2>The forecast's 40 closest seats</h2>
           <p className="dek">The districts the model saw nearest to a tie, with the count next to its margin.</p>
-          <div style={{ maxHeight: 520, overflowY: 'auto' }}>
             <table className="otable">
               <thead><tr><th>Seat</th><th className="n">Forecast</th><th className="n">Count</th><th className="n">vs fcst</th></tr></thead>
-              <tbody>{watch.map(m => { const x = liveOf(m); return (
-                <tr key={m.id} onClick={() => goState(m.st, x?.r.id)} style={{ cursor: 'pointer' }}>
+              <tbody>{watch.map((m, i) => { const x = liveOf(m); return (
+                <tr key={m.id} data-more={i >= 12 || undefined} onClick={() => goState(m.st, x?.r.id)} style={{ cursor: 'pointer' }}>
                   <td><b>{label(m.st, m.district)}</b> <small style={ink3}>{m.incParty ? `${m.incParty} held` : 'open'}</small><br /><small style={ink3}>{m.dem} vs {m.gop}</small></td>
                   <td className="n" style={{ color: m.margin >= 0 ? DEM : REP }}>{fmtMargin(m.margin)}<br /><small style={ink3}>{ratingOf(m.margin).label}</small></td>
                   <td className="n"><Score>{x?.win ? <b style={{ color: colorOf(x.win) }}>✓ {x.win}{x.flip ? ' flip' : ''}</b> : x?.lead != null ? <span style={{ color: x.lead >= 0 ? DEM : REP }}>{fmtMargin(x.lead)}<br /><small style={ink3}>{Math.round(x.r.reporting)}% in</small></span> : '–'}</Score></td>
                   <td className="n"><Score>{x?.lead != null ? <span style={{ color: x.lead - m.margin >= 0 ? DEM : REP }}>{sgn(x.lead - m.margin)}</span> : '–'}</Score></td>
                 </tr>); })}</tbody>
             </table>
-          </div>
           <Src>Forecast: On Point Politics · count: civicAPI</Src>
         </div>
-      </section>
       {!live && <section className="ocard"><p className="dek">The count arrives from {hhmm(Date.parse('2026-11-03T18:00:00-05:00'))} Rome time on election night.{now < Date.parse('2026-11-04T00:00:00+01:00') ? ` In ${countdown(Date.parse('2026-11-04T00:00:00+01:00') - now)}.` : ''}</p></section>}
     </>
   );
@@ -315,19 +310,21 @@ export function StatesScreen({ e, live, now }: { e: ElectionData; live?: LiveDat
 function StatePicker({ e, live, now, pick }: { e: ElectionData; live?: LiveData; now: number; pick: (st: string) => void }) {
   const states = Object.keys(STATE_NAME).filter(s => s !== 'DC').sort((a, b) => STATE_NAME[a].localeCompare(STATE_NAME[b]));
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>Pick a state</h2>
-      <p className="dek">Every state elects its House seats; S marks a Senate race, G a governor's race. The dot is who leads the top race of the night there.</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 6 }}>
+      <p className="dek">Every state elects its House seats; S marks a Senate race, G a governor's race. {now >= RESULTS_WINDOW.to ? 'House seats as Democrats–Republicans, then the margins.' : 'The dot is who leads the top race of the night there.'}</p>
+      <div style={{ ...evenGrid(states.length, [10, 5, 2], 128), alignItems: 'stretch' }}>
         {states.map(st => {
           const top = live?.senate.find(r => r.st === st) ?? live?.governor.find(r => r.st === st);
           const lead = top && top.reporting > 0 ? (top.winner ?? top.cands[0]?.party) : null;
           const close = pollsClose(st);
+          const done = [live?.senate.find(r => r.st === st), live?.governor.find(r => r.st === st)].filter((r): r is LiveRace => Boolean(r && r.reporting > 0));
+          const house = (live?.house ?? []).filter(r => r.st === st && r.winner), hd = house.filter(r => side(r.winner) === 'D').length;
           const m = (e.model?.races ?? []).filter(x => x.st === st && x.office !== 'house');
           return (
             <button key={st} className="btn" onClick={() => pick(st)} style={{ textAlign: 'left', textTransform: 'none', letterSpacing: 0, color: 'var(--o-ink)', borderColor: 'var(--o-line)', background: 'transparent', padding: '6px 8px', display: 'grid', gap: 2 }}>
               <span style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}><b>{STATE_NAME[st]}</b><small style={ink3}>{SENATE_HELD[st] ? 'S' : ''}{GOV_HELD[st] ? ' G' : ''}</small></span>
-              <small style={ink3}>{lead ? <><i className="cy-dot" style={{ background: colorOf(lead) }} />{top?.winner ? 'called' : `${Math.round(top!.reporting)}% in`}</> : close ? (now >= close ? 'polls closed' : `closes ${hhmm(close)}`) : ''}{m.length ? ` · ${m.map(x => fmtMargin(x.margin)).join(', ')}` : ''}</small>
+              {house.length > 0 && now >= RESULTS_WINDOW.to ? <><small style={ink3}><i className="cy-dot" style={{ background: hd * 2 === house.length ? 'var(--o-other)' : hd * 2 > house.length ? DEM : REP }} />House {hd}–{house.length - hd}</small><small style={ink3}>{done.map(r => { const l = demLead(r); return <span key={r.id} style={{ marginRight: 6, whiteSpace: 'nowrap' }}>{r.office === 'senate' ? 'S' : 'G'} {l == null ? '–' : <b style={{ color: l >= 0 ? DEM : REP }}>{fmtMargin(l)}</b>}</span>; })}{!done.length && 'no other race'}</small></> : <small style={ink3}>{lead ? <><i className="cy-dot" style={{ background: colorOf(lead) }} />{top?.winner ? 'called' : `${Math.round(top!.reporting)}% in`}</> : close ? (now >= close ? 'polls closed' : `closes ${hhmm(close)}`) : ''}{m.length ? ` · ${m.map(x => fmtMargin(x.margin)).join(', ')}` : ''}</small>}
             </button>
           );
         })}
@@ -363,7 +360,7 @@ function StatePage({ st, e, live, now, race, setRace, setSt }: { st: string; e: 
   const house = all.filter(r => r.office === 'house');
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
           <h2 style={{ marginRight: 'auto', fontSize: 26 }}>{STATE_NAME[st]}</h2>
           <select value={st} onChange={ev => setSt(ev.target.value)} aria-label="State" style={{ font: 'inherit', padding: '4px 8px', borderRadius: 6, border: '1px solid var(--o-line)', background: 'var(--o-card)', color: 'var(--o-ink)' }}>
@@ -391,7 +388,7 @@ function StatePage({ st, e, live, now, race, setRace, setSt }: { st: string; e: 
       </section>
       {picked && <RacePanel key={picked.id} r={picked} e={e} live={live} now={now} c24={c24} />}
       {house.length > 1 && (
-        <section className="ocard">
+        <section className="ocard" data-full>
           <h2>{STATE_NAME[st]}'s House seats</h2>
           <table className="otable">
             <thead><tr><th>Seat</th><th>Candidates</th><th style={{ minWidth: 140 }}>Count</th><th className="n">Margin</th><th className="n">Forecast</th></tr></thead>
@@ -426,6 +423,8 @@ function RacePanel({ r, e, live, now, c24 }: { r: LiveRace; e: ElectionData; liv
     const t = setInterval(load, 60e3);
     return () => { on = false; clearInterval(t); };
   }, [r.id]);
+  const [codes, setCodes] = useState<Record<string, string>>({});
+  useEffect(() => { let on = true; countyFips(r.st).then(c => on && setCodes(c)).catch(() => {}); return () => { on = false; }; }, [r.st]);
   const m = e.model?.races.find(x => x.office === r.office && x.st === r.st && (r.office !== 'house' || (x.district ?? 0) === (r.district ?? 0)));
   const raters = r.office === 'senate' ? e.ratings?.senate[r.st] : r.office === 'governor' ? e.ratings?.governor[r.st] : undefined;
   const official = r.office === 'senate' ? live?.official.senate[r.st] : r.office === 'governor' ? live?.official.governor[r.st] : undefined;
@@ -438,11 +437,11 @@ function RacePanel({ r, e, live, now, c24 }: { r: LiveRace; e: ElectionData; liv
   // Counties joined with 2024 by FIPS (civicAPI gives it; names as a fallback for the map's own FIPS)
   const rows = useMemo(() => Object.values(counties ?? {}).map(c => {
     const l = c.reporting > 0 || c.cands.some(x => x.votes > 0) ? (isMeasure ? yesLead(c.cands) : demLead(c)) : null;
-    const was = c.fips ? c24?.counties[c.fips.padStart(5, '0')] : undefined;
+    const fips = c.fips ?? codes[norm(c.name)], was = fips ? c24?.counties[fips.padStart(5, '0')] : undefined;
     const votes = c.cands.reduce((s, x) => s + x.votes, 0);
     const top = [...c.cands].sort((p, q) => q.votes - p.votes);
     return { ...c, lead: l, was: was?.[0] ?? null, votes24: was?.[1] ?? null, shift: l != null && was && !isMeasure ? l - was[0] : null, votes, net: top.length > 1 ? top[0].votes - top[1].votes : 0, leader: top[0]?.votes ? top[0] : null };
-  }), [counties, c24, isMeasure]);
+  }), [counties, c24, isMeasure, codes]);
   const byFips = useMemo(() => new Map(rows.filter(x => x.fips).map(x => [x.fips!.padStart(5, '0'), x])), [rows]);
   const byName = useMemo(() => new Map(rows.map(x => [norm(x.name), x])), [rows]);
   const find = (fips: string, name: string) => byFips.get(fips) ?? byName.get(norm(name));
@@ -472,10 +471,10 @@ function RacePanel({ r, e, live, now, c24 }: { r: LiveRace; e: ElectionData; liv
   const rcv = r.st === 'ME' || r.st === 'AK';
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div className="lab">{OFFICE_NAME[r.office]}{r.kind && r.office === 'other' ? ` · ${r.kind}` : ''} · {held ? `${held === 'D' ? 'Democratic' : 'Republican'} seat` : 'civicAPI'}</div>
         <h2 style={{ marginTop: 0 }}>{r.name.replace(/^(.*) US /, '$1 U.S. ')}</h2>
-        <div className="s-two" style={{ gap: 24 }}>
+        <div className="tm-pair" style={{ gap: 24 }}>
           <div style={{ minWidth: 0 }}>
             {r.cands.slice(0, 6).map(c => (
               <div key={c.name} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 4, marginBottom: 10 }}>
@@ -506,13 +505,13 @@ function RacePanel({ r, e, live, now, c24 }: { r: LiveRace; e: ElectionData; liv
         <Src>civicAPI{updated ? ` · count last moved ${hhmm(Date.parse(updated))}` : ''} · refreshed every minute{m ? ' · forecast: On Point Politics' : ''}</Src>
       </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h2 style={{ marginRight: 'auto' }}>County by county</h2>
           <Chips label="County map" value={mode} set={setMode} items={[{ k: 'margin', label: 'Margin' }, { k: 'winner', label: 'Leader' }, ...(isMeasure ? [] : [{ k: 'shift' as CMode, label: 'Shift vs 2024' }]), { k: 'reporting', label: 'Counted' }]} />
         </div>
-        <p className="dek">{mode === 'margin' ? (isMeasure ? 'Green-blue: Yes ahead; red: No ahead; deeper, a wider lead.' : 'The leader in each county, deeper the wider the lead.') : mode === 'winner' ? 'Who leads each county.' : mode === 'shift' ? 'Each county against Harris–Trump 2024: blue, it moved toward the Democrats; red, toward the Republicans.' : 'Share of the expected vote counted.'} Grey: no votes yet.</p>
-        <div className="s-two" style={{ gap: 24 }}>
+        <p className="dek">{mode === 'margin' ? (isMeasure ? 'Green-blue: Yes ahead; red: No ahead; deeper, a wider lead.' : 'The leader in each county, deeper the wider the lead.') : mode === 'winner' ? 'Who leads each county.' : mode === 'shift' ? 'Each county against Harris–Trump 2024: blue, it moved toward the Democrats; red, toward the Republicans.' : 'Share of the expected vote counted.'} Grey: no votes yet.{!isMeasure && challenger(r.cands)?.party === 'I' ? ` D and blue: the better placed, county by county, of the Democrat and the independent ${challenger(r.cands)!.name}.` : ''}</p>
+        <div className="tm-pair" style={{ gap: 24 }}>
           <CountyChoropleth st={r.st} fill={fill} tip={tip} />
           <div style={{ minWidth: 0 }}>
             <Kpis items={[[`${counted.length}/${rows.length || '–'}`, 'Counties with votes'], [isMeasure ? '–' : flipped.length, 'Flipped since 2024'], [shifts.length ? sgn(median(shifts.map(x => x.shift!))) : '–', 'Median shift vs 2024']]} />
@@ -607,7 +606,6 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
   const watch = model.map(m => ({ m, r: liveOf(m) })).filter(x => x.r && !x.r.winner && x.r.reporting > 0).sort((a, b) => Math.abs(demLead(a.r!) ?? 0) - Math.abs(demLead(b.r!) ?? 0)).slice(0, 12);
   return (
     <>
-      <section className="s-two">
         <div className="ocard">
           <div className="lab">Poll closings · Rome time</div>
           <h2 style={{ marginTop: 0 }}>{next ? <>Next: {hhmm(next.t)} <small style={ink3}>in {countdown(next.t - now)}</small></> : 'Every poll has closed'}</h2>
@@ -615,7 +613,7 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
             {closeTimes.map(t => (
               <div key={t} style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: 10, padding: '8px 0', borderTop: '1px solid var(--o-line)', opacity: t <= now ? 0.75 : 1 }}>
                 <div><b>{hhmm(t)}</b><br /><small style={ink3}>{t <= now ? 'closed' : countdown(t - now)}</small></div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
                   {byClose.get(t)!.sort((a, b) => a.st.localeCompare(b.st)).map(m => { const r = liveOf(m), l = r && r.reporting > 0 ? demLead(r) : null; return (
                     <button key={m.id} className="btn" onClick={() => goState(m.st, r?.id)} title={`${m.name}: forecast ${fmtMargin(m.margin)}`} style={{ textTransform: 'none', letterSpacing: 0, fontSize: 11.5, padding: '3px 8px', color: r?.winner ? '#fff' : 'var(--o-ink)', borderColor: 'var(--o-line)', background: r?.winner ? colorOf(side(r.winner)) : l != null ? pale(l >= 0 ? DEM : REP, 30) : 'transparent' }}>
                       {m.st} {m.office === 'senate' ? 'Sen' : 'Gov'}{r?.winner ? ' ✓' : l != null ? ` ${fmtMargin(l)}` : ''}
@@ -632,7 +630,7 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
             <Chips label="Calls" value={kind} set={setKind} items={[{ k: 'all', label: 'All' }, { k: 'senate', label: 'Senate' }, { k: 'governor', label: 'Governors' }, { k: 'house', label: 'House' }]} />
           </div>
           {calls.length ? (
-            <div className="olist" style={{ maxHeight: 560, overflowY: 'auto' }}>
+            <div className="olist" style={{ maxHeight: 640, overflowY: 'auto' }}>
               {calls.slice(0, final.length ? undefined : 120).map(c => { const h = heldOf(c), flip = h && side(c.winner) !== h; return (
                 <div key={c.id} className="r" style={{ gridTemplateColumns: '54px 1fr auto', cursor: 'pointer' }} onClick={() => goState(c.st, c.id)}>
                   <time>{c.t ? <>{hhmm(c.t)}<small>{dayShort(c.t).split(' ')[0]}</small></> : c.st}</time>
@@ -643,10 +641,8 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
           ) : <p className="dek">No race called yet. The first polls close at {hhmm(Date.parse('2026-11-03T18:00:00-05:00'))} Rome time in Indiana and Kentucky; calls come once a race is clear, safe seats right at poll closing.</p>}
           <Src>{final.length ? 'Winners from civicAPI; this browser was not open on the night, so the hour of each call is not known' : 'Calls from civicAPI, timed by this app when it first saw them (it has to be open: calls made while it was closed get the time it next opened)'}</Src>
         </div>
-      </section>
 
-      <section className="s-two">
-        <div className="ocard">
+        {(log.seats.length > 1 || now < RESULTS_WINDOW.to) && <div className="ocard">
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
             <h2 style={{ marginRight: 'auto' }}>Seats called through the night</h2>
             <Chips label="Chamber" value={chamber} set={setChamber} items={[{ k: 's', label: 'Senate' }, { k: 'h', label: 'House' }, { k: 'g', label: 'Governors' }]} />
@@ -654,8 +650,8 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
           {log.seats.length > 1 ? <SeatSteps pts={log.seats.map(p => ({ t: p.t, d: p[chamber][0] + (chamber === 's' ? (e.model?.chambers.senate.notUp?.D ?? 34) : chamber === 'g' ? 6 : 0), r: p[chamber][1] + (chamber === 's' ? (e.model?.chambers.senate.notUp?.R ?? 31) : chamber === 'g' ? 8 : 0) }))} majority={chamber === 's' ? 51 : chamber === 'h' ? HOUSE_MAJORITY : 26} />
             : <p className="dek">{now < RESULTS_WINDOW.to ? 'The chart fills in as the calls arrive.' : 'This browser was not open on election night, so it has no record of the calls hour by hour.'}</p>}
           <Src>{chamber === 'h' ? 'Called House seats' : 'Seats in hand, counting those not up this year'} · noted by this app every minute</Src>
-        </div>
-        <div className="ocard">
+        </div>}
+        {(watch.length > 0 || now < RESULTS_WINDOW.to) && <div className="ocard">
           <h2>Races to watch</h2>
           <p className="dek">Senate and governor races still being counted, closest first.</p>
           {watch.length ? <table className="otable"><tbody>{watch.map(({ m, r }) => { const l = demLead(r!)!; return (
@@ -664,8 +660,7 @@ export function NightScreen({ e, live, now }: { e: ElectionData; live?: LiveData
               <td style={{ minWidth: 110 }}><LeadBar r={r!} /></td>
               <td className="n"><Score><b style={{ color: l >= 0 ? DEM : REP }}>{fmtMargin(l)}</b><br /><small style={ink3}>{Math.round(r!.reporting)}% in</small></Score></td>
             </tr>); })}</tbody></table> : <p className="dek">Nothing being counted right now.</p>}
-        </div>
-      </section>
+        </div>}
     </>
   );
 }
@@ -707,19 +702,19 @@ export function MeasuresScreen({ live }: { live?: LiveData }) {
   const byState = Object.entries(list.reduce<Record<string, LiveRace[]>>((acc, m) => { (acc[m.st] ??= []).push(m); return acc; }, {})).sort((a, b) => STATE_NAME[a[0]].localeCompare(STATE_NAME[b[0]]));
   const all = live?.measures ?? [];
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
         <h2 style={{ marginRight: 'auto' }}>Statewide ballot measures</h2>
         <Chips label="Filter" value={f} set={setF} items={[{ k: 'all', label: `All ${all.length}` }, { k: 'passed', label: `Passed ${all.filter(m => m.winnerName && /^yes/i.test(m.winnerName)).length}` }, { k: 'failed', label: `Failed ${all.filter(m => m.winnerName && !/^yes/i.test(m.winnerName)).length}` }, { k: 'counting', label: 'Undecided' }]} />
       </div>
       {!all.length ? <p className="dek">The measures appear here once the count starts.</p> : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 18 }}>
+        <div style={flow(300)}>
           {byState.map(([st, ms]) => (
-            <div key={st}>
-              <div className="lab" style={{ cursor: 'pointer' }} onClick={() => goState(st)}>{STATE_NAME[st]} ›</div>
+            <div key={st} style={{ marginBottom: 14 }}>
+              <div className="lab" style={{ cursor: 'pointer', breakAfter: 'avoid' }} onClick={() => goState(st)}>{STATE_NAME[st]} ›</div>
               {ms.map(m => { const y = m.cands.find(c => /^yes/i.test(c.name)), n = m.cands.find(c => /^no/i.test(c.name)); return (
-                <div key={m.id} style={{ fontSize: 13, padding: '6px 0', borderTop: '1px solid var(--o-line)', cursor: 'pointer' }} onClick={() => goState(st, m.id)}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><span>{m.name.replace(new RegExp(`^${STATE_NAME[st]} `), '')}</span><Score><b>{m.winnerName ? (/^yes/i.test(m.winnerName) ? 'Passed' : 'Failed') : m.reporting ? `${Math.round(m.reporting)}% in` : ''}</b></Score></div>
+                <div key={m.id} style={{ fontSize: 13, padding: '6px 0', borderTop: '1px solid var(--o-line)', cursor: 'pointer', breakInside: 'avoid' }} onClick={() => goState(st, m.id)}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><span>{m.name.replace(new RegExp(`^${STATE_NAME[st]} `), '')}</span><Score><b style={{ whiteSpace: 'nowrap' }}>{m.winnerName ? (/^yes/i.test(m.winnerName) ? 'Passed' : 'Failed') : m.reporting >= 99.5 ? 'Not called' : m.reporting ? `${Math.round(m.reporting)}% in` : 'No count'}</b></Score></div>
                   {m.reporting > 0 && y && n && <>
                     <div style={{ display: 'flex', gap: 2, height: 6, borderRadius: 3, overflow: 'hidden', marginTop: 3 }}><div style={{ flex: y.pct, background: 'var(--o-s3)' }} /><div style={{ flex: n.pct, background: 'var(--o-other)' }} /></div>
                     <small style={ink3}><Score>Yes {y.pct.toFixed(1)}% · No {n.pct.toFixed(1)}%</Score></small>

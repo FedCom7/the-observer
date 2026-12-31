@@ -15,7 +15,7 @@ const MAP_PASSIONS: Partial<Record<PassionId, 'atl' | 'world'>> = {};
 const REORGANISED = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'more', 'space', 'cicl', 'sci', 'tennis', 'ac', 'royal', 'awards', 'fashion', 'wc', 'oly', 'apple', 'elez']);
 
 /** Sections whose cards fill balanced columns, with no holes. Milan: the places the user chose for the first screen. */
-const LANES = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'more', 'space', 'cicl', 'sci', 'tennis', 'ac', 'royal', 'awards', 'fashion', 'wc', 'oly', 'apple']);
+const LANES = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'more', 'space', 'cicl', 'sci', 'tennis', 'ac', 'royal', 'awards', 'fashion', 'wc', 'oly', 'apple', 'elez']);
 const PLAN: LanePlan = {
   when: '.tm-3',
   pins: [['.s-next, .s-last, .tm-1', [0, 0, 0]], ['.tm-2, .tm-7', [1, 1, 1]], ['.tm-3', [2, 1, 1]], ['.tm-5', [2, 1, null]], ['.tm-4', [3, 2, null]]],

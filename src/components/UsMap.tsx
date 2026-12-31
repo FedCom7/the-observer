@@ -99,6 +99,20 @@ export function CountyMap({ st, rows }: { st: string; rows: Record<string, Count
   );
 }
 
+/** County FIPS by name for one state, for results that come without the code; names shared by two counties (Virginia's cities) are left out. */
+export async function countyFips(st: string): Promise<Record<string, string>> {
+  const m = await import('us-atlas/counties-albers-10m.json');
+  const t = (m.default ?? m) as unknown as Topology<{ counties: GeometryCollection<{ name: string }> }>;
+  const out: Record<string, string> = {}, twice = new Set<string>();
+  for (const g of t.objects.counties.geometries) {
+    if (!String(g.id).startsWith(FIPS[st])) continue;
+    const n = norm((g.properties as { name: string }).name);
+    if (out[n]) twice.add(n); else out[n] = String(g.id);
+  }
+  twice.forEach(n => delete out[n]);
+  return out;
+}
+
 /** One state's counties, each colored and described by the caller (by county FIPS and name). */
 export function CountyChoropleth({ st, fill, tip, legend }: { st: string; fill: (fips: string, name: string) => string; tip: (fips: string, name: string) => ReactNode; legend?: ReactNode }) {
   const [ref, W] = useWidth<HTMLDivElement>();

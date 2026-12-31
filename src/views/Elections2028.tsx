@@ -29,6 +29,7 @@ function standing(f: Field | undefined, name: string): string | null {
   return find(f.declared, name) ? 'running' : find(f.exploring, name) ? 'exploring' : find(f.declined, name) ? 'says no' : find(f.interested, name) ? 'interested' : null;
 }
 
+/** The line under the title (`cards` false) or the three cards that open the Now screen. */
 export function RoadHero({ e, now, cards }: { e: ElectionData; now: number; cards: boolean }) {
   const r = e.race2028, ap = e.polls?.approval;
   const next = e.calendar?.find(x => at(x.date) > now), big = e.calendar?.find(x => x.date.startsWith('2028-11'));
@@ -38,9 +39,9 @@ export function RoadHero({ e, now, cards }: { e: ElectionData; now: number; card
   const gap = (t: number) => { const d = Math.ceil((t - now) / DAY); return d > 90 ? `${Math.round(d / 30.44)} months` : `${d} days`; };
   return (
     <>
-      <Hero id="elez" dek={<>{D && R ? `The primary polls are led by ${D} for the Democrats and ${R} for the Republicans. ` : ''}{next ? `Next vote: ${next.title.toLowerCase().startsWith('off-year') ? next.title.toLowerCase() : next.title}, ${day(next.date)}.` : ''}</>} />
+      {!cards && <Hero id="elez" dek={<>{D && R ? `The primary polls are led by ${D} for the Democrats and ${R} for the Republicans. ` : ''}{next ? `Next vote: ${next.title.toLowerCase().startsWith('off-year') ? next.title.toLowerCase() : next.title}, ${day(next.date)}.` : ''}</>} />}
       {cards && <section className="s-top">
-        <div className="ocard">
+        <div className="ocard s-next" data-first>
           <div className="lab">The road ahead</div>
           <div className="olist">
             {next && <div className="r"><time>{gap(at(next.date))}<small>{day(next.date)}</small></time><div><b>Next election day</b><small>{next.title}</small></div></div>}
@@ -191,12 +192,10 @@ function LatestPrimary({ p }: { p: PrimaryPolls }) {
   return (
     <section className="ocard">
       <h2>Latest primary polls</h2>
-      <div style={{ overflowX: 'auto' }}>
         <table className="otable">
           <thead><tr><th>Pollster</th>{cols.map(c => <th key={c} className="n">{last(c)}</th>)}</tr></thead>
           <tbody>{p.latest.filter((x, i) => p.latest.findIndex(y => y.pollster === x.pollster) === i).map(x => { const top = Math.max(...Object.values(x.v)); return <tr key={x.pollster + x.date}><td>{x.pollster}<br /><small style={ink3}>{dayShort(at(x.date))} · {x.n?.toLocaleString('en-US')} {x.type}</small></td>{cols.map(c => <td key={c} className="n" style={{ fontWeight: x.v[c] === top ? 700 : 400 }}>{x.v[c] ?? '–'}</td>)}</tr>; })}</tbody>
         </table>
-      </div>
       <Src>A dash means the pollster did not offer that name</Src>
     </section>
   );
@@ -229,7 +228,7 @@ export function PrimariesScreen({ e }: { e: ElectionData; now: number }) {
   const lines = p?.avg.slice(0, 6).map(x => x.name).filter(n => p.trend.some(t => t.v[n] != null)) ?? [];
   return (
     <>
-      <section className="ocard" style={{ gridColumn: '1 / -1' }}>
+      <section className="ocard" data-full>
         <Chips label="Party" items={[{ k: 'D' as Party, label: 'Democrats' }, { k: 'R' as Party, label: 'Republicans' }]} value={party} set={setParty} />
         <h2>The {party === 'D' ? 'Democratic' : 'Republican'} race, month by month</h2>
         <p className="dek">Average of all the national primary polls ended in each month. Months with few polls jump around.</p>
@@ -244,6 +243,10 @@ export function PrimariesScreen({ e }: { e: ElectionData; now: number }) {
         <People title="Exploratory committee" list={f.exploring} />
         <People title="Interested" list={f.interested} note="They said so themselves in the last six months." />
         <People title="Mentioned by the press" list={f.mentioned} />
+        <Src>Wikipedia</Src>
+      </section>}
+      {f && f.declined.length > 0 && <section className="ocard">
+        <h2>Who will not run</h2>
         <People title="Have said no" list={f.declined} />
         <Src>Wikipedia</Src>
       </section>}
@@ -270,10 +273,13 @@ export function Senate2028({ e }: { e: ElectionData }) {
   const known = seats.filter(s => s.running.length && !s.running.every(x => x.name === s.senator));
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>{seats.length} Senate seats on the ballot: {n('D')} Democratic, {n('R')} Republican</h2>
         <p className="dek">Colored by the party that holds the seat, deeper where the senator won by more last time. Click a state for the details.</p>
-        <UsMap cells={cells} selected={pick} onPick={s => setPick(pick === s ? null : s)} />
+        <div className="tm-pair">
+          <UsMap cells={cells} selected={pick} onPick={s => setPick(pick === s ? null : s)} />
+          <div style={{ columns: '270px 2', columnGap: 24, alignSelf: 'center' }}>{[...seats].sort((a, b) => a.state.localeCompare(b.state)).map(s => <div key={s.st + s.special} onClick={() => setPick(s.st)} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 8, padding: '5px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, breakInside: 'avoid', cursor: 'pointer' }}><span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}><i className="cy-dot" style={{ background: INK[side(s)] }} /><b>{s.state}</b> <small style={ink3}>{s.senator}{s.special ? ', special' : ''}</small></span><small style={ink3}>{s.share == null ? '–' : `${s.share.toFixed(1)}%`}</small></div>)}</div>
+        </div>
         {shown.map(s => <div key={s.st + s.special} style={{ marginTop: 12, fontSize: 13.5 }}><b>{STATE_NAME[s.st]}{s.special ? ' (special election)' : ''}</b>: {s.senator} ({s.party}){s.share != null ? `, ${s.share.toFixed(1)}% last time` : ''}. {s.status}.{s.running.length ? ` In the race: ${s.running.map(x => `${x.name} (${x.party})`).join(', ')}.` : ''}</div>)}
         <Src>Wikipedia, 2028 United States Senate elections</Src>
       </section>

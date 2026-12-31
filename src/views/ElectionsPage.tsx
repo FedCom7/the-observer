@@ -3,9 +3,11 @@ import { useWidth } from '../components/charts';
 import { ElectionNight, hasResults, inResultsWindow, isElectionNight, joinLive } from '../components/ElectionNight';
 import { CountyMap, UsMap, marginFill, type StateCell } from '../components/UsMap';
 import { PollChart, labels } from '../components/PollChart';
+import { NewsCard } from '../components/cards';
 import { Score } from '../components/common';
 import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
+import { ElectionsHistory, ElectionsHome } from './ElectionsHome';
 import { PrimariesScreen, RoadHero, RoadNow, Senate2028 } from './Elections2028';
 import { ChamberScreen, ELEZ_TABS, HouseScreen, MIDTERM_TABS, ROAD_TABS, MeasuresScreen, NightScreen, StatesScreen, elezTabs, isMidtermTab, type ElezTab } from './ElectionsScreens';
 import {
@@ -14,7 +16,7 @@ import {
 } from '../core/elections';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
-import { liveForced, loadLive, raceCounties, tally, type LiveData, type LiveRace } from '../sources/electionsLive';
+import { demLead, liveForced, loadLive, raceCounties, tally, type LiveData, type LiveRace } from '../sources/electionsLive';
 
 type Office = 'senate' | 'governor';
 const OFFICE_LABEL: Record<Office, string> = { senate: 'Senate', governor: 'Governors' };
@@ -25,7 +27,7 @@ function useFinalResults(on: boolean) {
   useEffect(() => {
     if (!on) return;
     let alive = true, timer = 0;
-    const read = () => loadLive(Date.now(), true).then(x => { if (alive && x) setD(x); }).catch(() => { if (alive) timer = window.setTimeout(read, 60e3); });
+    const read = () => loadLive(Date.now(), true, x => { if (alive) setD(x); }).then(x => { if (alive && x) setD(x); }).catch(() => { if (alive) timer = window.setTimeout(read, 60e3); });
     read();
     return () => { alive = false; clearTimeout(timer); };
   }, [on]);
@@ -34,10 +36,10 @@ function useFinalResults(on: boolean) {
 
 /** US elections: forecasts and polls before the vote, live results on the night, polls and the calendar the rest of the time. */
 export function ElectionsPage() {
-  const { now, events, elections: e, live: running } = useData();
+  const { now, events, news, elections: e, live: running } = useData();
   const over = now >= RESULTS_WINDOW.to;
   const [tab, setTab] = useTab<ElezTab>(elezTabs(now));
-  const final = useFinalResults(over && !running && isMidtermTab(tab));
+  const final = useFinalResults(over && !running && (tab === 'home' || isMidtermTab(tab)));
   const live = running ?? final;
   if (!e) return <Hero id="elez" dek="Loading forecasts and polls…" />;
   const eday = Date.parse(e.electionDay);
@@ -58,13 +60,15 @@ export function ElectionsPage() {
     const past = isMidtermTab(tab);
     return (
       <>
-        {past ? <NightHero e={e} live={live} now={now} /> : <RoadHero e={e} now={now} cards={tab === 'now'} />}
+        {past ? <NightHero e={e} live={live} now={now} cards={false} /> : <RoadHero e={e} now={now} cards={false} />}
         <ScreenTabs<ElezTab> tabs={ROAD_TABS} tab={past ? 'results' : tab} set={setTab} label="Election screens" />
         {past && <ScreenTabs<ElezTab> tabs={MIDTERM_TABS} tab={tab} set={setTab} label="The 2026 midterms" />}
-        {tab === 'now' ? <><RoadNow e={e} now={now} />{e.polls?.approval && <Approval p={e.polls.approval} />}</>
+        {tab === 'home' ? <ElectionsHome e={e} live={live} now={now} go={setTab} />
+          : tab === 'history' ? <ElectionsHistory />
+          : tab === 'now' ? <><RoadHero e={e} now={now} cards /><RoadNow e={e} now={now} /><NewsCard news={news.filter(n => n.passion === 'elez').slice(0, 14)} now={now} shown={4} head={<h2>Headlines</h2>} />{e.polls?.approval && <Approval p={e.polls.approval} />}</>
           : tab === 'primaries' ? <PrimariesScreen e={e} now={now} />
           : tab === 'senate28' ? <Senate2028 e={e} />
-          : tab === 'results' ? <>{live ? <Results e={e} live={live} now={now} /> : loading}{live && e.model && <Forecast e={e} live={live} />}{e.polls?.generic && <GenericBallot p={e.polls.generic} over />}</>
+          : tab === 'results' ? <>{live ? <Results e={e} live={live} now={now} top={<NightHero e={e} live={live} now={now} cards />} /> : <><NightHero e={e} live={live} now={now} cards />{loading}</>}{live && e.model && <Forecast e={e} live={live} />}{e.polls?.generic && <GenericBallot p={e.polls.generic} over />}</>
           : midterm}
       </>
     );
@@ -156,22 +160,23 @@ function ChanceBar({ label, p, seats, total }: { label: string; p: number; seats
   );
 }
 
-function NightHero({ e, live, now }: { e: ElectionData; live?: LiveData; now: number }) {
+/** The line with the count, the three chambers, or both (before the page looks to 2028). */
+function NightHero({ e, live, now, cards }: { e: ElectionData; live?: LiveData; now: number; cards?: boolean }) {
   const sen = senateCount(e, live), house = live ? tally(live.house) : e.final?.house ?? null;
   const gov = live ? tally(live.governor) : e.final?.governor ?? null, known = Boolean(live || e.final);
   const over = now >= RESULTS_WINDOW.to;
   const next = e.calendar?.find(x => Date.parse(x.date) > now);
   return (
     <>
-      <Hero id="elez" dek={<>
+      {!cards && <Hero id="elez" dek={<>
         {isElectionNight(now) ? <span style={{ color: '#ff453a' }}>● Live. </span> : null}
-        {known ? `Senate: Democrats ${sen.D}, Republicans ${sen.R}${over && !sen.open ? '' : `, ${sen.open} races uncalled`}. House: ${house!.D + house!.I} D, ${house!.R} R${over && !house!.open ? '' : ` called, ${house!.open} still counting`}.${over && next ? ` Next: ${next.title}, ${dayLong(Date.parse(`${next.date}T12:00:00Z`))} ${next.date.slice(0, 4)}.` : ''}` : now >= RESULTS_WINDOW.to ? 'Loading the final results…' : 'Waiting for the first results…'}
-      </>} />
-      <section className="s-top">
+        {known ? `Senate: Democrats ${sen.D}, Republicans ${sen.R}${over && !sen.open ? '' : `, ${sen.open} races uncalled`}. House: ${house!.D + house!.I} D, ${house!.R} R${over && !house!.open ? '' : ` called, ${house!.open} ${over ? 'not called' : 'still counting'}`}.${over && next ? ` Next: ${next.title}, ${dayLong(Date.parse(`${next.date}T12:00:00Z`))} ${next.date.slice(0, 4)}.` : ''}` : now >= RESULTS_WINDOW.to ? 'Loading the final results…' : 'Waiting for the first results…'}
+      </>} />}
+      {cards !== false && <section className="s-top">
         <div className="ocard"><div className="lab">Senate · 51 for control</div>{known ? <SeatBar d={sen.D} r={sen.R} total={100} majority={51} /> : '–'}</div>
         <div className="ocard"><div className="lab">House · {HOUSE_MAJORITY} for control</div>{house ? <SeatBar d={house.D + house.I} r={house.R} total={HOUSE_SEATS} majority={HOUSE_MAJORITY} /> : '–'}</div>
         <div className="ocard"><div className="lab">Governors</div>{gov ? (() => { const up = Object.values(GOV_NOT_UP), n = e.model?.chambers.governor.notUp ?? { D: up.filter(x => x === 'D').length, R: up.filter(x => x === 'R').length }; return <SeatBar d={gov.D + gov.I + n.D} r={gov.R + n.R} total={50} majority={26} />; })() : '–'}</div>
-      </section>
+      </section>}
     </>
   );
 }
@@ -202,7 +207,7 @@ function SeatBar({ d, r, total, majority }: { d: number; r: number; total: numbe
 
 // ---------- results ----------
 
-function Results({ e, live, now }: { e: ElectionData; live: LiveData; now: number }) {
+function Results({ e, live, now, top }: { e: ElectionData; live: LiveData; now: number; top?: ReactNode }) {
   const [office, setOffice] = useState<Office>('senate');
   const [pick, setPick] = useState<string | null>(null);
   const model = e.model?.races ?? [];
@@ -223,22 +228,24 @@ function Results({ e, live, now }: { e: ElectionData; live: LiveData; now: numbe
   const closeHouse = joinLive(model.filter(m => m.office === 'house').sort((a, b) => Math.abs(a.margin) - Math.abs(b.margin)).slice(0, 30), live.house);
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h2 style={{ marginRight: 'auto' }}>{OFFICE_LABEL[office]}: results by state</h2>
           {(['senate', 'governor'] as Office[]).map(o => <Toggle key={o} on={office === o} onClick={() => { setOffice(o); setPick(null); }}>{OFFICE_LABEL[o]}</Toggle>)}
         </div>
         <p className="dek">Solid color: race called. Lighter shades: the current leader, by margin. Click a state for its counties and the official state count.</p>
-        <UsMap cells={cells} selected={pick} onPick={setPick} />
+        <div className="tm-pair">
+          <UsMap cells={cells} selected={pick} onPick={setPick} />
+          <StateList rows={races.filter(r => STATE_NAME[r.st]).map(r => ({ st: r.st, m: demLead(r), text: r.winnerName ?? r.cands[0]?.name ?? '', called: Boolean(r.winner) }))} onPick={setPick} />
+        </div>
         {picked && <RaceDetail r={picked} official={(office === 'senate' ? live.official.senate : live.official.governor)[picked.st]} />}
         <div className="osrc">Results and calls: civicAPI · official state counts: Open America{live.official.asOf ? ` (${hhmm(Date.parse(live.official.asOf))})` : ''}{now < RESULTS_WINDOW.to ? ` · refreshed every minute, last ${hhmm(live.fetched)}` : ''}</div>
       </section>
-      <section className="s-two">
+      {top}
         <div className="ocard">
           <h2>Senate races, in closing order</h2>
           <ElectionNight rows={joinLive(model.filter(m => m.office === 'senate'), live.senate)} now={now} variant="sheet" />
         </div>
-        <div style={{ display: 'grid', gap: 18, minWidth: 0 }}>
           <div className="ocard">
             <h2>The House</h2>
             <p className="dek">Each square is a seat: called seats in solid color, ordered from the safest Democratic to the safest Republican.</p>
@@ -248,9 +255,6 @@ function Results({ e, live, now }: { e: ElectionData; live: LiveData; now: numbe
             <h2>Closest House races</h2>
             <ElectionNight rows={closeHouse} now={now} variant="sheet" />
           </div>
-        </div>
-      </section>
-      <section className="s-two">
         <div className="ocard">
           <h2>Governors</h2>
           <ElectionNight rows={rows.length && office === 'governor' ? rows : joinLive(model.filter(m => m.office === 'governor' && Math.abs(m.margin) < 12), live.governor)} now={now} variant="sheet" />
@@ -259,10 +263,16 @@ function Results({ e, live, now }: { e: ElectionData; live: LiveData; now: numbe
           <h2>Statewide ballot measures</h2>
           <Measures list={live.measures} />
         </div>
-      </section>
     </>
   );
 }
+
+/** Beside a map: every state with who won there and by how much, from the Democratic to the Republican end. */
+export const StateList = ({ rows, onPick }: { rows: { st: string; m: number | null; text: string; called: boolean }[]; onPick: (st: string) => void }) => (
+  <div style={{ columns: '270px 2', columnGap: 24, alignSelf: 'center' }}>
+    {[...rows].sort((a, b) => (b.m ?? 0) - (a.m ?? 0)).map((r, i) => <div key={r.st + i} onClick={() => onPick(r.st)} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 8, padding: '5px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, breakInside: 'avoid', cursor: 'pointer' }}><span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}><b>{STATE_NAME[r.st]}</b> <small style={{ color: 'var(--o-ink3)' }}>{r.called ? '✓ ' : ''}{r.text}</small></span><Score as="b"><span style={{ color: r.m == null ? 'var(--o-ink3)' : r.m >= 0 ? 'var(--o-dem)' : 'var(--o-rep)' }}>{r.m == null ? '–' : fmtMargin(r.m)}</span></Score></div>)}
+  </div>
+);
 
 function RaceDetail({ r, official }: { r: LiveRace; official?: { pctIn: number; total: number; cands: { n: string; p: string; v: number; pct: number }[] } }) {
   const [rows, setRows] = useState<Awaited<ReturnType<typeof raceCounties>> | null>(null);
@@ -273,7 +283,7 @@ function RaceDetail({ r, official }: { r: LiveRace; official?: { pctIn: number; 
     return () => { on = false; };
   }, [r.id]);
   return (
-    <div className="s-two" style={{ marginTop: 16, gap: 24 }}>
+    <div className="tm-pair" style={{ marginTop: 16, gap: 24 }}>
       <div style={{ minWidth: 0 }}>
         <div className="lab">{r.name} · counties</div>
         {rows ? <CountyMap st={r.st} rows={rows} /> : <p className="dek">Loading…</p>}
@@ -338,7 +348,7 @@ function Forecast({ e, live }: { e: ElectionData; live?: LiveData }) {
   return (
     <>
       {!live && (
-        <section className="ocard">
+        <section className="ocard" data-full>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
             <h2 style={{ marginRight: 'auto' }}>The {OFFICE_LABEL[office].toLowerCase()} forecast, state by state</h2>
             {(['senate', 'governor'] as Office[]).map(o => <Toggle key={o} on={office === o} onClick={() => { setOffice(o); setPick(null); }}>{OFFICE_LABEL[o]}</Toggle>)}
@@ -350,7 +360,6 @@ function Forecast({ e, live }: { e: ElectionData; live?: LiveData }) {
         </section>
       )}
 
-      <section className="s-two">
         <div className="ocard">
           <h2>How many seats: {m.sims.toLocaleString('en-US')} simulations</h2>
           <p className="dek">Share of the model's simulations ending with each number of Democratic seats. The line marks control: 51 Senate seats for the Democrats (the Vice President breaks ties for the Republicans) and 218 in the House.</p>
@@ -364,9 +373,8 @@ function Forecast({ e, live }: { e: ElectionData; live?: LiveData }) {
           <p className="dek">How the model's odds moved over its last {m.chambers.senate.trend.length} updates.</p>
           <TrendLines series={(['senate', 'house', 'governor'] as const).map((k, i) => ({ name: k === 'governor' ? 'Governors' : k[0].toUpperCase() + k.slice(1), color: ['var(--o-s1)', 'var(--o-s3)', 'var(--o-s4)'][i], values: m.chambers[k].trend.map(t => t.dem * 100) }))} unit="%" min={0} max={100} />
         </div>
-      </section>
 
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>{OFFICE_LABEL[office === 'senate' ? 'senate' : 'governor']} races within 12 points</h2>
         <p className="dek">Projected margin with the model's 80% range, and what each forecaster says. Markets show the Democratic chance.</p>
         <div style={{ overflowX: 'auto' }}>
@@ -386,7 +394,7 @@ function Forecast({ e, live }: { e: ElectionData; live?: LiveData }) {
       </section>
 
       {!live && (
-        <section className="ocard">
+        <section className="ocard" data-full>
           <h2>The closest House races</h2>
           <p className="dek">The 24 districts the model sees as nearest to a tie. {m.safeHouse.D + m.safeHouse.R} of 435 seats are rated safe.</p>
           <div className="olist">
@@ -406,7 +414,7 @@ function Forecast({ e, live }: { e: ElectionData; live?: LiveData }) {
 
 function ForecastCard({ r, raters, names }: { r: ModelRace; raters?: Record<string, string>; names: Record<string, string> }) {
   return (
-    <div className="s-two" style={{ marginTop: 14, gap: 24 }}>
+    <div className="tm-pair" style={{ marginTop: 14, gap: 24 }}>
       <div>
         <div className="lab">{r.name}</div>
         <h3 style={{ margin: '0 0 4px' }}>{r.dem} <small style={{ color: 'var(--o-ink3)' }}>vs</small> {r.gop}</h3>
@@ -434,7 +442,7 @@ function ForecastCard({ r, raters, names }: { r: ModelRace; raters?: Record<stri
 export function Approval({ p }: { p: PollAverage }) {
   return (
     <>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>Trump job approval: {p.a.value}% approve, {p.b.value}% disapprove</h2>
         <p className="dek">{p.source ?? 'Poll'} average of {p.n.toLocaleString('en-US')} polls since January 2025. Updated {dayShort(Date.parse(p.updated))}.</p>
         <PollChart avg={p} colors={['var(--o-s3)', 'var(--o-s2)']} />
@@ -455,7 +463,7 @@ export function Approval({ p }: { p: PollAverage }) {
 
 function GenericBallot({ p, over }: { p: PollAverage; over: boolean }) {
   return (
-    <section className="ocard">
+    <section className="ocard" data-full>
       <h2>{over ? `The final generic ballot: ${p.marginText}` : `Generic ballot: ${p.marginText}`}</h2>
       <p className="dek">Which party voters {over ? 'said they would back' : 'would back'} for Congress, {p.source ?? 'poll'} average of {p.n} polls. {over ? 'Last updated' : 'Updated'} {dayShort(Date.parse(p.updated))}.</p>
       <PollChart avg={p} colors={['var(--o-dem)', 'var(--o-rep)']} />

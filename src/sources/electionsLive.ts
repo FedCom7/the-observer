@@ -18,7 +18,7 @@ export interface LiveData {
   official: { senate: Record<string, OfficialRace>; house: Record<string, OfficialRace>; governor: Record<string, OfficialRace>; asOf: string | null; live: boolean };
 }
 
-const sideOf = (party: string): Side => (/Democrat|DFL/i.test(party) ? 'D' : /Republican|GOP/i.test(party) ? 'R' : /Independent/i.test(party) ? 'I' : 'O');
+const sideOf = (party: string): Side => (/Democrat|DFL/i.test(party) ? 'D' : /Republican|GOP/i.test(party) ? 'R' : /Independent|Nonpartisan/i.test(party) ? 'I' : 'O');
 
 interface CivicRace { id: number; type: string; province: string; district?: string | null; election_name: string; election_type: string; percent_reporting: number; candidates?: { name: string; party: string; votes: number; percent: number; winner: boolean; incumbent?: boolean }[] }
 
@@ -70,13 +70,15 @@ async function part<K extends keyof typeof PACE>(k: K, now: number, fn: () => Pr
 }
 
 /** Everything counted so far. Outside the results window it returns null without any request, unless the elections page asks for the final results. */
-export async function loadLive(now = Date.now(), final = false): Promise<LiveData | null> {
+export async function loadLive(now = Date.now(), final = false, early?: (d: LiveData) => void): Promise<LiveData | null> {
   if ((now < RESULTS_WINDOW.from || now > RESULTS_WINDOW.to) && !liveForced() && !final) return null;
   const day = replay2024() ? '2024-11-05' : '2026-11-03';
   // By race type: on election night civicAPI's text search times out or misses races ("US Senate" found 2 of 35)
   const senate = await part('senate', now, async () => (await search('US Senate', day, 0, 100, 'type')).filter(r => r.election_type === 'General' && r.province !== 'US').map(r => toLive(r, 'senate')));
   const governor = await part('governor', now, async () => (await search('Governor', day, 0, 200, 'type')).filter(r => r.province !== 'US' && STATE_NAME[r.province]).map(r => toLive(r, 'governor')));
   const house = await part('house', now, async () => (await search('House of Representatives', day, 0, 500, 'type')).filter(r => STATE_NAME[r.province]).map(r => toLive(r, 'house')));
+  // The ballot measures and the official counts are slower: a page opened after the count need not wait for them
+  if (early && senate && house) early({ fetched: now, senate, governor: governor ?? [], house, measures: [], official: { senate: {}, house: {}, governor: {}, asOf: null, live: false } });
   const measures = await part('measures', now, async () => {
     const seen = new Map<number, LiveRace>();
     for (const off of [0, 500]) {
@@ -151,9 +153,12 @@ export function nightLog(): NightLog {
   return { calls: [], seats: [], races: {} };
 }
 
+/** The rival of the Republican: the Democrat, or an independent who did better (Osborn in Nebraska, Bodnar in Montana). */
+export const challenger = (cands: LiveCand[]) => cands.filter(c => c.party === 'D' || c.party === 'I').sort((a, b) => b.pct - a.pct)[0];
+
 /** Democratic lead in points among the two front-runners (independents on the Democratic side). */
 export function demLead(r: { cands: LiveCand[] }): number | null {
-  const d = r.cands.find(c => c.party === 'D') ?? r.cands.find(c => c.party === 'I'), g = r.cands.find(c => c.party === 'R');
+  const d = challenger(r.cands), g = r.cands.find(c => c.party === 'R');
   if (!d && !g) return null;
   return (d?.pct ?? 0) - (g?.pct ?? 0);
 }

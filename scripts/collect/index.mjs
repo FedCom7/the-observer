@@ -42,6 +42,7 @@ import { collectDakarSeason } from './dakarSeason.mjs';
 import { collectAcHistory } from './acHistory.mjs';
 import { collectFootballSeason } from './footballSeason.mjs';
 import { collectOlympicsHistory } from './olympicsHistory.mjs';
+import { collectElectionsHistory } from './electionsHistory.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '../../public/data');
 
@@ -87,6 +88,7 @@ const JOBS = {
   'ac-history': collectAcHistory,
   'football-season': collectFootballSeason,
   'olympics-history': collectOlympicsHistory,
+  'elections-history': collectElectionsHistory,
 };
 
 export async function collect(only = Object.keys(JOBS)) {
