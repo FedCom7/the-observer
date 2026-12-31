@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { TrendLine, useGrow, useWidth, type TrendPoint } from '../components/charts';
-import { Score } from '../components/common';
+import { Score, inOrder } from '../components/common';
 import { placeLabels } from '../components/power';
 import { NextGame } from '../components/NextGame';
 import { SeasonMap } from '../components/SeasonMap';
@@ -19,7 +19,9 @@ import { Absences, Contracts, MarketScreen, Window } from './MilanBlocks';
 import { FORM, MilanByLevel, MilanLegacy, TeamForm } from './MilanForm';
 import { useNflSeason } from '../sources/nflData';
 import { useRosters } from '../sources/rosters';
-import { PatsDivision, PatsLegacy, PatsRace } from './PatsBlocks';
+import { FootballLegacy, PatsDivision, PatsRace } from './PatsBlocks';
+import { TexasPlayoff, TexasRace, TexasSec, secTable } from './TexasBlocks';
+import { useCfbSeason } from './CfbScreens';
 import { PatsOut, TeamHome } from './TeamHome';
 import { TeamScreens, teamTabs } from './TeamScreens';
 
@@ -37,7 +39,7 @@ const f2 = (v: number | null) => (v == null ? '–' : v.toFixed(2));
 
 /** A team I follow: next game and live score, this season, the rivals, the whole history. */
 export function TeamPage({ id }: { id: TeamId }) {
-  const { events, news, now, teams, standings } = useData();
+  const { events, news, now, teams, standings, cfb } = useData();
   const ap = id === 'texas' ? standings.ap?.rows.find(r => r.mine)?.rank ?? null : null;
   const t = teams?.[id];
   const mine = events.filter(e => e.passion === id);
@@ -52,14 +54,15 @@ export function TeamPage({ id }: { id: TeamId }) {
   // A team with a Club screen keeps the home for what is happening now; its map, rivals and history live in the tabs
   const split = tabs.some(([k]) => k === 'club');
   const milan = useMilan(id === 'milan');
-  const nfl = useNflSeason(id === 'pats'), rosters = useRosters(split);
+  const nfl = useNflSeason(id === 'pats'), rosters = useRosters(split), college = useCfbSeason(id === 'texas');
   // The transfer rumours are already in the market panel
   const talk = new Set(split ? milan?.talk?.items.map(i => i.title) : []);
   const myNews = allNews.filter(n => !talk.has(n.title)).slice(0, split ? 20 : 8);
   if (!t) return <Hero id={id} dek={next ? `Next: ${next.title}, ${dayLong(next.start)}.` : 'Loading the team…'} />;
   const soccer = t.sport === 'soccer';
   const unit = UNIT[t.sport];
-  const c = t.card;
+  // ESPN's college record leaves out the playoff: count the games when more have been played
+  const c = id === 'texas' ? withGames(t.card, past) : t.card, post = cfb?.post ?? [];
   // Between two seasons the source has no record yet: show the last one played
   const idle = !soccer && c != null && !c.record;
   const lastSeason = t.history[t.history.length - 1];
@@ -159,11 +162,11 @@ export function TeamPage({ id }: { id: TeamId }) {
         {titles[0] ? `${titles.map(h => `${h.titles} ${h.titles > 1 ? h.competition.replace(/^Super Bowl$/, "Super Bowls") : h.competition}`).slice(0, 2).join(', ')} in ${t.history.length} seasons.` : ''}
       </>} />
       {screens && <ScreenTabs tabs={tabs} tab={tab} set={setTab} label={`${PASSION_NAME[id]} screens`} />}
-      {split && tab === 'home' && (id === 'milan' || id === 'pats') ? (
-        <TeamHome id={id} t={t} now={now} go={setTab} news={myNews} milan={milan} rosters={rosters} nfl={nfl} table={id === 'milan' ? standings.seriea : standings.afceast}
+      {split && tab === 'home' && id !== 'dodgers' ? (
+        <TeamHome id={id} t={{ ...t, card: c }} cfb={college} post={post} now={now} go={setTab} news={myNews} milan={milan} rosters={rosters} nfl={nfl} table={id === 'milan' ? standings.seriea : id === 'texas' ? college ? secTable(college) : undefined : standings.afceast}
           next={live ? <LiveCard e={live} /> : next ? <NextGame e={next} now={now} rival={t.rivals.find(r => r.id === (next.home?.mine ? next.away : next.home)?.id)} /> : null}
           form={<FormStrip games={past.slice(0, 10).reverse()} />} history={<HistoryChart t={t} id={id} />} />
-      ) : split && tab === 'club' ? <>{story}{honours}{soccer ? <MilanLegacy seasons={t.history} now={now} /> : <PatsLegacy seasons={t.history} />}</>
+      ) : split && tab === 'club' ? <>{story}{honours}{soccer ? <MilanLegacy seasons={t.history} now={now} /> : <FootballLegacy id={id === 'texas' ? 'texas' : 'pats'} seasons={t.history} />}</>
         : split && tab === 'market' ? <MarketScreen d={milan} now={now} />
         : screens && tab !== 'now' ? <>
           {split && soccer && tab === 'roster' && <><Absences d={milan} now={now} /><Contracts d={milan} now={now} /></>}
@@ -191,12 +194,15 @@ export function TeamPage({ id }: { id: TeamId }) {
             </div>
           )}
           <FormStrip games={past.slice(0, 10).reverse()} />
+          {split && !idle && t.stats && <SeasonNumbers s={t.stats} />}
         </div>
         {!split && cabinet}
       </section>
 
       {soccer && t.competitions && <Competitions t={t} />}
       {id === 'pats' && <PatsRace d={nfl} table={standings.afceast} />}
+
+      {id === 'texas' && <TexasRace d={college} post={post} />}
 
       {id === 'dodgers' && <DodgersSeason />}
 
@@ -207,7 +213,8 @@ export function TeamPage({ id }: { id: TeamId }) {
         <Window d={milan} now={now} className="tm-6" />
         {id === 'pats' && rosters && <PatsOut className="tm-5" players={rosters.pats.players} head={n => <><h2>{n} on the injury list</h2><p className="dek">This week's doubts first, then the long absences.</p></>} />}
         {id === 'pats' && <PatsDivision d={nfl} />}
-        {(id === 'milan' || id === 'pats') && <TeamForm cfg={FORM[id]} />}
+        {id === 'texas' && <><TexasPlayoff className="tm-5" d={college} post={post} /><TexasSec d={college} /></>}
+        {id !== 'dodgers' && <TeamForm cfg={FORM[id]} />}
         <TeamScreens id={id} tab="season" />
       </> : <>
       {seasonMap}
@@ -233,12 +240,27 @@ const PASSION_NAME: Record<TeamId, string> = { milan: 'AC Milan', pats: 'Patriot
 
 const ord = (n: number | null) => (n == null ? '' : n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
 
+/** The season's averages, shown when the card has room for them. */
+function SeasonNumbers({ s }: { s: NonNullable<TeamData['stats']> }) {
+  const rows: [string, string | null][] = [['Points per game', s.ppg?.toFixed(1) ?? null], ['Yards per game', s.ypg?.toFixed(0) ?? null], ['Passing · rushing yards', s.passYpg != null && s.rushYpg != null ? `${s.passYpg.toFixed(0)} · ${s.rushYpg.toFixed(0)}` : null], ['Third downs converted', s.third != null ? `${s.third.toFixed(0)}%` : null], ['Turnover margin', s.toDiff != null ? `${s.toDiff > 0 ? '+' : ''}${s.toDiff}` : null], ['Sacks', s.sacks != null ? String(s.sacks) : null]];
+  return <>{rows.filter(([, v]) => v != null).map(([k, v]) => <div key={k} data-more style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, padding: '4px 0', borderTop: '1px solid var(--o-line)', fontSize: 12.5 }}><span style={{ color: 'var(--o-ink2)' }}>{k}</span><Score as="b">{v}</Score></div>)}</>;
+}
+
+/** The card with the record counted from the games, when the source is behind. */
+function withGames(c: TeamData['card'], past: ObsEvent[]): TeamData['card'] {
+  const l = past.map(mineOf).filter((m): m is [Side, Side] => m != null && m[0].score != null && m[1].score != null).map(m => [Number(m[0].score), Number(m[1].score)]);
+  if (!c?.record || l.length <= (c.gp ?? 0)) return c;
+  const w = l.filter(([a, b]) => a > b).length, sum = (i: number) => l.reduce((a, x) => a + x[i], 0);
+  return { ...c, gp: l.length, w, l: l.length - w, record: `${w}-${l.length - w}`, pf: sum(0), pa: sum(1) };
+}
+
 function LiveCard({ e }: { e: ObsEvent }) {
+  const [first, second] = inOrder(e) ?? [];
   return (
     <div className="ocard s-last">
       <div className="lab"><span style={{ color: '#ff453a' }}>● Live now</span> · {e.clock ?? ''}</div>
       <div style={{ color: 'var(--o-ink3)', fontSize: 12 }}>{e.title}</div>
-      <Score as="div" className="big">{e.away?.abbr} {e.away?.score ?? 0} – {e.home?.score ?? 0} {e.home?.abbr}</Score>
+      <Score as="div" className="big">{first?.abbr} {first?.score ?? 0} – {second?.score ?? 0} {second?.abbr}</Score>
       {e.tv && <div style={{ color: 'var(--o-ink2)', marginTop: 4 }}>{e.tv}</div>}
     </div>
   );

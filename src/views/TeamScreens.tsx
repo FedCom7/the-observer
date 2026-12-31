@@ -19,8 +19,8 @@ export type TeamId = 'milan' | 'pats' | 'texas' | 'dodgers';
 export type TeamTab = 'home' | 'now' | 'season' | 'power' | 'roster' | 'market' | 'club';
 const ALL: [TeamTab, string][] = [['home', 'Home'], ['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['roster', 'Roster'], ['market', 'Transfers'], ['club', 'Club history']];
 /** The screens built so far for each team (Season and Power arrive with each league's section) */
-const BUILT: Record<TeamId, TeamTab[]> = { pats: ['home', 'now', 'roster', 'power', 'club'], milan: ['home', 'now', 'roster', 'market', 'power', 'club'], texas: ['now', 'season', 'power', 'roster'], dodgers: ['now', 'season', 'power', 'roster'] };
-export const teamTabs = (id: TeamId) => BUILT[id].map((k): [TeamTab, string] => (k === 'roster' && id === 'milan' ? [k, 'Squad'] : k === 'club' && id === 'pats' ? [k, 'Team history'] : ALL.find(([a]) => a === k)!));
+const BUILT: Record<TeamId, TeamTab[]> = { pats: ['home', 'now', 'roster', 'power', 'club'], milan: ['home', 'now', 'roster', 'market', 'power', 'club'], texas: ['home', 'now', 'roster', 'power', 'club'], dodgers: ['now', 'season', 'power', 'roster'] };
+export const teamTabs = (id: TeamId) => BUILT[id].map((k): [TeamTab, string] => (k === 'roster' && id === 'milan' ? [k, 'Squad'] : k === 'club' && id !== 'milan' ? [k, 'Team history'] : ALL.find(([a]) => a === k)!));
 
 /** ESPN's id of each followed team, for its results */
 const ESPN_TEAM: Record<TeamId, ResultTeam> = {

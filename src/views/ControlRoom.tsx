@@ -3,7 +3,7 @@ import { useMatch, useNavigate } from 'react-router-dom';
 import { PassionTerminal } from './PassionTerminal';
 import { LiveWall } from './LiveWall';
 import { Center } from './Center';
-import { Score, Tag, Tbc, useSpoiler } from '../components/common';
+import { Score, Tag, Tbc, inOrder, useSpoiler } from '../components/common';
 import { Theatre } from '../components/Theatre';
 import { MobileNav } from '../components/MobileNav';
 import { CATS, PASSION, PASSIONS, catColor, passionColor } from '../core/passions';
@@ -244,7 +244,7 @@ function TMinus({ open }: { open: (p: PassionId) => void }) {
 
 function GameCard({ e, now, open }: { e: ObsEvent; now: number; open: (p: PassionId) => void }) {
   const fin = e.state === 'post', pre = e.state === 'pre';
-  const teams = e.home && e.away ? [e.away, e.home] : null;
+  const teams = inOrder(e);
   return (
     <div className="game" data-p={e.passion} tabIndex={0} onClick={() => open(e.passion)} onKeyDown={k => k.key === 'Enter' && open(e.passion)}
       style={isMineGame(e) ? { boxShadow: 'inset 2px 0 0 var(--now)' } : undefined}>
@@ -421,7 +421,7 @@ function Ticker() {
   const next = events.filter(e => e.state === 'pre' && e.start > now && (e.weight ?? 1) >= 3).slice(0, 8);
   const { on } = useSpoiler();
   const items = [
-    ...finals.map(e => <span key={e.id}><b>{PASSION[e.passion].name.toUpperCase()}</b> {on ? e.title : e.home ? `${e.away?.name} ${e.away?.score} – ${e.home.name} ${e.home.score}` : `${e.title} ${e.sub ?? ''}`}</span>),
+    ...finals.map(e => <span key={e.id}><b>{PASSION[e.passion].name.toUpperCase()}</b> {on ? e.title : inOrder(e) ? inOrder(e)!.map(s => `${s.name} ${s.score}`).join(' – ') : `${e.title} ${e.sub ?? ''}`}</span>),
     ...next.map(e => <span key={e.id}><b>{PASSION[e.passion].name.toUpperCase()}</b> {e.title} · {dayShort(e.start)} {hhmm(e.start)}</span>),
   ];
   if (!items.length) return <div className="tick" />;

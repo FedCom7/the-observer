@@ -227,20 +227,21 @@ export function TexasRoster({ r }: { r: RostersFile['texas'] }) {
   const byClass = (g: string) => CLASSES.map(c => P.filter(p => p.group === g && String(p.exp ?? '').includes(c)).length);
   return (
     <>
-      {r.depth.length > 0 && <section className="ocard"><h2>The depth chart</h2><DepthChart depth={r.depth} players={Object.fromEntries(P.map(p => [p.espn, p]))} /></section>}
-      <section className="ocard">
+      {r.depth.length > 0 && <section className="ocard" data-full><h2>The depth chart</h2><DepthChart depth={r.depth} players={Object.fromEntries(P.map(p => [p.espn, p]))} /></section>}
+      <section className="ocard" data-full>
         <h2>Season leaders</h2>
         {!r.cfbd && <p className="dek">CollegeFootballData key missing: statistics not available.</p>}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 18 }}>
-          {LEAD.map(([k, label, sub]) => top(k).length > 0 && (
+        {/* Few players throw a pass: the interceptions share their column, so every column is full */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18 }}>
+          {[[0, 5], [1], [2], [3], [4]].map(col => <div key={col[0]} style={{ flex: '1 1 200px', minWidth: 0 }}>{col.map(i => LEAD[i]).map(([k, label, sub]) => top(k).length > 0 && (
             <div key={k}>
               <div className="lab">{label}</div>
-              {top(k).map((p, i) => <div key={p.espn} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 6, fontSize: 12.5, padding: '3px 0', borderBottom: '1px solid var(--o-line)' }}>
+              {top(k, k.startsWith('interceptions') ? 4 : 6).map((p, i) => <div key={p.espn} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 6, fontSize: 12.5, padding: '3px 0', borderBottom: '1px solid var(--o-line)' }}>
                 <span>{i === 0 && <Face src={p.photo} size={30} />}<b>{p.name}</b> <span style={{ color: 'var(--o-ink3)' }}>{p.pos}</span><br /><small style={{ color: 'var(--o-ink3)' }}>{sub(p)}</small></span>
                 <b style={{ fontVariantNumeric: 'tabular-nums' }}>{p.season![k]}</b>
               </div>)}
             </div>
-          ))}
+          ))}</div>)}
         </div>
         <Src>Source: CollegeFootballData</Src>
       </section>
@@ -264,7 +265,7 @@ export function TexasRoster({ r }: { r: RostersFile['texas'] }) {
           {states.slice(0, 10).map(([s, c]) => <div key={s} style={{ display: 'grid', gridTemplateColumns: '70px 1fr 28px', gap: 8, alignItems: 'center', fontSize: 12, margin: '3px 0' }}><span>{s}</span><span style={{ height: 10, width: `${(c / states[0][1]) * 100}%`, background: s === 'TX' ? '#bf5700' : 'var(--o-other)', borderRadius: 2 }} /><b>{c}</b></div>)}
         </div>
       </section>
-      <section className="ocard">
+      <section className="ocard" data-full>
         <h2>The roster</h2>
         <Chips label="Group" items={[['offense', 'Offence'], ['defense', 'Defence'], ['specialTeam', 'Special teams']].map(([k, label]) => ({ k, label: `${label} (${P.filter(p => p.group === k).length})` }))} value={grp} set={setGrp} />
         <div style={{ overflowX: 'auto' }}>

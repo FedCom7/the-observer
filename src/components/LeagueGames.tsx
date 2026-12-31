@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { DAY, MIN, hhmm, isNight, sportsDay } from '../core/time';
 import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
-import { Score } from './common';
+import { Score, inOrder } from './common';
 import { Crest } from './NextGame';
 
 /** Last night's games and today's (Rome sports days), refreshed every 30 s while one is on. */
@@ -31,7 +31,7 @@ export function useLeagueGames(key: 'mlb' | 'nba', now: number): { today: League
 export function LeagueGameCard({ g }: { g: LeagueGame }) {
   const L = g.line;
   const live = g.state === 'in';
-  const sides = g.home && g.away ? [g.away, g.home] : [];
+  const sides = inOrder(g) ?? [];
   const detail = g.state === 'pre'
     ? [L.series, L.probables && `SP ${L.probables}`, g.tv].filter(Boolean).join(' · ')
     : live ? [L.situation, L.lastPlay].filter(Boolean).join(' · ') : [L.series, L.leaders ?? L.headline].filter(Boolean).join(' · ');

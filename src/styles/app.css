@@ -416,6 +416,7 @@ a { color: inherit; text-decoration: none; }
   .term-body.lanes .ocard > :is(.olist, .onews, .cy-grid) { align-content: stretch !important; }
   .term-body.lanes :is(.olist, .onews) .r { align-content: center; }
   .term-body.lanes [data-more][data-on]:not(a) { display: grid; }
+  .term-body.lanes tr[data-more][data-on]:not(a) { display: table-row; }
   .term-body.lanes .tl { display: flex; flex-direction: column; }
   .term-body.lanes .tl-grid { flex: 1 0 auto; }
 }
@@ -1238,7 +1239,7 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
 .mt-pitch { position: relative; display: grid; gap: 14px; padding: 12px 2px; border-radius: 8px; background: linear-gradient(#12341f, #0f2b1a); border: 1px solid rgba(255,255,255,.14); }
 .mt-pitch::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid rgba(255,255,255,.18); }
 .mt-half { display: flex; flex-direction: column; justify-content: space-around; gap: 10px; z-index: 1; }
-.mt-half.home { flex-direction: column-reverse; }
+.mt-half.low { flex-direction: column-reverse; }
 .mt-line { display: flex; justify-content: space-around; gap: 2px; }
 .mt-player { display: grid; justify-items: center; gap: 2px; flex: 1 1 0; min-width: 0; max-width: 92px; text-align: center; }
 .mt-player b { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 2px solid; background: var(--bg); font: 600 11px/1 var(--f-mono); }

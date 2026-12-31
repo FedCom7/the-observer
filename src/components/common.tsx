@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { CATS, PASSION, catColor } from '../core/passions';
-import type { ObsEvent, PassionId } from '../core/types';
+import type { ObsEvent, PassionId, Side } from '../core/types';
 
 // ---------- Spoiler shield ----------
 const SpoilerCtx = createContext<{ on: boolean; toggle: () => void }>({ on: false, toggle: () => {} });
@@ -43,9 +43,16 @@ export function Tag({ passion }: { passion: PassionId }) {
 
 export const Tbc = ({ e }: { e: Pick<ObsEvent, 'tbc'> }) => (e.tbc ? <span className="tbc" title="Date to be confirmed">TBC</span> : null);
 
+/** The two sides in the order they are written: football names the home side first, American sports the visitors. */
+export function inOrder(e: Pick<ObsEvent, 'home' | 'away' | 'espn'>): [Side, Side] | null {
+  if (!e.home || !e.away) return null;
+  return e.espn?.sport === 'soccer' ? [e.home, e.away] : [e.away, e.home];
+}
+
 export function scoreLine(e: ObsEvent): string {
-  if (!e.home || !e.away) return e.sub ?? '';
-  return `${e.away.abbr || e.away.name} ${e.away.score ?? ''} · ${e.home.abbr || e.home.name} ${e.home.score ?? ''}`;
+  const s = inOrder(e);
+  if (!s) return e.sub ?? '';
+  return `${s[0].abbr || s[0].name} ${s[0].score ?? ''} · ${s[1].abbr || s[1].name} ${s[1].score ?? ''}`;
 }
 
 /** An NFL team's logo, sized to the text it sits in so it never makes a line or a cell taller. */

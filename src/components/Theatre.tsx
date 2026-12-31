@@ -7,6 +7,7 @@ import { PASSION, passionColor } from '../core/passions';
 import { useData } from '../core/store';
 import { DAY, countdown, dayShort } from '../core/time';
 import type { ObsEvent, PassionId } from '../core/types';
+import { inOrder } from './common';
 
 const topo = landTopo as unknown as Topology<{ land: GeometryCollection }>;
 const LAND = feature(topo, topo.objects.land);
@@ -190,7 +191,7 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
   const hover = (ev: React.PointerEvent, e: ObsEvent) => setTip({
     x: ev.clientX, y: ev.clientY,
     k: `${e.state === 'in' ? 'LIVE · ' : ''}${PASSION[e.passion].name}${e.place ? ' · ' + e.place : ''}`,
-    t: e.home && e.state === 'in' ? `${e.away?.name} ${e.away?.score ?? ''} – ${e.home.name} ${e.home.score ?? ''}` : e.title,
+    t: e.state === 'in' && inOrder(e) ? inOrder(e)!.map(s => `${s.name} ${s.score ?? ''}`).join(' – ') : e.title,
     w: e.state === 'in' ? e.clock ?? 'Live' : e.state === 'post' ? `Done · ${dayShort(e.start)}` : `${dayShort(e.start)} · in ${countdown(e.start - now)}`,
   });
 
@@ -256,7 +257,8 @@ export function Theatre({ open, only, initial = 'atl', country, route, fit, host
             const r = isLive ? 5 : (e.weight ?? 1) >= 3 ? 4.5 : 3;
             const key = e.place ?? e.title;
             const showLabel = (keep ? keep.size <= 12 : isLive || ((e.weight ?? 1) >= 3 && e.start - now < 7 * DAY)) && !labelled.has(key) && (labelled.add(key), true);
-            const label = isLive && e.home ? `${e.away?.abbr} ${e.away?.score ?? ''}–${e.home.score ?? ''} ${e.home.abbr}` : e.title.split(' · ')[0];
+            const two = isLive ? inOrder(e) : null;
+            const label = two ? `${two[0].abbr} ${two[0].score ?? ''}–${two[1].score ?? ''} ${two[1].abbr}` : e.title.split(' · ')[0];
             const lx = showLabel ? place(p, label, r + 5) : null;
             return (
               <g key={e.id} className="marker" onPointerMove={ev => hover(ev, e)} onClick={() => open(e.passion)}>

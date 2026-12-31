@@ -8,6 +8,7 @@ import { Chips, usePick } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
 import { dayShort, fmt, hhmm } from '../core/time';
 import { FootballBox } from './NflScreens';
+import { TexasDeserved } from './TexasBlocks';
 
 export const CFB_TABS = [['now', 'Now'], ['season', 'Season'], ['power', 'Power'], ['rankings', 'Rankings'], ['conferences', 'Conferences'], ['heisman', 'Heisman'], ['history', 'History'], ['how', 'How it works']] as const;
 export type CfbTab = typeof CFB_TABS[number][0];
@@ -53,11 +54,11 @@ const ink = (t?: CfbTeam) => {
   return 'var(--o-accent)';
 };
 /** AP rank of every team in a given week (latest poll up to that week). */
-function apAt(d: CfbFile, week?: number) {
+export function apAt(d: CfbFile, week?: number) {
   const ap = d.polls.filter(p => p.poll === 'AP' && p.type === 'regular' && (week == null || p.week <= week)).sort((a, b) => a.week - b.week).at(-1);
   return Object.fromEntries((ap?.ranks ?? []).map(r => [r[1], r[0]]));
 }
-const record = (d: CfbFile, school: string, confOnly = false) => {
+export const record = (d: CfbFile, school: string, confOnly = false) => {
   let w = 0, l = 0, pf = 0, pa = 0;
   for (const g of d.games) { if (!g.done || g.hs == null || g.as == null) continue; if (confOnly && !g.conf) continue; const home = g.h === school; if (!home && g.a !== school) continue; const s = home ? g.hs : g.as, o = home ? g.as : g.hs; pf += s; pa += o; if (s > o) w++; else l++; }
   return { w, l, pf, pa };
@@ -382,31 +383,28 @@ export function HowScreen({ d }: { d: CfbFile }) {
 
 /* ───────────────────────────── Texas: Season and Power ───────────────────────────── */
 
+/** The season's charts; the games themselves are in the results list above them. */
 export function TexasSeason({ d }: { d: CfbFile }) {
   const T = useT(d);
-  const games = d.games.filter(g => g.h === ME || g.a === ME).sort((a, b) => a.start.localeCompare(b.start));
-  const done = games.filter(g => g.done && g.hs != null);
+  const done = d.games.filter(g => (g.h === ME || g.a === ME) && g.done && g.hs != null).sort((a, b) => a.start.localeCompare(b.start));
   const apWeeks = d.polls.filter(p => p.poll === 'AP' && p.type === 'regular').sort((a, b) => a.week - b.week);
+  if (!done.length) return null;
   return (
     <>
-      {done.length > 0 && <section className="s-two">
-        <div className="ocard">
-          <h2>Game by game</h2>
-          <DiffBars color={BURNT} bars={done.map(g => { const home = g.h === ME, m = home ? g.hs! - g.as! : g.as! - g.hs!, opp = home ? g.a : g.h; return { label: `${home ? '' : '@'}${T[opp]?.abbr ?? opp}`, value: m, tip: `Week ${g.week}: ${home ? 'vs' : 'at'} ${opp}, ${home ? g.hs : g.as}–${home ? g.as : g.hs}` }; })} />
-        </div>
-        <div className="ocard">
-          <h2>In the AP poll</h2>
-          {apWeeks.length > 1 && <BumpChart weeks={apWeeks.map(p => p.week)} maxRank={25} series={[...new Set(['Texas', ...['Texas A&M', 'Oklahoma', 'Georgia', 'Alabama', 'LSU'].filter(s => apWeeks.some(p => p.ranks.some(r => r[1] === s)))])].map((s, i) => ({ id: s, name: s, ranks: apWeeks.map(p => p.ranks.find(r => r[1] === s)?.[0] ?? null), color: i === 0 ? BURNT : undefined }))} />}
-          <p className="dek" style={{ fontSize: 11.5 }}>Texas against its SEC and old Big 12 rivals; gaps are weeks outside the Top 25.</p>
-        </div>
-      </section>}
       <section className="ocard">
-        <h2>Schedule and results</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 8, alignItems: 'start' }}>
-          {games.map(g => <div key={g.id}><div className="lab">Week {g.week} · {dayShort(Date.parse(g.start))}</div><CfbGameCard g={g} T={T} rk={apAt(d, g.week)} /></div>)}
-        </div>
-        <Src>Sources: CollegeFootballData, ESPN</Src>
+        <h2>Game by game</h2>
+        <p className="dek">Winning or losing margin of every game.</p>
+        <DiffBars color={BURNT} bars={done.map(g => { const home = g.h === ME, m = home ? g.hs! - g.as! : g.as! - g.hs!, opp = home ? g.a : g.h; return { label: `${home ? '' : '@'}${T[opp]?.abbr ?? opp}`, value: m, tip: `Week ${g.week}: ${home ? 'vs' : 'at'} ${opp}, ${home ? g.hs : g.as}–${home ? g.as : g.hs}` }; })} />
       </section>
+      <section className="ocard" data-full><div className="tm-pair">
+      {apWeeks.length > 1 && <div>
+        <h2>In the AP poll</h2>
+        <p className="dek">Texas against its SEC and old Big 12 rivals; gaps are weeks outside the Top 25.</p>
+        <BumpChart weeks={apWeeks.map(p => p.week)} maxRank={25} series={[...new Set(['Texas', ...['Texas A&M', 'Oklahoma', 'Georgia', 'Alabama', 'LSU'].filter(s => apWeeks.some(p => p.ranks.some(r => r[1] === s)))])].map((s, i) => ({ id: s, name: s, ranks: apWeeks.map(p => p.ranks.find(r => r[1] === s)?.[0] ?? null), color: i === 0 ? BURNT : undefined }))} />
+        <Src>Source: CollegeFootballData</Src>
+      </div>}
+      <TexasDeserved d={d} />
+      </div></section>
     </>
   );
 }
@@ -442,6 +440,8 @@ export function TexasPower({ d }: { d: CfbFile }) {
   const secV = Object.fromEntries(sec.filter(s => V[s]).map(s => [s, V[s]]));
   const f = d.fpi[T[ME]?.id ?? ''];
   const r = record(d, ME);
+  // Three groups of the same strips: the ratings, then the offence and the defence in detail
+  const strips = (re: RegExp) => <RankStrips metrics={STRIPS.filter(m => (re.source === '^sp' ? /^sp/.test(m.key) : re.test(m.key) && !/^sp/.test(m.key)))} values={V} me={ME} color={BURNT} labelOf={s => T[s]?.abbr ?? s} compare={cmp} />;
   return (
     <>
       <section className="ocard">
@@ -455,8 +455,27 @@ export function TexasPower({ d }: { d: CfbFile }) {
         </div>
         {strong.length > 3 && <p className="dek"><b>Best at:</b> {strong.slice(0, 3).map(x => `${x.m.label} (${ordinal(x.r)})`).join(', ')}. <b>Weakest at:</b> {strong.slice(-3).reverse().map(x => `${x.m.label} (${ordinal(x.r)})`).join(', ')}.</p>}
         <div className="olegend"><span><i style={{ background: BURNT }} />Texas</span>{cmp.map(c => <span key={c.id}><i style={{ background: c.color }} />{c.id}</span>)}<span><i style={{ background: 'var(--o-other)' }} />Rest of FBS</span></div>
-        <RankStrips metrics={STRIPS} values={V} me={ME} color={BURNT} labelOf={s => T[s]?.abbr ?? s} compare={cmp} />
+        {strips(/^sp/)}
         <Src>Sources: CollegeFootballData, ESPN FPI · ranks among all FBS teams</Src>
+      </section>
+      <section className="ocard">
+        <h2>The offence</h2>
+        <p className="dek">Every part of it against the other FBS teams. Further right is better.</p>
+        {strips(/Off$|^off/)}
+        <Src>Source: CollegeFootballData</Src>
+      </section>
+      <section className="ocard">
+        <h2>The defence</h2>
+        <p className="dek">Further right is better: less allowed, or more havoc made.</p>
+        {strips(/Def$/)}
+        <Src>Source: CollegeFootballData</Src>
+      </section>
+      <section className="ocard" data-wide>
+        <h2>Offence against defence</h2>
+        <p className="dek">Every FBS team: right gains more per play, up allows less. Names on the SEC; in colour Texas and the strongest by SP+.</p>
+        <QuadrantScatter height={360} invertY xLabel="Offence: EPA per play" yLabel="Defence: EPA allowed (less is better)" corners={['Contenders', 'Defence first', 'Offence first', 'Rebuilding']}
+          points={Object.entries(V).filter(([, v]) => v.epaOff != null && v.epaDef != null).map(([s, v]) => ({ id: s, label: secV[s] || top.includes(s) ? T[s]?.abbr ?? s : '', x: v.epaOff!, y: v.epaDef!, color: s === ME ? BURNT : cmp.find(c => c.id === s)?.color, tip: <><div className="k">{s} · {T[s]?.conference}</div>EPA off {sg(v.epaOff!)} · def {sg(v.epaDef!)} · SP+ {v.sp != null ? sg(v.sp, 1) : '–'}</> }))} />
+        <Src>Source: CollegeFootballData</Src>
       </section>
       <section className="ocard">
         <h2>Texas in the SEC</h2>

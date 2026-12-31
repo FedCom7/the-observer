@@ -54,10 +54,10 @@ const rankRows = (poll: any): RankRow[] => (poll?.ranks ?? []).map((r: any) => (
 
 export async function cfbData(): Promise<{ data: CfbData; events: ObsEvent[] }> {
   const [bowls, cfp, rankings, board] = await Promise.all([
-    getJSON<any>(`${SITE}/scoreboard?seasontype=3&week=1&groups=80`, 30 * MIN),
-    getJSON<any>(`${SITE}/scoreboard?seasontype=3&week=999&groups=80`, 30 * MIN),
+    getJSON<any>(`${SITE}/scoreboard?seasontype=3&week=1&groups=80`, 30 * MIN, true),
+    getJSON<any>(`${SITE}/scoreboard?seasontype=3&week=999&groups=80`, 30 * MIN, true),
     getJSON<any>(`${SITE}/rankings`, HOUR),
-    getJSON<any>(`${SITE}/scoreboard?groups=80`, 10 * MIN),
+    getJSON<any>(`${SITE}/scoreboard?groups=80`, 10 * MIN, true),
   ]);
   const season = Number(board.season?.year ?? new Date().getFullYear());
   // In the postseason ESPN restarts counting from week 1: no week then, and the polls run to the end of the regular season

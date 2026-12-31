@@ -135,7 +135,7 @@ function Body({ m, now }: { m: Match; now: number }) {
 const depth = (p: string) => (/^G/.test(p) ? 0 : /^(CD|LB|RB|D|SW|LWB|RWB)/.test(p) ? 1 : /^(DM|CDM)/.test(p) ? 2 : /^(AM|CAM)/.test(p) ? 4 : /^(F|CF|LF|RF|ST|S|LW|RW)(\b|-|$)/.test(p) ? 5 : 3);
 const lateral = (p: string) => (/^L/.test(p) ? 0 : /-L/.test(p) ? 1 : /-R/.test(p) ? 3 : /^R/.test(p) ? 4 : 2);
 
-/** The two starting elevens drawn on one pitch: the away side on top, attacking down. */
+/** The two starting elevens drawn on one pitch: the home side on top, attacking down. */
 function Pitch({ c }: { c: Cast }) {
   const half = (key: 'home' | 'away') => {
     const l = c.lineups![key];
@@ -145,18 +145,18 @@ function Pitch({ c }: { c: Cast }) {
     let at = 0;
     return rows.map(n => sorted.slice(at, (at += n)).sort((a, b) => lateral(a.pos) - lateral(b.pos)));
   };
-  const sides = (['away', 'home'] as const).map(k => ({ k, rows: half(k) }));
+  const sides = (['home', 'away'] as const).map((k, i) => ({ k, top: i === 0, rows: half(k) }));
   if (sides.some(s => !s.rows)) return null;
   return (
     <section className="mt-card">
-      <h3>Starting line-ups<span>{c.teams.away.abbr} {c.lineups!.away.formation} · {c.teams.home.abbr} {c.lineups!.home.formation}</span></h3>
+      <h3>Starting line-ups<span>{c.teams.home.abbr} {c.lineups!.home.formation} · {c.teams.away.abbr} {c.lineups!.away.formation}</span></h3>
       <div className="mt-pitch">
-        {sides.map(({ k, rows }) => (
-          <div key={k} className={`mt-half ${k}`}>
-            {/* Each side faces the other: the away team's rows run downwards, mirrored left to right */}
+        {sides.map(({ k, top, rows }) => (
+          <div key={k} className={`mt-half${top ? '' : ' low'}`}>
+            {/* Each side faces the other: the top team's rows run downwards, mirrored left to right */}
             {rows!.map((row, i) => (
               <div key={i} className="mt-line">
-                {(k === 'away' ? [...row].reverse() : row).map(p => (
+                {(top ? [...row].reverse() : row).map(p => (
                   <div key={p.name} className="mt-player">
                     <b style={{ borderColor: c.teams[k].color }}>{p.n}</b>
                     <span>{p.name.split(' ').slice(1).join(' ') || p.name}{p.sub === 'out' ? ' ↓' : ''}</span>
@@ -176,7 +176,7 @@ const COLS: [string, string][] = [['totalGoals', 'G'], ['goalAssists', 'A'], ['t
 /** Every player who took part, with what ESPN counted for them. */
 function PlayerNumbers({ raw, c }: { raw: any; c: Cast }) {
   const rosters: any[] = raw.rosters ?? [];
-  const teams = (['away', 'home'] as const).map(k => ({
+  const teams = (['home', 'away'] as const).map(k => ({
     k,
     players: (rosters.find(r => r.homeAway === k)?.roster ?? []).filter((p: any) => (p.starter || p.subbedIn) && p.stats?.length),
   })).filter(t => t.players.length);

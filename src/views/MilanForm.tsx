@@ -10,9 +10,10 @@ const ROSSO = '#fb090b';
 const WIN = 'var(--o-s3)', DRAW = 'var(--o-other)', LOSS = 'var(--o-s2)';
 
 export interface FormTeam { team: ResultTeam; color: string; league: RegExp; official: (g: Result) => boolean; points: (gf: number, ga: number) => number; title: string; dek: (n: number) => string; label: (season: number) => string; goals: string; all: string }
-export const FORM: Record<'milan' | 'pats', FormTeam> = {
+export const FORM: Record<'milan' | 'pats' | 'texas', FormTeam> = {
   milan: { team: TEAM, color: ROSSO, league: /serie a/i, official: g => !/friendly/i.test(g.comp), points: (a, b) => (a > b ? 3 : a === b ? 1 : 0), title: 'Points, against the last seasons', dek: n => `Serie A points after each match. After ${n} matches:`, label: y => `${y}–${String(y + 1).slice(2)}`, goals: 'Goals', all: 'Every competition, friendlies left out.' },
   pats: { team: { sport: 'football', league: 'nfl', id: '17' }, color: 'var(--o-s1)', league: /regular/i, official: () => true, points: (a, b) => (a > b ? 1 : 0), title: 'Wins, against the last seasons', dek: n => `Regular-season wins after each game. After ${n} games:`, label: String, goals: 'Points', all: 'Regular season and playoffs.' },
+  texas: { team: { sport: 'football', league: 'college-football', id: '251' }, color: '#bf5700', league: /regular/i, official: () => true, points: (a, b) => (a > b ? 1 : 0), title: 'Wins, against the last seasons', dek: n => `Wins after each game, SEC final included, bowls left out. After ${n} games:`, label: String, goals: 'Points', all: 'Regular season, bowls and playoff.' },
 };
 
 const mine = (g: Result, id = TEAM.id) => { const home = g.home.id === id; const [a, b] = home ? [g.home, g.away] : [g.away, g.home]; return { home, gf: a.score ?? 0, ga: b.score ?? 0 }; };

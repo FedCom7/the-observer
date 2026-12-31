@@ -24,11 +24,15 @@ function writeCache(url: string, data: unknown) {
   }
 }
 
-export async function getJSON<T>(url: string, ttlMs: number): Promise<T> {
+/**
+ * `fresh`: ESPN's servers sometimes keep handing out an old copy of one exact address
+ * (a finished game still "to play" hours later); a parameter that changes every five minutes avoids it.
+ */
+export async function getJSON<T>(url: string, ttlMs: number, fresh = false): Promise<T> {
   const cached = readCache(url);
   if (cached && Date.now() - cached.t < ttlMs) return cached.data as T;
   try {
-    const res = await fetch(url);
+    const res = await fetch(fresh ? `${url}${url.includes('?') ? '&' : '?'}_=${Math.floor(Date.now() / 300e3)}` : url);
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     const data = (await res.json()) as T;
     writeCache(url, data);

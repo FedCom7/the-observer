@@ -7,12 +7,15 @@ import type { Cast, CastBox, CastLead, CastLineup, CastPlay, CastTeam } from '..
 
 type Pair<T> = { away: T; home: T };
 
-/** Two columns, away on the left and home on the right, as on a scoreboard. */
-function Duo<T>({ pair, teams, render, empty }: { pair: Pair<T>; teams: Pair<CastTeam>; render: (v: T) => ReactNode; empty?: (v: T) => boolean }) {
+/** Left and right on the scoreboard: football puts the home side first, American sports the visitors. */
+export const sideKeys = (sport?: string): readonly ['home', 'away'] | readonly ['away', 'home'] => (sport === 'soccer' ? ['home', 'away'] : ['away', 'home']);
+
+/** Two columns, one per team, in the scoreboard's order. */
+function Duo<T>({ pair, teams, sport, render, empty }: { pair: Pair<T>; teams: Pair<CastTeam>; sport: string; render: (v: T) => ReactNode; empty?: (v: T) => boolean }) {
   if (empty && empty(pair.away) && empty(pair.home)) return null;
   return (
     <div className="lw-duo">
-      {(['away', 'home'] as const).map(k => (
+      {sideKeys(sport).map(k => (
         <div key={k}><div className="lw-duo-h">{teams[k].abbr || teams[k].name}</div>{render(pair[k])}</div>
       ))}
     </div>
@@ -24,15 +27,15 @@ const Sec = ({ title, children, right }: { title: string; children: ReactNode; r
 );
 
 /** Win chances as one bar in the two teams' colours. */
-export function ChanceBar({ away, home, teams, label }: { away: number; home: number; teams: Pair<CastTeam>; label: string }) {
-  const tot = away + home || 100;
+export function ChanceBar({ away, home, teams, sport, label }: { away: number; home: number; teams: Pair<CastTeam>; sport: string; label: string }) {
+  const tot = away + home || 100, v = { away, home }, [a, b] = sideKeys(sport);
   return (
     <div className="lw-chance" title={label}>
       <div className="lw-chance-bar">
-        <i style={{ flex: away / tot, background: teams.away.color ?? 'var(--ink-3)' }} />
-        <i style={{ flex: home / tot, background: teams.home.color ?? 'var(--ink-2)' }} />
+        <i style={{ flex: v[a] / tot, background: teams[a].color ?? 'var(--ink-3)' }} />
+        <i style={{ flex: v[b] / tot, background: teams[b].color ?? 'var(--ink-2)' }} />
       </div>
-      <div className="lw-chance-lab"><span>{teams.away.abbr} {Math.round((away / tot) * 100)}%</span><small>{label}</small><span>{Math.round((home / tot) * 100)}% {teams.home.abbr}</span></div>
+      <div className="lw-chance-lab"><span>{teams[a].abbr} {Math.round((v[a] / tot) * 100)}%</span><small>{label}</small><span>{Math.round((v[b] / tot) * 100)}% {teams[b].abbr}</span></div>
     </div>
   );
 }
@@ -70,7 +73,7 @@ function Linescore({ c }: { c: Cast }) {
       <table className="lw-ls">
         <thead><tr><th />{ls.labels.map((l, i) => <th key={i} className={/^[RHET]$/.test(l) ? 'tot' : ''}>{l}</th>)}</tr></thead>
         <tbody>
-          {(['away', 'home'] as const).map(k => (
+          {sideKeys(c.sport).map(k => (
             <tr key={k}><th>{c.teams[k].abbr}</th>{ls[k].map((v, i) => <td key={i} className={/^[RHET]$/.test(ls.labels[i]) ? 'tot' : ''}><Score>{v}</Score></td>)}</tr>
           ))}
         </tbody>
@@ -84,7 +87,8 @@ function Stats({ c, limit }: { c: Cast; limit?: number }) {
   const num = (v: string) => { const m = v.match(/-?\d+(\.\d+)?/); return m ? Math.abs(Number(m[0])) : 0; };
   return (
     <div className="lw-stats">
-      {c.stats.slice(0, limit).map(([l, a, h]) => {
+      {c.stats.slice(0, limit).map(([l, av, hv]) => {
+        const [ka, kh] = sideKeys(c.sport), [a, h] = ka === 'home' ? [hv, av] : [av, hv];
         const na = num(a), nh = num(h), tot = na + nh || 1;
         return (
           <div key={l} className="lw-stat">
@@ -92,8 +96,8 @@ function Stats({ c, limit }: { c: Cast; limit?: number }) {
             <div className="lw-stat-mid">
               <small>{l}</small>
               <div className="lw-stat-bar">
-                <i style={{ width: `${(na / tot) * 100}%`, background: na >= nh ? c.teams.away.color ?? 'var(--ink-2)' : 'var(--grid)' }} />
-                <i style={{ width: `${(nh / tot) * 100}%`, background: nh >= na ? c.teams.home.color ?? 'var(--ink-2)' : 'var(--grid)' }} />
+                <i style={{ width: `${(na / tot) * 100}%`, background: na >= nh ? c.teams[ka].color ?? 'var(--ink-2)' : 'var(--grid)' }} />
+                <i style={{ width: `${(nh / tot) * 100}%`, background: nh >= na ? c.teams[kh].color ?? 'var(--ink-2)' : 'var(--grid)' }} />
               </div>
             </div>
             <Score className="v r">{h}</Score>
@@ -156,8 +160,8 @@ export function CastBody({ c, compact = false }: { c: Cast; compact?: boolean })
       {c.state === 'in' && (c.situation || c.lastPlay) && (
         <div className="lw-sit">{c.situation && <b>{c.situation}</b>}{c.lastPlay && <Score as="div">{c.lastPlay}</Score>}</div>
       )}
-      {c.state === 'in' && c.winProb !== undefined && <ChanceBar away={100 - c.winProb} home={c.winProb} teams={t} label="Win probability · ESPN" />}
-      {pre && c.predictor && <ChanceBar away={c.predictor.away} home={c.predictor.home} teams={t} label="ESPN Matchup Predictor" />}
+      {c.state === 'in' && c.winProb !== undefined && <ChanceBar away={100 - c.winProb} home={c.winProb} teams={t} sport={c.sport} label="Win probability · ESPN" />}
+      {pre && c.predictor && <ChanceBar away={c.predictor.away} home={c.predictor.home} teams={t} sport={c.sport} label="ESPN Matchup Predictor" />}
       {c.linescore && <Linescore c={c} />}
       {c.decisions && <Score as="div" className="lw-dim lw-dec">{c.decisions}</Score>}
 
@@ -172,7 +176,7 @@ export function CastBody({ c, compact = false }: { c: Cast; compact?: boolean })
 
       {pre && c.probables && (c.probables.away || c.probables.home) && (
         <Sec title="Probable pitchers">
-          <Duo pair={c.probables} teams={t} render={p => p ? (
+          <Duo pair={c.probables} teams={t} sport={c.sport} render={p => p ? (
             <div className="lw-pitcher">{p.photo && <img src={p.photo} alt="" loading="lazy" />}<div><b>{p.name}</b>{p.hand && <small> {p.hand}HP</small>}<div className="lw-dim">{p.line || 'Postseason debut'}</div></div></div>
           ) : <em className="lw-dim">TBD</em>} />
         </Sec>
@@ -182,32 +186,32 @@ export function CastBody({ c, compact = false }: { c: Cast; compact?: boolean })
 
       {c.leaders && (c.leaders.away.length > 0 || c.leaders.home.length > 0) && (
         <Sec title={pre ? 'Season leaders' : 'Game leaders'}>
-          <Duo pair={{ away: c.leaders.away.slice(0, compact ? 3 : 5), home: c.leaders.home.slice(0, compact ? 3 : 5) }} teams={t} render={l => <Leaders list={l} />} empty={l => !l.length} />
+          <Duo pair={{ away: c.leaders.away.slice(0, compact ? 3 : 5), home: c.leaders.home.slice(0, compact ? 3 : 5) }} teams={t} sport={c.sport} render={l => <Leaders list={l} />} empty={l => !l.length} />
         </Sec>
       )}
 
       {c.lineups && (!compact || c.sport === 'soccer') && (
         <Sec title={c.sport === 'baseball' ? 'Batting order' : 'Lineups'}>
-          <Duo pair={c.lineups} teams={t} render={l => <Lineup l={l} sport={c.sport} />} />
+          <Duo pair={c.lineups} teams={t} sport={c.sport} render={l => <Lineup l={l} sport={c.sport} />} />
         </Sec>
       )}
 
       {c.box && !compact && (c.box.away.length > 0 || c.box.home.length > 0) && (
         <details className="lw-more">
           <summary>Box score</summary>
-          <Duo pair={c.box} teams={t} render={b => <BoxTables boxes={b} />} />
+          <Duo pair={c.box} teams={t} sport={c.sport} render={b => <BoxTables boxes={b} />} />
         </details>
       )}
 
       {c.form && (
         <Sec title="Last five">
-          <Duo pair={c.form} teams={t} render={f => <Form games={f} />} />
+          <Duo pair={c.form} teams={t} sport={c.sport} render={f => <Form games={f} />} />
         </Sec>
       )}
 
       {pre && c.injuries && !compact && (c.injuries.away.length > 0 || c.injuries.home.length > 0) && (
         <Sec title="Injury report">
-          <Duo pair={c.injuries} teams={t} empty={l => !l.length} render={l => l.length ? (
+          <Duo pair={c.injuries} teams={t} sport={c.sport} empty={l => !l.length} render={l => l.length ? (
             <ul className="lw-inj">{l.slice(0, 7).map(i => <li key={i.name}><b className={/out|injured/i.test(i.status) ? 'out' : ''}>{i.status.replace('Injured Reserve', 'IR')}</b> {i.name} <small>{i.pos}{i.detail ? ` · ${i.detail}` : ''}</small></li>)}</ul>
           ) : <em className="lw-dim">No one listed</em>} />
         </Sec>
@@ -236,6 +240,7 @@ export function CastHead({ e, c, now }: { e: ObsEvent; c?: Cast | null; now: num
   const state = c?.state ?? e.state;
   const clock = c?.clock ?? e.clock;
   if (!away || !home) return null;
+  const side = { away, home }, [a, b] = sideKeys(e.espn?.sport ?? c?.sport);
   const team = (s: Side, t?: CastTeam) => (
     <div className={`lw-side${s.mine ? ' mine' : ''}${state === 'post' && (t?.winner ?? s.winner) === false ? ' lose' : ''}`}>
       <Crest side={s} size={44} />
@@ -244,7 +249,7 @@ export function CastHead({ e, c, now }: { e: ObsEvent; c?: Cast | null; now: num
   );
   return (
     <div className="lw-board">
-      {team(away, c?.teams.away)}
+      {team(side[a], c?.teams[a])}
       <div className="lw-mid">
         {state === 'pre' ? (
           <>
@@ -253,12 +258,12 @@ export function CastHead({ e, c, now }: { e: ObsEvent; c?: Cast | null; now: num
           </>
         ) : (
           <>
-            <Score as="b" className="lw-sc">{away.score ?? '0'}<i>–</i>{home.score ?? '0'}</Score>
+            <Score as="b" className="lw-sc">{side[a].score ?? '0'}<i>–</i>{side[b].score ?? '0'}</Score>
             <small className={state === 'in' ? 'live' : ''}>{state === 'in' ? clock ?? 'LIVE' : clock ?? 'Final'}</small>
           </>
         )}
       </div>
-      {team(home, c?.teams.home)}
+      {team(side[b], c?.teams[b])}
     </div>
   );
 }

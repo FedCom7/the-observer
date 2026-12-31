@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { DiffBars, SeasonStrip, type Bar } from '../components/charts';
-import { Score, Tbc } from '../components/common';
+import { Score, Tbc, inOrder } from '../components/common';
 import { Hero, Row, ocol } from '../components/sheet';
 import { CfbPage } from './CfbPage';
 import { F1Page } from './F1Page';
@@ -84,7 +84,8 @@ export function PassionSheet() {
 function resultText(e: ObsEvent) {
   const m = mineOf(e);
   if (m && m[0].score !== undefined) return `${m[0].name} ${m[0].score}–${m[1].score} ${m[1].name}`;
-  if (e.home && e.away) return `${e.away.name} ${e.away.score ?? ''} – ${e.home.name} ${e.home.score ?? ''}`;
+  const two = inOrder(e);
+  if (two) return two.map(s => `${s.name} ${s.score ?? ''}`).join(' – ');
   return e.sub ?? e.title;
 }
 
