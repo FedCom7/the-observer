@@ -34,6 +34,9 @@ async function slamDates() {
 export const ROUND_ORDER = ['Round 1', 'Round 2', 'Round 3', 'Round 4', 'Quarterfinal', 'Semifinal', 'Final'];
 const roundIndex = r => (/qualif/i.test(r) ? -1 : ROUND_ORDER.indexOf(r.replace(/^(\d)(?:st|nd|rd|th) Round$/, 'Round $1')));
 
+// ESPN's curatedRank is the seeding (checked against its own match notes); 33 and over = not seeded
+const seedOf = p => { const n = Number(p.seed ?? p.curatedRank?.current); return n >= 1 && n <= 32 ? n : null; };
+
 /** The men's singles draw of the Slam being played on a given day, from ESPN's scoreboard. */
 export async function slamDraw(day) {
   const j = await get(`${SITE}/scoreboard?dates=${day.replace(/-/g, '')}`, { json: true });
@@ -46,7 +49,7 @@ export async function slamDraw(day) {
     state: c.status?.type?.state ?? 'pre', detail: c.status?.type?.detail ?? '', court: c.venue?.court ?? null,
     players: (c.competitors ?? []).map(p => ({
       id: p.athlete?.id ?? p.id, name: p.athlete?.displayName ?? p.athlete?.shortName ?? 'TBD', short: p.athlete?.shortName ?? null, country: p.athlete?.flag?.alt ?? p.athlete?.citizenshipCountry?.abbreviation ?? null,
-      seed: p.seed ? Number(p.seed) || null : (p.curatedRank?.current && p.curatedRank.current < 99 ? null : null), winner: !!p.winner, sets: (p.linescores ?? []).map(l => ({ g: l.value, tb: l.tiebreak ?? null, won: !!l.winner })),
+      seed: seedOf(p), winner: !!p.winner, sets: (p.linescores ?? []).map(l => ({ g: l.value, tb: l.tiebreak ?? null, won: !!l.winner })),
     })),
   })).filter(m => m.r >= 0).sort((a, b) => a.r - b.r);
   return { id: ev.id, name: ev.name, start: ev.date, end: ev.endDate ?? null, matches };
@@ -100,7 +103,7 @@ export async function collectTennis() {
   // The draw of the Slam under way, or else of the latest one played
   const latest = [...slams].reverse().find(s => Date.parse(s.start) <= now);
   let draw = prev.draw ?? null;
-  if (latest && (!draw || draw.slamKey !== `${latest.key}${latest.year}` || Date.parse(latest.end) > now - 2 * 86400e3)) {
+  if (latest && (!draw || draw.slamKey !== `${latest.key}${latest.year}` || !draw.matches.some(m => m.players.some(p => p.seed)) || Date.parse(latest.end) > now - 2 * 86400e3)) {
     // ESPN gives the whole draw for a day in the middle of the event, and the latest matches for the last day: merge both
     const mid = new Date(Math.min(now, Date.parse(latest.start) + 7 * 86400e3)).toISOString().slice(0, 10);
     const last = new Date(Math.min(now, Date.parse(latest.end))).toISOString().slice(0, 10);

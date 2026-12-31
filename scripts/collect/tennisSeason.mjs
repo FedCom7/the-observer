@@ -32,7 +32,8 @@ export async function collectTennisSeason() {
   const draws = { ...(prev?.draws ?? {}) };
   for (const s of cal.slams.filter(x => Date.parse(x.end) < now - 86400e3)) {
     const key = `${s.year}-${s.short}`;
-    if (draws[key]?.matches?.length) continue;
+    // (the ones read before had no seeds: once more)
+    if (draws[key]?.matches?.some(m => m.players.some(p => p.seed))) continue;
     const d = await slamDraw(s.endDate).catch(() => null);
     if (d?.matches?.length) draws[key] = { ...d, slam: s.name, short: s.short, year: s.year, surface: s.surface, color: s.color };
   }

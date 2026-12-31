@@ -1,101 +1,136 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { SlamArchive } from '../components/Archives';
+import { GOLD, HomeTop, Mark, NewsCard, Rank, Src, cut, headTo, ink3, tally } from '../components/cards';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
-import { ScreenTabs, useTab } from '../components/tabs';
-import { HowScreen, PlayersScreen, PowerScreen, SeasonScreen, SlamsScreen, TENNIS_TABS, useTennisSeason } from './TennisScreens';
 import { Hero } from '../components/sheet';
+import { ScreenTabs, useTab } from '../components/tabs';
 import { useData } from '../core/store';
-import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
-import { ROUNDS, liveDraw, type DrawMatch, type DrawPlayer, type Slam, type TennisData } from '../sources/tennis';
+import { DAY, countdown, dayLong, dayShort } from '../core/time';
+import { liveDraw, type DrawMatch, type Slam, type TennisData } from '../sources/tennis';
+import { DrawScreen, HowScreen, MatchBox, NATION_NAME, PlayersScreen, PowerScreen, RecordRace, SLAM_ORDER, SlamRuns, SlamsScreen, TENNIS_TABS, TitlesChart, counted, sameName, slamColor, surname, useTennisSeason, type DrawOf, type TennisSeason } from './TennisScreens';
 
-const SLAM_ORDER = ['Australian Open', 'French Open', 'Wimbledon', 'US Open'];
-const SLAM_COLOR: Record<string, string> = { 'Australian Open': '#0091d2', 'French Open': '#d35220', 'Roland Garros': '#d35220', Wimbledon: '#3c7d3e', 'US Open': '#2a5ab8' };
-const ROUND_SHORT: Record<string, string> = { 'Round 1': 'R128', 'Round 2': 'R64', 'Round 3': 'R32', 'Round 4': 'R16', Quarterfinal: 'QF', Semifinal: 'SF', Final: 'F' };
-
-/** Men's tennis: the Grand Slams (dates, draw, live scores), the ATP ranking, the all-time champions. */
+/** Men's tennis: the Grand Slams (dates, draws, live scores), the ATP ranking, the all-time champions. */
 export function TennisPage() {
   const { tennis: d, news, now } = useData();
   const live = useLiveDraw(d, now);
   const [tab, setTab] = useTab(TENNIS_TABS);
-  const ts = useTennisSeason(tab !== 'now' && tab !== 'slams' && tab !== 'how');
+  const ts = useTennisSeason();
   if (!d) return <Hero id="tennis" dek="Loading the Slams…" />;
   const slams = d.slams;
   const current = slams.find(s => Date.parse(s.start) <= now && now <= Date.parse(s.end) + DAY);
   const next = slams.find(s => Date.parse(s.start) > now);
-  const matches = live?.length ? mergeDraw(d.draw?.matches ?? [], live) : d.draw?.matches ?? [];
-  const final = matches.find(m => m.round === 'Final');
+  const draws = allDraws(d, ts, live);
+  const last = [...draws].reverse().find(x => x.matches.some(m => m.round === 'Final' && m.state === 'post'));
+  const final = last?.matches.find(m => m.round === 'Final');
   const champ = final?.players.find(p => p.winner);
   const one = d.rankings?.ranks[0];
-  const myNews = news.filter(n => n.passion === 'tennis').slice(0, 8);
+  const myNews = news.filter(n => n.passion === 'tennis').slice(0, 14);
+  const Head = headTo(setTab);
+  const titles = tally(counted(d.champions).map(c => c.name));
+  const year = last?.year ?? new Date(now).getUTCFullYear();
+  const loading = <section className="ocard"><p className="dek">Loading…</p></section>;
+
+  const nextCard = (
+    <section className="ocard s-next" data-first>
+      <div className="lab">{current ? 'Under way' : 'Next Grand Slam'}</div>
+      {(current ?? next) && <SlamCard s={(current ?? next)!} now={now} />}
+    </section>
+  );
+  const finalCard = (head: ReactNode) => final && last && (
+    <section className="ocard">
+      {head}
+      <p className="dek"><Mark c={slamColor(last.slam)} />{last.slam} {last.year}{final.date ? ` · ${dayLong(Date.parse(final.date))}` : ''}{final.court ? ` · ${final.court}` : ''}</p>
+      <MatchBox m={final} color={slamColor(last.slam)} big />
+    </section>
+  );
+  const ranking = (head: ReactNode, shown: number) => (
+    <section className="ocard">
+      {head}
+      <RankingBars d={d} shown={shown} />
+      <Src>ATP points{d.rankings?.updated ? `, ${dayShort(Date.parse(d.rankings.updated))}` : ''} · arrows: change in a week · Italians in gold · ESPN</Src>
+    </section>
+  );
+  const strip = (
+    <section className="ocard" data-full>
+      <h2>The Slam calendar</h2>
+      <SlamStrip slams={slams} now={now} />
+    </section>
+  );
+
   return (
     <>
       <Hero id="tennis" dek={<>
         {current ? `The ${current.name} is under way. ` : next ? `Next Slam: the ${next.name}, from ${dayLong(Date.parse(next.start))}. ` : ''}
-        {champ && d.draw?.slam ? `${champ.name} won the last one, the ${d.draw.slam.name} ${d.draw.slam.year}. ` : ''}
-        {one ? `${one.name} is world No. 1 with ${one.points.toLocaleString('en-US')} points.` : ''}
+        {champ && last ? <Score>{champ.name} won the last one, the {last.slam} {last.year}. </Score> : ''}
+        {one ? `${one.name} is world No. 1 with ${one.points.toLocaleString('en-GB')} points.` : ''}
       </>} />
       <ScreenTabs tabs={TENNIS_TABS} tab={tab} set={setTab} label="Tennis screens" />
-      {tab !== 'now' ? (tab === 'slams' ? <><SlamArchive /><SlamsScreen t={d} /></> : tab === 'how' ? <HowScreen /> : !ts ? <section className="ocard"><p className="dek">Loading…</p></section>
-        : tab === 'season' ? <SeasonScreen s={ts} />
-        : tab === 'power' ? <PowerScreen s={ts} />
-        : <PlayersScreen s={ts} t={d} />) : <>
-
-      <section className="s-top">
-        <div className="ocard s-next">
-          <div className="lab">{current ? 'Under way' : 'Next Grand Slam'}</div>
-          {(current ?? next) && <SlamCard s={(current ?? next)!} now={now} />}
-        </div>
-        <div className="ocard">
-          <div className="lab">Last Slam final{d.draw?.slam ? ` · ${d.draw.slam.name} ${d.draw.slam.year}` : ''}</div>
-          {final ? <MatchBox m={final} big /> : <div>No final yet.</div>}
-        </div>
-        <div className="ocard">
-          <div className="lab">ATP top 5</div>
-          {(d.rankings?.ranks ?? []).slice(0, 5).map(r => (
-            <div key={r.id} style={{ display: 'grid', gridTemplateColumns: '18px 1fr 70px', gap: 6, fontSize: 13, padding: '3px 0' }}>
-              <span style={{ color: 'var(--o-ink3)' }}>{r.rank}</span><b>{r.name} <small style={{ color: 'var(--o-ink3)', fontWeight: 400 }}>{r.country}</small></b><Score><span style={{ display: 'block', textAlign: 'right' }}>{r.points.toLocaleString('en-US')}</span></Score>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="ocard">
-        <h2>The four Slams</h2>
-        <p className="dek">This year's and next year's Grand Slams, with their dates and surfaces. Matches start around 11:00 local time.</p>
-        <SlamStrip slams={slams} now={now} />
-      </section>
-
-      {matches.length > 0 && <DrawSection d={d} matches={matches} live={Boolean(current && live?.length)} />}
-
-      <section className="s-two">
-        <div className="ocard">
-          <h2>ATP ranking</h2>
-          <p className="dek">Points of the top 20{d.rankings?.updated ? `, ranking of ${dayLong(Date.parse(d.rankings.updated))}` : ''}. Arrows show the change from the previous week; Italians in green.</p>
-          <RankingBars d={d} />
-          <div className="osrc">Source: ESPN</div>
-        </div>
-        <div className="ocard">
-          <h2>Most Grand Slam titles</h2>
-          <p className="dek">Men's singles champions since 1877, coloured by tournament. The French titles before 1925 (club members only) are not counted.</p>
-          <TitlesChart d={d} />
-          <div className="osrc">Source: Wikipedia</div>
-        </div>
-      </section>
-
-      <section className="s-two">
-        <div className="ocard">
-          <h2>The last ten years</h2>
-          <RecentChampions d={d} />
-        </div>
-        <div className="ocard">
-          <div className="lab">From the wire</div>
-          <div className="onews">{myNews.map(n => <a key={n.id} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{dayShort(n.time)} · {n.source}</time><p>{n.title}</p></a>)}</div>
-        </div>
-      </section>
-      </>}
+      {tab === 'how' ? <HowScreen />
+        : tab === 'slams' ? <SlamsScreen t={d} />
+        : tab === 'history' ? <>
+          <section className="ocard"><h2>Most Grand Slam titles</h2><TitlesChart d={d} shown={15} /><Src>French titles before 1925 (club members only) not counted · Wikipedia</Src></section>
+          <RecordRace t={d} head={<h2>The race for the record</h2>} />
+          <section className="ocard"><h2>By country since 1968</h2><Rank first="130px" shown={12} rows={tally(d.champions.filter(c => c.year >= 1968).map(c => NATION_NAME[c.country ?? ''] ?? c.country)).map(([k, v]) => ({ k, label: k, v, color: k === 'Italy' ? GOLD : undefined }))} /><Src>Champions of the Open era · Wikipedia</Src></section>
+          <section className="ocard" data-full><h2>The last fifteen years</h2><RecentChampions d={d} n={15} /><Src>Source: Wikipedia</Src></section>
+          <SlamArchive />
+        </>
+        : tab === 'power' ? (ts ? <PowerScreen s={ts} /> : loading)
+        : tab === 'players' ? (ts ? <PlayersScreen s={ts} t={d} /> : loading)
+        : tab === 'now' ? <>
+          {live && <OnCourt matches={live} now={now} color={slamColor(current?.name ?? '')} />}
+          {nextCard}
+          {finalCard(<h2>Last Slam final</h2>)}
+          <NewsCard news={myNews} now={now} shown={4} head={<h2>From the wire</h2>} />
+          {ranking(<h2>ATP ranking</h2>, 10)}
+          {draws.length > 0 && <SlamRuns draws={draws} t={d} head={<h2>The top players at the Slams of {year}</h2>} />}
+          {strip}
+          <DrawScreen draws={draws} live={Boolean(live?.length)} />
+        </> : <>
+          <HomeTop title="Men's Grand Slam tennis" facts={[
+            ['World No. 1', one?.name ?? '–'],
+            ['Last Slam', <Score key="l">{champ && last ? `${champ.name}, ${last.slam} ${last.year}` : '–'}</Score>],
+            [current ? 'Under way' : 'Next Slam', current || next ? `${(current ?? next)!.name}, ${dayShort(Date.parse((current ?? next)!.start))} – ${dayShort(Date.parse((current ?? next)!.end))}` : '–'],
+          ]} honours={[
+            [d.champions.length, 'Slams played since 1877'],
+            ...(titles[0] ? [[titles[0][1], `titles, ${titles[0][0]}, the record`] as [number, string]] : []),
+            [d.champions.filter(c => c.country === 'ITA').length, 'Slams won by Italians'],
+          ]} />
+          {nextCard}
+          {last && <section className="ocard">
+            <Head to="now" label="Now">The champions of {year}</Head>
+            <div className="olist">{draws.filter(x => x.year === year).map(x => {
+              const f = x.matches.find(m => m.round === 'Final'), w = f?.players.find(p => p.winner), l = f?.players.find(p => !p.winner);
+              return <div key={x.slam} style={{ padding: '7px 0' }}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13.5 }}><span><Mark c={slamColor(x.slam)} />{x.slam}</span><Score as="b">{w?.name ?? 'Under way'}</Score></div>
+                {w && l && <div style={{ ...ink3, fontSize: 12, textAlign: 'right' }}><Score>beat {l.name} {w.sets.map((s, i) => `${s.g}–${l.sets[i]?.g ?? ''}`).join(' ')}</Score></div>}</div>;
+            })}</div>
+          </section>}
+          {ranking(<Head to="now" label="Now">ATP ranking</Head>, 7)}
+          {ts?.elo && <section className="ocard">
+            <Head to="power" label="Power">The strongest today</Head>
+            <Rank first="160px" last="44px" shown={7} rows={ts.elo.rows.slice(0, 16).map(r => ({ k: r.name, label: r.name, v: Math.max(0, r.elo - 1700), text: r.elo.toFixed(0), color: d.rankings?.ranks.some(x => x.country === 'ITA' && sameName(x.name, r.name)) ? GOLD : undefined }))} />
+            <Src>Elo rating: wins weighed by the opponent; bars from 1,700 · Tennis Abstract</Src>
+          </section>}
+          <Italians d={d} head={<Head to="players" label="Players">Italians in the top 100</Head>} />
+          <section className="ocard"><Head to="history" label="History">Most Grand Slam titles</Head><TitlesChart d={d} shown={8} /></section>
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          <RecordRace t={d} head={<Head to="history" label="History">The race for the record</Head>} />
+          {strip}
+          <section className="ocard" data-full><Head to="slams" label="The Slams">The last ten years</Head><RecentChampions d={d} n={10} /></section>
+        </>}
     </>
   );
+}
+
+/** Every draw at hand, oldest first; the Slam under way with its live scores. */
+function allDraws(d: TennisData, ts: TennisSeason | null, live: DrawMatch[] | null): DrawOf[] {
+  const by = new Map<string, DrawOf>(Object.values(ts?.draws ?? {}).map(x => [`${x.year}${x.slam}`, x]));
+  const s = d.draw?.slam;
+  if (d.draw && s) by.set(`${s.year}${s.name}`, { slam: s.name, year: s.year, surface: s.surface, start: s.start, matches: d.draw.matches });
+  const all = [...by.values()].sort((a, b) => a.start.localeCompare(b.start));
+  const cur = all.at(-1);
+  if (cur && live?.length && s && cur.slam === s.name) cur.matches = mergeDraw(cur.matches, live);
+  return all;
 }
 
 /** While a Slam is on, the draw refreshes every minute straight from ESPN. */
@@ -120,12 +155,27 @@ const mergeDraw = (base: DrawMatch[], live: DrawMatch[]) => {
   return [...by.values()].sort((a, b) => a.r - b.r);
 };
 
+/** The matches being played now and those of the next 24 hours, while a Slam is on. */
+function OnCourt({ matches, now, color }: { matches: DrawMatch[]; now: number; color: string }) {
+  const at = (m: DrawMatch) => Date.parse(m.date ?? '');
+  const list = [...matches.filter(m => m.state === 'in'), ...matches.filter(m => m.state === 'pre' && at(m) > now - 6 * 3600e3 && at(m) < now + DAY).sort((a, b) => at(a) - at(b))].slice(0, 32);
+  if (!list.length) return null;
+  return (
+    <section className="ocard" data-full>
+      <h2>On court and coming up</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 8 }}>{list.map(m => <MatchBox key={m.id} m={m} color={color} />)}</div>
+      <Src>Refreshed every minute · times in Rome · ESPN</Src>
+    </section>
+  );
+}
+
 function SlamCard({ s, now }: { s: Slam; now: number }) {
   const t = Date.parse(s.start);
   return (
     <>
-      <h3 style={{ margin: 0 }}><i className="cy-dot" style={{ background: SLAM_COLOR[s.name] ?? s.color }} />{s.name} {s.year}</h3>
-      <div className="when">{dayShort(t)} – {dayShort(Date.parse(s.end))} · {s.place} · {s.surface}</div>
+      <h3 style={{ margin: 0 }}><Mark c={slamColor(s.name)} />{s.name} {s.year}</h3>
+      <div className="when">{dayShort(t)} – {dayShort(Date.parse(s.end))}</div>
+      <div className="when">{s.place} · {s.surface.toLowerCase()} courts</div>
       <div className="s-cd">{t > now ? countdown(t - now) : 'Under way'}<small>{t > now ? 'until day one' : `final ${dayLong(Date.parse(s.end))}`}</small></div>
     </>
   );
@@ -133,27 +183,28 @@ function SlamCard({ s, now }: { s: Slam; now: number }) {
 
 function SlamStrip({ slams, now }: { slams: Slam[]; now: number }) {
   const [ref, W] = useWidth<HTMLDivElement>();
-  const list = slams.filter(s => Date.parse(s.end) > now - 300 * DAY);
+  // From the last Slam played to the end of the calendar known
+  const first = Math.max(0, slams.findIndex(s => Date.parse(s.end) > now) - 2);
+  const list = slams.slice(first);
   if (!list.length) return null;
-  const t0 = Date.UTC(new Date(list[0].start).getUTCFullYear(), 0, 1), t1 = Date.parse(list[list.length - 1].end) + 30 * DAY;
+  const t0 = Date.parse(list[0].start) - 12 * DAY, t1 = Date.parse(list[list.length - 1].end) + 12 * DAY;
   const x = (t: number) => 8 + ((t - t0) / (t1 - t0)) * (W - 16);
   // On a phone neighbouring Slams are too close for one row of names: they alternate above and below
-  const narrow = W < 520, H = narrow ? 76 : 70;
+  const narrow = W < 640, H = narrow ? 76 : 70;
   return (
     <div ref={ref} className="ochart">
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Grand Slam calendar">
         <line x1={8} x2={W - 8} y1={34} y2={34} stroke="var(--o-grid)" strokeWidth={2} />
-        {now > t0 && now < t1 && <line x1={x(now)} x2={x(now)} y1={14} y2={54} stroke="var(--o-ink)" strokeDasharray="2 3" />}
-        {list.map(s => {
+        {now > t0 && now < t1 && <><line x1={x(now)} x2={x(now)} y1={26} y2={54} stroke="var(--o-ink)" strokeDasharray="2 3" /><text x={x(now)} y={66} textAnchor="middle" style={{ fontSize: 10.5 }}>today</text></>}
+        {list.map((s, i) => {
           const a = x(Date.parse(s.start)), b = x(Date.parse(s.end));
-          const i = list.indexOf(s), up = i % 2 === 0, end = narrow && a > W - 46;
+          const up = i % 2 === 0, end = a > W - 90;
           const tx = end ? W : a, anchor = end ? 'end' : 'start';
-          const date = dayShort(Date.parse(s.start)).split(' ').slice(1).join(' ');
           return (
             <g key={s.key + s.year} opacity={Date.parse(s.end) < now ? 0.45 : 1}>
-              <rect x={a} y={28} width={Math.max(6, b - a)} height={12} rx={4} fill={SLAM_COLOR[s.name] ?? s.color}><title>{`${s.name} ${s.year} · ${dayShort(Date.parse(s.start))} – ${dayShort(Date.parse(s.end))}`}</title></rect>
-              <text x={tx} y={narrow ? (up ? 11 : 55) : 20} textAnchor={anchor} style={{ fontSize: 11, fill: 'var(--o-ink)', fontWeight: 600 }}>{s.short} {String(s.year).slice(2)}</text>
-              <text x={tx} y={narrow ? (up ? 23 : 68) : 56} textAnchor={anchor} style={{ fontSize: 10.5 }}>{date}</text>
+              <rect x={a} y={28} width={Math.max(6, b - a)} height={12} rx={4} fill={slamColor(s.name)}><title>{`${s.name} ${s.year} · ${dayShort(Date.parse(s.start))} – ${dayShort(Date.parse(s.end))}`}</title></rect>
+              <text x={tx} y={narrow ? (up ? 11 : 55) : 20} textAnchor={anchor} style={{ fontSize: 11, fill: 'var(--o-ink)', fontWeight: 600 }}>{narrow ? s.short : s.name} {String(s.year).slice(2)}</text>
+              <text x={tx} y={narrow ? (up ? 23 : 68) : 56} textAnchor={anchor} style={{ fontSize: 10.5 }}>{dayShort(Date.parse(s.start)).split(' ').slice(1).join(' ')}{narrow ? '' : ` – ${dayShort(Date.parse(s.end)).split(' ').slice(1).join(' ')}`}</text>
             </g>
           );
         })}
@@ -162,119 +213,29 @@ function SlamStrip({ slams, now }: { slams: Slam[]; now: number }) {
   );
 }
 
-/** Games per set, with the tie-break points of the set's loser as a superscript (7–6⁵). */
-function SetsText({ p }: { p: DrawPlayer }) {
-  return <>{p.sets.map((s, i) => <span key={i} style={{ marginLeft: 5 }}>{s.g}{s.tb != null && !s.won ? <sup style={{ fontSize: '0.7em' }}>{s.tb}</sup> : null}</span>)}</>;
+function RankingBars({ d, shown }: { d: TennisData; shown: number }) {
+  return <Rank first="185px" last="84px" shown={shown} rows={(d.rankings?.ranks ?? []).slice(0, 20).map(r => {
+    const mv = r.prev - r.rank;
+    return { k: r.id, v: r.points, color: r.country === 'ITA' ? GOLD : undefined,
+      label: <><span style={{ ...ink3, display: 'inline-block', width: 20 }}>{r.rank}</span>{r.name} <small style={ink3}>{r.country}</small></>,
+      text: <>{r.points.toLocaleString('en-GB')}<small style={{ display: 'inline-block', width: 28, color: mv > 0 ? 'var(--o-s3)' : mv < 0 ? 'var(--o-s2)' : 'var(--o-ink3)' }}>{mv > 0 ? `▲${mv}` : mv < 0 ? `▼${-mv}` : '–'}</small></> };
+  })} />;
 }
 
-function MatchBox({ m, big }: { m: DrawMatch; big?: boolean }) {
-  return (
-    <div style={{ border: '1px solid var(--o-line)', borderRadius: 8, padding: big ? '8px 10px' : '4px 7px', fontSize: big ? 14 : 12, background: m.state === 'in' ? 'color-mix(in srgb, #ff453a 8%, var(--o-card))' : 'var(--o-card)' }}>
-      {m.players.map(p => (
-        <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontWeight: p.winner ? 700 : 400, color: p.winner || m.state !== 'post' ? 'var(--o-ink)' : 'var(--o-ink3)' }}>
-          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.seed ? <small style={{ color: 'var(--o-ink3)' }}>[{p.seed}] </small> : null}{big ? p.name : p.short ?? p.name}{p.country ? <small style={{ color: 'var(--o-ink3)' }}> {p.country}</small> : null}</span>
-          <Score><span style={{ fontVariantNumeric: 'tabular-nums' }}><SetsText p={p} /></span></Score>
-        </div>
-      ))}
-      {m.state === 'in' && <div style={{ color: '#ff453a', fontSize: 10.5 }}>● {m.detail}</div>}
-      {m.state === 'pre' && m.date && <div style={{ color: 'var(--o-ink3)', fontSize: 10.5 }}>{dayShort(Date.parse(m.date))} {hhmm(Date.parse(m.date))}{m.court ? ` · ${m.court}` : ''}</div>}
-    </div>
-  );
-}
-
-function DrawSection({ d, matches, live }: { d: TennisData; matches: DrawMatch[]; live: boolean }) {
-  const rounds = ROUNDS.filter(r => matches.some(m => m.round === r));
-  const [round, setRound] = useState<string>(rounds[Math.max(0, rounds.length - 4)] ?? 'Round 4');
-  // The bracket from the round of 16 on, ordered so that each pair feeds the next match
-  const bracket = useMemo(() => {
-    const cols = ['Round 4', 'Quarterfinal', 'Semifinal', 'Final'].map(r => matches.filter(m => m.round === r));
-    for (let k = cols.length - 2; k >= 0; k--) {
-      const nextCol = cols[k + 1];
-      const order = nextCol.flatMap(m => m.players.map(p => cols[k].find(x => x.players.some(q => q.id === p.id && q.winner)))).filter(Boolean) as DrawMatch[];
-      if (order.length === cols[k].length) cols[k] = order;
-    }
-    return cols;
-  }, [matches]);
-  const slam = d.draw?.slam;
-  return (
-    <section className="ocard">
-      <h2>{slam ? `${slam.name} ${slam.year}` : 'The draw'}: men's singles{live ? ' · live' : ''}</h2>
-      <p className="dek">From the last sixteen to the final{live ? ', refreshed every minute while the tournament is on' : ''}. Seeds in brackets; the winner of each match in bold.</p>
-      {bracket[0].length > 0 && (
-        <div style={{ overflowX: 'auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(170px, 1fr))', gap: 12, minWidth: 720 }}>
-            {bracket.map((col, k) => (
-              <div key={k} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', gap: 6 }}>
-                <div className="lab" style={{ marginBottom: 2 }}>{['Last 16', 'Quarterfinals', 'Semifinals', 'Final'][k]}</div>
-                {col.map(m => <MatchBox key={m.id} m={m} big={k === 3} />)}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '16px 0 10px' }}>
-        {rounds.map(r => <button key={r} className="btn" aria-pressed={round === r} onClick={() => setRound(r)} style={{ color: 'var(--o-ink)', background: round === r ? 'var(--o-accent-soft)' : 'transparent', borderColor: 'var(--o-line)' }}>{ROUND_SHORT[r]}</button>)}
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 8 }}>
-        {matches.filter(m => m.round === round).map(m => <MatchBox key={m.id} m={m} />)}
-      </div>
-      <div className="osrc">Source: ESPN</div>
-    </section>
-  );
-}
-
-function RankingBars({ d }: { d: TennisData }) {
-  const rows = (d.rankings?.ranks ?? []).slice(0, 20);
+function Italians({ d, head }: { d: TennisData; head: ReactNode }) {
+  const rows = (d.rankings?.ranks ?? []).filter(r => r.country === 'ITA');
   if (!rows.length) return null;
-  const max = rows[0].points;
-  return (
-    <div style={{ display: 'grid', gap: 5 }}>
-      {rows.map(r => {
-        const mv = r.prev - r.rank;
-        return (
-          <div key={r.id} style={{ display: 'grid', gridTemplateColumns: '22px minmax(0, 150px) 1fr 58px 28px', gap: 8, alignItems: 'center', fontSize: 12.5 }}>
-            <span style={{ color: 'var(--o-ink3)', textAlign: 'right' }}>{r.rank}</span>
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><b>{r.short ?? r.name}</b> <small style={{ color: 'var(--o-ink3)' }}>{r.country}</small></span>
-            <div style={{ height: 8, borderRadius: 3, width: `${(r.points / max) * 100}%`, background: r.country === 'ITA' ? 'var(--oc-out)' : 'var(--o-s1)' }} />
-            <Score><span style={{ display: 'block', textAlign: 'right' }}>{r.points.toLocaleString('en-US')}</span></Score>
-            <small style={{ color: mv > 0 ? 'var(--o-s3)' : mv < 0 ? 'var(--o-s2)' : 'var(--o-ink3)' }}>{mv > 0 ? `▲${mv}` : mv < 0 ? `▼${-mv}` : '–'}</small>
-          </div>
-        );
-      })}
-    </div>
-  );
+  return <section className="ocard">{head}<Rank first="185px" last="54px" color={GOLD} shown={8} rows={rows.map(r => ({ k: r.id, label: <><span style={{ ...ink3, display: 'inline-block', width: 24 }}>{r.rank}</span>{r.name}</>, v: r.points, text: r.points.toLocaleString('en-GB') }))} /><Src>ATP points · ESPN</Src></section>;
 }
 
-function TitlesChart({ d }: { d: TennisData }) {
-  const counted = d.champions.filter(c => !(c.slam === 'French Open' && c.year < 1925));
-  const by = new Map<string, Record<string, number>>();
-  for (const c of counted) { const r = by.get(c.name) ?? {}; r[c.slam] = (r[c.slam] ?? 0) + 1; by.set(c.name, r); }
-  const rows = [...by.entries()].map(([name, r]) => ({ name, r, total: Object.values(r).reduce((a, b) => a + b, 0) })).sort((a, b) => b.total - a.total).slice(0, 15);
-  const max = rows[0]?.total ?? 1;
+function RecentChampions({ d, n }: { d: TennisData; n: number }) {
+  const years = [...new Set(d.champions.map(c => c.year))].sort((a, b) => b - a).slice(0, n);
   return (
-    <div style={{ display: 'grid', gap: 5 }}>
-      <div className="olegend">{SLAM_ORDER.map(s => <span key={s}><i style={{ background: SLAM_COLOR[s], height: 8 }} />{s}</span>)}</div>
-      {rows.map(x => (
-        <div key={x.name} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 140px) 1fr 28px', gap: 8, alignItems: 'center', fontSize: 12.5 }}>
-          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{x.name}</span>
-          <div style={{ display: 'flex', gap: 1, height: 10, width: `${(x.total / max) * 100}%` }} title={SLAM_ORDER.map(s => `${s} ${x.r[s] ?? 0}`).join(' · ')}>
-            {SLAM_ORDER.map(s => x.r[s] ? <div key={s} style={{ flex: x.r[s], background: SLAM_COLOR[s], borderRadius: 2 }} /> : null)}
-          </div>
-          <b style={{ textAlign: 'right' }}>{x.total}</b>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function RecentChampions({ d }: { d: TennisData }) {
-  const years = [...new Set(d.champions.map(c => c.year))].sort((a, b) => b - a).slice(0, 10);
-  return (
-    <table className="otable">
-      <thead><tr><th>Year</th>{SLAM_ORDER.map(s => <th key={s}><i className="cy-dot" style={{ background: SLAM_COLOR[s] }} />{s.replace(' Open', '').replace('French', 'RG')}</th>)}</tr></thead>
+    <div style={{ overflowX: 'auto' }}><table className="otable">
+      <thead><tr><th>Year</th>{SLAM_ORDER.map(s => <th key={s}><Mark c={slamColor(s)} />{s}</th>)}</tr></thead>
       <tbody>{years.map(y => (
-        <tr key={y}><td>{y}</td>{SLAM_ORDER.map(s => { const c = d.champions.find(x => x.year === y && x.slam === s); return <td key={s}><Score>{c ? c.name.split(' ').slice(-1)[0] : '–'}</Score></td>; })}</tr>
+        <tr key={y}><td><b>{y}</b></td>{SLAM_ORDER.map(s => { const c = d.champions.find(x => x.year === y && x.slam === s); return <td key={s} style={cut}><Score>{c ? <>{surname(c.name)} <small style={ink3}>{c.country}</small></> : '–'}</Score></td>; })}</tr>
       ))}</tbody>
-    </table>
+    </table></div>
   );
 }

@@ -32,6 +32,8 @@ const FEEDS = [
   { passion: 'sci', source: 'Ski Racing', url: 'https://skiracing.com/feed/' },
   { passion: 'sci', source: 'Google News', url: gnews('"Alpine Skiing World Cup" OR "FIS Alpine" OR "alpine skiing" Shiffrin OR Odermatt OR Goggia') },
   { passion: 'tennis', source: 'ESPN', url: 'https://www.espn.com/espn/rss/tennis/news' },
+  // ESPN's feed often holds only old articles
+  { passion: 'tennis', source: 'Google News', url: gnews('ATP tennis (Sinner OR Alcaraz OR Djokovic OR Zverev OR "Australian Open" OR "Roland Garros" OR Wimbledon)', 14) },
   { passion: 'wec', source: 'Sportscar365', url: 'https://sportscar365.com/feed/', filter: /WEC|Le Mans|Hypercar|endurance/i },
   { passion: 'more', source: 'Motorsport.com', url: 'https://www.motorsport.com/rss/motogp/news/' },
   { passion: 'more', source: 'Motorsport.com', url: 'https://www.motorsport.com/rss/wrc/news/' },

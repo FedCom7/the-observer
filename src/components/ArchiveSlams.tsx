@@ -29,7 +29,7 @@ export function SlamArchive() {
   const rounds = [...new Set(now?.matches?.map(m => m.r) ?? [])].sort((a, b) => b - a);
   const r = rounds.includes(round) ? round : rounds[0];
   return (
-    <section className="ocard arc">
+    <section className="ocard arc" data-full>
       <h2>Past Slams, match by match</h2>
       <p className="dek">Men's and women's singles, every round with the set scores.</p>
       <Chips label="Year" items={Array.from({ length: NOW - 2009 }, (_, i) => ({ k: NOW - i, label: String(NOW - i) }))} value={year} set={setYear} />
@@ -42,7 +42,7 @@ export function SlamArchive() {
             <div key={m.id} className="rs-game">
               {m.players.map(p => (
                 <span key={p.id} className="rs-set" style={{ fontWeight: p.winner ? 700 : 400, color: p.winner ? 'var(--o-ink)' : 'var(--o-ink2)' }}>
-                  <span>{p.seed ? <small>[{p.seed}] </small> : null}{p.name}{p.country ? <small> {p.country}</small> : null}</span>
+                  <span>{p.seed ? <i style={{ color: 'var(--o-ink3)', fontWeight: 400 }}>[{p.seed}] </i> : null}{p.name}{p.country ? <i style={{ color: 'var(--o-ink3)', fontWeight: 400 }}> {p.country}</i> : null}</span>
                   {year === NOW ? <Score as="b">{p.sets.map((s, i) => <i key={i}>{s.g}{s.tb != null && !s.won ? <sup>{s.tb}</sup> : null}</i>)}</Score> : <b>{p.sets.map((s, i) => <i key={i}>{s.g}{s.tb != null && !s.won ? <sup>{s.tb}</sup> : null}</i>)}</b>}
                 </span>
               ))}
