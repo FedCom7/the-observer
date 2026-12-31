@@ -4,16 +4,17 @@
 import { geoBounds, geoMercator, geoPath } from 'd3-geo';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useWidth } from '../components/charts';
+import { evenGrid } from '../components/evenGrid';
 import { Score } from '../components/common';
 import { Chips } from '../components/tabs';
 import { useCountries } from '../components/Theatre';
 import { getJSON } from '../core/fetcher';
 import { useData } from '../core/store';
 import { dayShort } from '../core/time';
-import { racing, type DakarData, type DakarEvolution, type DakarRankings, type DakarStage } from '../sources/dakar';
+import { racing, type DakarData, type DakarEvolution, type DakarRankings, type DakarRow, type DakarStage } from '../sources/dakar';
 import { TRACKS } from '../sources/dakarTrack';
 
-export const DAKAR_TABS = [['now', 'Now'], ['results', 'Last edition'], ['power', 'Manufacturers'], ['route', 'Route 2027'], ['history', 'History'], ['how', 'How it works']] as const;
+export const DAKAR_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Manufacturers'], ['route', 'Route'], ['history', 'History'], ['how', 'How it works']] as const;
 export type DakarTab = typeof DAKAR_TABS[number][0];
 
 interface Winner { name: string | null; nation: string | null; make: string | null }
@@ -25,7 +26,8 @@ export function useDakarSeason(enabled = true) {
 }
 
 const Src = ({ children }: { children: ReactNode }) => <div className="osrc">{children}</div>;
-export const MAKES: Record<string, string> = { Toyota: '#eb0a1e', Dacia: '#646b52', Ford: '#003478', Mini: '#111', Peugeot: '#1c3f94', Mitsubishi: '#d0021b', Volkswagen: '#00b0f0', Audi: '#bb0a30', Citroën: '#a50034', KTM: '#ff6600', Honda: '#cc0000', Yamaha: '#0a2d8c', BMW: '#1c69d4', Hero: '#e2231a', Husqvarna: '#002550', 'Gas Gas': '#c8102e', Kamaz: '#1e5aa8', Iveco: '#0b3b8c', Tatra: '#b8860b', 'Can-Am': '#d9a400', Polaris: '#5b7fd6', Defender: '#2f6b4f' };
+// One colour per make, close to its own and readable on dark and light
+export const MAKES: Record<string, string> = { Toyota: '#ee7c8b', Dacia: '#1f9d84', Ford: '#4a6fc4', Mini: '#9aa1ab', Peugeot: '#9dbf3b', Mitsubishi: '#dc2626', Volkswagen: '#2fb4e8', Audi: '#d9a02b', Citroën: '#c77d33', Porsche: '#7d8590', Schlesser: '#7a6be0', 'Range Rover': '#2f8f5b', Renault: '#e3bd1c', KTM: '#ff7a1a', Honda: '#dc2626', Yamaha: '#4a6fc4', BMW: '#2fb4e8', Cagiva: '#7a6be0', Hero: '#ee7c8b', Husqvarna: '#9aa1ab', 'Gas Gas': '#e3bd1c', Kamaz: '#3f86e6', Iveco: '#1f9d84', Tatra: '#c9a227', 'Mercedes-Benz': '#9aa1ab', Perlini: '#dc2626', DAF: '#ff7a1a', 'Can-Am': '#c9a227', Polaris: '#5b7fd6', Defender: '#2f8f5b' };
 export const ink = (m: string | null | undefined) => (m && MAKES[m]) || 'var(--o-other)';
 const title = (s: string) => s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 /** The make from the team name in the official classification ("RED BULL KTM FACTORY RACING" → KTM); else the team. */
@@ -64,30 +66,64 @@ export function ResultsScreen({ dk }: { dk: DakarData }) {
   const r = dk.rankings;
   const cats = r ? Object.keys(r.general).sort(byCat) : [];
   const [cat, setCat] = useState(cats.includes('Cars') ? 'Cars' : cats[0] ?? '');
-  if (!r) return <section className="ocard"><p className="dek">No classification available.</p></section>;
+  if (!r) return null;
   const live = r.edition === dk.edition;
   const g = r.general[cat] ?? [];
   const ev = r.evolution;
   const isTimed = timed(r).includes(cat);
   return (
     <>
-      <section className="ocard dk-full">
-        <h2>Dakar {r.edition}{live ? `, after stage ${r.stage}` : ': how the race was won'}</h2>
+      <section className="ocard" data-full>
+        <h2>Dakar {r.edition}{live ? `, after ${stageName(r.stage).toLowerCase()}` : ': how the race was won'}</h2>
         <Chips label="Category" items={cats.map(c => ({ k: c, label: c }))} value={cat} set={setCat} />
-        {ev && isTimed ? <GapStory ev={ev} cat={cat} live={live} /> : <p className="dek">{isTimed ? 'The stage-by-stage data is not available.' : `The ${cat} category is decided on regularity points rather than time, so there are no gaps to chart.`}</p>}
+        {!live && <p className="dek">The {dk.edition} standings replace these once the rally starts.</p>}
+        {isTimed ? <div className="tm-pair">
+          <div>{ev ? <GapStory ev={ev} cat={cat} live={live} /> : <p className="dek">The stage-by-stage data is not available.</p>}</div>
+          <GapBars rows={g} live={live} />
+        </div> : <p className="dek">The {cat} category is decided on regularity points rather than time, so there are no gaps to chart.</p>}
       </section>
       {ev && isTimed && <LeadersAndWinners ev={ev} cat={cat} />}
-      <section className="ocard">
-        <h2>{live ? `General classification after stage ${r.stage}` : 'The final classification'} · {cat}</h2>
+      <section className="ocard" data-full>
+        <h2>{live ? `General classification after ${stageName(r.stage).toLowerCase()}` : 'The final classification'} · {cat}</h2>
         <p className="dek">Time is the total of every special stage plus penalties; the gap is to the {live ? 'leader' : 'winner'}.</p>
-        <table className="otable" style={{ fontSize: 12.5 }}>
-          <thead><tr><th className="n">Pos</th><th className="n">Bib</th><th>Crew</th><th>Team</th><th className="n">Time</th><th className="n">Gap</th><th className="n">Penalty</th></tr></thead>
-          <tbody>{g.map(x => <tr key={x.bib}><td className="n">{x.pos}</td><td className="n">{x.bib}</td><td><Score>{x.crew.join(' / ')}</Score> <small style={{ color: 'var(--o-ink3)' }}>{x.nation}</small></td><td><Bar m={makeOfTeam(x.team)} />{x.team}</td><td className="n"><Score>{x.time}</Score></td><td className="n"><Score>{x.gap}</Score></td><td className="n">{x.penalty}</td></tr>)}</tbody>
-        </table>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="otable" style={{ fontSize: 12.5 }}>
+            <thead><tr><th className="n">Pos</th><th className="n">Bib</th><th>Crew</th><th>Team</th><th className="n">Time</th><th className="n">Gap</th><th className="n">Penalty</th></tr></thead>
+            <tbody>{g.map(x => <tr key={x.bib}><td className="n">{x.pos}</td><td className="n">{x.bib}</td><td><Score>{x.crew.join(' / ')}</Score> <small style={{ color: 'var(--o-ink3)' }}>{x.nation}</small></td><td><Bar m={makeOfTeam(x.team)} />{x.team}</td><td className="n" style={{ whiteSpace: 'nowrap' }}><Score>{x.time}</Score></td><td className="n" style={{ whiteSpace: 'nowrap' }}><Score>{x.gap}</Score></td><td className="n" style={{ whiteSpace: 'nowrap' }}>{x.penalty}</td></tr>)}</tbody>
+          </table>
+        </div>
         <Src>Source: dakar.com official rankings</Src>
       </section>
-      {ev && <Attrition ev={ev} />}
     </>
+  );
+}
+
+/** The general classification as gaps to the leader, each bar in its make's colour. */
+function GapBars({ rows, live }: { rows: DakarRow[]; live: boolean }) {
+  const max = Math.max(1, ...rows.map(x => secs(x.gap))), makes = [...new Set(rows.map(x => makeOfTeam(x.team)))];
+  return (
+    <div>
+      <p className="dek">Gap to the {live ? 'leader' : 'winner'} of the first ten, in the colour of the make.</p>
+      <div className="dk-gaps">
+        {rows.map(x => {
+          const g = secs(x.gap), m = makeOfTeam(x.team);
+          return (
+            <div key={x.bib} style={{ padding: '5px 0' }}>
+              <span className="p">{x.pos}</span>
+              <span className="n"><Score as="b">{x.crew[0]}</Score> <small>{x.nation}</small></span>
+              <span className="g">
+                {x.pos === 1 ? <Score className="w">{x.time} <small>{live ? 'leader' : 'winner'}</small></Score> : <>
+                  <Score className="t"><i style={{ width: `${(g / max) * 100}%`, background: ink(m) }} /></Score>
+                  <Score className="v">+{gapText(g)}</Score>
+                </>}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="olegend">{makes.map(m => <span key={m}><i style={{ background: ink(m), height: 10 }} />{m}</span>)}</div>
+      <Src>Source: dakar.com official rankings</Src>
+    </div>
   );
 }
 
@@ -159,10 +195,11 @@ function LeadersAndWinners({ ev, cat }: { ev: DakarEvolution; cat: string }) {
   }
   const wins = Object.entries(st.reduce<Record<number, number>>((a, s) => { const w = s.cats[cat].podium[0]?.[0]; if (w != null) a[w] = (a[w] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
   return (
-    <>
-      <section className="ocard">
-        <h2>In the lead</h2>
-        <p className="dek">The leader of the general after each stage, in the make's color.</p>
+    <section className="ocard" data-full>
+      <div className="tm-pair" style={{ gap: 28 }}>
+      <div>
+        <h2>In the lead · {cat}</h2>
+        <p className="dek">The leader of the general after each stage, in the make's colour.</p>
         <Score as="div"><div className="dk-tiles" style={{ gridTemplateColumns: `repeat(${st.length}, minmax(0, 1fr))` }}>
           {st.map(s => { const w = who(ev, cat, s.cats[cat].top[0][0]); return <span key={s.stage} title={`${stageName(s.stage)}: ${w.crew}`} style={{ background: ink(w.make), height: 26, fontSize: 10 }}>{stageCode(s.stage)}</span>; })}
         </div></Score>
@@ -173,28 +210,29 @@ function LeadersAndWinners({ ev, cat }: { ev: DakarEvolution; cat: string }) {
           <div className="lab" style={{ marginTop: 14 }}>Stage wins</div>
           {wins.slice(0, 8).map(([b, n]) => { const w = who(ev, cat, Number(b)); return <div key={b} className="dk-hbar"><span><Score>{w.first}</Score></span><span><i style={{ width: `${(n / wins[0][1]) * 100}%`, background: ink(w.make) }} /></span><b>{n}</b></div>; })}
         </>}
-        <Src>Source: dakar.com</Src>
-      </section>
-      <section className="ocard">
-        <h2>Stage by stage</h2>
-        <table className="otable" style={{ fontSize: 12 }}>
+      </div>
+      <div>
+        <h2>Stage by stage · {cat}</h2>
+        <div style={{ overflowX: 'auto' }}><table className="otable" style={{ fontSize: 12 }}>
           <thead><tr><th>Stage</th><th>Winner</th><th className="n">Time</th><th className="n">Margin</th><th>Leader after</th></tr></thead>
           <tbody>{st.map(s => {
             const [a, b] = s.cats[cat].podium, w = a && who(ev, cat, a[0]), l = who(ev, cat, s.cats[cat].top[0][0]);
             return <tr key={s.stage}><td>{stageCode(s.stage)}</td><td>{w ? <><Bar m={w.make} /><Score>{w.first}</Score></> : '–'}</td><td className="n"><Score>{a?.[1] != null ? clock(a[1]) : ''}</Score></td><td className="n"><Score>{a?.[1] != null && b?.[1] != null ? gapText((b[1] - a[1]) / 1000) : ''}</Score></td><td><Score>{l.first}</Score></td></tr>;
           })}</tbody>
-        </table>
-      </section>
-    </>
+        </table></div>
+      </div>
+      </div>
+      <Src>Source: dakar.com</Src>
+    </section>
   );
 }
 
 /** How many vehicles were still classified after each stage, per category. */
-function Attrition({ ev }: { ev: DakarEvolution }) {
+export function Attrition({ ev, edition }: { ev: DakarEvolution; edition: number | null }) {
   const cats = [...new Set(ev.stages.flatMap(s => Object.keys(s.cats)))].sort(byCat);
   return (
     <section className="ocard">
-      <h2>Still in the race</h2>
+      <h2>Still in the race, {edition}</h2>
       <p className="dek">Crews classified at the first stage of their category and at the end: the rest retired, were excluded or ran out of time.</p>
       {cats.map(c => {
         const seen = ev.stages.filter(s => s.cats[c]);
@@ -214,32 +252,71 @@ function Attrition({ ev }: { ev: DakarEvolution }) {
 
 // ---------------------------------------------------------------- Manufacturers
 
+type Kind = 'car' | 'bike' | 'truck';
+const KINDS: Kind[] = ['car', 'bike', 'truck'], LABEL = { car: 'Cars', bike: 'Bikes', truck: 'Trucks' } as const;
+const run = (s: DakarSeason, k: Kind) => s.winners.filter(x => !x.cancelled && x[k]?.name);
+const tally = (xs: (string | null | undefined)[]) => Object.entries(xs.reduce<Record<string, number>>((a, k) => { if (k) a[k] = (a[k] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
+const Bars = ({ rows, shown, make }: { rows: [string, number][]; shown: number; make?: (k: string) => string | null | undefined }) => <>{rows.map(([k, n], i) => <div key={k} data-more={i >= shown || undefined} className="dk-hbar"><span>{k}</span><span><i style={{ width: `${(n / rows[0][1]) * 100}%`, background: make ? ink(make(k)) : 'var(--o-s4)' }} /></span><b>{n}</b></div>)}</>;
+
+/** Most wins by make, or by crew in the colour of the make they won most with. */
+export function DakarTally({ s, k, by, head, shown, since }: { s: DakarSeason; k: Kind; by: 'make' | 'name' | 'nation'; head: ReactNode; shown: number; since?: number }) {
+  const w = run(s, k).filter(x => !since || x.year >= since);
+  return <section className="ocard">{head}<Bars shown={shown} rows={tally(w.map(x => x[k]?.[by])).slice(0, 16)} make={by === 'nation' ? undefined : n => (by === 'make' ? n : tally(w.filter(x => x[k]?.name === n).map(x => x[k]?.make))[0]?.[0])} /><Src>Source: Wikipedia, Dakar Rally</Src></section>;
+}
+
+export function LastWinners({ s, head, shown }: { s: DakarSeason; head: ReactNode; shown: number }) {
+  return (
+    <section className="ocard">
+      {head}
+      {[...s.winners].reverse().filter(x => x.car?.name).slice(0, 14).map((x, i) => <div key={x.year} data-more={i >= shown || undefined} style={{ display: 'grid', gridTemplateColumns: '40px minmax(0, 1fr)', gap: 8, padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, alignItems: 'center' }}><b style={{ color: '#c9a227', fontSize: 12 }}>{x.year}</b><span>{KINDS.filter(k => x[k]?.name).map(k => <span key={k} style={{ display: 'block' }}><Bar m={x[k]?.make ?? ''} />{x[k]!.name} <small style={{ color: 'var(--o-ink3)' }}>{LABEL[k].toLowerCase()} · {x[k]!.make}</small></span>)}</span></div>)}
+      <Src>Source: Wikipedia, Dakar Rally</Src>
+    </section>
+  );
+}
+
+/** The winning make of every edition, one square a year. */
+export function MakesCard({ s, head, since = 1979, full }: { s: DakarSeason; head: ReactNode; since?: number; full?: boolean }) {
+  const years = s.winners.filter(x => x.year >= since);
+  return (
+    <section className="ocard" data-full={full || undefined}>
+      {head}
+      <p className="dek">Every edition since {since}, one square per year in the winner's colour.</p>
+      {KINDS.map(k => (
+        <div key={k} style={{ marginBottom: 10 }}>
+          <div className="lab">{LABEL[k]}</div>
+          <div className="dk-tiles" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${full ? 22 : 14}px, 1fr))` }}>
+            {years.map(x => <span key={x.year} title={`${x.year}: ${x.cancelled ? 'cancelled' : `${x[k]?.make ?? 'not held'} · ${x[k]?.name ?? ''}`}`} style={{ background: x[k]?.make ? ink(x[k]?.make) : 'transparent', color: x[k]?.make ? '#fff' : 'var(--o-ink3)', border: x[k]?.make ? 0 : '1px dashed var(--o-line)' }}>{String(x.year).slice(2)}</span>)}
+          </div>
+          <div className="olegend">{tally(run(s, k).filter(x => x.year >= since).map(x => x[k]?.make)).slice(0, full ? 12 : 4).map(([m, n]) => <span key={m}><i style={{ background: ink(m), height: 10 }} />{m} {n}</span>)}</div>
+        </div>
+      ))}
+      <Src>Dashed: cancelled or not held. Source: Wikipedia, Dakar Rally</Src>
+    </section>
+  );
+}
+
 export function PowerScreen({ dk, s }: { dk: DakarData; s: DakarSeason }) {
   const r = dk.rankings;
-  const [cat, setCat] = useState<'car' | 'bike' | 'truck'>('car');
-  const label = { car: 'Cars', bike: 'Bikes', truck: 'Trucks' } as const;
-  const top = r?.general[label[cat]] ?? [];
+  const [cat, setCat] = useState<Kind>('car');
+  const label = LABEL[cat], top = r?.general[label] ?? [], ev = r?.evolution;
   const byMake = Object.entries(top.reduce<Record<string, number[]>>((a, x) => { const m = makeOfTeam(x.team); (a[m] ??= []).push(x.pos); return a; }, {})).sort((a, b) => Math.min(...a[1]) - Math.min(...b[1]));
-  const w = s.winners.filter(x => !x.cancelled && x[cat]?.make);
-  const count = (list: typeof w) => Object.entries(list.reduce<Record<string, number>>((a, x) => { const m = x[cat]!.make!; a[m] = (a[m] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
-  const wins = count(w), recentWins = count(w.filter(x => x.year >= 2016));
-  const ev = r?.evolution;
-  const stageWins = ev ? Object.entries(ev.stages.reduce<Record<string, number>>((a, x) => { const p = x.cats[label[cat]]?.podium[0]; if (p) { const m = who(ev, label[cat], p[0]).make; a[m] = (a[m] ?? 0) + 1; } return a; }, {})).sort((a, b) => b[1] - a[1]) : [];
-  const Bars = ({ rows }: { rows: [string, number][] }) => <>{rows.map(([m, n]) => <div key={m} className="dk-hbar"><span>{m}</span><span><i style={{ width: `${(n / rows[0][1]) * 100}%`, background: ink(m) }} /></span><b>{n}</b></div>)}</>;
+  const stageWins = ev ? tally(ev.stages.map(x => { const p = x.cats[label]?.podium[0]; return p ? who(ev, label, p[0]).make : null; })) : [];
+  const led = ev ? tally(ev.stages.map(x => { const p = x.cats[label]?.top[0]; return p ? who(ev, label, p[0]).make : null; })) : [];
+  const last = s.winners.at(-1)?.year ?? 2026;
+  const Placed = ({ m, ps }: { m: string; ps: number[] }) => <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 110px) minmax(0, 1fr)', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '4px 0' }}><span>{m}</span><span style={{ display: 'grid', gridTemplateColumns: 'repeat(10, minmax(0, 1fr))', gap: 3 }}>{Array.from({ length: 10 }, (_, i) => <span key={i} style={{ height: 18, borderRadius: 3, background: ps.includes(i + 1) ? ink(m) : 'var(--o-grid)', color: '#fff', fontSize: 10, display: 'grid', placeItems: 'center' }}>{ps.includes(i + 1) ? i + 1 : ''}</span>)}</span></div>;
   return (
     <>
-      <section className="ocard dk-full">
+      <section className="ocard" data-full>
         <h2>The manufacturers</h2>
-        <Chips label="Category" items={(['car', 'bike', 'truck'] as const).map(k => ({ k, label: label[k] }))} value={cat} set={setCat} />
-        {top.length > 0 && <><p className="dek">Who placed where in the top ten of the last edition ({r?.edition}).</p>
-          {byMake.map(([m, ps]) => <div key={m} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 130px) minmax(0, 1fr)', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '4px 0' }}><span>{m}</span><span style={{ display: 'flex', gap: 3 }}>{Array.from({ length: 10 }, (_, i) => <span key={i} style={{ flex: '0 1 22px', minWidth: 0, height: 18, borderRadius: 3, background: ps.includes(i + 1) ? ink(m) : 'var(--o-grid)', color: '#fff', fontSize: 10, display: 'grid', placeItems: 'center' }}>{ps.includes(i + 1) ? i + 1 : ''}</span>)}</span></div>)}</>}
-        <div className="lab" style={{ marginTop: 14 }}>The winning make, every edition</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>{s.winners.map(x => <div key={x.year} title={`${x.year}: ${x.cancelled ? 'cancelled' : x[cat]?.make ?? '–'}`} style={{ width: 26, height: 22, borderRadius: 2, background: x.cancelled ? 'transparent' : ink(x[cat]?.make), border: x.cancelled ? '1px dashed var(--o-line)' : 'none', color: '#fff', fontSize: 8.5, display: 'grid', placeItems: 'center' }}>{String(x.year).slice(2)}</div>)}</div>
-        <Src>Sources: dakar.com, Wikipedia</Src>
+        <Chips label="Category" items={KINDS.map(k => ({ k, label: LABEL[k] }))} value={cat} set={setCat} />
       </section>
-      <section className="ocard"><div className="lab">Wins since 1979</div><Bars rows={wins} /></section>
-      <section className="ocard"><div className="lab">Wins in the last ten editions</div><Bars rows={recentWins} /></section>
-      {stageWins.length > 0 && <section className="ocard"><div className="lab">Stage wins in {r?.edition}</div><Bars rows={stageWins} /><Src>Prologue included · dakar.com</Src></section>}
+      {top.length > 0 && <section className="ocard"><h2>The top ten of {r?.edition}, by make</h2><div>{byMake.map(([m, ps]) => <Placed key={m} m={m} ps={ps} />)}</div><Src>Finishing positions. Source: dakar.com</Src></section>}
+      {stageWins.length > 0 && <section className="ocard"><h2>Stage wins in {r?.edition}</h2><Bars rows={stageWins} shown={12} make={m => m} /><Src>Prologue included. Source: dakar.com</Src></section>}
+      {led.length > 0 && <section className="ocard"><h2>Stages ended in the lead, {r?.edition}</h2><Bars rows={led} shown={12} make={m => m} /><Src>Source: dakar.com</Src></section>}
+      <DakarTally s={s} k={cat} by="make" shown={10} head={<h2>Wins since 1979 · {label}</h2>} />
+      <DakarTally s={s} k={cat} by="make" shown={10} since={last - 9} head={<h2>Wins in the last ten editions · {label}</h2>} />
+      <DakarTally s={s} k={cat} by="name" shown={8} head={<h2>Most wins · {label}</h2>} />
+      <MakesCard full s={s} head={<h2>The winning makes</h2>} />
     </>
   );
 }
@@ -274,10 +351,10 @@ export function RouteScreen({ dk }: { dk: DakarData }) {
   const next = st.find(s => racing(s) && Date.parse(s.date) > now - 8 * 3600e3);
   return (
     <>
-      <section className="ocard dk-full">
+      <section className="ocard" data-full>
         <h2>Dakar {dk.edition}, day by day</h2>
         <p className="dek">{total.toLocaleString('en-GB')} km in all, of which {special.toLocaleString('en-GB')} against the clock ({Math.round((special / (total || 1)) * 100)}%). Each map shows one day over the whole route; the lines follow the organiser's route map, so they are right in broad strokes, not turn by turn.</p>
-        <div className="dk-maps">
+        <div style={evenGrid(st.length, [5, 4, 3], 190)}>
           {st.map((s, i) => {
             const line = lineOf(s), p = s.fromLoc && geo ? geo.proj(s.fromLoc) : null;
             const marathon = /refuge|marathon/i.test(`${s.from} ${s.to}`);
@@ -309,49 +386,43 @@ export function RouteScreen({ dk }: { dk: DakarData }) {
 // ---------------------------------------------------------------- History
 
 export function HistoryScreen({ s }: { s: DakarSeason }) {
-  const [cat, setCat] = useState<'car' | 'bike' | 'truck'>('car');
-  const label = { car: 'Cars', bike: 'Bikes', truck: 'Trucks' } as const;
-  const w = s.winners.filter(x => !x.cancelled && x[cat]?.name);
-  const tally = (key: (x: typeof w[number]) => string | null | undefined) => Object.entries(w.reduce<Record<string, number>>((a, x) => { const k = key(x); if (k) a[k] = (a[k] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
-  const drivers = tally(x => x[cat]?.name).slice(0, 12);
-  const nations = tally(x => x[cat]?.nation).slice(0, 10);
+  const [cat, setCat] = useState<Kind>('car');
   // Winners in more than one category (bikes and cars, usually)
-  const cross = Object.entries(s.winners.reduce<Record<string, Set<string>>>((a, x) => { for (const k of ['car', 'bike', 'truck'] as const) { const n = x[k]?.name; if (n && !x.cancelled) (a[n] ??= new Set()).add(label[k]); } return a; }, {}))
-    .filter(([, v]) => v.size > 1).map(([n, v]) => ({ n, cats: [...v], wins: s.winners.filter(x => !x.cancelled && (['car', 'bike', 'truck'] as const).some(k => x[k]?.name === n)).length })).sort((a, b) => b.wins - a.wins);
+  const cross = Object.entries(s.winners.reduce<Record<string, Set<string>>>((a, x) => { for (const k of KINDS) { const n = x[k]?.name; if (n && !x.cancelled) (a[n] ??= new Set()).add(LABEL[k]); } return a; }, {}))
+    .filter(([, v]) => v.size > 1).map(([n, v]) => ({ n, cats: [...v], wins: s.winners.filter(x => !x.cancelled && KINDS.some(k => x[k]?.name === n)).length })).sort((a, b) => b.wins - a.wins);
   const eras = [['Africa', 1979, 2007], ['South America', 2009, 2019], ['Saudi Arabia', 2020, 2026], ['Portugal and Morocco', 2027, 2100]] as const;
-  const held = eras.filter(([, a, b]) => s.winners.some(x => x.year >= a && x.year <= b));
-  const Bars = ({ rows, color }: { rows: [string, number][]; color?: (k: string) => string }) => <>{rows.map(([k, n]) => <div key={k} className="dk-hbar"><span>{k}</span><span><i style={{ width: `${(n / rows[0][1]) * 100}%`, background: color?.(k) ?? 'var(--o-s4)' }} /></span><b>{n}</b></div>)}</>;
+  const held = eras.filter(([, a, b]) => s.winners.some(x => !x.cancelled && x.year >= a && x.year <= b));
   return (
     <>
-      <section className="ocard dk-full">
+      <section className="ocard" data-full>
         <h2>The Dakar since 1979</h2>
-        <Chips label="Category" items={(['car', 'bike', 'truck'] as const).map(k => ({ k, label: label[k] }))} value={cat} set={setCat} />
-        <p className="dek">Three continents: Paris–Dakar and Africa until 2007 (the 2008 edition was cancelled over security threats in Mauritania), South America 2009–2019, Saudi Arabia 2020–2026, and back to Africa in 2027, from Portugal across Morocco.</p>
+        <Chips label="Category" items={KINDS.map(k => ({ k, label: LABEL[k] }))} value={cat} set={setCat} />
+        <p className="dek">Paris–Dakar and Africa until 2007 (the 2008 edition was cancelled over security threats in Mauritania), South America 2009–2019, Saudi Arabia 2020–2026, and back to Africa in 2027, from Portugal across Morocco.</p>
         <div className="dk-eras">
           {held.map(([era, a, b]) => {
-            const ed = s.winners.filter(x => x.year >= a && x.year <= b && !x.cancelled);
-            const top = Object.entries(ed.reduce<Record<string, number>>((m, x) => { const k = x[cat]?.make; if (k) m[k] = (m[k] ?? 0) + 1; return m; }, {})).sort((p, q) => q[1] - p[1])[0];
+            const ed = s.winners.filter(x => x.year >= a && x.year <= b && !x.cancelled), top = tally(ed.map(x => x[cat]?.make))[0];
             return <div key={era}><div className="lab">{era}</div><b>{ed.length}</b><small>editions, {ed[0]?.year}–{ed[ed.length - 1]?.year}</small>{top && <small><Bar m={top[0]} />{top[0]} won {top[1]}</small>}</div>;
           })}
         </div>
       </section>
-      <section className="ocard"><div className="lab">Most wins · {label[cat]}</div><Bars rows={drivers} /></section>
-      <section className="ocard"><div className="lab">Wins by nationality · {label[cat]}</div><Bars rows={nations} /><Src>Source: Wikipedia, Dakar Rally</Src></section>
+      <DakarTally s={s} k={cat} by="name" shown={10} head={<h2>Most wins · {LABEL[cat]}</h2>} />
+      <DakarTally s={s} k={cat} by="nation" shown={8} head={<h2>Wins by nationality · {LABEL[cat]}</h2>} />
       {cross.length > 0 && (
         <section className="ocard">
-          <div className="lab">Winners on two and four wheels</div>
-          <p className="dek">The few who won the Dakar in more than one category.</p>
-          {cross.map(x => <div key={x.n} className="dk-spells"><div><b>{x.n}</b> <small>{x.cats.join(' and ')}</small><span>{x.wins} wins</span></div></div>)}
+          <h2>Winners in two categories</h2>
+          <p className="dek">The few who won the Dakar on two and on four wheels.</p>
+          {cross.map(x => <div key={x.n} style={{ borderTop: '1px solid var(--o-line)', padding: '8px 0', fontSize: 13 }}><b>{x.n}</b> <span style={{ float: 'right', color: 'var(--o-ink2)' }}>{x.wins} wins</span>{KINDS.map(k => { const w = run(s, k).filter(y => y[k]?.name === x.n); return w.length > 0 && <div key={k} style={{ fontSize: 11.5, color: 'var(--o-ink3)', marginTop: 3 }}>{LABEL[k]}: {w.map(y => y.year).join(', ')}</div>; })}</div>)}
+          <Src>Source: Wikipedia, Dakar Rally</Src>
         </section>
       )}
-      <section className="ocard dk-full">
-        <h2>Every winner</h2>
-        {held.map(([era, a, b]) => (
-          <div key={era} style={{ marginBottom: 12 }}>
-            <div className="lab">{era}</div>
-            <table className="otable" style={{ fontSize: 12.5 }}><tbody>{[...s.winners].reverse().filter(x => x.year >= a && x.year <= b).map(x => <tr key={x.year}><td>{x.year}</td>{x.cancelled ? <td colSpan={2} style={{ color: 'var(--o-ink3)' }}>Cancelled</td> : <><td><b>{x[cat]?.name ?? '–'}</b> <small style={{ color: 'var(--o-ink3)' }}>{x[cat]?.nation}</small></td><td><Bar m={x[cat]?.make ?? ''} />{x[cat]?.make}</td></>}<td style={{ color: 'var(--o-ink3)', fontSize: 11 }}>{x.route}</td></tr>)}</tbody></table>
-          </div>
-        ))}
+      <section className="ocard" data-full>
+        <h2>Every winner · {LABEL[cat]}</h2>
+        <div style={{ columns: '330px', columnGap: 28 }}>
+          {[...s.winners].reverse().map(x => <div key={x.year} style={{ breakInside: 'avoid', display: 'grid', gridTemplateColumns: '42px minmax(0, 1fr)', gap: 8, padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, alignItems: 'center' }}>
+            <b style={{ color: '#c9a227', fontSize: 12 }}>{x.year}</b>
+            {x.cancelled ? <span style={{ color: 'var(--o-ink3)' }}>Cancelled</span> : x[cat]?.name ? <span><Bar m={x[cat]?.make ?? ''} /><b style={{ fontWeight: 600 }}>{x[cat]!.name}</b> <small style={{ color: 'var(--o-ink3)' }}>{x[cat]!.nation}</small><br /><small style={{ color: 'var(--o-ink3)' }}>{x[cat]!.make} · {x.route}</small></span> : <span style={{ color: 'var(--o-ink3)' }}>Category not held</span>}
+          </div>)}
+        </div>
         <Src>Source: Wikipedia, Dakar Rally</Src>
       </section>
     </>
@@ -362,7 +433,7 @@ export function HistoryScreen({ s }: { s: DakarSeason }) {
 
 export function HowScreen() {
   const { dakar } = useData();
-  const P = ({ children }: { children: ReactNode }) => <p style={{ margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
+  const P = ({ children }: { children: ReactNode }) => <p style={{ breakInside: 'avoid', margin: '0 0 10px', lineHeight: 1.55, fontSize: 14 }}>{children}</p>;
   const st = dakar?.stages ?? [];
   const champs = dakar?.rankings && dakar.rankings.edition !== dakar.edition ? dakar.rankings.general : null;
   const marathon = st.filter(s => /refuge|marathon/i.test(`${s.from} ${s.to}`));
@@ -379,28 +450,28 @@ export function HowScreen() {
   ];
   return (
     <>
-      <section className="ocard">
-        <h2>The race</h2>
+      <section className="ocard" data-full>
+        <div style={{ columns: '360px 3', columnGap: 36 }}>
+        <h2 style={{ breakAfter: 'avoid' }}>The race</h2>
         <P>Two weeks, a dozen stages and one rest day. Each day has a <b>special</b> (the timed part, off road through dunes, rocks and gravel) and <b>liaisons</b> on public roads between the bivouac and the special. The winner has the lowest total time over all the specials, penalties included.</P>
         <P>The <b>prologue</b> is a short timed run before stage 1: it sets the starting order of the first stage, which matters, because opening the track means navigating without anyone's tyre marks to follow.</P>
         <P>The <b>bivouac</b> is the rally's travelling camp: teams, mechanics, medical staff and organisers move to a new one most nights.</P>
-      </section>
-      <section className="ocard">
-        <h2>Navigation and rules</h2>
+        <h2 style={{ breakAfter: 'avoid' }}>Navigation and rules</h2>
         <P>Crews get the <b>road book</b> (the route notes: distances, headings, dangers) only shortly before each stage. Hidden <b>waypoints</b> along the special must be passed: missing one costs a time penalty.</P>
         <P><b>Marathon stages</b>: two days without the team's mechanics. Crews sleep in a shared refuge and fix their vehicles alone.</P>
         <P>Penalties come for speeding in controlled zones, missed waypoints, outside assistance or replacing parts beyond the rules. Crews who retire from a stage can often restart the next day, but drop out of the general classification.</P>
-      </section>
       {st.length > 0 && (
-        <section className="ocard">
-          <h2>Dakar {dakar?.edition} at a glance</h2>
+        <>
+          <h2 style={{ breakAfter: 'avoid' }}>Dakar {dakar?.edition} at a glance</h2>
           <P><b>{st.filter(racing).length} racing days</b> from {dayShort(Date.parse(st[0].date))} to {dayShort(Date.parse(st[st.length - 1].date))}, starting in {st[0].from} and finishing in {st[st.length - 1].to}.</P>
           {transfer && <P><b>Transfer</b> on {dayShort(Date.parse(transfer.date))}: the whole rally crosses from {transfer.from} to {transfer.to} without racing.</P>}
           {rest && <P><b>Rest day</b> in {rest.from} on {dayShort(Date.parse(rest.date))}.</P>}
           {marathon.length > 0 && <P><b>Marathon</b>: {marathon.map(s => s.label).join(' and ')}, through the refuge ({marathon[0].from} → {marathon[0].to} → {marathon[marathon.length - 1].to}).</P>}
-        </section>
+        </>
       )}
-      <section className="ocard dk-full">
+        </div>
+      </section>
+      <section className="ocard" data-full>
         <h2>The categories</h2>
         <table className="otable" style={{ fontSize: 12.5 }}>
           <thead><tr><th>Category</th><th>What races</th>{champs && <th>Holder ({dakar?.rankings?.edition})</th>}</tr></thead>

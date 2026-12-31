@@ -7,6 +7,8 @@ const ROW = 4, GAP = 8;
 /** Below this a column is too narrow for a chart with its labels on the side (`data-wide`) */
 const WIDE = 400;
 
+/** `data-first` on a card: always at the top of the first column. */
+
 /** Which column a card belongs to, with 4, 3 and 2 columns; no entry (or null) = wherever it fits best. */
 export type Pins = [selector: string, lanes: [number | null, number | null, number | null]][];
 export interface LanePlan { when: string; pins: Pins; tracks: Record<number, string> }
@@ -61,7 +63,7 @@ export function useLanes(on: boolean, plan: LanePlan) {
       const body = rest.filter(x => !isFull(x)), foot = rest.filter(isFull);
       [...head, ...foot].forEach(x => { x.style.gridColumn = '1 / -1'; });
 
-      const pin = (x: HTMLElement, n: number) => { if (!custom || n < 2) return null; const p = plan.pins.find(([s]) => x.matches(s)); return p ? p[1][4 - n] : null; };
+      const pin = (x: HTMLElement, n: number) => { if (!custom && x.matches('[data-first]')) return 0; if (!custom || n < 2) return null; const p = plan.pins.find(([s]) => x.matches(s)); return p ? p[1][4 - n] : null; };
       const columns = (n: number) => { el.style.gridTemplateColumns = custom && plan.tracks[n] ? plan.tracks[n] : equal(n); };
       const put = (x: HTMLElement, l: number) => { place.set(x, l); x.style.gridColumn = String(l + 1); };
       const totals = (n: number) => { const t = Array<number>(n).fill(0); body.forEach(x => { t[place.get(x)!] += span(x); }); return t; };
