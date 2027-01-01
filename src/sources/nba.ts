@@ -123,11 +123,11 @@ export function nbaStanding(n: NbaData): Standing {
     return {
       passion: 'nba', title: 'NBA', cols: ['Round', 'Series', 'Score'],
       meta: n.phase === 'off' && finals ? `${finals.teams.find(t => t.id === finals.winner)?.abbr} won the title` : `Playoffs · ${rounds[0].round.replace(/ · .*/, '')}`,
-      rows: rounds.slice(0, 6).map(s => ({ rank: s.conf === 'NBA' ? 'F' : s.conf[0], name: s.teams.map(t => t.abbr).join(' – '), values: [seriesLine(s)] })),
+      rows: rounds.slice(0, 8).map(s => ({ rank: s.conf === 'NBA' ? 'F' : s.conf[0], name: s.teams.map(t => t.abbr).join(' – '), values: [seriesLine(s)], peek: { kind: 'series' as const, league: 'nba', round: s.round, bestOf: s.bestOf, teams: s.teams, done: s.done, winner: s.winner, next: s.next } })),
     };
   }
   const label = (y: number) => `${y - 1}–${String(y).slice(2)}`;
-  const top = (['East', 'West'] as const).flatMap(c => (n.conferences.find(x => x.name === c)?.rows ?? []).slice(0, 3).map((r, i) => ({ rank: `${c[0]}${r.seed ?? i + 1}`, name: r.name, values: [`${r.w}-${r.l}`] })));
+  const top = (['East', 'West'] as const).flatMap(c => (n.conferences.find(x => x.name === c)?.rows ?? []).slice(0, 4).map((r, i) => ({ rank: `${c[0]}${r.seed ?? i + 1}`, name: r.name, values: [`${r.w}-${r.l}`], peek: { kind: 'team' as const, sport: 'basketball', league: 'nba', id: r.id, name: r.name, place: `${c}ern Conference, seed ${r.seed ?? i + 1}`, logo: `https://a.espncdn.com/i/teamlogos/nba/500/${r.abbr.toLowerCase()}.png`, logoDark: `https://a.espncdn.com/i/teamlogos/nba/500-dark/${r.abbr.toLowerCase()}.png`, facts: [['record', `${r.w}-${r.l}`], ['streak', r.streak], ['games back', r.gb]].filter(f => f[1] && f[1] !== '-') as [string, string][] } })));
   return {
     passion: 'nba', title: 'NBA', cols: ['Seed', 'Team', 'W-L'],
     meta: n.phase === 'regular' && n.week ? `Week ${n.week} · ${label(n.season)}` : n.regStart ? `Opening night ${new Date(n.regStart).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : label(n.season),

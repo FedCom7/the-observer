@@ -140,14 +140,14 @@ export function mlbStanding(m: MlbData): Standing {
     return {
       passion: 'mlb', title: 'MLB', cols: ['Round', 'Series', 'Score'],
       meta: m.phase === 'off' && ws ? `${ws.teams.find(t => t.id === ws.winner)?.abbr} won the World Series` : `Postseason · ${top.round}`,
-      rows: rounds.slice(0, 6).map(s => ({ rank: s.round === 'World Series' ? 'WS' : `${s.league === 'MLB' ? '' : s.league}${['WC', 'DS', 'CS'][s.order] ?? ''}`, name: s.teams.map(t => t.abbr).join(' – '), values: [seriesLine(s)], mine: s.teams.some(t => t.id === DODGERS) && !s.done })),
+      rows: rounds.slice(0, 8).map(s => ({ rank: s.round === 'World Series' ? 'WS' : `${s.league === 'MLB' ? '' : s.league}${['WC', 'DS', 'CS'][s.order] ?? ''}`, name: s.teams.map(t => t.abbr).join(' – '), values: [seriesLine(s)], peek: { kind: 'series' as const, league: 'mlb', round: s.round, bestOf: s.bestOf, teams: s.teams, done: s.done, winner: s.winner, next: s.next }, mine: s.teams.some(t => t.id === DODGERS) && !s.done })),
     };
   }
   const all = m.divisions.flatMap(d => d.rows.map(r => ({ ...r, league: d.league })));
-  const best = all.sort((a, b) => b.w / Math.max(1, b.w + b.l) - a.w / Math.max(1, a.w + a.l)).slice(0, 6);
+  const best = all.sort((a, b) => b.w / Math.max(1, b.w + b.l) - a.w / Math.max(1, a.w + a.l)).slice(0, 8);
   return {
     passion: 'mlb', title: 'MLB', cols: ['#', 'Team', 'W-L'],
     meta: m.phase === 'regular' && m.week ? `Week ${m.week} · regular season` : m.phase === 'pre' && m.regStart ? `Opening day ${new Date(m.regStart).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : 'Best records',
-    rows: best.map((r, i) => ({ rank: i + 1, name: `${r.name} · ${r.league}`, values: [`${r.w}-${r.l}`], mine: r.mine })),
+    rows: best.map((r, i) => ({ rank: i + 1, name: `${r.name} · ${r.league}`, values: [`${r.w}-${r.l}`], peek: { kind: 'team' as const, sport: 'baseball', league: 'mlb', id: r.id, name: r.name, place: `${r.league}, best records`, logo: `https://a.espncdn.com/i/teamlogos/mlb/500/${r.abbr.toLowerCase()}.png`, logoDark: `https://a.espncdn.com/i/teamlogos/mlb/500-dark/${r.abbr.toLowerCase()}.png`, facts: [['record', `${r.w}-${r.l}`], ['streak', r.streak], ['games back', r.gb]].filter(f => f[1] && f[1] !== '-') as [string, string][] }, mine: r.mine })),
   };
 }

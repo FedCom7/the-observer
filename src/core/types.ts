@@ -89,7 +89,14 @@ export interface StandingRow {
   values: (string | number)[];
   mine?: boolean;
   move?: number;
+  /** what the card of this row shows (components/peeks) */
+  peek?: RowPeek;
 }
+
+export type RowPeek =
+  | { kind: 'team'; sport: string; league: string; id: string; name: string; place: string; logo?: string; logoDark?: string; facts: [string, string][] }
+  | { kind: 'series'; league: string; round: string; bestOf: number; teams: { id: string; abbr: string; wins: number; seed: number | null }[]; done: boolean; winner: string | null; next: number | null }
+  | { kind: 'driver'; name: string };
 
 export interface Standing {
   passion: PassionId;

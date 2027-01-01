@@ -1,6 +1,9 @@
 import { Rank } from '../components/cards';
 import { PointsBars, useGrow, useWidth } from '../components/charts';
 import { Tbc } from '../components/common';
+import { chipFor } from '../components/peeks';
+import { astronauts, crewMoves, isNear } from '../core/orbit';
+import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, hhmm } from '../core/time';
 import type { ArtemisFlow, AstronautClass, CrewSeat, IssData, Launch, OrbitMission, SpaceData, SpacexData, SpacexKind, StationEvent } from '../sources/spaceData';
 
@@ -54,6 +57,7 @@ function Face({ name, image, size = 44 }: { name: string; image?: string | null;
 
 /** The missions with people aboard now: patch, where, how long, who. */
 export function OrbitMissions({ missions, now }: { missions: OrbitMission[]; now: number }) {
+  const { space } = useData(), people = space ? astronauts(space, now) : [], near = space ? crewMoves(space, now).filter(m => m.kind === 'down' && isNear(m, now)).map(m => m.name) : [];
   return (
     <div className="s-missions">
       {missions.map(m => (
@@ -63,7 +67,7 @@ export function OrbitMissions({ missions, now }: { missions: OrbitMission[]; now
             <b>{m.name}</b>
             <small>{[m.spacecraft !== m.name && m.spacecraft, m.destination].filter(Boolean).join(' · ')}</small>
             <small>{daysSince(m.launched, now)} days in orbit · launched {dayShort(Date.parse(m.launched))}</small>
-            <small className="crew">{m.crew.map(c => c.name).join(', ')}</small>
+            <div className="crs">{m.crew.map(c => chipFor(c.name, c.agency, people, near.includes(m.name)))}</div>
           </div>
         </div>
       ))}

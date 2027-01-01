@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useMatch, useNavigate } from 'react-router-dom';
 import { PassionTerminal } from './PassionTerminal';
 import { LiveWall } from './LiveWall';
@@ -8,6 +8,8 @@ import { HubHome } from './HubHome';
 import { useHub } from '../core/look';
 import { useFocus } from '../core/focus';
 import { useFocusLine } from '../components/focusLine';
+import { CrewChip, MoveBanner, MoveLine, peekDates, peekEvent, peekPassion, peekPrimaries, peekRow, peekSeats, peekStory } from '../components/peeks';
+import { astronauts, crewMoves, isNear } from '../core/orbit';
 import { LiveTile, LiveWidget } from '../components/LiveWidget';
 import { Score, Tag, Tbc, inOrder, useSpoiler } from '../components/common';
 import { Theatre } from '../components/Theatre';
@@ -52,7 +54,7 @@ function useRoomFit(dep?: string) {
       el.style.setProperty('--theatre-h', `${theatre}px`);
     };
     fit();
-    const ro = new ResizeObserver(fit);
+    const ro = new ResizeObserver(() => requestAnimationFrame(fit));
     const games = el.querySelector('.live .games');
     if (games) ro.observe(games);
     window.addEventListener('resize', fit);
@@ -150,11 +152,11 @@ export function ControlRoom() {
         <TopBar liveCount={live.length} next72={next72} />
         <Rail live={live} open={open} />
         <FocusStrip open={open} />
-        <Wire open={open} />
+        <Wire />
         <section className="panel map">
           <Theatre open={open} />
         </section>
-        <TMinus open={open} />
+        <TMinus />
         <LiveBoard open={open} />
         <Elections open={open} />
         <StandingsStrip open={open} />
@@ -227,7 +229,7 @@ function Rail({ live, open, active, wall, center }: { live: ObsEvent[]; open: (p
   );
 }
 
-function Wire({ open }: { open: (p: PassionId) => void }) {
+function Wire() {
   const { news, now } = useData();
   const items = news.slice(0, 40);
   const [all, setAll] = useState(false);
@@ -237,8 +239,7 @@ function Wire({ open }: { open: (p: PassionId) => void }) {
       <div className="feed-list">
         {items.length === 0 && <div className="empty">Loading the wire…</div>}
         {items.map((n, i) => (
-          <div key={n.id} className={`item${now - n.time < 2 * HOUR && i < 3 ? ' new' : ''}`} data-p={n.passion} tabIndex={0}
-            onClick={() => open(n.passion)} onKeyDown={e => e.key === 'Enter' && open(n.passion)}>
+          <div key={n.id} className={`item${now - n.time < 2 * HOUR && i < 3 ? ' new' : ''}`} data-p={n.passion} {...peekStory(n)}>
             <div className="h"><time>{newsTime(n.time, now).replace('Today ', '')}</time><Tag passion={n.passion} /></div>
             <p>{n.title}</p>
             <div className="src">{n.source}</div>
@@ -250,7 +251,7 @@ function Wire({ open }: { open: (p: PassionId) => void }) {
   );
 }
 
-function TMinus({ open }: { open: (p: PassionId) => void }) {
+function TMinus() {
   const { events, now } = useData();
   // Headline and notable events first; minor ones only if they are close.
   const list = events.filter(e => e.state === 'pre' && e.start > now && ((e.weight ?? 1) >= 2 || e.start - now < 12 * HOUR)).slice(0, 12);
@@ -261,8 +262,7 @@ function TMinus({ open }: { open: (p: PassionId) => void }) {
       <div>
         {list.length === 0 && <div className="empty">Loading schedules…</div>}
         {list.map(e => (
-          <div key={e.id} className={`tm-row${e.start - now < 12 * HOUR ? ' soon' : ''}`} data-p={e.passion} tabIndex={0}
-            onClick={() => open(e.passion)} onKeyDown={k => k.key === 'Enter' && open(e.passion)}>
+          <div key={e.id} className={`tm-row${e.start - now < 12 * HOUR ? ' soon' : ''}`} data-p={e.passion} {...peekEvent(e)}>
             <i style={{ background: passionColor(e.passion) }} />
             <div className="t"><b>{e.title}<Tbc e={e} /></b><small>{dayShort(e.start)} {e.approx ? '≈' : ''}{hhmm(e.start)} · {e.home && e.place ? e.place : PASSION[e.passion].name}{e.tv ? ` · ${e.tv}` : ''}</small></div>
             <div className="cd">{countdown(e.start - now)}<small>T-MINUS</small></div>
@@ -279,7 +279,7 @@ function GameCard({ e, now, open }: { e: ObsEvent; now: number; open: (p: Passio
   const teams = inOrder(e);
   if (e.state === 'in') return teams && e.espn ? <LiveWidget e={e} /> : <LiveTile e={e} onOpen={() => open(e.passion)} />;
   return (
-    <div className="game" data-p={e.passion} tabIndex={0} onClick={() => open(e.passion)} onKeyDown={k => k.key === 'Enter' && open(e.passion)}
+    <div className="game" data-p={e.passion} {...peekEvent(e)}
       style={isMineGame(e) ? { boxShadow: 'inset 2px 0 0 var(--now)' } : undefined}>
       <div className="gh"><Tag passion={e.passion} /><span className={`st${fin ? ' fin' : pre ? ' next' : ''}`}>{fin ? `FINAL · ${dayShort(e.start)}` : pre ? `${dayShort(e.start)} ${e.approx ? '≈' : ''}${hhmm(e.start)} · T-${countdown(e.start - now)}` : e.clock ?? 'LIVE'}</span></div>
       {teams ? teams.map(t => (
@@ -362,9 +362,9 @@ function Elections({ open }: { open: (p: PassionId) => void }) {
       <div className="ph"><i style={{ width: 8, height: 8, borderRadius: 2, background: 'var(--c-pol)' }} />{fin ? 'US elections · road to 2028' : 'Midterms 2026'}<span className="meta">{e ? `auto ${hhmm(Date.parse(e.updated))} · ` : ''}open ›</span></div>
       <div className="elex-body">
         <div className="big-row">
-          {fin && nextVote ? <div><div className="k">Next election</div><div className="v">{dayShort(Date.parse(`${nextVote.date}T12:00:00Z`))} {nextVote.date.slice(0, 4)}</div></div>
+          {fin && nextVote ? <div {...peekDates((e?.calendar ?? []).filter(x => Date.parse(x.date) > now))}><div className="k">Next election</div><div className="v">{dayShort(Date.parse(`${nextVote.date}T12:00:00Z`))} {nextVote.date.slice(0, 4)}</div></div>
             : <div><div className="k">First polls close</div><div className="v">{now < FIRST_CLOSE ? `T-${countdown(FIRST_CLOSE - now)}` : 'Results night'}</div></div>}
-          {fin && lead ? <div style={{ textAlign: 'right' }}><div className="k">Primary polls · leaders</div><div className="v"><span style={{ color: 'var(--dem)' }}>{lead[0]}</span> <span style={{ color: 'var(--rep)' }}>{lead[1]}</span></div></div>
+          {fin && lead ? <div {...peekPrimaries(e!.race2028!.D!.avg, e!.race2028!.R!.avg)} style={{ textAlign: 'right' }}><div className="k">Primary polls · leaders</div><div className="v"><span style={{ color: 'var(--dem)' }}>{lead[0]}</span> <span style={{ color: 'var(--rep)' }}>{lead[1]}</span></div></div>
             : <div style={{ textAlign: 'right' }}><div className="k">Generic ballot · approval</div><div className="v"><span style={{ color: (gb?.margin ?? 0) >= 0 ? 'var(--dem)' : 'var(--rep)' }}>{gb?.marginText ?? '–'}</span> <span style={{ color: 'var(--ink-3)', fontSize: '0.7em' }}>{ap ? `Trump ${ap.marginText}` : ''}</span></div></div>}
         </div>
         {night && called ? (
@@ -379,7 +379,7 @@ function Elections({ open }: { open: (p: PassionId) => void }) {
             {([['SENATE', fin.senate, c?.senate.notUp ?? { D: 34, R: 31 }, 51], ['HOUSE', fin.house, { D: 0, R: 0 }, 218], ['GOVERNORS', fin.governor, c?.governor.notUp ?? { D: 6, R: 8 }, 0]] as const).map(([name, t, held, maj]) => {
               const d = t.D + t.I + held.D, r = t.R + held.R;
               return (
-                <div key={name} style={{ marginTop: 6 }}>
+                <div key={name} className="pk-row" {...peekSeats(name[0] + name.slice(1).toLowerCase(), t, held, maj)}>
                   <div className="prob"><div style={{ flex: d, background: 'var(--dem)' }} />{t.open > 0 && <div style={{ flex: t.open, background: 'var(--grid)' }} />}<div style={{ flex: r, background: 'var(--rep)' }} /></div>
                   <div className="prob-lab"><span>{name} D {d}</span><span>{t.open ? `${t.open} open` : maj ? `${maj} for control` : ''}</span><span>R {r}</span></div>
                 </div>
@@ -409,7 +409,7 @@ function Elections({ open }: { open: (p: PassionId) => void }) {
   );
 }
 
-function StandingTable({ s, open, limit = 6 }: { s?: Standing; open: (p: PassionId) => void; limit?: number }) {
+function StandingTable({ s, open, limit = 8 }: { s?: Standing; open: (p: PassionId) => void; limit?: number }) {
   if (!s) return <section className="panel"><div className="empty">Loading…</div></section>;
   const mineIdx = s.rows.findIndex(r => r.mine);
   // Always show my team, even when it sits below the cut.
@@ -420,7 +420,7 @@ function StandingTable({ s, open, limit = 6 }: { s?: Standing; open: (p: Passion
       <table>
         <tbody>
           {rows.map(r => (
-            <tr key={String(r.rank) + r.name} className={r.mine ? 'me' : ''}>
+            <tr key={String(r.rank) + r.name} className={r.mine ? 'me' : ''} {...peekRow(r, s.passion)}>
               <td className="r">{r.rank}</td>
               <td>{r.name} {r.move ? <span className={`mv ${r.move > 0 ? 'up' : 'dn'}`}>{r.move > 0 ? '▲' : '▼'}{Math.abs(r.move)}</span> : null}</td>
               <td className="n"><Score>{r.values[r.values.length - 1]}</Score></td>
@@ -439,7 +439,7 @@ function FocusStrip({ open }: { open: (p: PassionId) => void }) {
   return (
     <section className="focus" aria-label="In focus now">
       {focus.slice(0, TOP).map(f => (
-        <button key={f.id} className="panel" data-p={f.id} title={f.phase.say} onClick={() => open(f.id)} style={{ borderTopColor: passionColor(f.id) }}>
+        <button key={f.id} className="panel" data-p={f.id} {...peekPassion(f)} onClick={() => open(f.id)} style={{ borderTopColor: passionColor(f.id) }}>
           <span><b>{PASSION[f.id].name}</b><small>{f.phase.name}</small></span>
           <em>{f.live && <i className="live-dot" />}{f.next ? line(f.next) : f.phase.say}</em>
         </button>
@@ -456,7 +456,7 @@ function OtherPassions({ open }: { open: (p: PassionId) => void }) {
       <div className="ph">Everything else<span className="meta">the busiest first</span></div>
       <div className="others-in">
         {focus.slice(TOP).map(f => (
-          <button key={f.id} className={f.phase.kind === 'off' ? 'quiet' : ''} onClick={() => open(f.id)}>
+          <button key={f.id} className={f.phase.kind === 'off' ? 'quiet' : ''} {...peekPassion(f)} onClick={() => open(f.id)}>
             <i style={{ background: passionColor(f.id) }} /><b>{PASSION[f.id].name}</b><small>{f.phase.name}</small>
             <em>{f.next ? line(f.next) : f.phase.then[0] ? `${f.phase.then[0].name} from ${f.phase.then[0].when}` : ''}</em>
           </button>
@@ -466,22 +466,36 @@ function OtherPassions({ open }: { open: (p: PassionId) => void }) {
   );
 }
 
+/** Who is up there: flag and initials, a card for each. Close to a launch or a return the flight takes the top. */
+function InOrbitPanel({ open }: { open: (p: PassionId) => void }) {
+  const { space, now } = useData();
+  const all = space ? astronauts(space, now) : [], moves = space ? crewMoves(space, now) : [];
+  const near = moves.filter(m => isNear(m, now)).slice(0, 2), home = near.filter(m => m.kind === 'down').flatMap(m => m.crew);
+  // Far from any flight: the next crew up and the next one home, as two quiet lines
+  const rest = (['up', 'down'] as const).flatMap(k => (near.some(m => m.kind === k) ? [] : moves.find(m => m.kind === k) ?? []));
+  const groups = ([['ISS', all.filter(a => a.iss)], ['Tiangong', all.filter(a => !a.iss)]] as const).filter(g => g[1].length);
+  return (
+    <section className={`panel orb${near.length ? ' near' : ''}`} data-p="space" tabIndex={0} onClick={() => open('space')} onKeyDown={k => k.key === 'Enter' && open('space')}>
+      <div className="ph"><i style={{ width: 8, height: 8, borderRadius: 2, background: catColor('spa') }} />In orbit<span className="meta">{all.length || '–'} · open ›</span></div>
+      <div className="orb-in">
+        {near.map(m => <MoveBanner key={m.kind + m.name} m={m} now={now} />)}
+        {!space && <div className="empty">Loading…</div>}
+        {groups.map(([name, list]) => <div key={name} className="orb-g"><small>{name} · {list.length}</small><div className="crs">{list.map(a => <CrewChip key={a.name} a={a} leaving={home.includes(a.name)} />)}</div></div>)}
+        {rest.length > 0 && <div className="orb-next">{rest.map(m => <MoveLine key={m.kind + m.name} m={m} now={now} />)}</div>}
+      </div>
+    </section>
+  );
+}
+
 function StandingsStrip({ open }: { open: (p: PassionId) => void }) {
-  const { standings, orbit } = useData();
+  const { standings } = useData();
   // The tables of the passions that matter now come first
   const rank = new Map(useFocus().map((f, i) => [f.id, i]));
-  const inOrbit = (
-      <section className="panel" data-p="space" tabIndex={0} onClick={() => open('space')}>
-        <div className="ph"><i style={{ width: 8, height: 8, borderRadius: 2, background: catColor('spa') }} />In orbit now<span className="meta">open ›</span></div>
-        <div className="orbit-big">{orbit?.total ?? '–'}</div>
-        <div className="orbit-list">{orbit?.byAgency.map(([a, n]) => <span key={a}>{a} · {n}</span>) ?? 'Loading…'}</div>
-      </section>
-  );
   return (
     <section className="stand">
       {([['milan', 'seriea'], ['f1', 'f1d'], ['pats', 'afceast'], ['cfb', 'ap'], ['mlb', 'mlb'], ['nba', 'nba'], ['space', null]] as const)
         .map(x => x).sort((a, b) => (rank.get(a[0]) ?? 99) - (rank.get(b[0]) ?? 99))
-        .map(([id, key]) => (key ? <StandingTable key={id} s={standings[key]} open={open} /> : <Fragment key={id}>{inOrbit}</Fragment>))}
+        .map(([id, key]) => (key ? <StandingTable key={id} s={standings[key]} open={open} /> : <InOrbitPanel key={id} open={open} />))}
     </section>
   );
 }

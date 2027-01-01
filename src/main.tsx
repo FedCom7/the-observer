@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SpoilerProvider } from './components/common';
 import { FilmSheet } from './components/FilmSheet';
+import { PeekHost } from './components/Peek';
 import { MatchSheet } from './components/MatchSheet';
 import { applyLook } from './core/look';
 import { DataProvider } from './core/store';
@@ -27,6 +28,7 @@ createRoot(document.getElementById('root')!).render(
           </Routes>
           <FilmSheet />
           <MatchSheet />
+          <PeekHost />
         </BrowserRouter>
       </SpoilerProvider>
     </DataProvider>

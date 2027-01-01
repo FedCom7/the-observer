@@ -15,7 +15,7 @@ type Game = Pick<ObsEvent, 'home' | 'away' | 'state' | 'start' | 'espn'> & Parti
 
 const ahead = (a: Side, b: Side) => a.winner ?? (b.winner ? false : a.score != null && b.score != null && Number(a.score) !== Number(b.score) ? Number(a.score) > Number(b.score) : undefined);
 
-export function GameTile({ e, extra, foot, onOpen }: { e: Game; /** one more thing to say at the foot */ extra?: ReactNode; foot?: ReactNode; /** what a click does, when it is not the match report */ onOpen?: () => void }) {
+export function GameTile({ e, extra, foot, onOpen, peek }: { e: Game; /** a card over the tile (components/peeks) instead of the match report */ peek?: object; /** one more thing to say at the foot */ extra?: ReactNode; foot?: ReactNode; /** what a click does, when it is not the match report */ onOpen?: () => void }) {
   const [x, y] = inOrder(e) ?? [], [a, b] = useInks(x, y), { on } = useSpoiler();
   if (!a || !b) return null;
   if (e.state === 'in' && e.id) return <LiveWidget e={e as ObsEvent} />;
@@ -27,7 +27,7 @@ export function GameTile({ e, extra, foot, onOpen }: { e: Game; /** one more thi
   );
   const day = dayShort(e.start), old = post && Date.now() - e.start > 300 * 864e5 ? ` ${new Date(e.start).getFullYear()}` : '';
   const line = foot ?? [e.sub, e.place].filter(Boolean).join(' · ');
-  const open = onOpen ? { role: 'button', tabIndex: 0, onClick: onOpen, onKeyDown: (k: { key: string }) => { if (k.key === 'Enter') onOpen(); } } : e.espn ? { role: 'button', ...matchAttrs(e.espn) } : {};
+  const open = peek ? { role: 'button', ...peek } : onOpen ? { role: 'button', tabIndex: 0, onClick: onOpen, onKeyDown: (k: { key: string }) => { if (k.key === 'Enter') onOpen(); } } : e.espn ? { role: 'button', ...matchAttrs(e.espn) } : {};
   return (
     <div className={`gt${won}${a.mine || b.mine ? ' mine' : ''}`} style={{ '--a': ca, '--b': cb } as CSSProperties} {...open}>
       <div className="gt-in">

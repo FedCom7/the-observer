@@ -136,7 +136,7 @@ const SOURCES: Source[] = [
   {
     key: 'f1', every: 60e3, run: async () => {
       const { data, events } = await f1Data();
-      const f1d = { passion: 'f1' as const, title: 'F1 drivers', meta: `${data.season}`, cols: ['#', 'Driver', 'Pts'], rows: data.drivers.map(d => ({ rank: d.rank, name: d.name.split(' ').slice(-1)[0], values: [d.points] })) };
+      const f1d = { passion: 'f1' as const, title: 'F1 drivers', meta: `${data.season}`, cols: ['#', 'Driver', 'Pts'], rows: data.drivers.map(d => ({ rank: d.rank, name: d.name.split(' ').slice(-1)[0], values: [d.points], peek: { kind: 'driver' as const, name: d.name } })) };
       return { f1: data, events, standings: { f1d } };
     },
   },

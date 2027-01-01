@@ -5,6 +5,7 @@ import { GameTile } from '../components/GameTile';
 import { useFocusLine } from '../components/focusLine';
 import { LiveTile, LiveWidget } from '../components/LiveWidget';
 import { Art, tintVars } from '../components/passionArt';
+import { peekEvent, peekPassion } from '../components/peeks';
 import { Theatre } from '../components/Theatre';
 import { Tbc, inOrder } from '../components/common';
 import { PASSION } from '../core/passions';
@@ -67,12 +68,12 @@ export function HubHome({ open, elections, standings }: { open: Open; elections:
     <main className="hb">
       <Chapter title={dayLong(now)} answer={watchLine(live, games)} link="Live wall" go={() => nav('/live')}>
         {live.length > 0 && <div className="hb-live">{live.slice(0, 6).map(e => (isGame(e) && e.espn ? <LiveWidget key={e.id} e={e} /> : <LiveTile key={e.id} e={e} onOpen={() => open(e.passion)} />))}</div>}
-        {shown.length > 0 && <div className="hb-four">{shown.map(e => <GameTile key={e.id} e={e} onOpen={e.state === 'pre' || !e.espn ? () => open(e.passion) : undefined} extra={e.state === 'pre' ? `in ${countdown(e.start - now)}` : undefined} />)}</div>}
+        {shown.length > 0 && <div className="hb-four">{shown.map(e => <GameTile key={e.id} e={e} peek={e.state === 'pre' || !e.espn ? peekEvent(e) : undefined} extra={e.state === 'pre' ? `in ${countdown(e.start - now)}` : undefined} />)}</div>}
       </Chapter>
 
       <Chapter title="In focus" answer={focusLine(top)}>
         <div className="hb-focus">{top.map(f => (
-          <button key={f.id} className="pc pc-top" style={tintVars(f.id) as CSSProperties} onClick={() => open(f.id)}>
+          <button key={f.id} className="pc pc-top" style={tintVars(f.id) as CSSProperties} {...peekPassion(f)} onClick={() => open(f.id)}>
             <Art id={f.id} /><small>{f.phase.name}</small><strong>{PASSION[f.id].name}</strong>
             {f.next && <b>{f.live && <i className="live-dot" />}{line(f.next)}</b>}
             <span>{f.phase.say}</span>
@@ -83,7 +84,7 @@ export function HubHome({ open, elections, standings }: { open: Open; elections:
 
       {coming.length > 0 && <Chapter title="Coming up" answer={`${PASSION[coming[0].passion].name} is next, in ${countdown(coming[0].start - now)}.`}>
         <div className="hb-four">{coming.map(e => (
-          <button key={e.id} className="pc pc-when" style={tintVars(e.passion) as CSSProperties} onClick={() => open(e.passion)}>
+          <button key={e.id} className="pc pc-when" style={tintVars(e.passion) as CSSProperties} {...peekEvent(e)}>
             <Art id={e.passion} /><small>{PASSION[e.passion].name}</small><b>{countdown(e.start - now)}</b>
             <strong>{e.title}<Tbc e={e} /></strong><span>{[`${dayShort(e.start)} ${e.approx ? '≈' : ''}${hhmm(e.start)}`, e.place ?? e.sub].filter(Boolean).join(' · ')}</span>
           </button>))}
@@ -92,12 +93,12 @@ export function HubHome({ open, elections, standings }: { open: Open; elections:
 
       <Chapter title="Everything else" answer={quiet.length ? `${busy.length} more under way or close, ${quiet.length} in a quiet phase.` : 'All your other passions.'} link="Search" go={() => nav('/center')}>
         <div className="hb-four hb-doors">{busy.map(f => (
-          <button key={f.id} className="pc" style={tintVars(f.id) as CSSProperties} onClick={() => open(f.id)}>
+          <button key={f.id} className="pc" style={tintVars(f.id) as CSSProperties} {...peekPassion(f)} onClick={() => open(f.id)}>
             <Art id={f.id} /><small>{f.phase.name}</small><strong>{PASSION[f.id].name}</strong><span>{f.live && <i className="live-dot" />} {f.next ? line(f.next) : f.phase.say}</span>
           </button>))}
         </div>
         <div className="hb-quiet">{quiet.map(f => (
-          <button key={f.id} style={tintVars(f.id) as CSSProperties} onClick={() => open(f.id)}>
+          <button key={f.id} style={tintVars(f.id) as CSSProperties} {...peekPassion(f)} onClick={() => open(f.id)}>
             <strong>{PASSION[f.id].name}</strong><span>{f.phase.name}</span><small>{f.next ? line(f.next) : f.phase.then[0] ? `${f.phase.then[0].name} from ${f.phase.then[0].when}` : ''}</small>
           </button>))}
         </div>

@@ -2,6 +2,8 @@ import { Fragment } from 'react';
 import { Phased } from '../components/Phased';
 import { HomeTop, Rank, Src, headTo } from '../components/cards';
 import { Tbc } from '../components/common';
+import { MoveBanner, MoveLine } from '../components/peeks';
+import { crewMoves, isNear } from '../core/orbit';
 import { Hero } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
 import { Theatre } from '../components/Theatre';
@@ -37,6 +39,8 @@ export function SpacePage() {
   const corps = space.corps, cp = corps ? classProgress(corps, now) : null;
   const news = space.news ?? [];
 
+  // The next crew up and the next one home
+  const crewed = crewMoves(space, now), moves = crewed.filter((m, i) => crewed.findIndex(x => x.kind === m.kind) === i);
   const nextLaunch = <NextLaunch next={upcoming[0]} now={now} />;
   const inOrbit = (head: React.ReactNode) => (
     <div className="ocard">
@@ -46,6 +50,7 @@ export function SpacePage() {
         <div className="kpi"><b>{onIss.length || '–'}</b><span>On the ISS</span></div>
         <div className="kpi"><b>{people.length - onIss.length}</b><span>On China's station</span></div>
       </div>
+      {moves.length > 0 && <div className="orb-moves">{moves.map(m => (isNear(m, now) ? <MoveBanner key={m.kind + m.name} m={m} now={now} /> : <MoveLine key={m.kind + m.name} m={m} now={now} />))}</div>}
       {missions.length > 0 && <OrbitMissions missions={missions} now={now} />}
     </div>
   );

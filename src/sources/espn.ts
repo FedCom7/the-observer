@@ -1,7 +1,7 @@
 // ESPN's public JSON is untyped, so this adapter reads it as `any`.
 import { getJSON } from '../core/fetcher';
 import { cityLoc } from '../core/places';
-import type { NewsItem, ObsEvent, PassionId, Side, Standing } from '../core/types';
+import type { NewsItem, ObsEvent, PassionId, RowPeek, Side, Standing } from '../core/types';
 import { HOUR, MIN } from '../core/time';
 import { playOf, withSituation } from './play';
 
@@ -136,10 +136,15 @@ export async function soccerTable(passion: PassionId, league: string, mineId: st
   const j = await getJSON<any>(`${V2}/soccer/${league}/standings`, 30 * MIN);
   const entries: any[] = j.children?.[0]?.standings?.entries ?? [];
   const rows = entries
-    .map(e => ({ rank: Number(stat(e, 'rank')) || 0, name: e.team.shortDisplayName ?? e.team.displayName, values: [stat(e, 'gamesPlayed'), stat(e, 'pointDifferential'), stat(e, 'points')], mine: String(e.team.id) === mineId, move: Number(stat(e, 'rankChange')) || 0 }))
+    .map(e => ({ rank: Number(stat(e, 'rank')) || 0, name: e.team.shortDisplayName ?? e.team.displayName, values: [stat(e, 'gamesPlayed'), stat(e, 'pointDifferential'), stat(e, 'points')], mine: String(e.team.id) === mineId, move: Number(stat(e, 'rankChange')) || 0,
+      peek: teamPeek(e.team, 'soccer', league, title, [['points', stat(e, 'points')], ['won, drawn, lost', `${stat(e, 'wins')}-${stat(e, 'ties')}-${stat(e, 'losses')}`], ['goals for, against', `${stat(e, 'pointsFor')}:${stat(e, 'pointsAgainst')}`]]) }))
     .sort((a, b) => a.rank - b.rank);
   return { passion, title, cols: ['#', 'Club', 'P', 'GD', 'Pts'], rows, updated: Date.now() };
 }
+
+/** What the card of a team in a table shows. */
+const teamPeek = (t: any, sport: string, league: string, place: string, facts: [string, string][]): RowPeek =>
+  ({ kind: 'team', sport, league, id: String(t.id), name: t.displayName ?? [t.location, t.name].filter(Boolean).join(' '), place, logo: logoOf(t, 'default'), logoDark: darkLogo(t), facts: facts.filter(f => f[1]) });
 
 /** NFL division table, built from the conference standings. */
 export async function nflDivision(passion: PassionId, teams: string[], mine: string, title: string): Promise<Standing> {
@@ -149,7 +154,8 @@ export async function nflDivision(passion: PassionId, teams: string[], mine: str
     .filter(e => teams.includes(e.team.abbreviation))
     .map(e => ({ w: Number(stat(e, 'wins')), l: Number(stat(e, 'losses')), e }))
     .sort((a, b) => b.w - a.w || a.l - b.l)
-    .map((x, i) => ({ rank: i + 1, name: x.e.team.shortDisplayName ?? x.e.team.displayName, values: [stat(x.e, 'overall'), stat(x.e, 'divisionRecord'), stat(x.e, 'pointDifferential')], mine: x.e.team.abbreviation === mine }));
+    .map((x, i) => ({ rank: i + 1, name: x.e.team.shortDisplayName ?? x.e.team.displayName, values: [stat(x.e, 'overall'), stat(x.e, 'divisionRecord'), stat(x.e, 'pointDifferential')], mine: x.e.team.abbreviation === mine,
+      peek: teamPeek(x.e.team, 'football', 'nfl', title, [['record', stat(x.e, 'overall')], ['in the division', stat(x.e, 'divisionRecord')], ['point difference', stat(x.e, 'pointDifferential')]]) }));
   return { passion, title, cols: ['#', 'Team', 'W–L', 'Div', 'Diff'], rows, updated: Date.now() };
 }
 
@@ -159,6 +165,7 @@ export async function cfbRankings(passion: PassionId, mineId: string): Promise<S
   const rows = (ap?.ranks ?? []).map((r: any) => ({
     rank: r.current, name: r.team.nickname ?? r.team.location, values: [r.recordSummary],
     mine: String(r.team.id) === mineId, move: r.previous ? r.previous - r.current : 0,
+    peek: teamPeek(r.team, 'football', 'college-football', `No. ${r.current} in the AP Top 25`, [['record', r.recordSummary ?? ''], ['last week', r.previous ? `No. ${r.previous}` : 'unranked'], ['poll points', r.points ? String(Math.round(r.points)) : '']]),
   }));
   return { passion, title: 'AP Top 25', cols: ['#', 'Team', 'W–L'], rows, updated: Date.now() };
 }
