@@ -7,10 +7,11 @@ import { YearBars } from '../components/charts';
 import { evenGrid } from '../components/evenGrid';
 import { Chips } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
+import { HOUSE_INK } from './royalHouses';
 import { dayLong, dayShort, fmt } from '../core/time';
 import type { RoyalData, RoyalKin, RoyalMarriage, RoyalPerson } from '../sources/royal';
 
-export const ROYAL_TABS = [['home', 'Home'], ['now', 'Now'], ['family', 'Family & succession'], ['workload', 'Workload'], ['travels', 'Travels'], ['patronages', 'Patronages'], ['ceremonies', 'Ceremonies'], ['history', 'History']] as const;
+export const ROYAL_TABS = [['home', 'Home'], ['now', 'Now'], ['family', 'Family & succession'], ['tree', 'Family tree'], ['workload', 'Workload'], ['travels', 'Travels'], ['patronages', 'Patronages'], ['ceremonies', 'Ceremonies'], ['history', 'History']] as const;
 export type RoyalTab = typeof ROYAL_TABS[number][0];
 
 export interface RoyalArchive {
@@ -341,7 +342,6 @@ const REIGNS: Reign[] = [
   ['George I', 1714, 1727, 'Hanover'], ['George II', 1727, 1760, 'Hanover'], ['George III', 1760, 1820, 'Hanover'], ['George IV', 1820, 1830, 'Hanover'], ['William IV', 1830, 1837, 'Hanover'], ['Victoria', 1837, 1901, 'Hanover'],
   ['Edward VII', 1901, 1910, 'Saxe-Coburg and Gotha'], ['George V', 1910, 1936, 'Windsor'], ['Edward VIII', 1936, 1936, 'Windsor'], ['George VI', 1936, 1952, 'Windsor'], ['Elizabeth II', 1952, 2022, 'Windsor'], ['Charles III', 2022, null, 'Windsor'],
 ];
-const HOUSE_INK: Record<string, string> = { Normandy: '#8a93a3', Blois: '#6f7787', Plantagenet: '#c98a2b', Lancaster: '#cf4b52', York: '#c9c3b5', Tudor: '#3f9d68', Stuart: '#4a7fd6', Hanover: '#d56b35', 'Saxe-Coburg and Gotha': '#36a3b5', Windsor: ROYAL };
 // Complete years on the throne, from the exact dates
 const FULL: Record<string, number> = { 'William I': 20, 'William II': 12, 'Henry I': 35, Stephen: 18, 'Henry II': 34, 'Richard I': 9, John: 17, 'Henry III': 56, 'Edward I': 34, 'Edward II': 19, 'Edward III': 50, 'Richard II': 22, 'Henry IV': 13, 'Henry V': 9, 'Henry VI': 38, 'Edward IV': 21, 'Edward V': 0, 'Richard III': 2, 'Henry VII': 23, 'Henry VIII': 37, 'Edward VI': 6, 'Mary I': 5, 'Elizabeth I': 44, 'James I': 22, 'Charles I': 23, 'Charles II': 24, 'James II': 3, 'William III and Mary II': 13, Anne: 12, 'George I': 12, 'George II': 33, 'George III': 59, 'George IV': 10, 'William IV': 6, Victoria: 63, 'Edward VII': 9, 'George V': 25, 'Edward VIII': 0, 'George VI': 15, 'Elizabeth II': 70 };
 const years = (r: Reign, now: number) => FULL[r[0]] ?? Math.floor((now - Date.UTC(2022, 8, 8)) / (365.25 * 86400e3));

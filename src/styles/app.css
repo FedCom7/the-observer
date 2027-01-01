@@ -1483,3 +1483,34 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
 :root[data-layout="compact"] .oheat span { font-size: 9px; letter-spacing: -.02em; }
 /* The serif of the Gazette is wider: the playoff rows of the home tables get tighter cells */
 :root[data-style="gazette"] .room:not(.room-term) .stand td { padding-inline: 5px; font-size: 11.5px; }
+
+/* ===== Royal family tree ===== */
+.rt-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin: 4px 0 10px; }
+.rt-bar > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.rt-bar .btn { text-transform: none; letter-spacing: 0; font-size: 11.5px; padding: 3px 9px; color: var(--o-ink); border-color: var(--o-line); background: transparent; display: inline-flex; align-items: center; gap: 6px; }
+.rt-bar .btn i { width: 9px; height: 9px; border-radius: 2px; }
+.rt-tools input { font: inherit; font-size: 16px; line-height: 1.2; width: 170px; padding: 2px 8px; color: var(--o-ink); background: var(--o-bg); border: 1px solid var(--o-line); border-radius: 6px; }
+.rt-view { overflow-x: auto; overflow-y: hidden; cursor: grab; margin: 0 -6px; }
+.rt-view:active { cursor: grabbing; }
+.rt-box { position: absolute; display: flex; flex-direction: column; align-items: stretch; text-align: left; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--o-line); border-radius: 6px; background: var(--o-card); color: var(--o-ink2); font: 11px/15px var(--f-chart); overflow: hidden; cursor: pointer; user-select: none; }
+.rt-box > :is(b, span) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.rt-box > b { font-size: 13px; line-height: 18px; color: var(--o-ink); }
+.rt-box > em { font-style: normal; color: var(--o-ink3); line-height: 14px; }
+.rt-box > .rt-reign { color: var(--o-ink); }
+.rt-box > img { position: absolute; top: 0; right: 0; width: 38px; height: 48px; object-fit: cover; object-position: top; }
+.rt-box:has(> img) > :is(b, .rt-reign, .rt-reign + span) { margin-right: 36px; }
+.rt-box[aria-pressed="true"], .rt-row[aria-pressed="true"] { outline: 2px solid var(--o-accent); outline-offset: -2px; }
+.rt-group { border-style: dashed; cursor: inherit; }
+.rt-head { display: block; font-size: 10px; line-height: 17px; letter-spacing: .05em; text-transform: uppercase; color: var(--o-ink3); }
+.rt-row { all: unset; box-sizing: border-box; display: flex; width: 100%; gap: 6px; justify-content: space-between; cursor: pointer; line-height: 15px; }
+.rt-row:focus-visible { outline: 2px solid var(--o-accent); }
+.rt-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-row > small { flex: none; font-size: 10px; color: var(--o-ink3); }
+.rt-line { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 8px; font-size: 9.5px; line-height: 13px; font-weight: 700; color: #fff; background: #7d52b8; }
+.rt-card { position: sticky; bottom: 12px; z-index: 5; display: flex; gap: 12px; max-width: 560px; max-height: 46vh; overflow: auto; margin: 10px 0; padding: 12px 34px 12px 12px; border: 1px solid var(--o-accent); border-radius: 10px; background: var(--o-card); box-shadow: 0 6px 24px rgba(0, 0, 0, .3); font-size: 13px; line-height: 1.5; color: var(--o-ink2); }
+.rt-card b { color: var(--o-ink); }
+.rt-card img { flex: none; width: 74px; height: 96px; object-fit: cover; object-position: top; border-radius: 6px; }
+.rt-link { all: unset; cursor: pointer; color: var(--o-accent); }
+.rt-link:focus-visible { outline: 2px solid var(--o-accent); }
+.rt-close { all: unset; position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; text-align: center; font-size: 20px; cursor: pointer; }
+@media (max-width: 689px) { .rt-box { scroll-margin-top: 165px; } .rt-card { bottom: 84px; max-height: 32vh; font-size: 12.5px; } .rt-card img { width: 56px; height: 72px; } .rt-bar > div:first-child { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .rt-bar > div:first-child .btn { flex: none; } }

@@ -5,6 +5,7 @@ import { Tbc } from '../components/common';
 import { RoyalMap, type Pin } from '../components/RoyalMap';
 import { Hero } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
+import { RoyalTreeScreen } from './RoyalTree';
 import { CeremoniesScreen, FamilyScreen, LongestReigns, ModernHistory, PatronagesScreen, ROYAL, ROYAL_TABS, ReignBand, RoyalHistoryScreen, TravelsScreen, TripsPerYear, WorkloadScreen, first, sum, useRoyalArchive } from './RoyalScreens';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
@@ -109,6 +110,7 @@ export function RoyalPage() {
       <Hero id="royal" dek={next ? `Next: ${next.title}${next.who !== 'The Royal Family' ? ` (${next.who})` : ''}, ${dayLong(next.t)}.${nextBig && nextBig !== next ? ` The next big occasion is ${nextBig.title.replace(/ \(.*\)$/, '')} on ${dayShort(nextBig.t)}.` : ''}` : 'No engagements announced.'} />
       <ScreenTabs tabs={ROYAL_TABS} tab={tab} set={setTab} label="Royal Family screens" />
       {tab === 'family' ? <FamilyScreen royal={royal} now={now} />
+        : tab === 'tree' ? <RoyalTreeScreen />
         : tab === 'ceremonies' ? <CeremoniesScreen royal={royal} now={now} />
         : tab === 'history' ? <RoyalHistoryScreen now={now} />
         : tab === 'workload' || tab === 'travels' || tab === 'patronages' ? (!archive ? <section className="ocard"><p className="dek">Loading…</p></section>

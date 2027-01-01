@@ -32,6 +32,7 @@ import { collectMilan } from './milan.mjs';
 import { collectNbaSeason } from './nbaSeason.mjs';
 import { collectF1Season } from './f1Season.mjs';
 import { collectSkiSeason } from './skiSeason.mjs';
+import { collectRoyalTree } from './royalTree.mjs';
 import { collectRoyalArchive } from './royalArchive.mjs';
 import { collectCfbSeason } from './cfbSeason.mjs';
 import { collectMlbSeason } from './mlbSeason.mjs';
@@ -80,6 +81,7 @@ const JOBS = {
   'f1-season': collectF1Season,
   'ski-season': collectSkiSeason,
   'royal-archive': collectRoyalArchive,
+  'royal-tree': collectRoyalTree,
   'cfb-season': collectCfbSeason,
   'mlb-season': collectMlbSeason,
   'wec-season': collectWecSeason,
