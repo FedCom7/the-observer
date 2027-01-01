@@ -1,5 +1,8 @@
 // The NFL as a whole, straight from ESPN (CORS-friendly): this week's games with live
 // situation, last week's results, standings by division with playoff seeds, stat leaders.
+import type { ObsEvent } from '../core/types';
+import { toEvent } from './espn';
+
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
 
 export interface NflTeam { id: string; abbr: string; name: string; short: string; logo: string | null; record: string | null; score: number | null; winner: boolean; lines: number[] }
@@ -7,6 +10,8 @@ export interface NflGame {
   id: string; start: number; state: 'pre' | 'in' | 'post'; detail: string; shortDetail: string; tv: string | null; venue: string | null;
   home: NflTeam; away: NflTeam; possession: string | null; downDistance: string | null; redZone: boolean; lastPlay: string | null;
   leaders: { cat: string; who: string; line: string }[]; note: string | null;
+  /** the same game as the rest of the app sees it */
+  ev: ObsEvent;
 }
 export interface NflWeek { week: number; label: string; byes: string[]; games: NflGame[] }
 export interface NflStandingRow { id: string; abbr: string; name: string; w: number; l: number; t: number; pct: number; pf: number; pa: number; diff: number; seed: number | null; streak: string; div: string; conf: 'AFC' | 'NFC'; divRecord: string }
@@ -33,6 +38,7 @@ export async function nflWeek(week?: number): Promise<NflWeek> {
     };
     const home = team(c.competitors.find(x => x.homeAway === 'home')), away = team(c.competitors.find(x => x.homeAway === 'away'));
     return {
+      ev: toEvent(e, 'nfl', 'football', 'nfl', '17'),
       id: e.id, start: Date.parse(e.date), state: c.status.type.state, detail: c.status.type.detail, shortDetail: c.status.type.shortDetail,
       tv: c.broadcasts?.flatMap(b => b.names).join(' / ') || null, venue: c.venue?.fullName ?? null, home, away,
       possession: c.situation?.possession ? (c.situation.possession === home.id ? home.abbr : away.abbr) : null, downDistance: c.situation?.downDistanceText ?? null,

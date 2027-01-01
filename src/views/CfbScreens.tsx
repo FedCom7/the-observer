@@ -12,7 +12,7 @@ import { ChampionRecords, Champions, ConferenceFinals, ConferenceStrength, Every
 import { FootballBox } from './NflScreens';
 import { TexasDeserved } from './TexasBlocks';
 
-export const CFB_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['rankings', 'Rankings'], ['conferences', 'Conferences'], ['heisman', 'Heisman'], ['history', 'History'], ['how', 'How it works']] as const;
+export const CFB_TABS = [['home', 'Home'], ['now', 'Games & bowls'], ['playoff', 'CFP bracket'], ['power', 'Power'], ['rankings', 'Rankings'], ['conferences', 'Conferences'], ['heisman', 'Heisman'], ['history', 'History'], ['how', 'How it works']] as const;
 export type CfbTab = typeof CFB_TABS[number][0];
 
 export interface CfbTeam { id: string; school: string; mascot: string; abbr: string; conference: string; color: string | null; alt: string | null; logo: string | null }
@@ -112,7 +112,7 @@ export function CfbGameCard({ g, T, rk }: { g: CfbGame; T: Record<string, CfbTea
       <button onClick={() => setOpen(!open)} disabled={!g.done} style={{ all: 'unset', display: 'block', width: '100%', cursor: g.done ? 'pointer' : 'default' }} aria-expanded={open}>
         {g.notes && <div className="lab" style={{ marginBottom: 2 }}>{g.notes}</div>}
         {row(g.a, g.as, g.done && !hw)}{row(g.h, g.hs, hw)}
-        <div style={{ fontSize: 11, color: 'var(--o-ink3)', marginTop: 2 }}>{g.done ? `Final${g.hwp != null ? ` · post-game win expectancy ${pc(hw ? g.hwp : 1 - g.hwp)}` : ''}` : `${hhmm(Date.parse(g.start))} Rome`}{g.neutral ? ' · neutral site' : ''}{g.done && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}</div>
+        <div style={{ fontSize: 11, color: 'var(--o-ink3)', marginTop: 2 }}>{g.done ? `Final${g.hwp != null ? ` · post-game win expectancy ${pc(hw ? g.hwp : 1 - g.hwp)}` : ''}` : `${hhmm(Date.parse(g.start))} Rome`}{g.venue ? ` · ${g.venue}` : ''}{g.neutral ? ' (neutral)' : ''}{g.done && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}</div>
       </button>
       {open && <FootballBox id={g.id} live={false} league="college-football" away={{ abbr: T[g.a]?.abbr ?? g.a, name: g.a, color: cfbInk(T[g.a]) }} home={{ abbr: T[g.h]?.abbr ?? g.h, name: g.h, color: cfbInk(T[g.h]) }} Logo={ab => <CfbLogo t={Object.values(T).find(t => t.abbr === ab)} />} />}
     </div>

@@ -43,7 +43,7 @@ export function NflHome({ d, week, table, leaders, news, now, go, next }: NflHom
       {next}
       {d && <TitleRace d={d} head={<Head to="race" label="Playoff race">Who wins the Super Bowl</Head>} />}
 
-      {table && (['AFC', 'NFC'] as const).map(c => <Seeds key={c} conf={c} table={table} head={<Head to="now" label="Now">{c} playoff places</Head>} />)}
+      {table && (['AFC', 'NFC'] as const).map(c => <Seeds key={c} conf={c} table={table} head={<Head to="now" label="Games & standings">{c} playoff places</Head>} />)}
 
       {d && <Strongest d={d} head={<Head to="power" label="Power">The strongest teams</Head>} />}
 
@@ -60,7 +60,7 @@ export function NflHome({ d, week, table, leaders, news, now, go, next }: NflHom
       </section>}
 
       {news.length > 0 && <section className="ocard">
-        <Head to="now" label="Now">Headlines</Head>
+        <Head to="now" label="Games & standings">Headlines</Head>
         <div className="onews">{news.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
 

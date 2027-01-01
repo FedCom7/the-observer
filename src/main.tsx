@@ -20,6 +20,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/" element={<ControlRoom />}>
               <Route path="p/:id" element={null} />
               <Route path="live" element={null} />
+              <Route path="game/:sport/:league/:id" element={null} />
               <Route path="center" element={null} />
             </Route>
           </Routes>

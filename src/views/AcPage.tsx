@@ -84,16 +84,16 @@ export function AcPage() {
             [cups.filter(m => /New Zealand/.test(m.winner === 'defender' ? m.defender : m.challenger)).length, 'Cups won by Team New Zealand'],
           ] : []} />
           {nextCard}
-          {ac.regattas.at(-1) && standings(ac.regattas.at(-1)!, <Head to="now" label="Now">{ac.regattas.at(-1)!.name}, the last regatta</Head>)}
+          {ac.regattas.at(-1) && standings(ac.regattas.at(-1)!, <Head to="now" label="Regattas">{ac.regattas.at(-1)!.name}, the last regatta</Head>)}
           <section className="ocard">
             <Head to="power" label="Power">Who sails fastest</Head>
             <p className="dek">Points per race over all the preliminary regattas.</p>
             <Rank first="210px" last="40px" rows={[...crews(ac)].sort((a, b) => b.ptsPerRace - a.ptsPerRace).map(s => ({ k: String(s.id), label: <Score>{shortTeam(s.team)}</Score>, v: s.ptsPerRace, text: s.ptsPerRace.toFixed(1), color: ink(s.team) }))} />
           </section>
-          <PointsRace ac={ac} head={<Head to="now" label="Now">Points race by race</Head>} />
+          <PointsRace ac={ac} head={<Head to="now" label="Regattas">Points race by race</Head>} />
           {hist && <CupsByNation h={hist} head={<Head to="history" label="History">Cups won, by country</Head>} />}
           <ItaliansAtTheCup head={<Head to="history" label="History">Italy at the Cup</Head>} />
-          <NewsCard news={myNews} now={now} shown={3} head={<Head to="now" label="Now">Headlines</Head>} />
+          <NewsCard news={myNews} now={now} shown={3} head={<Head to="now" label="Regattas">Headlines</Head>} />
           {hist && <Fleet h={hist} head={<Head to="naples" label="Naples 2027">The teams of 2027</Head>} />}
           {hist && <LastMatches h={hist} n={8} head={<Head to="history" label="History">The last eight matches</Head>} />}
           <section className="ocard" data-full>

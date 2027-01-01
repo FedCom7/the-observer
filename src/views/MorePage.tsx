@@ -107,9 +107,9 @@ export function MorePage() {
           {more.wrc && <WrcPoints w={more.wrc} shown={7} head={<Head to="wrc" label="WRC">World Rally Championship, {more.wrc.season}</Head>} />}
           {more.classics.map(c => <ClassicWinners key={c.id} c={c} head={<Head to="classics" label="Indy & Daytona">{c.name}</Head>} />)}
           {more.vendee && <VendeeRecent v={more.vendee} head={<Head to="vendee" label="Vendée Globe">Vendée Globe</Head>} />}
-          {bigDays(<Head to="now" label="Now">The big days</Head>)}
-          {coming(4, <Head to="now" label="Now">Coming up</Head>)}
-          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          {bigDays(<Head to="now" label="Coming up">The big days</Head>)}
+          {coming(4, <Head to="now" label="Coming up">Coming up</Head>)}
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Coming up">Headlines</Head>} />
         </>}
     </>
   );

@@ -360,10 +360,10 @@ function Games({ title, list, now, empty, full }: { title: string; list: ObsEven
       {rows.map(e => {
         const opp = full ? null : sidesOf(e)?.opp;
         return (
-          <div key={e.id} className="ctr-game" {...matchAttrs(e.state === 'pre' ? null : e.espn)}>
+          <div key={e.id} className="ctr-game" {...matchAttrs(e.state === 'pre' ? null : e.espn, e.state === 'in')}>
             <time>{dayShort(e.start)}<small>{year(e.start, now)}{year(e.start, now) && ' · '}{e.approx ? '≈ ' : ''}{hhmm(e.start)}</small></time>
             {opp ? <Crest side={opp} size={22} /> : <i className="ctr-dot" style={{ background: passionColor(e.passion) }} />}
-            <div><b>{full ? e.title : vs(e)}</b><Tbc e={e} /><small>{[full ? PASSION[e.passion].name : null, e.sub, e.tv].filter(Boolean).join(' · ')}</small></div>
+            <div><b>{full ? e.title : vs(e)}</b><Tbc e={e} /><small>{[full ? PASSION[e.passion].name : null, e.sub, e.home ? e.place : null, e.tv].filter(Boolean).join(' · ')}</small></div>
             <span className="x">{e.state === 'in' ? <span className="ctr-live">● Live</span> : e.state === 'post' ? <Outcome e={e} /> : countdown(e.start - now)}</span>
           </div>
         );

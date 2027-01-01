@@ -10,7 +10,7 @@ import { dayShort } from '../core/time';
 import { tidyDriver, tidyTeam, type WecData } from '../sources/wec';
 import { FastCars, ManufacturerForm } from './WecBlocks';
 
-export const WEC_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['cars', 'Cars & crews'], ['lemans', 'Le Mans'], ['history', 'History'], ['how', 'How it works']] as const;
+export const WEC_TABS = [['home', 'Home'], ['now', 'Race weekend'], ['power', 'Power'], ['cars', 'Cars & crews'], ['lemans', 'Le Mans'], ['history', 'History'], ['how', 'How it works']] as const;
 export type WecTab = typeof WEC_TABS[number][0];
 
 export interface WecRow { cls?: string; pos: number | null; number: string; brand: string | null; team: string; laps: number | null; time: string | null; gap: string | null; avg: number | null; best: string | null; bestOn: number | null }

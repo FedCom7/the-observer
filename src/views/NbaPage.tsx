@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LeaguePast } from '../components/Archives';
 import { Score } from '../components/common';
+import { LiveOcard } from '../components/LiveWidget';
 import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
 import { evenGrid } from '../components/evenGrid';
 import { Hero, Row } from '../components/sheet';
@@ -62,15 +63,12 @@ export function NbaPage() {
     : spotlight ? seriesSentence(spotlight, nameOf)
     : <>Week {nba.week ?? '–'} of the {seasonLabel(nba.season)} regular season.{day ? ` ${day.today.length} games tonight.` : ''}{unbeaten.length ? ` Still unbeaten: ${unbeaten.join(', ')}.` : ''}{winless.length ? ` Still winless: ${winless.join(', ')}.` : ''}</>;
 
-  const lead = (
+  const lead = live[0] ? <LiveOcard e={live[0]} className="s-next" /> : (
     <section className="ocard s-next">
-          <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now · {live.length}</span> : 'Next tip-off'}</div>
-          {live[0] ? <>
-            <Score as="div" className="s-cd">{live[0].away?.abbr} {live[0].away?.score} – {live[0].home?.score} {live[0].home?.abbr}</Score>
-            <div className="when" style={{ marginTop: 8 }}>{live[0].clock}{live[0].line.leaders ? ` · ${live[0].line.leaders}` : ''}</div>
-          </> : next ? <>
+          <div className="lab">Next tip-off</div>
+          {next ? <>
             <h3>{next.title}</h3>
-            <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}</div>
+            <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}{next.place ? ` · ${next.place}` : ''}</div>
             <div className="s-cd">{countdown(next.start - now)}<small>T-minus{new Date(next.start).getUTCHours() < 6 ? ' · night viewing' : ''}</small></div>
           </> : <div>No game tonight.</div>}
     </section>

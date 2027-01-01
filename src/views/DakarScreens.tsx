@@ -15,7 +15,7 @@ import { dayShort } from '../core/time';
 import { racing, type DakarData, type DakarEvolution, type DakarRankings, type DakarRow, type DakarStage } from '../sources/dakar';
 import { TRACKS } from '../sources/dakarTrack';
 
-export const DAKAR_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Manufacturers'], ['route', 'Route'], ['history', 'History'], ['how', 'How it works']] as const;
+export const DAKAR_TABS = [['home', 'Home'], ['now', 'This edition'], ['power', 'Manufacturers'], ['route', 'Route'], ['history', 'History'], ['how', 'How it works']] as const;
 export type DakarTab = typeof DAKAR_TABS[number][0];
 
 interface Winner { name: string | null; nation: string | null; make: string | null }

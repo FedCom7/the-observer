@@ -6,7 +6,7 @@ import { memJSON } from './gamecast';
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports';
 
 export interface ResultSide { id: string; name: string; logo?: string; score: number | null; pens: number | null; winner: boolean }
-export interface Result { id: string; date: number; comp: string; round: string; home: ResultSide; away: ResultSide }
+export interface Result { id: string; date: number; comp: string; round: string; venue?: string; home: ResultSide; away: ResultSide }
 export interface ResultTeam { sport: 'soccer' | 'football' | 'baseball' | 'basketball'; league: string; id: string }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -35,7 +35,7 @@ export async function loadResults(t: ResultTeam, season?: number): Promise<{ sea
       if (!home || !away) continue;
       const comp = t.sport === 'soccer' ? e.league?.name ?? e.season?.displayName ?? '' : types[i] === 3 ? 'Postseason' : 'Regular season';
       const round = t.sport === 'football' ? (types[i] === 3 ? c.notes?.[0]?.headline ?? '' : e.week?.number ? `Week ${e.week.number}` : '') : c.notes?.[0]?.headline ?? '';
-      games.push({ id: String(e.id), date: Date.parse(e.date), comp, round, home: resultSide(home), away: resultSide(away) });
+      games.push({ id: String(e.id), date: Date.parse(e.date), comp, round, venue: c.venue?.fullName, home: resultSide(home), away: resultSide(away) });
     }
   }
   return { season: pages[0]?.requestedSeason?.year ?? pages[0]?.season?.year ?? season ?? new Date().getFullYear(), games: games.sort((a, b) => b.date - a.date) };
@@ -50,7 +50,7 @@ export async function loadTournament(league: string, year: number): Promise<Resu
     const home = c?.competitors?.find((x: any) => x.homeAway === 'home'), away = c?.competitors?.find((x: any) => x.homeAway === 'away');
     if (!c?.status?.type?.completed || !home || !away) continue;
     const stage = String(e.season?.slug ?? '').replace(/-/g, ' ').replace(/^./, x => x.toUpperCase());
-    games.push({ id: String(e.id), date: Date.parse(e.date), comp: stage, round: '', home: { ...resultSide(home), logo: home.team?.logo }, away: { ...resultSide(away), logo: away.team?.logo } });
+    games.push({ id: String(e.id), date: Date.parse(e.date), comp: stage, round: '', venue: c.venue?.fullName, home: { ...resultSide(home), logo: home.team?.logo }, away: { ...resultSide(away), logo: away.team?.logo } });
   }
   return games.sort((a, b) => b.date - a.date);
 }

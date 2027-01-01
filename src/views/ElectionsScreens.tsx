@@ -20,11 +20,11 @@ import { getJSON } from '../core/fetcher';
 import { countdown, dayShort, hhmm } from '../core/time';
 import { challenger, demLead, nightLog, raceDetail, stateRaces, type CountyResult, type LiveData, type LiveRace, type NightLog, type Side } from '../sources/electionsLive';
 
-export const ELEZ_TABS = [['now', 'Now'], ['senate', 'Senate'], ['house', 'House'], ['governors', 'Governors'], ['states', 'States'], ['night', 'The night'], ['measures', 'Ballot measures']] as const;
+export const ELEZ_TABS = [['now', 'Overview'], ['senate', 'Senate'], ['house', 'House'], ['governors', 'Governors'], ['states', 'States'], ['night', 'The night'], ['measures', 'Ballot measures']] as const;
 export type ElezTab = typeof ELEZ_TABS[number][0] | 'home' | 'primaries' | 'senate28' | 'results' | 'history';
 type Tab = readonly [ElezTab, string];
 /** Once the midterm count is over the page looks to 2028; the midterm screens stay under "2026 results". */
-export const ROAD_TABS: readonly Tab[] = [['home', 'Home'], ['now', 'Now'], ['primaries', 'Primaries'], ['senate28', 'Senate 2028'], ['results', '2026 results'], ['history', 'History']];
+export const ROAD_TABS: readonly Tab[] = [['home', 'Home'], ['now', 'Road to 2028'], ['primaries', 'Primaries'], ['senate28', 'Senate 2028'], ['results', '2026 results'], ['history', 'History']];
 export const MIDTERM_TABS: readonly Tab[] = [['results', 'Overview'], ...ELEZ_TABS.slice(1)];
 export const isMidtermTab = (t: ElezTab) => MIDTERM_TABS.some(([k]) => k === t);
 export const elezTabs = (now: number): readonly Tab[] => (now >= RESULTS_WINDOW.to ? [...ROAD_TABS, ...MIDTERM_TABS.slice(1)] : ELEZ_TABS);

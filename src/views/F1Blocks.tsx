@@ -49,13 +49,13 @@ export function F1Home({ d, f1, status, news, now, go, next, latest, weekend }: 
 
       {next}
       {latest}
-      <PointsCard d={d} rows={f1.drivers} shown={8} head={<Head to="now" label="Now">Drivers, {f1.season}</Head>} />
-      <PointsCard d={d} rows={f1.constructors} teams shown={8} head={<Head to="now" label="Now">Constructors, {f1.season}</Head>} />
+      <PointsCard d={d} rows={f1.drivers} shown={8} head={<Head to="now" label="Race weekend">Drivers, {f1.season}</Head>} />
+      <PointsCard d={d} rows={f1.constructors} teams shown={8} head={<Head to="now" label="Race weekend">Constructors, {f1.season}</Head>} />
       {weekend}
       {d && <FastCars d={d} head={<Head to="power" label="Power">The fastest cars</Head>} />}
       {d && <TeamMates d={d} shown={6} head={<Head to="power" label="Power">Team-mates in qualifying</Head>} />}
       {news.length > 0 && <section className="ocard">
-        <Head to="now" label="Now">Headlines</Head>
+        <Head to="now" label="Race weekend">Headlines</Head>
         <div className="onews">{news.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
       {d && H && H.champions.length > 0 && <>

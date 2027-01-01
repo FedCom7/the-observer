@@ -6,6 +6,8 @@ import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
 import { evenGrid } from './evenGrid';
 import { Score, inOrder } from './common';
 import { Crest } from './NextGame';
+import { LiveWidget } from './LiveWidget';
+import { matchAttrs } from './matchAttrs';
 
 /** Last night's games and today's (Rome sports days), refreshed every 30 s while one is on. */
 export function useLeagueGames(key: 'mlb' | 'nba', now: number): { today: LeagueGame[]; yesterday: LeagueGame[] } | null {
@@ -33,11 +35,12 @@ export function LeagueGameCard({ g }: { g: LeagueGame }) {
   const L = g.line;
   const live = g.state === 'in';
   const sides = inOrder(g) ?? [];
+  if (live) return <LiveWidget e={g} />;
   const detail = g.state === 'pre'
     ? [L.series, L.probables && `SP ${L.probables}`, g.tv].filter(Boolean).join(' · ')
     : live ? [L.situation, L.lastPlay].filter(Boolean).join(' · ') : [L.series, L.leaders ?? L.headline].filter(Boolean).join(' · ');
   return (
-    <div style={{ border: `1px solid ${live ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '10px 12px', background: live ? 'color-mix(in srgb, #ff453a 7%, var(--o-card))' : 'var(--o-card)', fontSize: 13 }}>
+    <div {...matchAttrs(g.espn)} style={{ border: `1px solid ${live ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '10px 12px', background: live ? 'color-mix(in srgb, #ff453a 7%, var(--o-card))' : 'var(--o-card)', fontSize: 13 }}>
       {sides.map(s => (
         <div key={s.abbr} style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: s.winner ? 700 : 400, color: g.state === 'post' && s.winner === false ? 'var(--o-ink3)' : 'var(--o-ink)' }}>
           <Crest side={s} size={18} />
@@ -49,6 +52,7 @@ export function LeagueGameCard({ g }: { g: LeagueGame }) {
         {g.state === 'pre' ? `${hhmm(g.start)} Rome${isNight(g.start) ? ' · night' : ''}` : g.clock ?? (live ? 'Live' : 'Final')}
       </div>
       {detail && <div style={{ fontSize: 11, marginTop: 3, color: 'var(--o-ink2)' }}><Score>{detail}</Score></div>}
+      {g.place && <div style={{ fontSize: 11, marginTop: 3, color: 'var(--o-ink3)' }}>{g.place}</div>}
     </div>
   );
 }

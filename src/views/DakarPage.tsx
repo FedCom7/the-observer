@@ -77,7 +77,7 @@ export function DakarPage() {
             </div>
           </section>
           {next}
-          <LeadersCard dk={dakar} head={<Head to="now" label="Now">{live ? `Leaders after ${r?.stage ? `stage ${r.stage}` : 'the prologue'}` : `Champions of ${r?.edition}`}</Head>} />
+          <LeadersCard dk={dakar} head={<Head to="now" label="This edition">{live ? `Leaders after ${r?.stage ? `stage ${r.stage}` : 'the prologue'}` : `Champions of ${r?.edition}`}</Head>} />
           <NumbersCard stages={stages} head={<Head to="route" label="Route">The route in numbers</Head>} />
           {ds && <>
             <MakesCard s={ds} since={2009} head={<Head to="power" label="Manufacturers">The winning makes</Head>} />
@@ -86,7 +86,7 @@ export function DakarPage() {
             <DakarTally s={ds} k="bike" by="name" shown={6} head={<Head to="history" label="History">Most wins by bike</Head>} />
             <LastWinners s={ds} shown={3} head={<Head to="history" label="History">The last winners</Head>} />
           </>}
-          <Headlines shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          <Headlines shown={4} head={<Head to="now" label="This edition">Headlines</Head>} />
           {route(<Head to="route" label="Route">The {dakar.edition} route</Head>)}
         </>}
     </>

@@ -2,11 +2,12 @@
 // probable pitchers, odds, predictor, weather, preview) and what happens during it (scoring, lineups,
 // team stats, box score, situation, win probability). ESPN's JSON is untyped, so it is read as `any`.
 import { MIN } from '../core/time';
-import type { EventState, ObsEvent } from '../core/types';
+import type { EventState, LivePlay, ObsEvent } from '../core/types';
+import { playOf, withSituation } from './play';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports';
 
-export interface CastTeam { id: string; abbr: string; name: string; logo?: string; logoDark?: string; score?: string; record?: string; color?: string; winner?: boolean; rank?: number }
+export interface CastTeam { id: string; abbr: string; name: string; logo?: string; logoDark?: string; score?: string; record?: string; color?: string; alt?: string; winner?: boolean; rank?: number }
 export interface CastLead { cat: string; name: string; value: string; photo?: string }
 export interface CastInjury { name: string; pos: string; status: string; detail: string }
 export interface CastPitcher { name: string; line: string; photo?: string; hand?: string }
@@ -40,6 +41,7 @@ export interface Cast {
   events: CastPlay[];
   lineups?: Pair<CastLineup>;
   stats: [string, string, string][];
+  play?: LivePlay;
   situation?: string;
   lastPlay?: string;
   linescore?: { labels: string[]; away: string[]; home: string[] };
@@ -62,12 +64,12 @@ function team(c: any): CastTeam {
     abbr: t.abbreviation ?? '',
     name: t.shortDisplayName ?? t.nickname ?? t.name ?? t.displayName ?? '',
     logo: pick('default') ?? t.logo, logoDark: pick('dark'),
-    score: c.score, record: rec?.summary ?? rec?.displayValue, color: t.color ? `#${t.color}` : undefined,
+    score: c.score, record: rec?.summary ?? rec?.displayValue, color: t.color ? `#${t.color}` : undefined, alt: t.alternateColor ? `#${t.alternateColor}` : undefined,
     winner: c.winner, rank: rank && rank <= 25 ? rank : undefined,
   };
 }
 
-const KIND: [RegExp, CastPlay['kind']][] = [[/own goal/i, 'own'], [/penalty - scored/i, 'pen'], [/goal/i, 'goal'], [/red card/i, 'red'], [/yellow card/i, 'yellow'], [/substitution/i, 'sub'], [/touchdown/i, 'td'], [/field goal/i, 'fg'], [/safety/i, 'safety']];
+const KIND: [RegExp, CastPlay['kind']][] = [[/field goal/i, 'fg'], [/own goal/i, 'own'], [/penalty - scored/i, 'pen'], [/goal/i, 'goal'], [/red card/i, 'red'], [/yellow card/i, 'yellow'], [/substitution/i, 'sub'], [/touchdown/i, 'td'], [/safety/i, 'safety']];
 const kindOf = (t: string): CastPlay['kind'] => KIND.find(([re]) => re.test(t))?.[1] ?? 'other';
 
 /** Team stats worth comparing side by side, by sport (ESPN labels). */
@@ -77,13 +79,15 @@ const STATS: Record<string, string[]> = {
   basketball: ['FG', 'Field Goal %', '3PT', 'FT', 'Rebounds', 'Assists', 'Turnovers', 'Steals', 'Blocks', 'Points in Paint', 'Fast Break Points', 'Largest Lead'],
 };
 
-function teamStats(j: any, sport: string, homeId: string): [string, string, string][] {
+/** `full`: every number ESPN has, the chosen ones first. */
+function teamStats(j: any, sport: string, homeId: string, full = false): [string, string, string][] {
   const ts: any[] = j.boxscore?.teams ?? [];
   if (ts.length < 2 || !STATS[sport]) return [];
   const home = ts.find(t => String(t.team?.id) === homeId) ?? ts[1];
   const away = ts.find(t => t !== home) ?? ts[0];
   const val = (t: any, label: string) => t.statistics?.find((s: any) => s.label === label)?.displayValue;
-  return STATS[sport].map(l => {
+  const labels = full ? [...new Set([...STATS[sport], ...(home.statistics ?? []).map((s: any) => s.label).filter(Boolean)])] as string[] : STATS[sport];
+  return labels.map(l => {
     const a = val(away, l), h = val(home, l);
     if (a === undefined || h === undefined) return null;
     // ESPN gives soccer ratios as 0.9: show them as percentages
@@ -108,6 +112,7 @@ function boxOf(j: any, sport: string, full: boolean): Pair<CastBox[]> | undefine
       if (sortBy !== undefined) rows = rows.sort((a: any, b: any) => Number(b.vals[sortBy]) - Number(a.vals[sortBy]));
       return { title, cols: idx.map(i => cols[i]), rows: rows.slice(0, full ? undefined : take).map((r: any) => ({ name: r.name, vals: idx.map(i => r.vals[i] ?? '') })) };
     };
+    if (sport === 'football' && full) return s.map(x => table(x, String(x.name ?? '').replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase()), 99)).filter(Boolean) as CastBox[];
     if (sport === 'football') {
       const by = (n: string) => s.find(x => x.name === n);
       return [table(by('passing'), 'Passing', 2, [0, 1, 3, 4]), table(by('rushing'), 'Rushing', 3, [0, 1, 3]), table(by('receiving'), 'Receiving', 4, [0, 1, 3])].filter(Boolean) as CastBox[];
@@ -156,8 +161,9 @@ function situationOf(j: any, sport: string, comp: any): { situation?: string; la
       lastPlay: s.lastPlay?.text ?? j.plays?.filter((p: any) => p.type?.type !== 'start-batterpitcher').slice(-1)[0]?.text,
     };
   }
-  if (sport === 'football' && s) {
-    return { situation: [s.downDistanceText ?? s.shortDownDistanceText, s.isRedZone ? 'red zone' : ''].filter(Boolean).join(' · ') || undefined, lastPlay: s.lastPlay?.text ?? j.drives?.current?.plays?.slice(-1)[0]?.text };
+  if (sport === 'football') {
+    const p = playOf(sport, comp, j);
+    return { situation: [p?.situation, p?.red ? 'red zone' : ''].filter(Boolean).join(' · ') || undefined, lastPlay: p?.lastPlay };
   }
   if (sport === 'basketball') return { lastPlay: j.plays?.slice(-1)[0]?.text };
   if (sport === 'soccer') return { lastPlay: j.commentary?.slice(-1)[0]?.text };
@@ -242,7 +248,8 @@ export function parseCast(j: any, sport: string, full = false): Cast | null {
       score: `${p.awayScore}-${p.homeScore}`, kind: kindOf(p.type?.text ?? ''),
     }));
   } else if (sport === 'baseball') {
-    scoring = (j.plays ?? []).filter((p: any) => p.scoringPlay).map((p: any) => ({
+    // ESPN writes some runs twice: one line for each new score
+    scoring = (j.plays ?? []).filter((p: any) => p.scoringPlay).filter((p: any, i: number, l: any[]) => !i || p.awayScore !== l[i - 1].awayScore || p.homeScore !== l[i - 1].homeScore).map((p: any) => ({
       clock: `${p.period?.type === 'Bottom' ? 'Bot' : 'Top'} ${p.period?.number ?? ''}`, team: p.period?.type === 'Bottom' ? home.abbr : away.abbr,
       text: p.text ?? '', score: `${p.awayScore}-${p.homeScore}`, kind: 'run' as const,
     }));
@@ -267,7 +274,9 @@ export function parseCast(j: any, sport: string, full = false): Cast | null {
   const playoff = comp.series?.summary ?? (Array.isArray(comp.series) ? comp.series[0]?.summary : undefined);
   const art = j.article;
   const sit = state === 'in' ? situationOf(j, sport, comp) : {};
-  const broadcasts: string[] = (j.broadcasts ?? []).map((b: any) => b.media?.shortName ?? b.station).filter(Boolean);
+  // The header lists the national channels; the other list has the foreign-language feeds too
+  const national = (comp.broadcasts ?? []).filter((b: any) => b.isNational && b.type?.shortName === 'TV');
+  const broadcasts: string[] = (national.length ? national : j.broadcasts ?? []).map((b: any) => b.media?.shortName ?? b.station).filter(Boolean);
 
   return {
     updated: Date.now(),
@@ -296,8 +305,9 @@ export function parseCast(j: any, sport: string, full = false): Cast | null {
       const L = { away: lineup(a, sport), home: lineup(h, sport) };
       return L.away.starters.length || L.home.starters.length ? L : undefined;
     })() : undefined,
-    stats: state === 'pre' ? [] : teamStats(j, sport, home.id),
+    stats: state === 'pre' ? [] : teamStats(j, sport, home.id, full),
     ...sit,
+    play: state === 'in' ? playOf(sport, comp, j) : undefined,
     linescore,
     box: state === 'pre' ? undefined : boxOf(j, sport, full),
     decisions: dec || undefined,
@@ -328,5 +338,5 @@ export async function loadCast(e: Pick<ObsEvent, 'espn' | 'state'>): Promise<Cas
   if (!e.espn) return null;
   const { sport, league, id } = e.espn;
   const ttl = e.state === 'in' ? 15e3 : e.state === 'post' ? 30 * MIN : 5 * MIN;
-  return parseCast(await memJSON<any>(`${SITE}/${sport}/${league}/summary?event=${id}`, ttl), sport);
+  return parseCast(await withSituation(await memJSON<any>(`${SITE}/${sport}/${league}/summary?event=${id}`, ttl), sport, league, id), sport);
 }

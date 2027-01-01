@@ -10,7 +10,7 @@ export const STATUS: Record<string, { label: string; color: string }> = {
 };
 export const pill = (s: string) => STATUS[s] ?? { label: s, color: 'var(--o-ink3)' };
 
-export const SPACE_TABS = [['home', 'Home'], ['now', 'Now'], ['artemis', 'Artemis'], ['iss', 'ISS'], ['spacex', 'SpaceX'], ['class', 'Astronaut class'], ['history', 'History']] as const;
+export const SPACE_TABS = [['home', 'Home'], ['now', 'In orbit'], ['artemis', 'Artemis'], ['iss', 'ISS'], ['spacex', 'SpaceX'], ['class', 'Astronaut class'], ['history', 'History']] as const;
 export type SpaceTab = typeof SPACE_TABS[number][0];
 
 /** "P190DT23H9M10S" → days (Launch Library durations). */

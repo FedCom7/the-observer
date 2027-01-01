@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useGrow, useWidth } from '../components/charts';
+import { LiveOcard } from '../components/LiveWidget';
 import { Score, inOrder } from '../components/common';
 import { placeLabels } from '../components/power';
 import { NextGame } from '../components/NextGame';
@@ -256,6 +257,7 @@ function withGames(c: TeamData['card'], past: ObsEvent[]): TeamData['card'] {
 }
 
 function LiveCard({ e }: { e: ObsEvent }) {
+  if (e.espn && e.home && e.away) return <LiveOcard e={e} className="s-last" />;
   const [first, second] = inOrder(e) ?? [];
   return (
     <div className="ocard s-last">

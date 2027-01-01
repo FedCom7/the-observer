@@ -98,14 +98,14 @@ export function TennisPage() {
           ]} />
           {nextCard}
           {last && <section className="ocard">
-            <Head to="now" label="Now">The champions of {year}</Head>
+            <Head to="now" label="Scores & ranking">The champions of {year}</Head>
             <div className="olist">{draws.filter(x => x.year === year).map(x => {
               const f = x.matches.find(m => m.round === 'Final'), w = f?.players.find(p => p.winner), l = f?.players.find(p => !p.winner);
               return <div key={x.slam} style={{ padding: '7px 0' }}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13.5 }}><span><Mark c={slamColor(x.slam)} />{x.slam}</span><Score as="b">{w?.name ?? 'Under way'}</Score></div>
                 {w && l && <div style={{ ...ink3, fontSize: 12, textAlign: 'right' }}><Score>beat {l.name} {w.sets.map((s, i) => `${s.g}–${l.sets[i]?.g ?? ''}`).join(' ')}</Score></div>}</div>;
             })}</div>
           </section>}
-          {ranking(<Head to="now" label="Now">ATP ranking</Head>, 7)}
+          {ranking(<Head to="now" label="Scores & ranking">ATP ranking</Head>, 7)}
           {ts?.elo && <section className="ocard">
             <Head to="power" label="Power">The strongest today</Head>
             <Rank first="160px" last="44px" shown={7} rows={ts.elo.rows.slice(0, 16).map(r => ({ k: r.name, label: r.name, v: Math.max(0, r.elo - 1700), text: r.elo.toFixed(0), color: d.rankings?.ranks.some(x => x.country === 'ITA' && sameName(x.name, r.name)) ? GOLD : undefined }))} />
@@ -113,7 +113,7 @@ export function TennisPage() {
           </section>}
           <Italians d={d} head={<Head to="players" label="Players">Italians in the top 100</Head>} />
           <section className="ocard"><Head to="history" label="History">Most Grand Slam titles</Head><TitlesChart d={d} shown={8} /></section>
-          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Scores & ranking">Headlines</Head>} />
           <RecordRace t={d} head={<Head to="history" label="History">The race for the record</Head>} />
           {strip}
           <section className="ocard" data-full><Head to="slams" label="The Slams">The last ten years</Head><RecentChampions d={d} n={10} /></section>

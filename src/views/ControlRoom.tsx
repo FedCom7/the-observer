@@ -3,6 +3,8 @@ import { useMatch, useNavigate } from 'react-router-dom';
 import { PassionTerminal } from './PassionTerminal';
 import { LiveWall } from './LiveWall';
 import { Center } from './Center';
+import { GamePage } from './GamePage';
+import { LiveTile, LiveWidget } from '../components/LiveWidget';
 import { Score, Tag, Tbc, inOrder, useSpoiler } from '../components/common';
 import { Theatre } from '../components/Theatre';
 import { MobileNav } from '../components/MobileNav';
@@ -63,13 +65,14 @@ export function ControlRoom() {
   const current = selected && selected in PASSION ? selected : undefined;
   const wall = Boolean(useMatch('/live'));
   const center = Boolean(useMatch('/center'));
+  const g = useMatch('/game/:sport/:league/:id')?.params, game = g ? `${g.sport}/${g.league}/${g.id}` : null;
   const open = (p: PassionId) => nav(p === current ? '/' : `/p/${p}`);
   useEffect(() => {
-    if (!current && !wall && !center) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && nav('/');
+    if (!current && !wall && !center && !game) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; if (game && window.history.state?.idx > 0) nav(-1); else nav('/'); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [current, wall, center, nav]);
+  }, [current, wall, center, game, nav]);
   // Cmd+K or Ctrl+K opens the search from anywhere
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); nav('/center'); document.querySelector<HTMLInputElement>('.ctr-search input')?.focus(); } };
@@ -79,7 +82,18 @@ export function ControlRoom() {
   const live = events.filter(e => e.state === 'in');
   const next72 = events.filter(e => e.state === 'pre' && e.start > now && e.start - now < 72 * HOUR);
 
-  const room = useRoomFit(wall ? 'live' : center ? 'center' : current);
+  const room = useRoomFit(game ? 'game' : wall ? 'live' : center ? 'center' : current);
+
+  if (game) {
+    return (
+      <div className="room room-term" id="room">
+        <TopBar liveCount={live.length} next72={next72} />
+        <Rail live={live} open={open} />
+        <GamePage key={game} path={game} />
+        <MobileNav live={live} open={open} />
+      </div>
+    );
+  }
 
   if (wall) {
     return (
@@ -232,7 +246,7 @@ function TMinus({ open }: { open: (p: PassionId) => void }) {
           <div key={e.id} className={`tm-row${e.start - now < 12 * HOUR ? ' soon' : ''}`} data-p={e.passion} tabIndex={0}
             onClick={() => open(e.passion)} onKeyDown={k => k.key === 'Enter' && open(e.passion)}>
             <i style={{ background: passionColor(e.passion) }} />
-            <div className="t"><b>{e.title}<Tbc e={e} /></b><small>{dayShort(e.start)} {e.approx ? '≈' : ''}{hhmm(e.start)} · {PASSION[e.passion].name}{e.tv ? ` · ${e.tv}` : ''}</small></div>
+            <div className="t"><b>{e.title}<Tbc e={e} /></b><small>{dayShort(e.start)} {e.approx ? '≈' : ''}{hhmm(e.start)} · {e.home && e.place ? e.place : PASSION[e.passion].name}{e.tv ? ` · ${e.tv}` : ''}</small></div>
             <div className="cd">{countdown(e.start - now)}<small>T-MINUS</small></div>
           </div>
         ))}
@@ -245,6 +259,7 @@ function TMinus({ open }: { open: (p: PassionId) => void }) {
 function GameCard({ e, now, open }: { e: ObsEvent; now: number; open: (p: PassionId) => void }) {
   const fin = e.state === 'post', pre = e.state === 'pre';
   const teams = inOrder(e);
+  if (e.state === 'in') return teams && e.espn ? <LiveWidget e={e} /> : <LiveTile e={e} onOpen={() => open(e.passion)} />;
   return (
     <div className="game" data-p={e.passion} tabIndex={0} onClick={() => open(e.passion)} onKeyDown={k => k.key === 'Enter' && open(e.passion)}
       style={isMineGame(e) ? { boxShadow: 'inset 2px 0 0 var(--now)' } : undefined}>
@@ -259,7 +274,7 @@ function GameCard({ e, now, open }: { e: ObsEvent; now: number; open: (p: Passio
           {e.sub && <Score className="note">{e.sub}</Score>}
         </>
       )}
-      {teams && e.sub && <div className="note">{e.sub}</div>}
+      {teams && (e.sub || e.place) && <div className="note">{[e.sub, e.place].filter(Boolean).join(' · ')}</div>}
     </div>
   );
 }

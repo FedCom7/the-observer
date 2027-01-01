@@ -22,6 +22,7 @@ export function GameRow({ g, sport, league, me }: { g: Result; sport: ResultTeam
     <div className="rs-game" role="button" {...matchAttrs({ sport, league: sport === 'soccer' ? 'all' : league, id: g.id })}>
       <small>{dayShort(g.date)}{[g.comp, g.round].some(Boolean) ? ' · ' : ''}{[g.comp, g.round].filter(Boolean).join(' · ')}{me && <Score><em className={`r-${res}`}>{res}</em></Score>}</small>
       {row(g.home)}{row(g.away)}
+      {g.venue && <small>{g.venue}</small>}
     </div>
   );
 }

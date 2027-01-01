@@ -7,7 +7,7 @@ import { getJSON } from '../core/fetcher';
 import { dayLong } from '../core/time';
 import type { Feeder, MoreData, Wrc } from '../sources/more';
 
-export const MORE_TABS = [['home', 'Home'], ['now', 'Now'], ['motogp', 'MotoGP'], ['feeder', 'F2 & F3'], ['wrc', 'WRC'], ['classics', 'Indy & Daytona'], ['vendee', 'Vendée Globe']] as const;
+export const MORE_TABS = [['home', 'Home'], ['now', 'Coming up'], ['motogp', 'MotoGP'], ['feeder', 'F2 & F3'], ['wrc', 'WRC'], ['classics', 'Indy & Daytona'], ['vendee', 'Vendée Globe']] as const;
 export type MoreTab = typeof MORE_TABS[number][0];
 
 interface MgpRow { pos: number | null; rider: string; number: number | null; nation: string; team: string; make: string; laps: number | null; time: string | null; gap: string | null; speed: number | null; points: number; status: string | null; grid?: number }

@@ -71,7 +71,7 @@ export type CySection = 'monument' | 'grand' | 'classic' | 'week' | 'other';
 export const SECTIONS: { key: CySection; label: string }[] = [
   { key: 'grand', label: 'Grand Tours' }, { key: 'monument', label: 'Monuments' }, { key: 'classic', label: 'Major classics' }, { key: 'week', label: 'Week-long tours' }, { key: 'other', label: 'Other races' },
 ];
-export const CY_TABS = [['home', 'Home'], ['now', 'Now'], ['grand', 'Grand Tours'], ['monument', 'Monuments'], ['classic', 'Major classics'], ['week', 'Week-long tours'], ['other', 'Other races'], ['history', 'History']] as const;
+export const CY_TABS = [['home', 'Home'], ['now', 'This season'], ['grand', 'Grand Tours'], ['monument', 'Monuments'], ['classic', 'Major classics'], ['week', 'Week-long tours'], ['other', 'Other races'], ['history', 'History']] as const;
 export type CyTab = typeof CY_TABS[number][0];
 export const sectionOf = (r: CyRace): CySection => r.tag === 'monument' ? 'monument' : r.tag === 'grand' ? 'grand' : r.kind === 'champs' ? 'other' : !r.tag && r.tier === 2 && r.kind === 'one-day' ? 'classic' : !r.tag && r.tier === 2 ? 'week' : 'other';
 

@@ -87,7 +87,7 @@ export function SpacePage() {
             ['Next to the Moon', artemisNext ? `${artemisNext.mission}, ${netLabel(artemisNext)}` : '–'],
           ]} honours={[[people.length || '–', 'people in space now'], ...(h ? [[h.crewed.length, 'crewed launches since 1961'] as [number, string]] : []), [Math.floor((now - CREWED_SINCE) / DAY).toLocaleString('en-US'), 'days the ISS has never been empty'], ...(sx ? [[sx.stats.total, 'SpaceX launches'] as [number, string]] : [])]} />
           {nextLaunch}
-          {inOrbit(<Head to="now" label="Now">In orbit now</Head>)}
+          {inOrbit(<Head to="now" label="In orbit">In orbit now</Head>)}
           <section className="ocard">
             <Head to="artemis" label="Artemis">Artemis, back to the Moon</Head>
             {artemisNext && (
@@ -136,7 +136,7 @@ export function SpacePage() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>{corps.members.map(m => m.image && <img key={m.name} className="sp-face" src={m.image} alt={m.name} title={m.name} loading="lazy" style={{ width: 40, height: 40 }} />)}</div>
             </section>
           )}
-          <section className="ocard"><Head to="now" label="Now">Headlines</Head><NewsList items={news} shown={4} /></section>
+          <section className="ocard"><Head to="now" label="In orbit">Headlines</Head><NewsList items={news} shown={4} /></section>
           {h && <CrewedByYear h={h} full head={<Head to="history" label="History">Sixty-five years of crewed launches</Head>} />}
           <Milestones head={<Head to="history" label="History">Milestones</Head>} />
         </>}

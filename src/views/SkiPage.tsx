@@ -112,11 +112,11 @@ export function SkiPage() {
             ...([['women', "women's"], ['men', "men's"]] as const).flatMap(([g, w]) => (globes(g)[0] ? [[globes(g)[0][1], `big globes, ${globes(g)[0][0]}, the ${w} record`] as [number, string]] : [])),
           ] : []} />
           {nextCard}
-          {standing('women', <Head to="now" label="Now">Women's World Cup</Head>, 6)}
-          {standing('men', <Head to="now" label="Now">Men's World Cup</Head>, 6)}
+          {standing('women', <Head to="now" label="World Cup">Women's World Cup</Head>, 6)}
+          {standing('men', <Head to="now" label="World Cup">Men's World Cup</Head>, 6)}
           {latest.length > 0 && (
             <section className="ocard">
-              <Head to="now" label="Now">Last podiums</Head>
+              <Head to="now" label="World Cup">Last podiums</Head>
               <div className="olist">{latest.slice(0, 12).map((r, i) => (
                 <div key={r.raceid} className="r" data-more={i >= 4 || undefined} style={{ gridTemplateColumns: '78px 1fr' }}>
                   <time>{dayShort(Date.parse(r.start))}</time>
@@ -142,7 +142,7 @@ export function SkiPage() {
               <Rank first="150px" last="24px" shown={5} color="var(--o-s3)" rows={globes(g).slice(0, 14).map(([n, c]) => ({ k: n, label: n, v: c, title: season.history[g].filter(h => h.ALL?.name === n).map(h => h.year).join(', ') }))} />
             </section>
           ))}
-          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="World Cup">Headlines</Head>} />
           {worlds.length > 0 && worldsCard(<Head to="worlds" label="Crans-Montana 2027">{`${ski.worlds!.place} World Championships`}</Head>)}
         </>}
     </>

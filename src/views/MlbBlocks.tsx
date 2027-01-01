@@ -49,7 +49,7 @@ export function MlbHome({ d, mlb, all, news, now, go, next, spotlight }: MlbHome
 
       {next}
       {spotlight}
-      {(['AL', 'NL'] as const).map(l => <Seeds key={l} lg={l} all={all} d={d} phase={mlb?.phase} head={<Head to="now" label="Now">{LEAGUE[l]}: the playoff teams</Head>} />)}
+      {(['AL', 'NL'] as const).map(l => <Seeds key={l} lg={l} all={all} d={d} phase={mlb?.phase} head={<Head to="now" label="Games & standings">{LEAGUE[l]}: the playoff teams</Head>} />)}
       <BestTeams d={d} all={all} head={<Head to="power" label="Power">The best run differentials</Head>} />
 
       {d && <>
@@ -59,7 +59,7 @@ export function MlbHome({ d, mlb, all, news, now, go, next, spotlight }: MlbHome
       </>}
 
       {news.length > 0 && <section className="ocard">
-        <Head to="now" label="Now">Headlines</Head>
+        <Head to="now" label="Games & standings">Headlines</Head>
         <div className="onews">{news.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
 

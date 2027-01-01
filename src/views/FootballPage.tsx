@@ -1,3 +1,4 @@
+import { LiveOcard } from '../components/LiveWidget';
 import { useState, type ReactNode } from 'react';
 import { PointsBars } from '../components/charts';
 import { CupsPast } from '../components/Archives';
@@ -35,7 +36,7 @@ export function FootballPage() {
   const final = wc?.matches.find(m => m.stage === 'final');
   const latest = wc?.champion ? { year: wc.year, abbr: wc.champion.abbr, runnerUp: wc.runnerUp?.abbr, score: final ? `${wc.champion.score}–${wc.runnerUp?.score}` : '', goals: wc.goals, matches: wc.matches.length } : null;
   const Head = headTo(setTab);
-  const next = (
+  const next = italyNext?.state === 'in' && italyNext.espn && italyNext.home && italyNext.away ? <LiveOcard e={italyNext} className="s-next" /> : (
     <section className="ocard s-next" data-first>
       <div className="lab">{italyNext?.state === 'in' ? <span style={{ color: '#ff453a' }}>● Italy live · {italyNext.clock}</span> : 'Italy · next match'}</div>
       {italyNext ? (
@@ -111,13 +112,13 @@ export function FootballPage() {
               ...(nwc ? [['Next World Cup', `${nwc.year}, ${nwc.hosts.join(', ')}`] as [string, ReactNode]] : []),
             ]} honours={[[WC_WINNERS.filter(x => x[1] === 'ITA').length, 'World Cups of Italy'], [EURO_WINNERS.filter(x => x[1] === 'ITA').length, 'Euros of Italy'], ...(italyElo ? [[`${italyElo.rank}${['th', 'st', 'nd', 'rd'][italyElo.rank % 100 >= 11 && italyElo.rank % 100 <= 13 ? 0 : italyElo.rank % 10] ?? 'th'}`, 'in the Elo ranking'] as [ReactNode, string]] : [])]} />
             {next}
-            {ahead(<Head to="now" label="Now">The next tournaments</Head>)}
-            {myGroup(<Head to="now" label="Now">{`Italy's group: ${mine?.name.replace('Group ', '')}`}</Head>, 4)}
+            {ahead(<Head to="now" label="Road to the Euros">The next tournaments</Head>)}
+            {myGroup(<Head to="now" label="Road to the Euros">{`Italy's group: ${mine?.name.replace('Group ', '')}`}</Head>, 4)}
             {fs?.elo && <section className="ocard"><Head to="power" label="Power">The strongest teams</Head><Rank shown={8} rows={fs.elo.table.slice(0, 20).map(t => ({ k: t.code, label: `${t.rank}. ${t.name}`, v: t.rating - fs.elo!.table[39].rating + 40, text: t.rating, color: t.code === 'IT' ? AZZURRO : 'var(--o-s1)' }))} /><Src>World Football Elo</Src></section>}
             <section className="ocard"><Head to="history" label="History">World Cup titles</Head><Rank rows={count(WC_WINNERS)} /></section>
             <section className="ocard"><Head to="history" label="History">European titles</Head><Rank shown={6} rows={count(EURO_WINNERS)} /></section>
             <LastFinals latest={latest} shown={6} head={<Head to="history" label="History">The last finals</Head>} />
-            <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+            <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Road to the Euros">Headlines</Head>} />
             {fs?.elo && <ItalyForm e={fs.elo} head={<Head to="italy" label="Italy">Italy, match by match</Head>} />}
             {fs?.elo && <BigNations e={fs.elo} head={<Head to="power" label="Power">The big nations since 2000</Head>} />}
             <GoalsPerMatch latest={latest} head={<Head to="history" label="History">Goals per match at every World Cup</Head>} />

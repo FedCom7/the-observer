@@ -13,7 +13,7 @@ import { memJSON } from '../sources/gamecast';
 import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
 import { Best, BusyClubs, ByDecade, DivisionRace, EverySeries, SeriesRecords, SomeMoves, StatBars, TeamSplits, Titles, WarLeaders } from './MlbBlocks';
 
-export const MLB_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['offseason', 'Off-season'], ['history', 'History'], ['how', 'How it works']] as const;
+export const MLB_TABS = [['home', 'Home'], ['now', 'Games & standings'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['offseason', 'Off-season'], ['history', 'History'], ['how', 'How it works']] as const;
 export type MlbTab = typeof MLB_TABS[number][0];
 
 export interface MlbTeam { id: number; abbr: string; name: string; short: string; league: 'AL' | 'NL'; division: string; espn: string | null; color: string | null; alt: string | null }

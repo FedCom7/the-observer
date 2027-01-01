@@ -12,7 +12,7 @@ import { getJSON } from '../core/fetcher';
 import { dayShort, fmt, hhmm } from '../core/time';
 import { ROUNDS, type DrawMatch, type DrawPlayer, type TennisData } from '../sources/tennis';
 
-export const TENNIS_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['players', 'Players'], ['slams', 'The Slams'], ['history', 'History'], ['how', 'How it works']] as const;
+export const TENNIS_TABS = [['home', 'Home'], ['now', 'Scores & ranking'], ['power', 'Power'], ['players', 'Players'], ['slams', 'The Slams'], ['history', 'History'], ['how', 'How it works']] as const;
 export type TennisTab = typeof TENNIS_TABS[number][0];
 
 interface EloRow { rank: number; name: string; age: number | null; elo: number; hardRank: number; hard: number; clayRank: number; clay: number; grassRank: number; grass: number; peak: number; peakMonth: string | null; atp: number | null }

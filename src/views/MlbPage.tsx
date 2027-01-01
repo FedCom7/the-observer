@@ -1,6 +1,7 @@
 import { useGrow, useWidth } from '../components/charts';
 import { LeaguePast } from '../components/Archives';
 import { Score } from '../components/common';
+import { LiveOcard } from '../components/LiveWidget';
 import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
 import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
@@ -42,12 +43,12 @@ export function MlbPage() {
     : mlb.phase === 'pre' && mlb.regStart ? `Opening day is ${dayLong(mlb.regStart)}.`
     : `Week ${mlb.week ?? '–'} of the regular season.${best ? ` Best record: ${best.name}, ${best.w}–${best.l}.` : ''}${day ? ` ${day.today.length} games today.` : ''}`;
 
-  const lead = (
+  const lead = live[0] ? <LiveOcard e={live[0]} /> : (
     <section className="ocard">
-      <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now · {live.length}</span> : 'Next first pitch'}</div>
-      {live[0] ? <LiveLine g={live[0]} /> : next ? <>
+      <div className="lab">Next first pitch</div>
+      {next ? <>
         <h3 style={{ margin: '4px 0' }}>{next.title}</h3>
-        <div className="when" style={{ fontSize: 13, color: 'var(--o-ink2)' }}>{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}{next.sub ? ` · ${next.sub}` : ''}</div>
+        <div className="when" style={{ fontSize: 13, color: 'var(--o-ink2)' }}>{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}{next.sub ? ` · ${next.sub}` : ''}{next.place ? ` · ${next.place}` : ''}</div>
         <div className="s-cd">{countdown(next.start - now)}<small>T-minus</small></div>
       </> : mlb?.phase === 'pre' && mlb.regStart ? <><h3 style={{ margin: '4px 0' }}>Opening day</h3><div style={{ fontSize: 13, color: 'var(--o-ink2)' }}>{dayLong(mlb.regStart)}</div><div className="s-cd">{countdown(mlb.regStart - now)}<small>T-minus</small></div></>
         : mlb?.phase === 'off' ? <><h3 style={{ margin: '4px 0' }}>Season over</h3><div style={{ fontSize: 13, color: 'var(--o-ink2)' }}>Spring training starts in February, the season in late March.</div></> : <div>No game today.</div>}
@@ -148,15 +149,6 @@ export function MlbPage() {
         <div className="osrc">Source: ESPN standings</div>
       </section>}
       </>}
-    </>
-  );
-}
-
-function LiveLine({ g }: { g: { away?: { name: string; score?: string }; home?: { name: string; score?: string }; clock?: string; line: { situation?: string } } }) {
-  return (
-    <>
-      <Score as="div" className="s-cd">{g.away?.name} {g.away?.score} – {g.home?.score} {g.home?.name}</Score>
-      <div className="when" style={{ marginTop: 8 }}>{g.clock}{g.line.situation ? ` · ${g.line.situation}` : ''}</div>
     </>
   );
 }

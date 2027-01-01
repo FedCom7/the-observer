@@ -77,7 +77,7 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
       {next}
 
       <section className="ocard">
-        <Head to="now" label="Now">{idle ? `Last season, ${latest?.season}` : 'This season'}</Head>
+        <Head to="now" label="This season">{idle ? `Last season, ${latest?.season}` : 'This season'}</Head>
         <div className="kpis">{(soccer
           ? [[c?.pos ? nth(c.pos) : '–', 'In Serie A'], [c?.pts ?? '–', 'Points'], [c ? `${c.w}-${c.d}-${c.l}` : '–', 'Won, drawn, lost']]
           : texas ? [[c?.record ?? '–', c?.standing ?? 'Record'], [ap ? `#${ap}` : 'NR', 'AP poll'], [odds ? `${odds.title > 0 && odds.title < 1 ? '<1' : Math.round(odds.title)}%` : '–', 'National title']]
@@ -90,8 +90,8 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
       </section>
 
       {table && table.rows.length > 0 && <TableCard table={table} head={<Head to="power" label="Power">{soccer ? 'Serie A' : texas ? 'SEC' : dodgers ? 'NL West' : 'AFC East'}</Head>} />}
-      {dodgers && <><DodgersOctober d={mlb} head={<Head to="now" label="Now">October</Head>} /><DodgersMoves d={mlb} head={<Head to="now" label="Now">Latest moves</Head>} /></>}
-      {texas && <TexasPlayoff d={cfb} post={post} head={<Head to="now" label="Now">The playoff</Head>} />}
+      {dodgers && <><DodgersOctober d={mlb} head={<Head to="now" label="This season">October</Head>} /><DodgersMoves d={mlb} head={<Head to="now" label="This season">Latest moves</Head>} /></>}
+      {texas && <TexasPlayoff d={cfb} post={post} head={<Head to="now" label="This season">The playoff</Head>} />}
       {rosters && <Leaders id={id} rosters={rosters} head={<Head to="roster" label={soccer ? 'Squad' : 'Roster'}>Season leaders</Head>} />}
 
       {soccer && milan?.absences && <section className="ocard">
@@ -103,7 +103,7 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
       {soccer && milan?.market && <Market m={milan.market} now={now} head={<Head to="market" label="Transfers">Transfers</Head>} />}
 
       {news.length > 0 && <section className="ocard">
-        <Head to="now" label="Now">Headlines</Head>
+        <Head to="now" label="This season">Headlines</Head>
         <div className="onews">{news.slice(0, 16).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
 

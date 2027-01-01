@@ -11,7 +11,7 @@ import { HOUSE_INK } from './royalHouses';
 import { dayLong, dayShort, fmt } from '../core/time';
 import type { RoyalData, RoyalKin, RoyalMarriage, RoyalPerson } from '../sources/royal';
 
-export const ROYAL_TABS = [['home', 'Home'], ['now', 'Now'], ['family', 'Family & succession'], ['tree', 'Family tree'], ['workload', 'Workload'], ['travels', 'Travels'], ['patronages', 'Patronages'], ['ceremonies', 'Ceremonies'], ['history', 'History']] as const;
+export const ROYAL_TABS = [['home', 'Home'], ['now', 'Diary'], ['family', 'Family & succession'], ['tree', 'Family tree'], ['workload', 'Workload'], ['travels', 'Travels'], ['patronages', 'Patronages'], ['ceremonies', 'Ceremonies'], ['history', 'History']] as const;
 export type RoyalTab = typeof ROYAL_TABS[number][0];
 
 export interface RoyalArchive {

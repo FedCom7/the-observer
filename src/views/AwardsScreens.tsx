@@ -8,7 +8,7 @@ import { DAY, dayShort, fmt } from '../core/time';
 import { PERSON_CATS, filmOf, personOf, tmdbImg, type Award, type AwardsData } from '../sources/awards';
 import { filmAttrs } from '../components/filmAttrs';
 
-export const TABS = [['home', 'Home'], ['now', 'Now'], ['events', 'Events'], ['tracker', 'Tracker'], ['forecast', 'Forecast'], ['race', 'The race'], ['study', 'The study'], ['history', 'History']] as const;
+export const TABS = [['home', 'Home'], ['now', 'This season'], ['events', 'Events'], ['tracker', 'Tracker'], ['forecast', 'Forecast'], ['race', 'The race'], ['study', 'The study'], ['history', 'History']] as const;
 export type AwardsTab = typeof TABS[number][0];
 const MAIN = ['picture', 'director', 'actor', 'actress', 'supActor', 'supActress', 'origScreenplay', 'adaptScreenplay'];
 const SRC = { model: 'var(--o-ink)', gd: 'var(--oc-cul)', poly: 'var(--o-s1)', kalshi: 'var(--o-s3)', zz: 'var(--o-s4)' };

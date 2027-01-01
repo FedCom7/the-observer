@@ -11,7 +11,7 @@ import { dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { Best, Decisive, EverySuperBowl, Schedules, SuperBowlRecords, Titles } from './NflBlocks';
 import { nflBox, standingsByWeek, winPct, type NflBox, type NflSeasonFile, type NflSeasonGame, type NflTeamInfo } from '../sources/nflData';
 
-export const NFL_TABS = [['home', 'Home'], ['now', 'Now'], ['race', 'Playoff race'], ['power', 'Power'], ['teams', 'Teams'], ['leaders', 'Leaders'], ['history', 'History'], ['how', 'How it works']] as const;
+export const NFL_TABS = [['home', 'Home'], ['now', 'Games & standings'], ['race', 'Playoff race'], ['power', 'Power'], ['teams', 'Teams'], ['leaders', 'Leaders'], ['history', 'History'], ['how', 'How it works']] as const;
 export type NflTab = typeof NFL_TABS[number][0];
 
 const ME = 'NE';
@@ -92,7 +92,7 @@ export function SeasonGame({ g, T, open: start = false }: { g: NflSeasonGame; T:
           {line(g.a, g.as, g.al, aw)}{line(g.h, g.hs, g.hl, hw)}
         </tbody></table>
         <div style={{ fontSize: 11, color: g.st === 'in' ? '#ff453a' : 'var(--o-ink3)', marginTop: 2 }}>
-          {g.st === 'pre' ? `${hhmm(t0)} Rome${g.tv ? ` · ${g.tv}` : ''}${g.venue ? ` · ${g.venue}` : ''}` : g.detail}
+          {g.st === 'pre' ? `${hhmm(t0)} Rome${g.tv ? ` · ${g.tv}` : ''}${g.venue ? ` · ${g.venue}` : ''}` : `${g.detail}${g.venue ? ` · ${g.venue}` : ''}`}
           {g.st !== 'pre' && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}
         </div>
       </button>

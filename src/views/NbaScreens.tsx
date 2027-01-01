@@ -14,7 +14,7 @@ import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
 import { seasonLabel, type NbaPower, type NbaSeasonFile, type NbaTeamInfo } from '../sources/nbaSeason';
 import { Award, Best, ByDecade, EveryFinals, FinalsRecords, MarketLines, Outlook, Splits, StatBars, TitleOdds, Titles, regulars } from './NbaBlocks';
 
-export const NBA_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['history', 'History'], ['how', 'How it works']] as const;
+export const NBA_TABS = [['home', 'Home'], ['now', 'Games & standings'], ['power', 'Power'], ['teams', 'Teams'], ['players', 'Players'], ['awards', 'Awards race'], ['history', 'History'], ['how', 'How it works']] as const;
 export type NbaTab = typeof NBA_TABS[number][0];
 
 const sg = (v: number, d = 1) => `${v > 0 ? '+' : ''}${v.toFixed(d)}`;

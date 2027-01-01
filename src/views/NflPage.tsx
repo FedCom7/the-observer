@@ -1,3 +1,5 @@
+import { LiveOcard, LiveWidget } from '../components/LiveWidget';
+import { matchAttrs } from '../components/matchAttrs';
 import { evenGrid } from '../components/evenGrid';
 import { useEffect, useState } from 'react';
 import { LeaguePast } from '../components/Archives';
@@ -56,12 +58,12 @@ export function NflPage() {
   const season = useNflSeason();
   const phone = usePhone();
   const mine = news.filter(n => n.passion === 'nfl');
-  const kickoff = (
+  const kickoff = live[0] ? <LiveOcard e={live[0].ev} className="s-next" /> : (
         <div className="ocard s-next">
-          <div className="lab">{live.length ? <span style={{ color: '#ff453a' }}>● Live now</span> : 'Next kickoff'}</div>
-          {live[0] ? <GameLine g={live[0]} big /> : next ? <>
+          <div className="lab">Next kickoff</div>
+          {next ? <>
             <h3><NflLogo abbr={next.away.abbr} />{next.away.short} @ <NflLogo abbr={next.home.abbr} />{next.home.short}</h3>
-            <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}</div>
+            <div className="when">{dayLong(next.start)} · {hhmm(next.start)} Rome{next.tv ? ` · ${next.tv}` : ''}{next.ev.place ? ` · ${next.ev.place}` : ''}</div>
             <div className="s-cd">{countdown(next.start - now)}<small>T-minus</small></div>
           </> : <div>No game scheduled this week.</div>}
         </div>
@@ -172,18 +174,17 @@ function GameLine({ g, big }: { g: NflGame; big?: boolean }) {
 }
 
 function GameCard({ g }: { g: NflGame }) {
-  const liveBg = g.state === 'in' ? 'color-mix(in srgb, #ff453a 7%, var(--o-card))' : 'var(--o-card)';
+  if (g.state === 'in') return <LiveWidget e={g.ev} title={g.note ?? 'NFL'} />;
   return (
-    <div style={{ border: `1px solid ${g.state === 'in' ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '10px 12px', background: liveBg }}>
+    <div {...matchAttrs(g.ev.espn)} style={{ border: '1px solid var(--o-line)', borderRadius: 10, padding: '10px 12px', background: 'var(--o-card)' }}>
       <GameLine g={g} />
       {g.state !== 'pre' && g.home.lines.length > 0 && (
         <table style={{ width: '100%', fontSize: 11, marginTop: 6, color: 'var(--o-ink2)', fontVariantNumeric: 'tabular-nums' }}>
           <tbody>{[g.away, g.home].map(t => <tr key={t.id}><td><NflLogo abbr={t.abbr} />{t.abbr}</td>{t.lines.map((v, i) => <td key={i} style={{ textAlign: 'right' }}>{v}</td>)}<td style={{ textAlign: 'right', fontWeight: 700 }}><Score>{t.score}</Score></td></tr>)}</tbody>
         </table>
       )}
-      {g.state === 'in' && g.lastPlay && <div style={{ fontSize: 11.5, marginTop: 6, color: 'var(--o-ink2)' }}>{g.redZone ? <b style={{ color: '#ff453a' }}>Red zone · </b> : null}<Score>{g.lastPlay}</Score></div>}
       {g.state !== 'pre' && g.leaders.length > 0 && <div style={{ fontSize: 11, marginTop: 6, color: 'var(--o-ink3)' }}><Score>{g.leaders.map(l => `${l.who} ${l.line}`).join(' · ')}</Score></div>}
-      {g.state === 'pre' && <div style={{ fontSize: 11, marginTop: 4, color: 'var(--o-ink3)' }}>{g.venue}{g.note ? ` · ${g.note}` : ''}</div>}
+      <div style={{ fontSize: 11, marginTop: 4, color: 'var(--o-ink3)' }}>{[g.ev.place, g.note].filter(Boolean).join(' · ')}</div>
     </div>
   );
 }

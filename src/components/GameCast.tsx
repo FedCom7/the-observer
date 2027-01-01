@@ -11,7 +11,7 @@ type Pair<T> = { away: T; home: T };
 export const sideKeys = (sport?: string): readonly ['home', 'away'] | readonly ['away', 'home'] => (sport === 'soccer' ? ['home', 'away'] : ['away', 'home']);
 
 /** Two columns, one per team, in the scoreboard's order. */
-function Duo<T>({ pair, teams, sport, render, empty }: { pair: Pair<T>; teams: Pair<CastTeam>; sport: string; render: (v: T) => ReactNode; empty?: (v: T) => boolean }) {
+export function Duo<T>({ pair, teams, sport, render, empty }: { pair: Pair<T>; teams: Pair<CastTeam>; sport: string; render: (v: T) => ReactNode; empty?: (v: T) => boolean }) {
   if (empty && empty(pair.away) && empty(pair.home)) return null;
   return (
     <div className="lw-duo">
@@ -41,13 +41,13 @@ export function ChanceBar({ away, home, teams, sport, label }: { away: number; h
 }
 
 const FORM_CLASS: Record<string, string> = { W: 'w', L: 'l', D: 'd', T: 'd' };
-const Form = ({ games }: { games: string[] }) => (
+export const Form = ({ games }: { games: string[] }) => (
   <div className="lw-form">{games.map((g, i) => <span key={i} className={`lw-f ${FORM_CLASS[g[0]] ?? ''}`} title={g}>{g[0]}</span>)}{!games.length && <em>–</em>}</div>
 );
 
 const PLAY_ICON: Record<CastPlay['kind'], string> = { goal: '⚽', pen: '⚽', own: '⚽', yellow: '🟨', red: '🟥', sub: '⇄', td: 'TD', fg: 'FG', safety: 'SF', run: '●', other: '·' };
 
-function Plays({ plays, sport }: { plays: CastPlay[]; sport: string }) {
+export function Plays({ plays, sport }: { plays: CastPlay[]; sport: string }) {
   return (
     <ol className="lw-plays">
       {plays.map((p, i) => (
@@ -56,7 +56,7 @@ function Plays({ plays, sport }: { plays: CastPlay[]; sport: string }) {
           <b className="lw-ic">{PLAY_ICON[p.kind]}</b>
           <div>
             {sport === 'soccer' && p.who ? (
-              <p><b>{p.who}</b>{p.kind === 'pen' ? ' (pen)' : p.kind === 'own' ? ' (own goal)' : ''}{p.assist ? <span className="lw-ast"> · assist {p.assist}</span> : null}<span className="lw-team"> {p.team}</span></p>
+              <p><b>{p.who}</b>{p.kind === 'pen' ? ' (pen)' : p.kind === 'own' ? ' (own goal)' : ''}{p.assist ? <span className="lw-ast"> · {p.kind === 'sub' ? 'for' : 'assist'} {p.assist}</span> : null}<span className="lw-team"> {p.team}</span></p>
             ) : <p><span className="lw-team">{p.team} </span>{p.text}</p>}
           </div>
           {p.score && <Score className="lw-ps">{p.score}</Score>}
@@ -66,7 +66,7 @@ function Plays({ plays, sport }: { plays: CastPlay[]; sport: string }) {
   );
 }
 
-function Linescore({ c }: { c: Cast }) {
+export function Linescore({ c }: { c: Cast }) {
   const ls = c.linescore!;
   return (
     <div className="lw-scroll">
@@ -83,7 +83,7 @@ function Linescore({ c }: { c: Cast }) {
 }
 
 /** Team stats as mirrored bars, NYT-style: the larger value in the team's colour. */
-function Stats({ c, limit }: { c: Cast; limit?: number }) {
+export function Stats({ c, limit }: { c: Cast; limit?: number }) {
   const num = (v: string) => { const m = v.match(/-?\d+(\.\d+)?/); return m ? Math.abs(Number(m[0])) : 0; };
   return (
     <div className="lw-stats">
@@ -108,7 +108,7 @@ function Stats({ c, limit }: { c: Cast; limit?: number }) {
   );
 }
 
-function Lineup({ l, sport }: { l: CastLineup; sport: string }) {
+export function Lineup({ l, sport }: { l: CastLineup; sport: string }) {
   if (!l.starters.length) return <em className="lw-dim">Not announced yet</em>;
   return (
     <div className="lw-lineup">
@@ -125,7 +125,7 @@ function Lineup({ l, sport }: { l: CastLineup; sport: string }) {
   );
 }
 
-function BoxTables({ boxes }: { boxes: CastBox[] }) {
+export function BoxTables({ boxes }: { boxes: CastBox[] }) {
   return (
     <>
       {boxes.map(b => (
@@ -140,7 +140,7 @@ function BoxTables({ boxes }: { boxes: CastBox[] }) {
   );
 }
 
-const Leaders = ({ list }: { list: CastLead[] }) => (
+export const Leaders = ({ list }: { list: CastLead[] }) => (
   <ul className="lw-leaders">
     {list.map(l => (
       <li key={l.cat + l.name}>

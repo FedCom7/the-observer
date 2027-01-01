@@ -46,7 +46,7 @@ export function NbaHome({ d, nba, confs, final, news, now, go, next, spotlight }
 
       {next}
       {spotlight}
-      {confs.map(c => <Seeds key={c.name} c={c} head={<Head to="now" label="Now">{c.name}: {final ? 'the final table' : 'if the season ended today'}</Head>} />)}
+      {confs.map(c => <Seeds key={c.name} c={c} head={<Head to="now" label="Games & standings">{c.name}: {final ? 'the final table' : 'if the season ended today'}</Head>} />)}
       {d && <>
         <NetRating d={d} shown={7} head={<Head to="power" label="Power">The strongest teams</Head>} />
         {d.markets.KXNBA && <TitleOdds d={d} shown={6} head={<Head to="awards" label="Awards race">Who wins the title</Head>} />}
@@ -54,7 +54,7 @@ export function NbaHome({ d, nba, confs, final, news, now, go, next, spotlight }
         <StatBars d={d} shown={7} v={p => p.pts / p.g} head={<Head to="players" label="Players">Points per game</Head>} />
       </>}
       {news.length > 0 && <section className="ocard">
-        <Head to="now" label="Now">Headlines</Head>
+        <Head to="now" label="Games & standings">Headlines</Head>
         <div className="onews">{news.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
       {d && fin.length > 0 && <>

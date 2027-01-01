@@ -2,10 +2,11 @@
 // the course of the win probability, scoring, team and player numbers and the running commentary,
 // all from ESPN's public game summary.
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useData } from '../core/store';
 import { MIN, dayLong, hhmm } from '../core/time';
 import type { ObsEvent, Side } from '../core/types';
+import { withSituation } from '../sources/play';
 import { memJSON, parseCast, type Cast, type CastTeam } from '../sources/gamecast';
 import { Score } from './common';
 import { CastBody, CastHead } from './GameCast';
@@ -22,8 +23,8 @@ export function MatchSheet() {
   const location = useLocation();
   const [params, setParams] = useSearchParams();
   const key = params.get('match');
-  const latest = useRef(setParams);
-  latest.current = setParams;
+  const latest = useRef({ setParams, nav });
+  latest.current = { setParams, nav };
 
   useEffect(() => {
     const open = (e: Event) => {
@@ -35,7 +36,9 @@ export function MatchSheet() {
       e.preventDefault();
       e.stopPropagation();
       const m = at.dataset.match!;
-      latest.current(p => { p.set('match', m); return p; }, { state: { match: true } });
+      // A live game has a page of its own
+      if (at.dataset.live) { latest.current.nav(`/game/${m}`); return; }
+      latest.current.setParams(p => { p.set('match', m); return p; }, { state: { match: true } });
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Enter' && (e.target as Element).matches?.('[data-match]')) open(e); };
     document.addEventListener('click', open, true);
@@ -51,19 +54,21 @@ export function MatchSheet() {
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-interface Match { cast: Cast; raw: any }
+export interface Match { cast: Cast; raw: any }
 
-function useMatch(path: string) {
+/** One game in full, read again every 15 seconds while it is on and every minute just before it starts. */
+export function useGame(path: string) {
   const [m, setM] = useState<Match | null | undefined>(undefined);
   useEffect(() => {
     const [sport, league, id] = path.split('/');
     let on = true, timer = 0;
-    const load = () => memJSON<any>(`${SITE}/${sport}/${league}/summary?event=${id}`, MIN / 4).then(raw => {
+    const load = () => memJSON<any>(`${SITE}/${sport}/${league}/summary?event=${id}`, MIN / 6).then(j => withSituation(j, sport, league, id)).then(raw => {
       const cast = parseCast(raw, sport, true);
       if (!on) return;
       setM(cast ? { cast, raw } : null);
-      if (cast?.state === 'in') timer = window.setTimeout(load, 20e3);
-    }).catch(() => on && setM(x => x ?? null));
+      if (cast?.state === 'in') timer = window.setTimeout(load, 15e3);
+      else if (cast?.state === 'pre' && Date.parse(raw.header.competitions[0].date) - Date.now() < 60 * MIN) timer = window.setTimeout(load, MIN);
+    }).catch(() => { if (!on) return; setM(x => x ?? null); timer = window.setTimeout(load, 30e3); });
     load();
     return () => { on = false; clearTimeout(timer); };
   }, [path]);
@@ -72,7 +77,7 @@ function useMatch(path: string) {
 
 function Report({ path, close }: { path: string; close: () => void }) {
   const { now } = useData();
-  const m = useMatch(path);
+  const m = useGame(path);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // On document, so Escape closes the report without also going back home (a window listener)
@@ -87,15 +92,15 @@ function Report({ path, close }: { path: string; close: () => void }) {
     <div className="fs-back" onClick={close}>
       <div className="fs match" role="dialog" aria-modal="true" aria-label="Match report" tabIndex={-1} ref={ref} onClick={e => e.stopPropagation()}>
         <div className="fs-bar"><button className="fs-close" aria-label="Close" onClick={close}>×</button></div>
-        {m === undefined ? <div className="empty">Loading the match…</div> : m === null ? <div className="empty">ESPN has no report for this game.</div> : <Body m={m} now={now} />}
+        {m === undefined ? <div className="empty">Loading the match…</div> : m === null ? <div className="empty">ESPN has no report for this game.</div> : <Body m={m} now={now} path={path} />}
       </div>
     </div>
   );
 }
 
-const sideOf = (t: CastTeam): Side => ({ abbr: t.abbr, name: t.name, logo: t.logo, logoDark: t.logoDark, score: t.score, winner: t.winner, rank: t.rank } as Side);
+export const sideOf = (t: CastTeam): Side => ({ abbr: t.abbr, name: t.name, logo: t.logo, logoDark: t.logoDark, score: t.score, winner: t.winner, rank: t.rank, color: t.color, alt: t.alt, record: t.record } as Side);
 
-function Body({ m, now }: { m: Match; now: number }) {
+function Body({ m, now, path }: { m: Match; now: number; path: string }) {
   const { cast: c, raw } = m;
   const comp = raw.header.competitions[0];
   const start = Date.parse(comp.date);
@@ -124,6 +129,7 @@ function Body({ m, now }: { m: Match; now: number }) {
           <Score as="div"><ol className="mt-story">{[...commentary].reverse().map((x, i) => <li key={i}><time>{x.time?.displayValue}</time><p>{x.text}</p></li>)}</ol></Score>
         </details>
       )}
+      <Link className="mt-link" to={`/game/${path}`}>Open the full page →</Link>
       {link && <a className="mt-link" href={link} target="_blank" rel="noreferrer">Open on ESPN ↗</a>}
     </div>
   );
@@ -136,7 +142,7 @@ const depth = (p: string) => (/^G/.test(p) ? 0 : /^(CD|LB|RB|D|SW|LWB|RWB)/.test
 const lateral = (p: string) => (/^L/.test(p) ? 0 : /-L/.test(p) ? 1 : /-R/.test(p) ? 3 : /^R/.test(p) ? 4 : 2);
 
 /** The two starting elevens drawn on one pitch: the home side on top, attacking down. */
-function Pitch({ c }: { c: Cast }) {
+export function Pitch({ c, card = 'mt-card' }: { c: Cast; card?: string }) {
   const half = (key: 'home' | 'away') => {
     const l = c.lineups![key];
     const rows = [1, ...(l.formation ?? '').split('-').map(Number).filter(Boolean)];
@@ -148,7 +154,7 @@ function Pitch({ c }: { c: Cast }) {
   const sides = (['home', 'away'] as const).map((k, i) => ({ k, top: i === 0, rows: half(k) }));
   if (sides.some(s => !s.rows)) return null;
   return (
-    <section className="mt-card">
+    <section className={card}>
       <h3>Starting line-ups<span>{c.teams.home.abbr} {c.lineups!.home.formation} · {c.teams.away.abbr} {c.lineups!.away.formation}</span></h3>
       <div className="mt-pitch">
         {sides.map(({ k, top, rows }) => (
@@ -174,7 +180,7 @@ function Pitch({ c }: { c: Cast }) {
 const COLS: [string, string][] = [['totalGoals', 'G'], ['goalAssists', 'A'], ['totalShots', 'Sh'], ['shotsOnTarget', 'SoT'], ['foulsCommitted', 'Fls'], ['yellowCards', 'YC'], ['redCards', 'RC'], ['saves', 'Sv']];
 
 /** Every player who took part, with what ESPN counted for them. */
-function PlayerNumbers({ raw, c }: { raw: any; c: Cast }) {
+export function PlayerNumbers({ raw, c, card = 'mt-card', open }: { raw: any; c: Cast; card?: string; open?: boolean }) {
   const rosters: any[] = raw.rosters ?? [];
   const teams = (['home', 'away'] as const).map(k => ({
     k,
@@ -183,7 +189,7 @@ function PlayerNumbers({ raw, c }: { raw: any; c: Cast }) {
   if (!teams.length) return null;
   const val = (p: any, k: string) => Number(p.stats.find((s: any) => s.name === k)?.value ?? p.stats.find((s: any) => s.name === k)?.displayValue ?? 0);
   return (
-    <details className="mt-card lw-more">
+    <details className={`${card} lw-more`} open={open} data-full>
       <summary>Player numbers</summary>
       {teams.map(({ k, players }) => (
         <div key={k} className="lw-scroll">

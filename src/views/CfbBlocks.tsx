@@ -45,7 +45,7 @@ export function CfbHome({ d, cfb, news, now, go, next }: CfbHomeProps) {
       </section>
 
       {next}
-      <TexasPlayoff d={d} post={cfb.post} head={<Head to="now" label="Now">Who wins the title</Head>} />
+      <TexasPlayoff d={d} post={cfb.post} head={<Head to="now" label="Games & bowls">Who wins the title</Head>} />
 
       <section className="ocard">
         <Head to="rankings" label="Rankings">{cfb.cfp ? 'The committee ranking' : 'The AP Top 25'}</Head>
@@ -56,12 +56,12 @@ export function CfbHome({ d, cfb, news, now, go, next }: CfbHomeProps) {
       {d && <Strongest d={d} head={<Head to="power" label="Power">The strongest teams</Head>} />}
       {d && <ConferenceStrength d={d} head={<Head to="conferences" label="Conferences">The strongest conferences</Head>} />}
 
-      <Coming post={cfb.post} now={now} head={<Head to="now" label="Now">Next games</Head>} shown={5} />
+      <Coming post={cfb.post} now={now} head={<Head to="now" label="Games & bowls">Next games</Head>} shown={5} />
 
       {d?.markets.heisman && <HeismanMarket d={d} shown={6} head={<Head to="heisman" label="Heisman">{d.markets.heisman.title.replace(/ Winner$/, '')}: the favourites</Head>} />}
 
       {news.length > 0 && <section className="ocard">
-        <Head to="now" label="Now">Headlines</Head>
+        <Head to="now" label="Games & bowls">Headlines</Head>
         <div className="onews">{news.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
 
@@ -130,7 +130,7 @@ export function Coming({ post, now, head, shown }: { post: PostGame[]; now: numb
       {head}
       {list.map((g, i) => <div key={g.id} data-more={i >= shown || undefined} style={{ ...row, gridTemplateColumns: '84px minmax(0, 1fr) auto' }}>
         <small style={ink3}>{dayShort(g.start)}<br />{g.timeValid ? `${hhmm(g.start)}${isNight(g.start) ? ' · night' : ''}` : 'Time to come'}</small>
-        <span>{g.teams.every(t => !t.id) ? g.bowl : g.teams.map((t, k) => <span key={k} style={{ fontWeight: t.id === TEXAS ? 700 : 500 }}>{k ? ' v ' : ''}{t.id ? t.name : 'TBD'}</span>)}<br /><small style={ink3}>{[g.cfp, g.bowl === g.cfp || g.cfp === 'First Round' ? null : g.bowl, g.tv].filter(Boolean).join(' · ')}</small></span>
+        <span>{g.teams.every(t => !t.id) ? g.bowl : g.teams.map((t, k) => <span key={k} style={{ fontWeight: t.id === TEXAS ? 700 : 500 }}>{k ? ' v ' : ''}{t.id ? t.name : 'TBD'}</span>)}<br /><small style={ink3}>{[g.cfp, g.bowl === g.cfp || g.cfp === 'First Round' ? null : g.bowl, g.venue === g.bowl ? g.city : g.venue, g.tv].filter(Boolean).join(' · ')}</small></span>
         {g.state === 'in' ? <Score as="b">{g.teams.map(t => t.score).join('–')}</Score> : <small style={{ ...num, color: 'var(--o-ink2)' }}>{countdown(g.start - now)}</small>}
       </div>)}
       <Src>Rome time. Source: ESPN</Src>
@@ -150,7 +150,7 @@ export function Bowls({ post, now }: { post: PostGame[]; now: number }) {
         {bowls.map(g => (
           <div key={g.id} className={`r${g.state === 'post' ? ' past' : ''}`} style={{ breakInside: 'avoid' }}>
             <time>{dayShort(g.start)}<small>{g.timeValid ? hhmm(g.start) : 'TBC'}{g.timeValid && isNight(g.start) ? ' · night' : ''}</small></time>
-            <div><b>{g.bowl}</b><small>{g.teams.every(t => t.id) ? g.teams.map(t => t.name).join(' vs ') : 'Teams TBD'} · {g.city}{g.tv ? ' · ' + g.tv : ''}</small></div>
+            <div><b>{g.bowl}</b><small>{g.teams.every(t => t.id) ? g.teams.map(t => t.name).join(' vs ') : 'Teams TBD'} · {[g.venue, g.city].filter(Boolean).join(', ')}{g.tv ? ' · ' + g.tv : ''}</small></div>
             <span className="x">{g.state !== 'pre' ? <Score>{g.teams.map(t => t.score).join('–')}</Score> : g.start - now < 30 * DAY ? `in ${countdown(g.start - now)}` : ''}</span>
           </div>
         ))}

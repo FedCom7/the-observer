@@ -9,7 +9,7 @@ import { DAY, countdown, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { fullHistory, historyTime, productName, upcomingEvents, type AppleData, type AppleRelease, type AppleUpcoming } from '../sources/apple';
 import { EventsScreen, NewsroomScreen, ProductsScreen, RumorsScreen, SoftwareScreen, StockScreen, Ago, KindTag, PriceChart, RevenueBars, RhythmChart, clockStatus, clocksOf, osStatus } from './AppleScreens';
 
-export const TABS = [['home', 'Home'], ['now', 'Now'], ['events', 'Events'], ['products', 'Products'], ['software', 'Software'], ['newsroom', 'Newsroom'], ['rumors', 'Rumours'], ['aapl', 'AAPL']] as const;
+export const TABS = [['home', 'Home'], ['now', 'Latest'], ['events', 'Events'], ['products', 'Products'], ['software', 'Software'], ['newsroom', 'Newsroom'], ['rumors', 'Rumours'], ['aapl', 'AAPL']] as const;
 const fullDate = (t: number) => fmt(t, { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** Apple: the next keynote, every launch from announcement to stores, and the history, software, Newsroom, rumours and stock around them. */

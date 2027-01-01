@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CastBody, CastHead } from '../components/GameCast';
+import { LiveWidget } from '../components/LiveWidget';
 import { Score } from '../components/common';
 import { Crest } from '../components/NextGame';
 import { PASSION } from '../core/passions';
@@ -69,7 +70,8 @@ function GameBlock({ e, now, open }: { e: ObsEvent; now: number; open: (p: Passi
   return (
     <Block p={e.passion} wide live={state === 'in'} open={open}
       title={<>{PASSION[e.passion].name}{state === 'in' ? <span className="lw-live"> · {c?.clock ?? e.clock ?? 'LIVE'}</span> : null}</>} meta={meta}>
-      <CastHead e={e} c={c} now={now} />
+      {state === 'in' ? <LiveWidget e={c ? { ...e, state, clock: c.clock ?? e.clock, place: c.venue ?? e.place, play: c.play ?? e.play, home: e.home && { ...e.home, score: c.teams.home.score, color: c.teams.home.color, alt: c.teams.home.alt }, away: e.away && { ...e.away, score: c.teams.away.score, color: c.teams.away.color, alt: c.teams.away.alt } } : e} title={c?.note ?? e.sub} />
+        : <CastHead e={e} c={c} now={now} />}
       <div className="lw-where">
         {dayLong(e.start)} · {hhmm(e.start)} Rome{isNight(e.start) ? ' · night viewing' : ''}
         {(c?.venue ?? e.place) && <> · {c?.venue ?? e.place}</>}
@@ -86,25 +88,25 @@ function GameRow({ g, sport, now }: { g: LeagueGame; sport: string; now: number 
   const [openRow, setOpen] = useState(false);
   const soccer = sport === 'soccer';
   const sides = g.home && g.away ? (soccer ? [['home', g.home], ['away', g.away]] as const : [['away', g.away], ['home', g.home]] as const) : [];
+  if (g.state === 'in') return <LiveWidget e={g} />;
   const L = g.line;
   const detail: ReactNode[] = [];
-  if (g.state === 'in' && L.situation) detail.push(<b key="s">{L.situation}</b>);
-  if (g.state === 'in' && L.lastPlay) detail.push(<Score key="lp">{L.lastPlay}</Score>);
   if (g.state === 'pre' && L.probables) detail.push(<span key="p">SP {L.probables}</span>);
   if (g.state === 'pre' && g.tv) detail.push(<span key="tv">{g.tv}</span>);
   if (g.state === 'pre' && L.odds) detail.push(<span key="o">{L.odds}</span>);
   if (g.state !== 'pre' && L.leaders) detail.push(<Score key="l">{L.leaders}</Score>);
   if (g.state === 'post' && L.headline) detail.push(<Score key="h">{L.headline}</Score>);
   if (L.series && g.state === 'pre') detail.push(<span key="se">{L.series}</span>);
+  if (g.place) detail.push(<span key="v">{g.place}</span>);
   const mine = g.home?.mine || g.away?.mine;
   return (
     <>
-      <div className={`lw-game${g.state === 'in' ? ' live' : ''}${mine ? ' mine' : ''}${openRow ? ' open' : ''}`} tabIndex={0} role="button" aria-expanded={openRow}
+      <div className={`lw-game${mine ? ' mine' : ''}${openRow ? ' open' : ''}`} tabIndex={0} role="button" aria-expanded={openRow}
         onClick={() => setOpen(o => !o)} onKeyDown={k => (k.key === 'Enter' || k.key === ' ') && (k.preventDefault(), setOpen(o => !o))}>
-        <div className="lw-gw">{g.state === 'in' ? <span className="lw-live">{g.clock ?? 'LIVE'}</span> : g.state === 'post' ? <span className="lw-dim">{g.clock ?? 'Final'}</span> : <>{hhmm(g.start)}{isNight(g.start) ? <small> ☾</small> : null}</>}</div>
+        <div className="lw-gw">{g.state === 'post' ? <span className="lw-dim">{g.clock ?? 'Final'}</span> : <>{hhmm(g.start)}{isNight(g.start) ? <small> ☾</small> : null}</>}</div>
         <div className="lw-gt">
           {sides.map(([k, s]) => (
-            <div key={k} className={`lw-t${g.state === 'post' && s.winner === false ? ' lose' : ''}${L.possession === k ? ' pos' : ''}`}>
+            <div key={k} className={`lw-t${g.state === 'post' && s.winner === false ? ' lose' : ''}`}>
               <Crest side={s} size={18} />
               <span>{s.rank ? <small>{s.rank} </small> : null}{s.name}</span>
               {L.scorers?.[k].length ? <Score className="lw-scorers">{L.scorers[k].join(', ')}</Score> : null}

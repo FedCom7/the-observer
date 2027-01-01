@@ -11,7 +11,8 @@ const CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/colleg
 export const TEXAS = '251';
 
 export type CfpRound = 'First Round' | 'Quarterfinal' | 'Semifinal' | 'National Championship';
-export interface PostGame { id: string; bowl: string; cfp: CfpRound | null; start: number; timeValid: boolean; city: string; tv: string; teams: { id: string | null; abbr: string; name: string; seed: number | null; score?: string; winner?: boolean }[]; state: string }
+export interface PostGame { id: string; bowl: string; cfp: CfpRound | null; start: number; timeValid: boolean; venue: string; city: string; tv: string; teams: PostTeam[]; state: string; clock?: string }
+export interface PostTeam { id: string | null; abbr: string; name: string; seed: number | null; score?: string; winner?: boolean; record?: string; color?: string; home?: boolean }
 export interface RankRow { rank: number; id: string; name: string; record: string; prev: number | null; points: number }
 export interface CfbData { season: number; week: number | null; bowlTime: boolean; firstGame: number | null; post: PostGame[]; ap: RankRow[]; cfp: RankRow[] | null; history: { week: number; ranks: Record<string, number> }[]; names: Record<string, string> }
 
@@ -34,17 +35,30 @@ export function postGames(j: any): PostGame[] {
       cfp: CFP_ROUNDS.find(([re]) => re.test(note))?.[1] ?? null,
       start: Date.parse(e.date),
       timeValid: c.timeValid !== false,
+      venue: c.venue?.fullName ?? '',
       city: c.venue?.address?.city ?? '',
       tv: (c.broadcasts ?? []).flatMap((b: any) => b.names ?? []).join(' / '),
       teams: (c.competitors ?? []).map((x: any) => ({
-        id: x.team?.id ? String(x.team.id) : null,
+        id: Number(x.team?.id) > 0 ? String(x.team.id) : null,
         abbr: x.team?.abbreviation ?? 'TBD',
         name: x.team?.shortDisplayName ?? x.team?.displayName ?? 'TBD',
         seed: Number(x.curatedRank?.current) && x.curatedRank.current < 99 ? x.curatedRank.current : x.seed ? Number(x.seed) : null,
-        score: x.score, winner: x.winner,
+        score: x.score, winner: x.winner, home: x.homeAway === 'home',
+        record: x.records?.[0]?.summary, color: x.team?.color && Number(x.team.id) > 0 ? `#${x.team.color}` : undefined,
       })),
       state: c.status?.type?.state ?? 'pre',
+      clock: c.status?.type?.shortDetail,
     } as PostGame;
+  });
+}
+
+/** The postseason with the scores of the live feed, which moves every 20 seconds. */
+export function livePost(post: PostGame[], events: ObsEvent[]): PostGame[] {
+  const by = new Map(events.filter(e => e.espn?.league === 'college-football').map(e => [e.espn!.id, e]));
+  return post.map(g => {
+    const e = by.get(g.id);
+    if (!e || e.state === 'pre' || !e.home || !e.away) return g;
+    return { ...g, state: e.state, clock: e.clock ?? g.clock, teams: g.teams.map(t => { const s = t.home ? e.home! : e.away!; return { ...t, score: s.score ?? t.score, winner: s.winner ?? t.winner }; }) };
   });
 }
 

@@ -11,7 +11,7 @@ import { Score } from '../components/common';
 import { ResultsList } from '../components/Results';
 import { fmt } from '../core/time';
 
-export const WC_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['italy', 'Italy'], ['history', 'History'], ['how', 'How it works']] as const;
+export const WC_TABS = [['home', 'Home'], ['now', 'Road to the Euros'], ['power', 'Power'], ['italy', 'Italy'], ['history', 'History'], ['how', 'How it works']] as const;
 export type WcTab = typeof WC_TABS[number][0];
 
 interface SaGame { date: string; home: boolean; xg: number; xga: number; npxg: number; npxga: number; ppda: number | null; ppdaAllowed: number | null; deep: number; deepAllowed: number; gf: number; ga: number; xpts: number; pts: number; result: string; opp: string | null }

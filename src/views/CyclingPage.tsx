@@ -185,12 +185,12 @@ export function CyclingPage() {
             <Head to="monument" label="Monuments">Monuments, {last}</Head>
             <WinnerRows races={done.filter(r => r.tag === 'monument' && over(r))} />
           </section>
-          {lastStats && <RidersCard s={lastStats} head={<Head to="now" label="Now">Most wins in {last}</Head>} />}
-          {lastStats && <TeamsCard s={lastStats} head={<Head to="now" label="Now">Teams with most wins</Head>} />}
+          {lastStats && <RidersCard s={lastStats} head={<Head to="now" label="This season">Most wins in {last}</Head>} />}
+          {lastStats && <TeamsCard s={lastStats} head={<Head to="now" label="This season">Teams with most wins</Head>} />}
           {h && <section className="ocard"><Head to="history" label="History">Most Grand Tours ever</Head><Rank first="140px" last="24px" color={GROUPS[1].color} shown={6} rows={winsOf(h.rows, 'grands').slice(0, 14).map(w => ({ k: w.name, label: w.name, v: w.n, title: w.detail }))} /></section>}
           {h && <section className="ocard"><Head to="history" label="History">Most Monuments ever</Head><Rank first="140px" last="24px" color={GROUPS[0].color} shown={6} rows={winsOf(h.rows, 'monuments').slice(0, 14).map(w => ({ k: w.name, label: w.name, v: w.n, title: w.detail }))} /></section>}
-          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
-          {chart(comingYear ? races.filter(r => r.year === comingYear) : done, comingYear ?? last, <Head to="now" label="Now">{comingYear ? `The ${comingYear} season ahead` : `The ${last} season at a glance`}</Head>)}
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="This season">Headlines</Head>} />
+          {chart(comingYear ? races.filter(r => r.year === comingYear) : done, comingYear ?? last, <Head to="now" label="This season">{comingYear ? `The ${comingYear} season ahead` : `The ${last} season at a glance`}</Head>)}
           <JerseyWearers races={races} nationals={cycling.nationals ?? null} now={now} teamOf={teamOf} />
         </>}
     </>

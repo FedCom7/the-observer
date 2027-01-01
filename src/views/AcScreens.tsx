@@ -11,7 +11,7 @@ import { getJSON } from '../core/fetcher';
 import { dayShort } from '../core/time';
 import type { AcData } from '../sources/ac';
 
-export const AC_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['naples', 'Naples 2027'], ['history', 'History'], ['how', 'How it works']] as const;
+export const AC_TABS = [['home', 'Home'], ['now', 'Regattas'], ['power', 'Power'], ['naples', 'Naples 2027'], ['history', 'History'], ['how', 'How it works']] as const;
 export type AcTab = typeof AC_TABS[number][0];
 
 export interface AcMatch { year: number; venue: string; defendingClub: string; defendingNation: string | null; defender: string; score: string | null; challenger: string; challengingClub: string; challengingNation: string | null; winner: 'defender' | 'challenger' | null }

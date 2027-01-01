@@ -3,6 +3,7 @@ import { getJSON } from '../core/fetcher';
 import { cityLoc } from '../core/places';
 import type { NewsItem, ObsEvent, PassionId, Side, Standing } from '../core/types';
 import { HOUR, MIN } from '../core/time';
+import { playOf, withSituation } from './play';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports';
 const V2 = 'https://site.api.espn.com/apis/v2/sports';
@@ -19,6 +20,8 @@ const darkLogo = (t: any): string | undefined => {
   return /\/teamlogos\/(nfl|nba|mlb|ncaa)\/500\//.test(t.logo ?? '') ? t.logo.replace('/500/', '/500-dark/') : undefined;
 };
 
+const hex = (c: any): string | undefined => (/^[\da-f]{6}$/i.test(c ?? '') ? `#${c}` : undefined);
+
 function side(c: any, mineId?: string): Side {
   const t = c.team ?? {};
   const rank = c.curatedRank?.current;
@@ -32,6 +35,9 @@ function side(c: any, mineId?: string): Side {
     id: t.id !== undefined ? String(t.id) : undefined,
     logo: logoOf(t, 'default'),
     logoDark: darkLogo(t),
+    color: hex(t.color),
+    alt: hex(t.alternateColor),
+    record: (c.records ?? c.record ?? []).find?.((r: any) => r.type === 'total' || r.name === 'overall')?.summary ?? c.records?.[0]?.summary,
     rank: rank && rank <= 25 ? rank : undefined,
   };
 }
@@ -68,6 +74,7 @@ export function toEvent(e: any, passion: PassionId, sport: string, league: strin
     clock: state === 'pre' ? undefined : st.shortDetail ?? st.detail,
     home,
     away,
+    play: playOf(sport, comp),
     place: comp.venue?.fullName ? `${comp.venue.fullName}${city ? ', ' + city : ''}` : city,
     loc: cityLoc(city),
     neutral: comp.neutralSite || undefined,
@@ -105,17 +112,21 @@ export async function scoreboard(passion: PassionId, sport: string, league: stri
 export async function liveSummary(ev: ObsEvent): Promise<Partial<ObsEvent> | null> {
   if (!ev.espn) return null;
   const { sport, league, id } = ev.espn;
-  const j = await getJSON<any>(`${SITE}/${sport}/${league}/summary?event=${id}`, 15e3);
+  const j = await withSituation(await getJSON<any>(`${SITE}/${sport}/${league}/summary?event=${id}`, 15e3), sport, league, id);
   const comp = j.header?.competitions?.[0];
   if (!comp) return null;
   const st = comp.status?.type ?? {};
   const byId = (homeAway: string) => comp.competitors?.find((c: any) => c.homeAway === homeAway);
   const h = byId('home'), a = byId('away');
+  const venue = j.gameInfo?.venue;
+  const fresh = (s: Side, c: any): Side => ({ ...s, score: c.score, winner: c.winner, color: s.color ?? hex(c.team?.color), alt: s.alt ?? hex(c.team?.alternateColor), record: s.record ?? c.record?.find((r: any) => r.type === 'total')?.summary });
   return {
     state: st.state,
+    play: playOf(sport, comp, j),
+    ...(venue?.fullName ? { place: `${venue.fullName}${venue.address?.city ? ', ' + venue.address.city : ''}` } : {}),
     clock: st.state === 'pre' ? undefined : st.shortDetail ?? st.detail,
-    home: ev.home && h ? { ...ev.home, score: h.score, winner: h.winner } : ev.home,
-    away: ev.away && a ? { ...ev.away, score: a.score, winner: a.winner } : ev.away,
+    home: ev.home && h ? fresh(ev.home, h) : ev.home,
+    away: ev.away && a ? fresh(ev.away, a) : ev.away,
   };
 }
 

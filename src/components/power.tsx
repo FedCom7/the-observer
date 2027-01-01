@@ -265,7 +265,7 @@ export function WinProb({ points, home, away, homeColor, awayColor, periods = 4,
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Win probability">
         {[0, 0.25, 0.5, 0.75, 1].map(p => <g key={p}><line x1={l} x2={W - r} y1={y(p)} y2={y(p)} stroke={p === 0.5 ? 'var(--o-ink3)' : 'var(--o-grid)'} /><text x={l - 6} y={y(p) + 4} textAnchor="end">{p === 0.5 ? '50%' : `${Math.round(Math.abs(p - 0.5) * 200)}%`}</text></g>)}
         {Array.from({ length: periods - 1 }, (_, i) => <line key={i} x1={x((i + 1) / periods)} x2={x((i + 1) / periods)} y1={t} y2={H - b} stroke="var(--o-grid)" />)}
-        {Array.from({ length: periods }, (_, i) => <text key={i} x={x((i + 0.5) / periods)} y={H - 6} textAnchor="middle">{prefix}{i + 1}</text>)}
+        {periods > 1 && Array.from({ length: periods }, (_, i) => <text key={i} x={x((i + 0.5) / periods)} y={H - 6} textAnchor="middle">{prefix}{i + 1}</text>)}
         <path d={clip(true)} fill={homeColor} fillOpacity={0.18} />
         <path d={clip(false)} fill={awayColor} fillOpacity={0.18} />
         <polyline points={line} fill="none" stroke="var(--o-ink)" strokeWidth={1.6} strokeLinejoin="round" />

@@ -273,10 +273,10 @@ export function WecHome({ wec, d, status, news, now, go, next, latest, leMans }:
       {next}
       {latest}
       {leMans && <LeMansNext race={leMans} d={d} now={now} head={<Head to="lemans" label="Le Mans">24 Hours of Le Mans {leMans.year}</Head>} />}
-      <CrewPoints wec={wec} shown={8} head={<Head to="now" label="Now">Hypercar drivers, {wec.season}</Head>} />
-      <MakePoints wec={wec} head={<Head to="now" label="Now">Hypercar manufacturers, {wec.season}</Head>} />
-      <Gt3Points wec={wec} d={d} shown={7} head={<Head to="now" label="Now">LMGT3, {wec.season}</Head>} />
-      {d && <SeasonWinners wec={wec} d={d} shown={4} head={<Head to="now" label="Now">Race winners, {wec.season}</Head>} />}
+      <CrewPoints wec={wec} shown={8} head={<Head to="now" label="Race weekend">Hypercar drivers, {wec.season}</Head>} />
+      <MakePoints wec={wec} head={<Head to="now" label="Race weekend">Hypercar manufacturers, {wec.season}</Head>} />
+      <Gt3Points wec={wec} d={d} shown={7} head={<Head to="now" label="Race weekend">LMGT3, {wec.season}</Head>} />
+      {d && <SeasonWinners wec={wec} d={d} shown={4} head={<Head to="now" label="Race weekend">Race winners, {wec.season}</Head>} />}
       {d && <FastCars d={d} head={<Head to="power" label="Power">The fastest Hypercars</Head>} />}
       {lm && <LeMansTally makes rows={lm.manufacturers} shown={8} head={<Head to="lemans" label="Le Mans">Most Le Mans wins</Head>} />}
       {d && <LeMansLast d={d} shown={5} head={<Head to="lemans" label="Le Mans">The last Le Mans winners</Head>} />}
@@ -286,7 +286,7 @@ export function WecHome({ wec, d, status, news, now, go, next, latest, leMans }:
         <Src>Source: Wikipedia</Src>
       </section>}
       {news.length > 0 && <section className="ocard">
-        <Head to="now" label="Now">Headlines</Head>
+        <Head to="now" label="Race weekend">Headlines</Head>
         <div className="onews">{news.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
     </>

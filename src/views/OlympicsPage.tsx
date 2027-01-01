@@ -63,13 +63,13 @@ export function OlympicsPage() {
         ]} honours={sum ? [[sum.gold, 'golds of Italy'], [tot(sum), 'medals of Italy'], [ord(me + 1), 'in the all-time table']] : []} />
         {editions.map((e, i) => <GamesCard key={e.next.season} e={e} now={now} first={!i} />)}
         {lastItaly(<Head to="italy" label="Italy">Italy at the last Games</Head>)}
-        {latest?.medals && <section className="ocard"><Head to="now" label="Now">{`Medal table, ${gamesName(latest)}`}</Head><Score as="div"><MedalRows shown={8} me="ITA" rows={latest.medals.rows.slice(0, 14).map(r => ({ k: r.code, label: `${r.rank}. ${NOC[r.code] ?? r.code}`, ...r }))} /></Score></section>}
-        {golds.length > 0 && <section className="ocard"><Head to="now" label="Now">{`Italy's golds, ${gamesName(latest)}`}</Head>{golds.map((m, i) => <div key={m.event + m.name} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr)' }}><Score as="span"><b>{m.name}</b><br /><small style={ink3}>{m.sport} · {m.event}</small></Score></div>)}</section>}
-        {upcoming(<Head to="now" label="Now">{`Qualifiers for ${gamesName(focus.next)}`}</Head>, 4)}
+        {latest?.medals && <section className="ocard"><Head to="now" label="Next Games">{`Medal table, ${gamesName(latest)}`}</Head><Score as="div"><MedalRows shown={8} me="ITA" rows={latest.medals.rows.slice(0, 14).map(r => ({ k: r.code, label: `${r.rank}. ${NOC[r.code] ?? r.code}`, ...r }))} /></Score></section>}
+        {golds.length > 0 && <section className="ocard"><Head to="now" label="Next Games">{`Italy's golds, ${gamesName(latest)}`}</Head>{golds.map((m, i) => <div key={m.event + m.name} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr)' }}><Score as="span"><b>{m.name}</b><br /><small style={ink3}>{m.sport} · {m.event}</small></Score></div>)}</section>}
+        {upcoming(<Head to="now" label="Next Games">{`Qualifiers for ${gamesName(focus.next)}`}</Head>, 4)}
         <section className="ocard"><Head to="power" label="Power">Where Italy is strong</Head><MedalRows shown={9} rows={sports.slice(0, 20).map(x => ({ k: x.sport, label: x.sport, ...x }))} /><Src>Gold, silver and bronze of all time</Src></section>
         <section className="ocard"><Head to="italy" label="Italy">Italy's best Games</Head><Rank shown={6} last="90px" color={MEDAL.gold} rows={best.slice(0, 12).map(g => ({ k: `${g.s}${g.year}`, label: `${g.s} ${g.year}`, v: g.gold, text: <>{g.gold} <small style={{ ...ink3, fontWeight: 400 }}>of {tot(g)}</small></> }))} /><Src>Golds, of all the medals won</Src></section>
         <section className="ocard"><Head to="history" label="All-time">Golds of all time</Head><Rank shown={8} color={MEDAL.gold} last="48px" rows={all.slice(0, 16).map((r, i) => ({ k: r.code, label: `${i + 1}. ${NOC[r.code] ?? r.code}`, v: r.total.gold, color: r.code === 'ITA' ? '#3f8fe0' : undefined }))} /></section>
-        <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+        <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Next Games">Headlines</Head>} />
         <section className="ocard" data-full>
           <Head to="italy" label="Italy">Italy's medals at every Games</Head>
           <div className="tm-pair"><div><div className="lab">Summer</div><ItalyBars games={it.summer} season="summer" /></div><div><div className="lab">Winter</div><ItalyBars games={it.winter} season="winter" /></div></div>

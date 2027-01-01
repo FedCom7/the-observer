@@ -58,7 +58,7 @@ export function TexasPlayoff({ d, post, head, className = '' }: { d: CfbFile | n
   const line = (g: PostGame, more: boolean) => (
     <div key={g.id} data-more={more || undefined} style={{ display: 'grid', gridTemplateColumns: '92px minmax(0, 1fr) auto', gap: 10, padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13 }}>
       <small style={{ color: 'var(--o-ink3)' }}>{dayShort(g.start)}{g.state === 'pre' && g.timeValid ? ` ${hhmm(g.start)}` : ''}</small>
-      <span>{g.teams.map((t, i) => <span key={i} style={{ fontWeight: t.id === TEXAS ? 700 : 400 }}>{i ? ' v ' : ''}{t.id ? t.name : 'TBD'}</span>)}<br /><small style={{ color: 'var(--o-ink3)' }}>{g.cfp}{g.cfp === 'First Round' || g.bowl === g.cfp ? '' : `, ${g.bowl}`}</small></span>
+      <span>{g.teams.map((t, i) => <span key={i} style={{ fontWeight: t.id === TEXAS ? 700 : 400 }}>{i ? ' v ' : ''}{t.id ? t.name : 'TBD'}</span>)}<br /><small style={{ color: 'var(--o-ink3)' }}>{g.cfp}{g.cfp === 'First Round' || g.bowl === g.cfp ? '' : `, ${g.bowl}`}{g.venue && g.venue !== g.bowl ? ` · ${g.venue}` : ''}</small></span>
       <Score as="b">{g.state === 'pre' ? '' : g.teams.map(t => t.score).join('–')}</Score>
     </div>
   );

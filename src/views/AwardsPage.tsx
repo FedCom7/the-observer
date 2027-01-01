@@ -168,16 +168,16 @@ export function AwardsPage() {
             ...(lastPic ? [['Reigning Best Picture', lastPic.picture[0]] as [string, string]] : []),
           ]} honours={[[noms && Date.parse(noms.date) > now ? Math.ceil((Date.parse(noms.date) - now) / DAY) : ceremony ? Math.max(0, Math.ceil((Date.parse(ceremony.date) - now) / DAY)) : 0, noms && Date.parse(noms.date) > now ? 'days to the nominations' : 'days to the Oscars'], [`${done}/${d.awards.length}`, 'awards already given'], ...(hall ? [[hall.films.length.toLocaleString('en-GB'), 'films with an Oscar'] as [string, string]] : [])]} />
           {nextCard}
-          {coming(<Head to="now" label="Now">Coming up</Head>, 4)}
+          {coming(<Head to="now" label="This season">Coming up</Head>, 4)}
           {favourites(<Head to="forecast" label="Forecast">Best Picture, the favourites</Head>, 8)}
           {league(<Head to="tracker" label="Tracker">The most honoured films so far</Head>, 10)}
-          <NewsCard news={myNews} now={now} shown={3} head={<Head to="now" label="Now">Headlines</Head>} />
+          <NewsCard news={myNews} now={now} shown={3} head={<Head to="now" label="This season">Headlines</Head>} />
           {hall && <LastPictures h={hall} shown={6} head={<Head to="history" label="History">The last Best Pictures</Head>} />}
           {hall && <MostOscars h={hall} shown={7} head={<Head to="history" label="History">The most Oscars ever</Head>} />}
           <Announcements items={d.radar ?? []} byId={byId} now={now} shown={3} head={<Head to="events" label="Events">Latest announcements</Head>} />
           <Contenders d={d} />
           {hist && <section className="ocard" data-full><Head to="forecast" label="Forecast">Who wins, category by category</Head><Glance d={d} h={hist} now={now} onPick={() => setTab('forecast')} main /></section>}
-          {road(<Head to="now" label="Now">{`The road to the ${nth}th Oscars`}</Head>)}
+          {road(<Head to="now" label="This season">{`The road to the ${nth}th Oscars`}</Head>)}
           {hall && <PictureOscars h={hall} head={<Head to="history" label="History">The Oscars of every Best Picture, since 1929</Head>} />}
         </>}
     </>

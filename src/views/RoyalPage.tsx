@@ -180,7 +180,7 @@ export function RoyalPage() {
             ...(archive?.since ? [[archive.total, `engagements since ${dayShort(Date.parse(archive.since)).split(' ').slice(1).join(' ')}`] as [number, string]] : []),
           ]} />
           {nextCard}
-          {todayCard(<Head to="now" label="Now">In the diary</Head>, 3)}
+          {todayCard(<Head to="now" label="Diary">In the diary</Head>, 3)}
           {archive && <section className="ocard">
             <Head to="workload" label="Workload">Who works the most</Head>
             <Rank first="190px" last="36px" color={ROYAL} shown={9} rows={Object.keys(archive.kinds).sort((x, y) => sum(archive.kinds[y]) - sum(archive.kinds[x])).map(id => ({ k: id, label: first(byId.get(id)) || id, v: sum(archive.kinds[id]) }))} />
@@ -190,9 +190,9 @@ export function RoyalPage() {
             <Head to="family" label="Family & succession">The line of succession</Head>
             {(royal.succession ?? []).map((h, i) => { const id = typeof h === 'string' ? h : h.id, p = id ? byId.get(id) : undefined, name = p?.name ?? (typeof h === 'string' ? h : h.name); return <div key={name} style={{ ...line, gridTemplateColumns: '18px 34px minmax(0, 1fr) auto' }}><b style={{ color: ROYAL }}>{i + 1}</b>{p?.photo ? <img src={p.photo} alt="" loading="lazy" style={{ width: 34, height: 34, objectFit: 'cover', objectPosition: 'top', borderRadius: '50%' }} /> : <span style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--o-grid)', display: 'grid', placeItems: 'center', fontWeight: 700, color: 'var(--o-ink2)' }}>{name.replace(/^(King|Queen|Prince|Princess) /, '')[0]}</span>}<span style={cut}>{name}</span><small style={ink3}>{p ? ageOn(p.born, now) : typeof h === 'string' ? '' : h.years}</small></div>; })}
           </section>
-          {datesCard(<Head to="now" label="Now">Birthdays and anniversaries</Head>, 5)}
+          {datesCard(<Head to="now" label="Diary">Birthdays and anniversaries</Head>, 5)}
           <LongestReigns now={now} shown={8} head={<Head to="history" label="History">The longest reigns</Head>} />
-          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Diary">Headlines</Head>} />
           {palace.length > 0 && <section className="ocard" data-full>
             <h2>From the Palace</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 14 }}>{palace.map(n => <a key={n.url} href={n.url} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}><img src={n.image!} alt={n.alt ?? ''} loading="lazy" style={{ width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 8, background: 'var(--o-grid)' }} /><small style={{ ...ink3, display: 'block', margin: '6px 0 2px' }}>{dayShort(Date.parse(n.date))}</small><b style={{ fontSize: 13.5, lineHeight: 1.35 }}>{n.title}</b></a>)}</div>

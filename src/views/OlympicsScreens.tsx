@@ -7,7 +7,7 @@ import { Chips } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
 import { NOC } from '../sources/olympics';
 
-export const OLY_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['italy', 'Italy at the Games'], ['history', 'All-time'], ['how', 'How it works']] as const;
+export const OLY_TABS = [['home', 'Home'], ['now', 'Next Games'], ['power', 'Power'], ['italy', 'Italy at the Games'], ['history', 'All-time'], ['how', 'How it works']] as const;
 export type OlyTab = typeof OLY_TABS[number][0];
 
 type Medals = { gold: number; silver: number; bronze: number; total?: number };

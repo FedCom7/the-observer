@@ -6,7 +6,7 @@ import { Src, cut, flow, ink3, line } from '../components/cards';
 import { Chips } from '../components/tabs';
 import { dayShort, fmt, hhmm } from '../core/time';
 
-export const FASHION_TABS = [['home', 'Home'], ['now', 'Now'], ['cities', 'Cities'], ['brands', 'Brands'], ['collections', 'Collections'], ['how', 'How it works']] as const;
+export const FASHION_TABS = [['home', 'Home'], ['now', 'Calendar'], ['cities', 'Cities'], ['brands', 'Brands'], ['collections', 'Collections'], ['how', 'How it works']] as const;
 export type FashionTab = typeof FASHION_TABS[number][0];
 
 interface Week { id: string; city: string; kind: string; season: string; start: string; end: string; link: string; official: string }

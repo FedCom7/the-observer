@@ -20,8 +20,36 @@ export interface Side {
   /** crest on a light background / on a dark one */
   logo?: string;
   logoDark?: string;
+  /** the team's colours, as #rrggbb */
+  color?: string;
+  alt?: string;
+  record?: string;
   /** ranking, when the source has one (college football) */
   rank?: number;
+}
+
+/** What is happening in a live game: only the fields of its sport are filled. */
+export interface LivePlay {
+  /** side with the ball, or at bat */
+  poss?: 'home' | 'away';
+  /** football: ball and line to gain, 0–100 from the visitors' goal line (left) to the home side's (right) */
+  ball?: number;
+  toGain?: number;
+  /** "1st & 10 at BYU 24" and "1st & 10" */
+  situation?: string;
+  short?: string;
+  red?: boolean;
+  timeouts?: { home: number; away: number };
+  lastPlay?: string;
+  /** baseball */
+  bases?: [boolean, boolean, boolean];
+  balls?: number;
+  strikes?: number;
+  outs?: number;
+  batter?: string;
+  pitcher?: string;
+  /** soccer: goals and red cards */
+  scorers?: { home: string[]; away: string[] };
 }
 
 export interface ObsEvent {
@@ -36,6 +64,7 @@ export interface ObsEvent {
   clock?: string;
   home?: Side;
   away?: Side;
+  play?: LivePlay;
   place?: string;
   loc?: [number, number];
   tv?: string;

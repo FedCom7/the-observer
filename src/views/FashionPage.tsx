@@ -170,14 +170,14 @@ export function FashionPage() {
           {nextCard}
           {capitals(<Head to="cities" label="Cities">Next in each capital</Head>)}
           {first && <section className="ocard">
-            <Head to="now" label="Now">{`Who opens ${weekName(first).replace(/ (?:Fashion|Haute Couture) Week$/, '')}`}</Head>
+            <Head to="now" label="Calendar">{`Who opens ${weekName(first).replace(/ (?:Fashion|Haute Couture) Week$/, '')}`}</Head>
             {fashion.shows.filter(s => s.week === first.id && s.type === 'show').sort((a, b) => a.start.localeCompare(b.start)).slice(0, 24).map((s, i) => <div key={s.id} data-more={i >= 7 || undefined} style={{ ...line, gridTemplateColumns: '132px minmax(0, 1fr)' }}><span style={ink3}>{dayShort(Date.parse(s.start))} {hhmm(Date.parse(s.start), CITY_TZ[first.city])}</span><b style={cut}>{caps(s.brand)}</b></div>)}
           </section>}
           {sizes(<Head to="brands" label="Brands">How big each week is</Head>)}
           <Reviewed d={file} shown={6} head={<Head to="collections" label="Collections">The latest reviews</Head>} />
-          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Now">Headlines</Head>} />
+          <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Calendar">Headlines</Head>} />
           <Milestones shown={5} head={<Head to="how" label="How it works">How the weeks were born</Head>} />
-          {yearCard(<Head to="now" label="Now">The fashion year</Head>)}
+          {yearCard(<Head to="now" label="Calendar">The fashion year</Head>)}
           <DayBars d={file} now={now} head={<Head to="cities" label="Cities">Shows per day, week by week</Head>} />
         </>}
     </>

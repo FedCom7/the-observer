@@ -10,7 +10,7 @@ import { dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { lapTime, raceTime, useF1Session, type F1Driver, type F1Lap, type F1Meeting, type F1SeasonFile, type F1SessionFile } from '../sources/f1Season';
 import { Career, DriverPoints, EveryChampion, F1Records, FastCars, Finishes, PoleWins, Tally, TeamMates, count, teamInk } from './F1Blocks';
 
-export const F1_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['drivers', 'Drivers & teams'], ['circuits', 'Circuits'], ['history', 'History'], ['how', 'How it works']] as const;
+export const F1_TABS = [['home', 'Home'], ['now', 'Race weekend'], ['power', 'Power'], ['drivers', 'Drivers & teams'], ['circuits', 'Circuits'], ['history', 'History'], ['how', 'How it works']] as const;
 export type F1Tab = typeof F1_TABS[number][0];
 
 const Src = ({ children }: { children: ReactNode }) => <div className="osrc">{children}</div>;

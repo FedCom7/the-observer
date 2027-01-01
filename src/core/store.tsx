@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cfbRankings, espnNews, fullSeason, liveSummary, nflDivision, scoreboard, soccerTable, teamSchedule } from '../sources/espn';
 import { f1Data, type F1Data } from '../sources/f1';
-import { cfbData, type CfbData } from '../sources/cfb';
+import { livePost, cfbData, type CfbData } from '../sources/cfb';
 import { fashionEvents, loadFashion, type FashionData } from '../sources/fashion';
 import { loadRoyal, royalEvents, type RoyalData } from '../sources/royal';
 import { loadSki, skiEvents, type SkiData } from '../sources/ski';
@@ -325,7 +325,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
     // bucket re-evaluates the time-derived state every 30 s
   }), [merged.events, bucket]);
 
-  const value = useMemo<Ctx>(() => ({ ...merged, events, status, now }), [merged, events, status, now]);
+  // The playoff bracket follows the live scores too
+  const cfb = useMemo(() => merged.cfb && { ...merged.cfb, post: livePost(merged.cfb.post, events) }, [merged.cfb, events]);
+  const value = useMemo<Ctx>(() => ({ ...merged, cfb, events, status, now }), [merged, cfb, events, status, now]);
   return <DataCtx.Provider value={value}>{children}</DataCtx.Provider>;
 }
 

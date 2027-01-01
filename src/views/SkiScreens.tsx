@@ -11,7 +11,7 @@ import { dayLong, dayShort, fmt, hhmm } from '../core/time';
 import { discShort, type SkiData, type SkiRace } from '../sources/ski';
 import { fisLast, fisName, useSkiRace, type CupRow, type SkiSeasonFile } from '../sources/skiSeason';
 
-export const SKI_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], ['athletes', 'Athletes'], ['venues', 'Venues'], ['worlds', 'Crans-Montana 2027'], ['history', 'History'], ['how', 'How it works']] as const;
+export const SKI_TABS = [['home', 'Home'], ['now', 'World Cup'], ['power', 'Power'], ['athletes', 'Athletes'], ['venues', 'Venues'], ['worlds', 'Crans-Montana 2027'], ['history', 'History'], ['how', 'How it works']] as const;
 export type SkiTab = typeof SKI_TABS[number][0];
 
 export const DISC_COLOR: Record<string, string> = { DH: 'var(--o-s1)', SG: 'var(--o-s3)', GS: 'var(--o-s2)', SL: 'var(--o-s4)', AC: 'var(--oc-tech)', PAR: 'var(--oc-cul)' };
