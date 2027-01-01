@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01T13:17:06.530Z",
- "diaryFetched": "2027-01-01T10:45:37.689Z",
+ "updated": "2027-01-01T16:39:11.307Z",
+ "diaryFetched": "2027-01-01T16:39:10.550Z",
  "weddingsRead": "2027-01-01T12:23:13.504Z",
  "events": [
   {
@@ -1359,90 +1359,6 @@
     51.5828
    ],
    "locPrecise": true
-  },
-  {
-   "id": "royal:cc:2026-12-11:king:1b1m5bh",
-   "people": [
-    "king"
-   ],
-   "who": "The King",
-   "start": "2026-12-11T14:00:00.000Z",
-   "title": "Held a Reception for those who have attended an Outcomes Based Finance Meeting facilitated by the British Asian Trust",
-   "role": "The King",
-   "detail": "The King this afternoon held a Reception for those who have attended an Outcomes Based Finance Meeting facilitated by the British Asian Trust",
-   "residence": "Windsor Castle"
-  },
-  {
-   "id": "royal:cc:2026-12-11:william:ng792o",
-   "people": [
-    "william"
-   ],
-   "who": "The Prince of Wales",
-   "start": "2026-12-11T14:00:00.000Z",
-   "title": "Held a Christmas Carol Service in Westminster Abbey",
-   "role": "Patron, the Royal Foundation of The Prince and Princess of Wales",
-   "detail": "The Prince of Wales and The Princess of Wales, Patron, the Royal Foundation of The Prince and Princess of Wales, this afternoon held a Christmas Carol Service in Westminster Abbey, London SW1",
-   "place": "London SW1",
-   "residence": "Kensington Palace",
-   "loc": [
-    -0.1363,
-    51.4948
-   ],
-   "locPrecise": true
-  },
-  {
-   "id": "royal:cc:2026-12-11:sophie:1svzxrs",
-   "people": [
-    "sophie"
-   ],
-   "who": "The Duchess of Edinburgh",
-   "start": "2026-12-11T14:00:00.000Z",
-   "title": "Attended a Christmas Carol Service held by The Princess of Wales in Westminster Abbey",
-   "role": "The Duchess of Edinburgh",
-   "detail": "The Duchess of Edinburgh this afternoon attended a Christmas Carol Service held by The Princess of Wales in Westminster Abbey, London SW1",
-   "place": "London SW1",
-   "residence": "St. James's Palace",
-   "loc": [
-    -0.1327,
-    51.5002
-   ],
-   "locPrecise": true
-  },
-  {
-   "id": "royal:cc:2026-12-11:anne:1xd2dxz",
-   "people": [
-    "anne"
-   ],
-   "who": "The Princess Royal",
-   "start": "2026-12-11T14:00:00.000Z",
-   "title": "Visited Ellon Rugby Club",
-   "role": "The Princess Royal",
-   "detail": "The Princess Royal this afternoon visited Ellon Rugby Club, the Meadows, Meadows Way, Ellon, to mark its Fiftieth Anniversary and was received by His Majesty’s Lord-Lieutenant of Aberdeenshire (Mr. Alexander Manson)",
-   "place": "Meadows Way, Ellon",
-   "residence": "St. James's Palace",
-   "loc": [
-    -2.0607,
-    57.3619
-   ],
-   "locPrecise": false
-  },
-  {
-   "id": "royal:cc:2026-12-11:richard:o4zral",
-   "people": [
-    "richard"
-   ],
-   "who": "The Duke of Gloucester",
-   "start": "2026-12-11T14:00:00.000Z",
-   "title": "Attended a Christmas Carol Service held by The Princess of Wales in Westminster Abbey",
-   "role": "The Duke of Gloucester",
-   "detail": "The Duke of Gloucester this afternoon attended a Christmas Carol Service held by The Princess of Wales in Westminster Abbey, London SW1",
-   "place": "London SW1",
-   "residence": "Kensington Palace",
-   "loc": [
-    -0.1336,
-    51.4984
-   ],
-   "locPrecise": true
   }
  ],
  "roster": [
@@ -2132,14 +2048,14 @@
   }
  ],
  "activity": {
-  "king": 8,
+  "king": 7,
   "queen": 2,
-  "william": 6,
+  "william": 5,
   "catherine": 0,
-  "anne": 4,
+  "anne": 3,
   "edward": 1,
-  "sophie": 2,
-  "richard": 2,
+  "sophie": 1,
+  "richard": 1,
   "birgitte": 1,
   "kent": 0,
   "alexandra": 0
@@ -2165,6 +2081,10 @@
      -1.0301,
      51.4541
     ]
+   },
+   "residence": {
+    "t": "2026-12-10T12:00:00.000Z",
+    "name": "Buckingham Palace"
    }
   },
   "william": {
@@ -2176,6 +2096,13 @@
      -0.1426,
      51.4837
     ]
+   }
+  },
+  "catherine": {
+   "seen": {
+    "t": "2026-12-09T10:00:00.000Z",
+    "title": "Held a Christmas Gathering at Royal Horticultural Society Garden Hyde Hall",
+    "place": "Chelmsford"
    }
   },
   "anne": {
@@ -2215,11 +2142,7 @@
    "seen": {
     "t": "2026-12-11T14:00:00.000Z",
     "title": "Attended a Christmas Carol Service held by The Princess of Wales in Westminster Abbey",
-    "place": "London SW1",
-    "loc": [
-     -0.1336,
-     51.4984
-    ]
+    "place": "London SW1"
    }
   },
   "birgitte": {
@@ -2231,6 +2154,13 @@
      -0.1345,
      51.4942
     ]
+   }
+  },
+  "kent": {
+   "seen": {
+    "t": "2026-12-09T19:00:00.000Z",
+    "title": "Attended the Royal Alpha No.16 Installation Ceremony at Freemasons’ Hall",
+    "place": "60 Great Queen Street, London WC2"
    }
   }
  },

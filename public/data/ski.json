@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:10:11.028Z",
+ "updated": "2027-01-01T16:38:06.131Z",
  "season": 2027,
  "races": [
   {
@@ -1551,9 +1551,14 @@
    "discipline": "Super G",
    "gender": "men",
    "start": "2027-01-22T10:30:00.000Z",
-   "approxTime": true,
+   "approxTime": false,
    "tz": "Europe/Vienna",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-22T10:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -1578,24 +1583,15 @@
    "country": "AUT",
    "discipline": "Downhill",
    "gender": "men",
-   "start": "2027-01-23T10:00:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-23T10:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Vienna",
-   "runs": [],
-   "cancelled": false
-  },
-  {
-   "raceid": "131731",
-   "eventid": "62947",
-   "category": "WC",
-   "place": "Kitzbuehel",
-   "country": "AUT",
-   "discipline": "Slalom",
-   "gender": "men",
-   "start": "2027-01-24T09:00:00.000Z",
-   "approxTime": true,
-   "tz": "Europe/Vienna",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-23T10:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -1610,6 +1606,29 @@
    "approxTime": true,
    "tz": "Europe/Bratislava",
    "runs": [],
+   "cancelled": false
+  },
+  {
+   "raceid": "131731",
+   "eventid": "62947",
+   "category": "WC",
+   "place": "Kitzbuehel",
+   "country": "AUT",
+   "discipline": "Slalom",
+   "gender": "men",
+   "start": "2027-01-24T09:30:00.000Z",
+   "approxTime": false,
+   "tz": "Europe/Vienna",
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-24T09:30:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-24T12:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
