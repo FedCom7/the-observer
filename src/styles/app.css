@@ -60,6 +60,7 @@ button { font: inherit; color: inherit; }
 /* Top bar */
 .top { grid-area: top; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 10px 4px 6px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--edge); }
 .brand { display: flex; align-items: baseline; gap: 10px; }
+.brand svg { width: 22px; height: 22px; flex: none; align-self: center; }
 .brand b { font-size: 15px; letter-spacing: .14em; font-weight: 700; }
 .brand span { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); }
 .clocks { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -1834,3 +1835,4 @@ tr[data-peek]:hover td, .pk-row[data-peek]:hover { background: color-mix(in srgb
 :root[data-style="gazette"] :is(.pk, .mv-ban) { border-radius: 0; }
 :root[data-style="gazette"] :is(.pk-t, .pk-head strong) { font-family: var(--f-news-ui); }
 :root[data-style="daylight"] .pk { border-color: transparent; border-radius: 16px; }
+@media (max-width: 1500px) { .brand span { display: none; } }

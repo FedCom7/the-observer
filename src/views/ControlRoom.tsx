@@ -184,7 +184,10 @@ function TopBar({ liveCount, next72, wall, center }: { liveCount: number; next72
   }, []);
   return (
     <header className="top" ref={top}>
-      <div className="brand"><b>OBSERVER</b><span>CONTROL ROOM</span></div>
+      <div className="brand">
+        <svg viewBox="76 76 360 360" aria-hidden="true"><circle cx="256" cy="256" r="144" fill="none" stroke="currentColor" strokeWidth="72" /><circle cx="289" cy="223" r="54" fill="var(--signal)" /></svg>
+        <b>OBSERVER</b><span>CONTROL ROOM</span>
+      </div>
       <div className="clocks">
         {CLOCKS.map(([l, tz, home]) => (
           <div key={l} className={`clock${home ? ' home' : ''}`}><small>{l}</small><b>{hhmmss(now, tz)}</b></div>
