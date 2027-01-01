@@ -1,6 +1,7 @@
 // The endurance section's own cards: the championship and Le Mans at a glance on the Home
 // screen, the standings of both classes, the winners, and a century of the 24 Hours.
 import type { ReactNode } from 'react';
+import { onColor } from '../components/cards';
 import { MultiLine } from '../components/charts';
 import { Score } from '../components/common';
 import { countdown, dayLong, dayShort, newsTime } from '../core/time';
@@ -177,7 +178,7 @@ export function LeMansTally({ rows, head, dek, shown, makes = false }: { rows: W
 export function LeMansLast({ d, head, shown }: { d: WecSeasonFile; head: ReactNode; shown: number }) {
   const list = [...(d.leMans?.editions ?? [])].reverse().slice(0, 20);
   if (!list.length) return null;
-  return <section className="ocard">{head}{list.map((e, i) => <div key={e.year} data-more={i >= shown || undefined} style={{ ...row, gridTemplateColumns: '40px minmax(0, 1fr)' }}><b style={{ color: GOLD, fontSize: 12 }}>{e.year}</b><span><Bar c={winnerInk(d, e.year)} /><b style={{ fontWeight: 600 }}>{crew(e.drivers)}</b><br /><small style={ink3}>{e.car}</small></span></div>)}<Src>Source: Wikipedia</Src></section>;
+  return <section className="ocard">{head}{list.map((e, i) => <div key={e.year} data-more={i >= shown || undefined} style={{ ...row, gridTemplateColumns: '40px minmax(0, 1fr)' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{e.year}</b><span><Bar c={winnerInk(d, e.year)} /><b style={{ fontWeight: 600 }}>{crew(e.drivers)}</b><br /><small style={ink3}>{e.car}</small></span></div>)}<Src>Source: Wikipedia</Src></section>;
 }
 
 export function LeMansCards({ d }: { d: WecSeasonFile }) {
@@ -212,7 +213,7 @@ export function LeMansCards({ d }: { d: WecSeasonFile }) {
         <h2>A century of the 24 Hours</h2>
         <p className="dek">The winning manufacturer of every edition: the eras of Bentley, Ferrari, Ford, Porsche, Audi and Toyota at a glance. No race in 1936 and from 1940 to 1948.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(54px, 1fr))', gap: 3 }}>
-          {E.map(e => <div key={e.year} title={`${e.year}: ${e.car}, ${crew(e.drivers)}`} style={{ height: 30, background: inkOf(e.year), color: '#fff', fontSize: 11, fontWeight: 600, display: 'grid', placeItems: 'center', borderRadius: 3 }}>{e.year}</div>)}
+          {E.map(e => <div key={e.year} title={`${e.year}: ${e.car}, ${crew(e.drivers)}`} style={{ height: 30, background: inkOf(e.year), color: onColor(inkOf(e.year)), fontSize: 11, fontWeight: 600, display: 'grid', placeItems: 'center', borderRadius: 3 }}>{e.year}</div>)}
         </div>
         <div className="olegend" style={{ marginTop: 10 }}>{shownMakes.map(m => <span key={m.name}><i style={{ background: brandInk(brandOf(m.name)) }} />{m.name}</span>)}<span><i style={{ background: other }} />Others</span></div>
         <Src>Source: Wikipedia, List of 24 Hours of Le Mans winners</Src>
@@ -220,7 +221,7 @@ export function LeMansCards({ d }: { d: WecSeasonFile }) {
       <section className="ocard" data-full>
         <h2>Every winner</h2>
         <div style={{ columns: '300px', columnGap: 28 }}>
-          {[...E].reverse().map(e => <div key={e.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto' }}><b style={{ color: GOLD, fontSize: 12 }}>{e.year}</b><span><Bar c={winnerInk(d, e.year)} /><b style={{ fontWeight: 600 }}>{crew(e.drivers)}</b><br /><small style={ink3}>{e.car}</small></span><span style={num}>{e.laps}<br /><small style={ink3}>laps</small></span></div>)}
+          {[...E].reverse().map(e => <div key={e.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{e.year}</b><span><Bar c={winnerInk(d, e.year)} /><b style={{ fontWeight: 600 }}>{crew(e.drivers)}</b><br /><small style={ink3}>{e.car}</small></span><span style={num}>{e.laps}<br /><small style={ink3}>laps</small></span></div>)}
         </div>
         <Src>Source: Wikipedia</Src>
       </section>
@@ -245,7 +246,7 @@ export function WecTitles({ d }: { d: WecSeasonFile }) {
       <section className="ocard" data-full>
         <h2>Every champion</h2>
         <div style={{ columns: '340px', columnGap: 28 }}>
-          {[...C].reverse().map(c => <div key={c.season} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '58px minmax(0, 1fr)' }}><b style={{ color: GOLD, fontSize: 12 }}>{c.season}</b><span><Bar c={brandInk(brandOf(c.team))} /><b style={{ fontWeight: 600 }}>{crew(c.drivers)}</b><br /><small style={ink3}>{c.team}{c.manufacturer ? ` · manufacturers: ${c.manufacturer}` : ''}</small></span></div>)}
+          {[...C].reverse().map(c => <div key={c.season} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '58px minmax(0, 1fr)' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{c.season}</b><span><Bar c={brandInk(brandOf(c.team))} /><b style={{ fontWeight: 600 }}>{crew(c.drivers)}</b><br /><small style={ink3}>{c.team}{c.manufacturer ? ` · manufacturers: ${c.manufacturer}` : ''}</small></span></div>)}
         </div>
         <Src>In 2018–19, 2019–20 and 2021 the second title went to a team. Source: Wikipedia</Src>
       </section>

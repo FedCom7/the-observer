@@ -140,7 +140,7 @@ export function PatsRoster({ r }: { r: RostersFile['pats'] }) {
                 <thead><tr><th>Player</th>{weeks.map(w => <th key={w} className="n">{w}</th>)}</tr></thead>
                 <tbody>{snapTable(side).map(({ p }) => (
                   <tr key={p.espn}><td style={{ whiteSpace: 'nowrap' }}><span style={{ color: 'var(--o-ink3)' }}>{p.pos}</span> {p.short}</td>
-                    {weeks.map(w => { const v = p.snaps.find(s => s.wk === w)?.[side]; return <td key={w} className="n" style={{ background: v ? `color-mix(in srgb, var(--o-s1) ${Math.round(v * 85)}%, var(--o-card))` : undefined, color: v && v > 0.6 ? '#fff' : 'var(--o-ink2)', padding: '4px 2px' }}>{v ? Math.round(v * 100) : ''}</td>; })}
+                    {weeks.map(w => { const v = p.snaps.find(s => s.wk === w)?.[side]; return <td key={w} className="n" style={{ background: v ? `color-mix(in srgb, var(--o-s1) ${Math.round(v * 85)}%, var(--o-card))` : undefined, color: v && v > 0.6 ? 'var(--o-on)' : 'var(--o-ink2)', padding: '4px 2px' }}>{v ? Math.round(v * 100) : ''}</td>; })}
                   </tr>
                 ))}</tbody>
               </table>

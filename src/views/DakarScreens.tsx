@@ -3,6 +3,7 @@
 // Data: dakar.json (route, rankings with every stage) and dakar-season.json (winners since 1979).
 import { geoBounds, geoMercator, geoPath } from 'd3-geo';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { onColor } from '../components/cards';
 import { useWidth } from '../components/charts';
 import { evenGrid } from '../components/evenGrid';
 import { Score } from '../components/common';
@@ -29,6 +30,8 @@ const Src = ({ children }: { children: ReactNode }) => <div className="osrc">{ch
 // One colour per make, close to its own and readable on dark and light
 export const MAKES: Record<string, string> = { Toyota: '#ee7c8b', Dacia: '#1f9d84', Ford: '#4a6fc4', Mini: '#9aa1ab', Peugeot: '#9dbf3b', Mitsubishi: '#dc2626', Volkswagen: '#2fb4e8', Audi: '#d9a02b', Citroën: '#c77d33', Porsche: '#7d8590', Schlesser: '#7a6be0', 'Range Rover': '#2f8f5b', Renault: '#e3bd1c', KTM: '#ff7a1a', Honda: '#dc2626', Yamaha: '#4a6fc4', BMW: '#2fb4e8', Cagiva: '#7a6be0', Hero: '#ee7c8b', Husqvarna: '#9aa1ab', 'Gas Gas': '#e3bd1c', Kamaz: '#3f86e6', Iveco: '#1f9d84', Tatra: '#c9a227', 'Mercedes-Benz': '#9aa1ab', Perlini: '#dc2626', DAF: '#ff7a1a', 'Can-Am': '#c9a227', Polaris: '#5b7fd6', Defender: '#2f8f5b' };
 export const ink = (m: string | null | undefined) => (m && MAKES[m]) || 'var(--o-other)';
+/** Black or white, whichever reads better on a make's colour. */
+const onMake = (m: string | null | undefined) => onColor(ink(m));
 const title = (s: string) => s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 /** The make from the team name in the official classification ("RED BULL KTM FACTORY RACING" → KTM); else the team. */
 export const makeOfTeam = (t: string) => Object.keys(MAKES).find(m => t.toUpperCase().includes(m.toUpperCase()))
@@ -201,7 +204,7 @@ function LeadersAndWinners({ ev, cat }: { ev: DakarEvolution; cat: string }) {
         <h2>In the lead · {cat}</h2>
         <p className="dek">The leader of the general after each stage, in the make's colour.</p>
         <Score as="div"><div className="dk-tiles" style={{ gridTemplateColumns: `repeat(${st.length}, minmax(0, 1fr))` }}>
-          {st.map(s => { const w = who(ev, cat, s.cats[cat].top[0][0]); return <span key={s.stage} title={`${stageName(s.stage)}: ${w.crew}`} style={{ background: ink(w.make), height: 26, fontSize: 10 }}>{stageCode(s.stage)}</span>; })}
+          {st.map(s => { const w = who(ev, cat, s.cats[cat].top[0][0]); return <span key={s.stage} title={`${stageName(s.stage)}: ${w.crew}`} style={{ background: ink(w.make), color: onMake(w.make), height: 26, fontSize: 10 }}>{stageCode(s.stage)}</span>; })}
         </div></Score>
         <div className="dk-spells">
           {spells.map((x, i) => { const w = who(ev, cat, x.bib); return <div key={i}><Bar m={w.make} /><Score as="b">{w.crew}</Score> <small>{w.nation} · {w.make}</small><span>{x.from === x.to ? `after ${stageName(x.from).toLowerCase()}` : `${stageCode(x.from)}–${x.to}`}</span></div>; })}
@@ -268,7 +271,7 @@ export function LastWinners({ s, head, shown }: { s: DakarSeason; head: ReactNod
   return (
     <section className="ocard">
       {head}
-      {[...s.winners].reverse().filter(x => x.car?.name).slice(0, 14).map((x, i) => <div key={x.year} data-more={i >= shown || undefined} style={{ display: 'grid', gridTemplateColumns: '40px minmax(0, 1fr)', gap: 8, padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, alignItems: 'center' }}><b style={{ color: '#c9a227', fontSize: 12 }}>{x.year}</b><span>{KINDS.filter(k => x[k]?.name).map(k => <span key={k} style={{ display: 'block' }}><Bar m={x[k]?.make ?? ''} />{x[k]!.name} <small style={{ color: 'var(--o-ink3)' }}>{LABEL[k].toLowerCase()} · {x[k]!.make}</small></span>)}</span></div>)}
+      {[...s.winners].reverse().filter(x => x.car?.name).slice(0, 14).map((x, i) => <div key={x.year} data-more={i >= shown || undefined} style={{ display: 'grid', gridTemplateColumns: '40px minmax(0, 1fr)', gap: 8, padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, alignItems: 'center' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{x.year}</b><span>{KINDS.filter(k => x[k]?.name).map(k => <span key={k} style={{ display: 'block' }}><Bar m={x[k]?.make ?? ''} />{x[k]!.name} <small style={{ color: 'var(--o-ink3)' }}>{LABEL[k].toLowerCase()} · {x[k]!.make}</small></span>)}</span></div>)}
       <Src>Source: Wikipedia, Dakar Rally</Src>
     </section>
   );
@@ -285,7 +288,7 @@ export function MakesCard({ s, head, since = 1979, full }: { s: DakarSeason; hea
         <div key={k} style={{ marginBottom: 10 }}>
           <div className="lab">{LABEL[k]}</div>
           <div className="dk-tiles" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${full ? 22 : 14}px, 1fr))` }}>
-            {years.map(x => <span key={x.year} title={`${x.year}: ${x.cancelled ? 'cancelled' : `${x[k]?.make ?? 'not held'} · ${x[k]?.name ?? ''}`}`} style={{ background: x[k]?.make ? ink(x[k]?.make) : 'transparent', color: x[k]?.make ? '#fff' : 'var(--o-ink3)', border: x[k]?.make ? 0 : '1px dashed var(--o-line)' }}>{String(x.year).slice(2)}</span>)}
+            {years.map(x => <span key={x.year} title={`${x.year}: ${x.cancelled ? 'cancelled' : `${x[k]?.make ?? 'not held'} · ${x[k]?.name ?? ''}`}`} style={{ background: x[k]?.make ? ink(x[k]?.make) : 'transparent', color: x[k]?.make ? onMake(x[k]?.make) : 'var(--o-ink3)', border: x[k]?.make ? 0 : '1px dashed var(--o-line)' }}>{String(x.year).slice(2)}</span>)}
           </div>
           <div className="olegend">{tally(run(s, k).filter(x => x.year >= since).map(x => x[k]?.make)).slice(0, full ? 12 : 4).map(([m, n]) => <span key={m}><i style={{ background: ink(m), height: 10 }} />{m} {n}</span>)}</div>
         </div>
@@ -303,7 +306,7 @@ export function PowerScreen({ dk, s }: { dk: DakarData; s: DakarSeason }) {
   const stageWins = ev ? tally(ev.stages.map(x => { const p = x.cats[label]?.podium[0]; return p ? who(ev, label, p[0]).make : null; })) : [];
   const led = ev ? tally(ev.stages.map(x => { const p = x.cats[label]?.top[0]; return p ? who(ev, label, p[0]).make : null; })) : [];
   const last = s.winners.at(-1)?.year ?? 2026;
-  const Placed = ({ m, ps }: { m: string; ps: number[] }) => <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 110px) minmax(0, 1fr)', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '4px 0' }}><span>{m}</span><span style={{ display: 'grid', gridTemplateColumns: 'repeat(10, minmax(0, 1fr))', gap: 3 }}>{Array.from({ length: 10 }, (_, i) => <span key={i} style={{ height: 18, borderRadius: 3, background: ps.includes(i + 1) ? ink(m) : 'var(--o-grid)', color: '#fff', fontSize: 10, display: 'grid', placeItems: 'center' }}>{ps.includes(i + 1) ? i + 1 : ''}</span>)}</span></div>;
+  const Placed = ({ m, ps }: { m: string; ps: number[] }) => <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 110px) minmax(0, 1fr)', gap: 8, alignItems: 'center', fontSize: 12.5, margin: '4px 0' }}><span>{m}</span><span style={{ display: 'grid', gridTemplateColumns: 'repeat(10, minmax(0, 1fr))', gap: 3 }}>{Array.from({ length: 10 }, (_, i) => <span key={i} style={{ height: 18, borderRadius: 3, background: ps.includes(i + 1) ? ink(m) : 'var(--o-grid)', color: onMake(m), fontSize: 10, display: 'grid', placeItems: 'center' }}>{ps.includes(i + 1) ? i + 1 : ''}</span>)}</span></div>;
   return (
     <>
       <section className="ocard" data-full>
@@ -419,7 +422,7 @@ export function HistoryScreen({ s }: { s: DakarSeason }) {
         <h2>Every winner · {LABEL[cat]}</h2>
         <div style={{ columns: '330px', columnGap: 28 }}>
           {[...s.winners].reverse().map(x => <div key={x.year} style={{ breakInside: 'avoid', display: 'grid', gridTemplateColumns: '42px minmax(0, 1fr)', gap: 8, padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13, alignItems: 'center' }}>
-            <b style={{ color: '#c9a227', fontSize: 12 }}>{x.year}</b>
+            <b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{x.year}</b>
             {x.cancelled ? <span style={{ color: 'var(--o-ink3)' }}>Cancelled</span> : x[cat]?.name ? <span><Bar m={x[cat]?.make ?? ''} /><b style={{ fontWeight: 600 }}>{x[cat]!.name}</b> <small style={{ color: 'var(--o-ink3)' }}>{x[cat]!.nation}</small><br /><small style={{ color: 'var(--o-ink3)' }}>{x[cat]!.make} · {x.route}</small></span> : <span style={{ color: 'var(--o-ink3)' }}>Category not held</span>}
           </div>)}
         </div>

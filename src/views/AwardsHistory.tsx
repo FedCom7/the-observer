@@ -26,7 +26,7 @@ export function LastPictures({ h, shown, head }: { h: Hall; shown: number; head:
   const list = [...h.years].reverse().slice(0, 24);
   return <section className="ocard">{head}{list.map((y, i) => (
     <div key={y.n} data-more={i >= shown || undefined} {...filmAttrs(y.picture[0])} style={{ ...line, gridTemplateColumns: '40px minmax(0, 1fr)' }}>
-      <b style={{ color: GOLD }}>{y.y}</b><span style={cut}><b>{y.picture.join(', ')}</b><small style={ink3}>{y.nominees.length ? ` · over ${y.nominees.length} others` : ''}</small></span>
+      <b style={{ color: 'var(--o-gold)' }}>{y.y}</b><span style={cut}><b>{y.picture.join(', ')}</b><small style={ink3}>{y.nominees.length ? ` · over ${y.nominees.length} others` : ''}</small></span>
     </div>
   ))}</section>;
 }
@@ -43,7 +43,7 @@ const people = (h: Hall, cats: readonly (typeof PEOPLE)[number][0][]) => {
 };
 function MostPeople({ h, cats, title, shown, note }: { h: Hall; cats: readonly (typeof PEOPLE)[number][0][]; title: string; shown: number; note: string }) {
   return <section className="ocard"><h2>{title}</h2>{people(h, cats).slice(0, 24).map(([p, f], i) => (
-    <div key={p} data-more={i >= shown || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr) auto' }}><span style={{ minWidth: 0 }}><b>{p}</b><br /><small style={{ ...ink3, ...cut, display: 'block' }} title={f.join(', ')}>{f.join(' · ')}</small></span><b style={{ color: GOLD, fontSize: 16 }}>{f.length}</b></div>
+    <div key={p} data-more={i >= shown || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr) auto' }}><span style={{ minWidth: 0 }}><b>{p}</b><br /><small style={{ ...ink3, ...cut, display: 'block' }} title={f.join(', ')}>{f.join(' · ')}</small></span><b style={{ color: 'var(--o-gold)', fontSize: 16 }}>{f.length}</b></div>
   ))}<Src>{note}</Src></section>;
 }
 
@@ -52,7 +52,7 @@ export function PictureWall({ h, head }: { h: Hall; head: ReactNode }) {
   const decades = [...new Set(h.years.map(y => Math.floor(y.y / 10) * 10))].reverse();
   return <section className="ocard" data-full>{head}<div style={flow(230)}>{decades.map(d => (
     <div key={d} style={{ marginBottom: 12 }}>
-      <div className="lab" style={{ color: GOLD, breakAfter: 'avoid' }}>{d}s</div>
+      <div className="lab" style={{ color: 'var(--o-gold)', breakAfter: 'avoid' }}>{d}s</div>
       {h.years.filter(y => Math.floor(y.y / 10) * 10 === d).reverse().map(y => <div key={y.n} {...filmAttrs(y.picture[0])} title={y.nominees.length ? `Over ${y.nominees.join(', ')}` : undefined} style={{ display: 'grid', gridTemplateColumns: '36px minmax(0, 1fr)', gap: 8, fontSize: 12.5, padding: '2px 0', breakInside: 'avoid' }}><span style={{ ...ink3, ...num, textAlign: 'left' }}>{y.y}</span><b>{y.picture.join(', ')}</b></div>)}
     </div>
   ))}</div><Src>Source: Wikipedia, the page of each ceremony and the list of Academy Award–winning films</Src></section>;
@@ -80,7 +80,7 @@ export function HallScreen({ h }: { h: Hall | null }) {
       <MostOscars h={h} shown={14} head={<h2>The most Oscars</h2>} />
       <MostPeople h={h} cats={ACTING} title="The most acting Oscars" shown={8} note="Leading and supporting roles together" />
       <MostPeople h={h} cats={['director']} title="The most Oscars for directing" shown={8} note="Winners of two or more" />
-      <section className="ocard"><h2>Best Picture without Best Director</h2><p className="dek">{split.length} times in {h.years.length} the two prizes went to different films.</p>{[...split].reverse().slice(0, 20).map((y, i) => <div key={y.n} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: '40px minmax(0, 1fr)' }}><b style={{ color: GOLD }}>{y.y}</b><span style={{ minWidth: 0 }}><b>{y.picture[0]}</b><br /><small style={ink3}>Director: {y.director![0][0]}, {y.director![0][1]}</small></span></div>)}</section>
+      <section className="ocard"><h2>Best Picture without Best Director</h2><p className="dek">{split.length} times in {h.years.length} the two prizes went to different films.</p>{[...split].reverse().slice(0, 20).map((y, i) => <div key={y.n} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: '40px minmax(0, 1fr)' }}><b style={{ color: 'var(--o-gold)' }}>{y.y}</b><span style={{ minWidth: 0 }}><b>{y.picture[0]}</b><br /><small style={ink3}>Director: {y.director![0][0]}, {y.director![0][1]}</small></span></div>)}</section>
       <section className="ocard"><h2>Many Oscars, not the big one</h2><p className="dek">The films with the most Oscars that did not win Best Picture.</p><Rank first="200px" last="62px" shown={9} color={CUL} rows={snub.map(f => ({ k: f[0] + f[1], label: <>{f[0]} <small style={ink3}>{f[1]}</small></>, v: f[2], text: <>{f[2]}<small style={{ ...ink3, fontWeight: 400 }}> of {f[3]}</small></> }))} /></section>
       <section className="ocard"><h2>How many run for Best Picture</h2><p className="dek">Ceremonies by number of nominees: five from 1945 to 2009, up to ten since 2010, always ten since 2022.</p><Rank first="110px" rows={nominees.sort((a, b) => +b[0] - +a[0]).map(([n, v]) => ({ k: n, label: `${n} films`, v }))} /></section>
       <section className="ocard" data-full>

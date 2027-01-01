@@ -178,7 +178,7 @@ const ITALY: [number, string, string][] = [
   [2024, 'Luna Rossa', 'Challengers\u2019 final, lost 4–7 to INEOS Britannia'],
 ];
 export function ItaliansAtTheCup({ head }: { head: ReactNode }) {
-  return <section className="ocard">{head}{ITALY.map(([y, b, t]) => <div key={y} style={{ ...line, gridTemplateColumns: '38px 1fr', alignItems: 'start' }}><b style={{ ...num, color: /^Won/.test(t) ? GOLD : 'var(--o-ink3)' }}>{y}</b><span><b>{b}</b><br /><small style={ink3}>{t}</small></span></div>)}</section>;
+  return <section className="ocard">{head}{ITALY.map(([y, b, t]) => <div key={y} style={{ ...line, gridTemplateColumns: '38px 1fr', alignItems: 'start' }}><b style={{ ...num, color: /^Won/.test(t) ? 'var(--o-gold)' : 'var(--o-ink3)' }}>{y}</b><span><b>{b}</b><br /><small style={ink3}>{t}</small></span></div>)}</section>;
 }
 
 // The challengers' selection since it has a trophy of its own; 2021 was named after Prada
@@ -194,7 +194,7 @@ export function LastMatches({ h, n, head }: { h: AcHistory; n?: number; head: Re
       {head}
       <div style={{ overflowX: 'auto' }}><table className="otable" style={{ fontSize: 12.5 }}><thead><tr><th>Year</th><th>Venue</th><th>Winner</th><th>Club</th><th className="n">Score</th><th>Loser</th></tr></thead>
         <tbody>{rows.map(m => { if (!m.winner) return <tr key={m.year}><td>{m.year}</td><td>{m.venue}</td><td colSpan={4} style={ink3}>{m.defender} (defender) against the winner of the Louis Vuitton Cup</td></tr>;
-          const w = side(m, true), l = side(m, false); return <tr key={m.year}><td>{m.year}</td><td>{m.venue}</td><td><b>{w.boat}</b>{m.winner === 'challenger' ? <small style={{ color: GOLD }}> challenger</small> : null}</td><td style={ink3}>{w.club}, {country(w.nation)}</td><td className="n">{forWinner(m)}</td><td>{l.boat}</td></tr>; })}</tbody></table></div>
+          const w = side(m, true), l = side(m, false); return <tr key={m.year}><td>{m.year}</td><td>{m.venue}</td><td><b>{w.boat}</b>{m.winner === 'challenger' ? <small style={{ color: 'var(--o-gold)' }}> challenger</small> : null}</td><td style={ink3}>{w.club}, {country(w.nation)}</td><td className="n">{forWinner(m)}</td><td>{l.boat}</td></tr>; })}</tbody></table></div>
       <Src>Winner's score first; "challenger" where the Cup changed hands · Wikipedia</Src>
     </section>
   );

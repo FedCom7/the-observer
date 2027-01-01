@@ -552,7 +552,7 @@ export function HistoryScreen({ d, bracket }: { d: NbaSeasonFile; bracket?: Reac
             <thead><tr><th>Team</th>{seasons.map(y => <th key={y} className="n" style={{ padding: '4px 1px' }}>{String(y).slice(2)}</th>)}</tr></thead>
             <tbody>{d.teams.filter(t => t.conf === conf).sort((a, b) => a.div.localeCompare(b.div)).map(t => (
               <tr key={t.abbr}><td style={{ whiteSpace: 'nowrap' }}><NbaLogo abbr={t.abbr} />{t.short}</td>
-                {seasons.map(y => { const s = d.history.seasons[y]?.[t.abbr]; if (!s) return <td key={y} />; const mark = champ[y] === t.abbr ? '★' : lost[y] === t.abbr ? '◆' : s.seed && s.seed <= 8 ? String(s.seed) : ''; return <td key={y} className="n" title={`${seasonLabel(y)}: ${s.w}-${s.l}${s.seed ? `, seed ${s.seed}` : ''}`} style={{ background: `color-mix(in srgb, ${s.pct >= 0.5 ? 'var(--o-s1)' : 'var(--o-s2)'} ${Math.round(Math.abs(s.pct - 0.5) * 170)}%, var(--o-card))`, color: Math.abs(s.pct - 0.5) > 0.3 ? '#fff' : 'var(--o-ink)', padding: '5px 1px', textAlign: 'center', fontWeight: 700 }}>{mark}</td>; })}
+                {seasons.map(y => { const s = d.history.seasons[y]?.[t.abbr]; if (!s) return <td key={y} />; const mark = champ[y] === t.abbr ? '★' : lost[y] === t.abbr ? '◆' : s.seed && s.seed <= 8 ? String(s.seed) : ''; return <td key={y} className="n" title={`${seasonLabel(y)}: ${s.w}-${s.l}${s.seed ? `, seed ${s.seed}` : ''}`} style={{ background: `color-mix(in srgb, ${s.pct >= 0.5 ? 'var(--o-s1)' : 'var(--o-s2)'} ${Math.round(Math.abs(s.pct - 0.5) * 170)}%, var(--o-card))`, color: Math.abs(s.pct - 0.5) > 0.3 ? 'var(--o-on)' : 'var(--o-ink)', padding: '5px 1px', textAlign: 'center', fontWeight: 700 }}>{mark}</td>; })}
               </tr>
             ))}</tbody>
           </table>

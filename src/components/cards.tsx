@@ -6,6 +6,8 @@ import type { NewsItem } from '../core/types';
 import { Score } from './common';
 
 export const GOLD = '#c9a227';
+/** Black or white lettering, whichever reads better on a "#rrggbb" colour. */
+export const onColor = (hex: string) => { if (!/^#[\da-f]{6}$/i.test(hex)) return '#fff'; const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return r * 0.299 + g * 0.587 + b * 0.114 > 145 ? '#14181d' : '#fff'; };
 export const ink3 = { color: 'var(--o-ink3)' } as const;
 export const num: CSSProperties = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' };
 /** One line of a list; give it its columns. */

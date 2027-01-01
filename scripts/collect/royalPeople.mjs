@@ -49,6 +49,30 @@ export function familyTree(w) {
   const places = out.filter(x => x.line).map(x => x.line);
   return places.length >= 15 && new Set(places).size === places.length && Math.min(...places) === 1 ? out : null;
 }
+/** Infoboxes give the name at the wedding: the name in use today. */
+const NOW = {
+  'Diana Spencer': 'Diana, Princess of Wales', 'Camilla Parker Bowles': 'Queen Camilla', 'Catherine Middleton': 'Catherine, Princess of Wales',
+  'Meghan Markle': 'Meghan, Duchess of Sussex', 'Sophie Rhys-Jones': 'Sophie, Duchess of Edinburgh', 'Timothy Laurence': 'Sir Timothy Laurence',
+};
+/** The marriages in the infobox of a person's Wikipedia page, in order: { name, from, to, end: 'divorced' | 'died' | null } */
+export function marriages(w) {
+  const t = w.replace(/<!--[\s\S]*?-->/g, '');
+  const at = t.search(/\n\s*\|\s*spouses?(?:\(s\))?\s*=/i);
+  if (at < 0) return [];
+  // Up to the next field of the infobox: a "| name =" outside the templates
+  const rest = t.slice(at + 2);
+  let depth = 0, stop = rest.length;
+  for (let i = 1; i < rest.length; i++) {
+    if (rest.startsWith('{{', i)) { depth++; i++; } else if (rest.startsWith('}}', i)) { if (!depth--) { stop = i; break; } i++; } else if (!depth && rest[i] === '\n' && /^\s*\|/.test(rest.slice(i))) { stop = i; break; }
+  }
+  const year = s => Number(s?.match(/\b(?:19|20)\d{2}\b/)?.[0]) || null;
+  return [...rest.slice(0, stop).matchAll(/\{\{\s*marriage\s*\|((?:\[\[[^\]]*\]\]|[^{}])*)\}\}/gi)].map(m => {
+    const parts = m[1].replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]*>/g, '').split('|').map(s => s.trim());
+    const plain = parts.filter(s => !/^\w+\s*=/.test(s)), why = parts.map(s => s.match(/^(?:end|reason)\s*=\s*(.+)$/i)?.[1]).find(Boolean) ?? '';
+    const to = year(plain[2]);
+    return { name: NOW[plain[0]] ?? plain[0], from: year(plain[1]), to, end: !to ? null : /^div/i.test(why) ? 'divorced' : /^(?:d\b|die|dea|wid)/i.test(why) ? 'died' : null };
+  }).filter(x => x.name && x.from);
+}
 const bare = s => (s ?? '').replace(/\s*\(.*$/, '').trim();
 /** The roster's id of somebody in the line, or null. */
 export const idOf = x => PEOPLE.find(p => [bare(x.page), bare(x.name)].includes(bare(p.wiki)))?.id ?? null;

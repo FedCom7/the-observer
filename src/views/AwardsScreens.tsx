@@ -580,7 +580,7 @@ function Heatmap({ d, h }: { d: AwardsData; h: History }) {
               const ok = L && L.n >= 3;
               const k = `${p.id}:${c.id}`;
               return <td key={c.id} onPointerEnter={() => setHover(k)} onPointerLeave={() => setHover(null)} title={ok ? `${p.short} → ${c.name}: winner matched ${pct(L!.hit)} of seasons (weighted n=${L!.n}); a win multiplies the odds by ${L!.win.toFixed(1)}` : ''}
-                style={{ minWidth: 28, height: 26, textAlign: 'center', borderRadius: 3, color: ok && L!.hit > 0.55 ? '#fff' : 'var(--o-ink2)', background: ok ? `color-mix(in srgb, var(--oc-cul) ${Math.round(8 + L!.hit * 88)}%, var(--o-card))` : 'transparent', outline: hover === k ? '1.5px solid var(--o-ink)' : 'none' }}>{ok ? Math.round(L!.hit * 100) : ''}</td>;
+                style={{ minWidth: 28, height: 26, textAlign: 'center', borderRadius: 3, color: ok && L!.hit > 0.55 ? 'var(--o-on)' : 'var(--o-ink2)', background: ok ? `color-mix(in srgb, var(--oc-cul) ${Math.round(8 + L!.hit * 88)}%, var(--o-card))` : 'transparent', outline: hover === k ? '1.5px solid var(--o-ink)' : 'none' }}>{ok ? Math.round(L!.hit * 100) : ''}</td>;
             })}
           </tr>
         ))}</tbody>

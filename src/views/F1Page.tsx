@@ -55,7 +55,7 @@ export function F1Page() {
   const latest = lastRace && order.length > 0 && (
     <section className="ocard">
       <div className="lab">Latest race · {lastRace.short} · {dayShort(raceStart(lastRace))}</div>
-      <Score as="div">{order.slice(0, 10).map((x, i) => <div key={x} data-more={i >= 3 || undefined} style={{ display: 'grid', gridTemplateColumns: '22px 1fr', gap: 8, fontSize: i < 3 ? 17 : 13, lineHeight: 1.7 }}><b style={{ color: ['#d4af37', '#a8a9ad', '#b0764a'][i] ?? 'var(--o-ink3)' }}>{i + 1}</b><b style={{ fontWeight: i < 3 ? 700 : 400 }}>{x}</b></div>)}</Score>
+      <Score as="div">{order.slice(0, 10).map((x, i) => <div key={x} data-more={i >= 3 || undefined} style={{ display: 'grid', gridTemplateColumns: '22px 1fr', gap: 8, fontSize: i < 3 ? 17 : 13, lineHeight: 1.7 }}><b style={{ color: ['var(--o-gold)', 'var(--o-ink2)', '#b0764a'][i] ?? 'var(--o-ink3)' }}>{i + 1}</b><b style={{ fontWeight: i < 3 ? 700 : 400 }}>{x}</b></div>)}</Score>
       <div className="osrc">Source: ESPN</div>
     </section>
   );

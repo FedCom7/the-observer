@@ -263,7 +263,7 @@ export function DodgersLegacy({ seasons, now }: { seasons: Season[]; now: number
       <section className="ocard">
         <h2>Decade by decade</h2>
         <p className="dek">Share of games won; on the right the pennants and, in gold, the World Series.</p>
-        {decades.map(x => <div key={x.d} style={{ ...line, gridTemplateColumns: '48px 1fr 38px 22px 28px' }}><span style={{ color: 'var(--o-ink2)' }}>{x.d}s</span><Bar v={x.pct} max={1} color={x.titles ? BLUE : 'var(--o-other)'} /><b style={num}>{Math.round(x.pct * 100)}%</b><span style={{ ...num, ...ink3 }}>{x.flags || ''}</span><b style={{ ...num, color: GOLD }}>{x.titles ? `★${x.titles}` : ''}</b></div>)}
+        {decades.map(x => <div key={x.d} style={{ ...line, gridTemplateColumns: '48px 1fr 38px 22px 28px' }}><span style={{ color: 'var(--o-ink2)' }}>{x.d}s</span><Bar v={x.pct} max={1} color={x.titles ? BLUE : 'var(--o-other)'} /><b style={num}>{Math.round(x.pct * 100)}%</b><span style={{ ...num, ...ink3 }}>{x.flags || ''}</span><b style={{ ...num, color: 'var(--o-gold)' }}>{x.titles ? `★${x.titles}` : ''}</b></div>)}
         <div className="osrc">Source: Wikipedia season lists</div>
       </section>
       <section className="ocard">

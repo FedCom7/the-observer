@@ -95,7 +95,10 @@ export function headingLists(w) {
   const out = [];
   for (const part of w.split(/\n(?====[^=])/).slice(1)) {
     const category = clean(part.match(/^===\s*(.+?)\s*===/)?.[1] ?? '');
-    const nominees = part.split('\n').filter(l => /^#/.test(l))
+    const nominees = part.split('\n').filter(l => /^(?:#|\d+\.\s)/.test(l))
+      // Older pages number the lines by hand; a tie puts two names on one line
+      .map(l => l.replace(/^(?:#+|\d+\.)\s*/, '# ').replace(/<br\s*\/?>\s*$/i, ''))
+      .flatMap(l => (/\(TIE\)/.test(l) ? l.replace(/\s*'*\(TIE\)'*/, '').split(/\s\/\s/).map((x, i) => (i ? `# ${/^# '''/.test(l) && !/^'''/.test(x) ? `'''${x}` : x}` : x)) : [l]))
       // "(57)" is the count of the votes
       .map(l => { const e = entry(l.replace(/^#+\s*/, '* ').replace(/\s*\(\d+\)\s*(?=<ref|\{\{|$)/, '')); return { ...e, people: e.people?.replace(/\s*\(\d+\)$/, '') || null }; }).filter(e => e.film || e.people);
     if (category && nominees.some(n => n.winner)) out.push({ category, nominees });

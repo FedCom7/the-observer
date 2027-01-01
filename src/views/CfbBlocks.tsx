@@ -284,7 +284,7 @@ export function EverySeason({ d }: { d: CfbFile }) {
       <h2>Every season</h2>
       <div style={{ columns: '300px', columnGap: 28 }}>
         {[...d.history.champions].reverse().map(c => <div key={c.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '44px minmax(0, 1fr)', background: c.champion === ME ? 'var(--o-accent-soft)' : undefined }}>
-          <b style={{ color: '#c9a227', fontSize: 12 }}>{c.year}</b>
+          <b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{c.year}</b>
           <span><b style={{ fontWeight: 600 }}><CfbLogo t={T[c.champion]} />{c.champion}</b> <small style={ink3}>{c.conference}</small><br /><small style={ink3}>then {[c.second, c.third].filter(Boolean).join(', ')}</small></span>
         </div>)}
       </div>

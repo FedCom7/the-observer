@@ -634,7 +634,7 @@ export function HistoryScreen({ d }: { d: NflSeasonFile }) {
                   if (!s) return <td key={y} />;
                   const mark = champ[y] === t.abbr ? '★' : loser[y] === t.abbr ? '◆' : s.seed && s.seed <= 7 ? String(s.seed) : '';
                   return <td key={y} className="n" title={`${y}: ${s.w}-${s.l}${s.t ? `-${s.t}` : ''}${s.seed && s.seed <= 7 ? `, seed ${s.seed}` : ''}${mark === '★' ? ', Super Bowl champions' : mark === '◆' ? ', lost the Super Bowl' : ''}`}
-                    style={{ background: `color-mix(in srgb, ${s.pct >= 0.5 ? 'var(--o-s1)' : 'var(--o-s2)'} ${Math.round(Math.abs(s.pct - 0.5) * 170)}%, var(--o-card))`, color: Math.abs(s.pct - 0.5) > 0.3 ? '#fff' : 'var(--o-ink)', padding: '5px 1px', textAlign: 'center', fontWeight: 700 }}>{mark}</td>;
+                    style={{ background: `color-mix(in srgb, ${s.pct >= 0.5 ? 'var(--o-s1)' : 'var(--o-s2)'} ${Math.round(Math.abs(s.pct - 0.5) * 170)}%, var(--o-card))`, color: Math.abs(s.pct - 0.5) > 0.3 ? 'var(--o-on)' : 'var(--o-ink)', padding: '5px 1px', textAlign: 'center', fontWeight: 700 }}>{mark}</td>;
                 })}
               </tr>
             ))}</tbody>

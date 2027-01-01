@@ -8,7 +8,6 @@ import type { NewsItem } from '../core/types';
 import type { DivisionRow, MlbData } from '../sources/mlb';
 import { LAD, MlbLogo, franchise, mlbInk, type MlbFile, type MlbTab, type MlbTeam } from './MlbScreens';
 
-const GOLD = '#c9a227';
 const ink3 = { color: 'var(--o-ink3)' };
 const num = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const;
 const row = { display: 'grid', gap: 10, alignItems: 'center', padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13 } as const;
@@ -299,7 +298,7 @@ export function EverySeries({ d }: { d: MlbFile }) {
     <section className="ocard" data-full>
       <h2>Every World Series</h2>
       <div style={{ columns: '300px', columnGap: 28 }}>
-        {[...d.history.worldSeries].reverse().map(x => { const w = franchise(d, x.winner), l = franchise(d, x.loser), me = w?.id === LAD || l?.id === LAD; return <div key={x.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto', background: me ? 'var(--o-accent-soft)' : undefined }}><b style={{ color: GOLD, fontSize: 12 }}>{x.year}</b><span><b style={{ fontWeight: 600 }}><MlbLogo t={w} />{x.winner}</b> <small style={ink3}>{x.league}<br />over the {x.loser}</small></span><b style={num}>{x.games}</b></div>; })}
+        {[...d.history.worldSeries].reverse().map(x => { const w = franchise(d, x.winner), l = franchise(d, x.loser), me = w?.id === LAD || l?.id === LAD; return <div key={x.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto', background: me ? 'var(--o-accent-soft)' : undefined }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{x.year}</b><span><b style={{ fontWeight: 600 }}><MlbLogo t={w} />{x.winner}</b> <small style={ink3}>{x.league}<br />over the {x.loser}</small></span><b style={num}>{x.games}</b></div>; })}
       </div>
       <Src>None was played in 1904 and 1994. Source: Wikipedia, List of World Series champions</Src>
     </section>

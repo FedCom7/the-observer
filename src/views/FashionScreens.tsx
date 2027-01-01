@@ -2,7 +2,7 @@
 // schedule, the brands (who shows where, and how often), the reviewed collections, and
 // how the fashion calendar works. Data: fashion.json (the fashion collector).
 import { useState, type ReactNode } from 'react';
-import { GOLD, Src, cut, flow, ink3, line } from '../components/cards';
+import { Src, cut, flow, ink3, line } from '../components/cards';
 import { Chips } from '../components/tabs';
 import { dayShort, fmt, hhmm } from '../core/time';
 
@@ -145,7 +145,7 @@ const MILESTONES: M[] = [
   ['1973', 'Paris Fashion Week', 'The F\u00e9d\u00e9ration organises the first; in November five American designers face five French ones at Versailles'],
   ['1984', 'London Fashion Week', 'Organised by the British Fashion Council, founded the year before'],
 ];
-const Milestone = ({ m: [y, t, x], more }: { m: M; more?: boolean }) => <div data-more={more || undefined} style={{ ...line, gridTemplateColumns: '40px minmax(0, 1fr)', alignItems: 'start', breakInside: 'avoid' }}><b style={{ color: GOLD }}>{y}</b><span><b>{t}</b><br /><small style={ink3}>{x}</small></span></div>;
+const Milestone = ({ m: [y, t, x], more }: { m: M; more?: boolean }) => <div data-more={more || undefined} style={{ ...line, gridTemplateColumns: '40px minmax(0, 1fr)', alignItems: 'start', breakInside: 'avoid' }}><b style={{ color: 'var(--o-gold)' }}>{y}</b><span><b>{t}</b><br /><small style={ink3}>{x}</small></span></div>;
 export const Milestones = ({ shown, head }: { shown: number; head: ReactNode }) => {
   // The births of the four weeks first, then the rest if there is room
   const order = ['1943', '1958', '1973', '1984', '1947', '1951', '1858', '1945', '1868'];

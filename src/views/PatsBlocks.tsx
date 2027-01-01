@@ -68,7 +68,7 @@ export function FootballLegacy({ seasons, id }: { seasons: Season[]; id: 'pats' 
       <section className="ocard">
         <h2>Decade by decade</h2>
         <p className="dek">Share of games won. In gold, the {pats ? 'Super Bowls' : 'national titles'}.</p>
-        {decades.map(x => <div key={x.d} style={{ ...line, gridTemplateColumns: '48px 1fr 40px 30px' }}><span style={{ color: 'var(--o-ink2)' }}>{x.d}s</span><Bar v={pct(x)} max={1} color={x.titles ? tint : 'var(--o-other)'} /><b style={num}>{Math.round(pct(x) * 100)}%</b><b style={{ ...num, color: GOLD }}>{x.titles ? `★${x.titles}` : ''}</b></div>)}
+        {decades.map(x => <div key={x.d} style={{ ...line, gridTemplateColumns: '48px 1fr 40px 30px' }}><span style={{ color: 'var(--o-ink2)' }}>{x.d}s</span><Bar v={pct(x)} max={1} color={x.titles ? tint : 'var(--o-other)'} /><b style={num}>{Math.round(pct(x) * 100)}%</b><b style={{ ...num, color: 'var(--o-gold)' }}>{x.titles ? `★${x.titles}` : ''}</b></div>)}
       </section>
       <section className="ocard">
         <h2>How far they went</h2>
@@ -78,7 +78,7 @@ export function FootballLegacy({ seasons, id }: { seasons: Season[]; id: 'pats' 
       <section className="ocard">
         <h2>The coaches</h2>
         <p className="dek">{pats ? 'Regular-season games' : 'Games'} won in full seasons in charge.</p>
-        {coaches.map((c, i) => <div key={c.c} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr) auto 64px 30px' }}><span>{c.c}</span><small style={{ color: 'var(--o-ink3)' }}>{c.n} {c.n === 1 ? 'season' : 'seasons'}</small><b style={num}>{c.w}-{c.l}</b><b style={{ ...num, color: GOLD }}>{c.titles ? `★${c.titles}` : ''}</b></div>)}
+        {coaches.map((c, i) => <div key={c.c} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr) auto 64px 30px' }}><span>{c.c}</span><small style={{ color: 'var(--o-ink3)' }}>{c.n} {c.n === 1 ? 'season' : 'seasons'}</small><b style={num}>{c.w}-{c.l}</b><b style={{ ...num, color: 'var(--o-gold)' }}>{c.titles ? `★${c.titles}` : ''}</b></div>)}
         <div className="osrc">Source: Wikipedia season lists</div>
       </section>
       {!pats && <FinalRank seasons={seasons} />}

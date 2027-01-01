@@ -124,7 +124,7 @@ export function FeederTable({ f }: { f: Feeder }) {
         <div style={{ overflowX: 'auto' }}>
           <table className="otable stick1" style={{ fontSize: 11 }}>
             <thead><tr><th>Driver</th><th className="n">Pts</th>{f.races.map((k, i) => <th key={i} className="n" style={{ color: k === 'FR' ? 'var(--o-ink)' : 'var(--o-ink3)' }}>{k}</th>)}</tr></thead>
-            <tbody>{f.drivers.slice(0, 22).map(d => <tr key={d.name}><td style={{ whiteSpace: 'nowrap' }}>{d.pos}. {d.name}</td><td className="n"><b>{d.points}</b></td>{d.perRace.map((p, i) => <td key={i} className="n" style={{ background: p ? `color-mix(in srgb, var(--o-s1) ${Math.round(Math.min(1, p / 25) * 70 + 8)}%, var(--o-card))` : undefined, color: p && p >= 18 ? '#fff' : 'var(--o-ink2)', padding: '4px 2px' }}>{p ?? ''}</td>)}</tr>)}</tbody>
+            <tbody>{f.drivers.slice(0, 22).map(d => <tr key={d.name}><td style={{ whiteSpace: 'nowrap' }}>{d.pos}. {d.name}</td><td className="n"><b>{d.points}</b></td>{d.perRace.map((p, i) => <td key={i} className="n" style={{ background: p ? `color-mix(in srgb, var(--o-s1) ${Math.round(Math.min(1, p / 25) * 70 + 8)}%, var(--o-card))` : undefined, color: p && p >= 18 ? 'var(--o-on)' : 'var(--o-ink2)', padding: '4px 2px' }}>{p ?? ''}</td>)}</tr>)}</tbody>
           </table>
         </div>
         <Src>SR sprint race, FR feature race. Source: fiaformula{f.series.slice(1)}.com</Src>

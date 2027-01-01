@@ -72,7 +72,7 @@ function ResultsGrid({ d }: { d: F1SeasonFile }) {
   const cell = (pos: number | null, out: boolean) => {
     if (out) return { bg: 'var(--o-grid)', ink: 'var(--o-ink3)', t: 'R' };
     if (!pos) return { bg: 'transparent', ink: 'var(--o-ink3)', t: '' };
-    if (pos <= 3) return { bg: ['#d4af37', '#a8a9ad', '#b0764a'][pos - 1], ink: '#fff', t: String(pos) };
+    if (pos <= 3) return { bg: ['#d4af37', '#a8a9ad', '#b0764a'][pos - 1], ink: pos === 3 ? '#fff' : '#14181d', t: String(pos) };
     if (pos <= 10) return { bg: `color-mix(in srgb, var(--o-s1) ${Math.round((11 - pos) * 7 + 10)}%, var(--o-card))`, ink: 'var(--o-ink)', t: String(pos) };
     return { bg: 'transparent', ink: 'var(--o-ink3)', t: String(pos) };
   };
@@ -394,7 +394,7 @@ export function DriversScreen({ d }: { d: F1SeasonFile }) {
             const q = quals.find(qq => qq.meeting === m.key)?.results.find(y => y.n === n)?.pos;
             const mr = races.find(rr => rr.meeting === m.key)?.results.find(y => y.n === mate);
             const c = r!.pos && r!.pos <= 3 ? ['#d4af37', '#a8a9ad', '#b0764a'][r!.pos - 1] : undefined;
-            return <tr key={m.key}><td>{m.round}</td><td>{placeOf(d, m)}</td><td className="n">{q ?? '–'}</td><td className="n" style={{ background: c, color: c ? '#fff' : undefined, fontWeight: 700 }}>{r!.pos ?? (r!.dnf ? 'R' : r!.dsq ? 'DSQ' : 'DNS')}</td>{mate && <td className="n" style={{ color: 'var(--o-ink3)' }}>{mr?.pos ?? (mr ? 'R' : '–')}</td>}<td className="n">{r!.points || ''}</td></tr>;
+            return <tr key={m.key}><td>{m.round}</td><td>{placeOf(d, m)}</td><td className="n">{q ?? '–'}</td><td className="n" style={{ background: c, color: c ? (r!.pos === 3 ? '#fff' : '#14181d') : undefined, fontWeight: 700 }}>{r!.pos ?? (r!.dnf ? 'R' : r!.dsq ? 'DSQ' : 'DNS')}</td>{mate && <td className="n" style={{ color: 'var(--o-ink3)' }}>{mr?.pos ?? (mr ? 'R' : '–')}</td>}<td className="n">{r!.points || ''}</td></tr>;
           })}</tbody>
         </table>
         <Src>Grid is the qualifying position. Source: OpenF1</Src>

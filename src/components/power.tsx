@@ -22,7 +22,7 @@ export function goodBad(p: number | null): string {
   return `color-mix(in srgb, ${p >= 0.5 ? 'var(--o-s1)' : 'var(--o-s2)'} ${Math.round(d * 78)}%, var(--o-card))`;
 }
 /** Ink that stays readable on a goodBad() cell. */
-export const goodBadInk = (p: number | null) => (p != null && Math.abs(p - 0.5) > 0.36 ? '#fff' : 'var(--o-ink)');
+export const goodBadInk = (p: number | null) => (p != null && Math.abs(p - 0.5) > 0.36 ? 'var(--o-on)' : 'var(--o-ink)');
 
 export interface QPoint { id: string; label: string; x: number; y: number; tip: ReactNode; color?: string }
 

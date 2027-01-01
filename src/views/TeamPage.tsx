@@ -74,7 +74,7 @@ export function TeamPage({ id }: { id: TeamId }) {
         <div className="ocard">
           <div className="lab">Trophy cabinet</div>
           <div className="kpis" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-            {titles.map(h => <div key={h.competition} className="kpi"><b style={{ color: GOLD }}>{h.titles}</b><span>{h.competition.replace('European Cup / UEFA Champions League', 'European Cups')}</span></div>)}
+            {titles.map(h => <div key={h.competition} className="kpi"><b style={{ color: 'var(--o-gold)' }}>{h.titles}</b><span>{h.competition.replace('European Cup / UEFA Champions League', 'European Cups')}</span></div>)}
           </div>
         </div>
   );
@@ -127,7 +127,7 @@ export function TeamPage({ id }: { id: TeamId }) {
           <h2>Honours</h2>
           <table className="otable">
             <tbody>{t.trophies.map(h => (
-              <tr key={h.competition}><td><b>{h.competition}</b><br /><small style={{ color: 'var(--o-ink3)' }}>{h.seasons.slice(-6).join(', ')}{h.seasons.length > 6 ? ' …' : ''}</small></td><td className="n"><b style={{ color: h.type === 'Seasons' ? 'var(--o-ink)' : GOLD, fontSize: 18 }}>{h.titles}</b></td></tr>
+              <tr key={h.competition}><td><b>{h.competition}</b><br /><small style={{ color: 'var(--o-ink3)' }}>{h.seasons.slice(-6).join(', ')}{h.seasons.length > 6 ? ' …' : ''}</small></td><td className="n"><b style={{ color: h.type === 'Seasons' ? 'var(--o-ink)' : 'var(--o-gold)', fontSize: 18 }}>{h.titles}</b></td></tr>
             ))}</tbody>
           </table>
         </div>

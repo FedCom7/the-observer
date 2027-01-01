@@ -173,7 +173,7 @@ export function HistoryScreen({ latest }: { latest: Latest }) {
           <div style={{ ...flow(430), marginTop: 12 }}>
             {[...list].reverse().map(f => (
               <div key={f.year} style={{ ...line, gridTemplateColumns: '36px minmax(0, 1.5fr) auto', breakInside: 'avoid', alignItems: 'start' }}>
-                <b style={{ color: GOLD }}>{f.year}</b>
+                <b style={{ color: 'var(--o-gold)' }}>{f.year}</b>
                 <Score as="span"><b style={f.winner === 'ITA' ? { color: AZZURRO } : undefined}>{name(f.winner)}</b> beat {name(f.second)}<br /><small style={ink3}>in {f.host} · Italy: {f.italy.toLowerCase()}</small></Score>
                 <Score as="b"><span style={num}>{f.score}</span></Score>
               </div>

@@ -25,7 +25,9 @@ export interface RoyalNews { title: string; url: string; kind: string; date: str
 export interface RoyalWhere { seen?: { t: string; title: string; place?: string; loc?: [number, number] }; residence?: { t: string; name: string } }
 export interface RoyalHeir { id: string | null; name: string; years: string }
 /** A descendant of Elizabeth II, in the order of the tree: depth 0 is the Queen herself. */
-export interface RoyalKin { depth: number; line: number | null; page: string | null; name: string; years: string; reigning?: boolean }
+export interface RoyalKin { depth: number; line: number | null; page: string | null; name: string; years: string; reigning?: boolean; spouses?: RoyalMarriage[] }
+/** Years only; `end` says why it ended. */
+export interface RoyalMarriage { name: string; from: number; to: number | null; end: 'divorced' | 'died' | null }
 export interface RoyalAlert { title: string; source: string; time: string; url: string }
 export interface RoyalData {
   updated: string; diaryFetched?: string; events: RoyalEvent[]; alerts: RoyalAlert[]; press?: RoyalAlert[];

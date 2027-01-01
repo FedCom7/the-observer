@@ -2,13 +2,13 @@
 // works how much and at what, the travels, the patronages and the ceremonial year.
 // Data: royal.json (the royal collector) and royal-archive.json (scripts/collect/royalArchive.mjs).
 import { useEffect, useState, type ReactNode } from 'react';
-import { GOLD, Rank, Src, flow, ink3, line as row, num } from '../components/cards';
+import { Rank, Src, flow, ink3, line as row, num } from '../components/cards';
 import { YearBars } from '../components/charts';
 import { evenGrid } from '../components/evenGrid';
 import { Chips } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
 import { dayLong, dayShort, fmt } from '../core/time';
-import type { RoyalData, RoyalKin, RoyalPerson } from '../sources/royal';
+import type { RoyalData, RoyalKin, RoyalMarriage, RoyalPerson } from '../sources/royal';
 
 export const ROYAL_TABS = [['home', 'Home'], ['now', 'Now'], ['family', 'Family & succession'], ['workload', 'Workload'], ['travels', 'Travels'], ['patronages', 'Patronages'], ['ceremonies', 'Ceremonies'], ['history', 'History']] as const;
 export type RoyalTab = typeof ROYAL_TABS[number][0];
@@ -35,26 +35,27 @@ export const first = (p?: RoyalPerson) => p?.title ?? '';
 /* ───────────────────────────── Family & succession ───────────────────────────── */
 
 interface Node { name: string; years: string; spouse?: string; note?: string; kids?: Node[]; line?: number; working?: boolean }
-// What the list does not say: marriages, notes, the name in use. Births, deaths and places come from royal.json.
+// Notes only: births, deaths, places and marriages come from royal.json.
 const MORE: [RegExp, Partial<Node>][] = [
-  [/^Queen Elizabeth II/, { spouse: 'Prince Philip, Duke of Edinburgh (1921–2021)', note: 'Queen 1952–2022, the longest reign in British history' }],
-  [/^King Charles III/, { spouse: 'Queen Camilla (m. 2005); first marriage to Diana, Princess of Wales (1981–1996, d. 1997)' }],
-  [/^William,|^King William/, { spouse: 'Catherine, Princess of Wales (m. 2011)' }],
-  [/^Prince Harry/, { spouse: 'Meghan, Duchess of Sussex (m. 2018)', note: 'Stepped back from royal duties in 2020; lives in California' }],
-  [/^Anne,/, { spouse: 'Sir Timothy Laurence (m. 1992); first marriage to Mark Phillips (1973–1992)' }],
-  [/^Zara Tindall/, { spouse: 'Mike Tindall (m. 2011)' }],
-  [/^Andrew /, { spouse: 'Sarah Ferguson (1986–1996)', note: 'Stripped of his titles, including “Prince”, in 2025' }],
-  [/^Princess Beatrice/, { spouse: 'Edoardo Mapelli Mozzi (m. 2020)' }],
-  [/^Princess Eugenie/, { spouse: 'Jack Brooksbank (m. 2018)' }],
-  [/^Prince Edward/, { spouse: 'Sophie, Duchess of Edinburgh (m. 1999)' }],
+  [/^Queen Elizabeth II/, { note: 'Queen 1952–2022, the longest reign in British history' }],
+  [/^King Charles III/, { note: 'Diana, Princess of Wales, died in 1997' }],
+  [/^Prince Harry/, { note: 'Stepped back from royal duties in 2020; lives in California' }],
+  [/^Andrew /, { note: 'Stripped of his titles, including “Prince”, in 2025' }],
 ];
+/** "Queen Camilla (m. 2005); first marriage to Diana, Princess of Wales (1981–1996, divorced)" */
+function marriedTo(list: RoyalMarriage[] = []) {
+  const years = (m: RoyalMarriage) => (!m.to ? `m. ${m.from}` : m.end === 'died' ? `m. ${m.from}, until death in ${m.to}` : `${m.from}–${m.to}${m.end ? `, ${m.end}` : ''}`);
+  const now = list[list.length - 1], before = list.slice(0, -1);
+  if (!now) return undefined;
+  return [`${now.name} (${years(now)})`, ...before.map((m, i) => `${before.length > 1 ? `marriage ${i + 1}:` : 'first marriage to'} ${m.name} (${years(m)})`)].join('; ');
+}
 const tidyName = (n: string) => n.replace(/ of (?:Wales|Sussex)$/, '');
 /** The flat list of royal.json as a tree, brothers and sisters by age. */
 function familyOf(list: RoyalKin[], roster: RoyalPerson[]): Node | null {
   const path: Node[] = [];
   for (const x of list) {
     const more = MORE.find(([re]) => re.test(x.name))?.[1];
-    const n: Node = { name: /^(?:Prince|Princess) \w+ of /.test(x.name) ? tidyName(x.name) : x.name, years: x.years, line: x.line ?? undefined, working: roster.some(p => p.working && p.name === x.name), ...more, kids: [] };
+    const n: Node = { name: /^(?:Prince|Princess) \w+ of /.test(x.name) ? tidyName(x.name) : x.name, years: x.years, line: x.line ?? undefined, working: roster.some(p => p.working && p.name === x.name), spouse: marriedTo(x.spouses), ...more, kids: [] };
     if (/^Andrew /.test(x.name) && x.line) n.note += '; still in the line of succession';
     path[x.depth] = n;
     if (x.depth) path[x.depth - 1]?.kids!.push(n);
@@ -118,7 +119,7 @@ export function FamilyScreen({ royal, now }: { royal: RoyalData; now: number }) 
           </ol>
           <p className="dek" style={{ fontSize: 11.5, marginTop: 8 }}>The first {line.length} of a line that runs to thousands of people. A new birth among the King's descendants shifts everyone below.</p>
         </div>
-      </div><Src>Births, deaths and places in the line: Wikipedia, read with every update</Src></section>}
+      </div><Src>Births, marriages, deaths and places in the line: Wikipedia, read with every update</Src></section>}
     </>
   );
 }
@@ -159,7 +160,7 @@ export function WorkloadScreen({ royal, a }: { royal: RoyalData; a: RoyalArchive
         <div style={{ overflowX: 'auto' }}>
           <table className="otable" style={{ fontSize: 11 }}>
             <thead><tr><th />{weeks.map(w => <th key={w} className="n">{fmt(Date.parse(w), { day: 'numeric', month: 'short' })}</th>)}</tr></thead>
-            <tbody>{people.map(p => <tr key={p}><td style={{ whiteSpace: 'nowrap' }}>{first(byId.get(p)) || p}</td>{weeks.map(w => { const v = a.weeks[p]?.[w] ?? 0; return <td key={w} className="n" style={{ background: v ? `color-mix(in srgb, ${ROYAL} ${Math.round((v / wmax) * 85) + 10}%, var(--o-card))` : undefined, color: v / wmax > 0.5 ? '#fff' : 'var(--o-ink2)' }}>{v || ''}</td>; })}</tr>)}</tbody>
+            <tbody>{people.map(p => <tr key={p}><td style={{ whiteSpace: 'nowrap' }}>{first(byId.get(p)) || p}</td>{weeks.map(w => { const v = a.weeks[p]?.[w] ?? 0; return <td key={w} className="n" style={{ background: v ? `color-mix(in srgb, ${ROYAL} ${Math.round((v / wmax) * 85) + 10}%, var(--o-card))` : undefined, color: v / wmax > 0.5 ? 'var(--o-on)' : 'var(--o-ink2)' }}>{v || ''}</td>; })}</tr>)}</tbody>
           </table>
         </div>
       </section>}
@@ -168,7 +169,7 @@ export function WorkloadScreen({ royal, a }: { royal: RoyalData; a: RoyalArchive
           <h2>Which days</h2>
           <table className="otable" style={{ fontSize: 11.5 }}>
             <thead><tr><th />{DOW.map(d => <th key={d} className="n">{d}</th>)}</tr></thead>
-            <tbody>{people.map(p => { const ds = a.days[p] ?? [], m = Math.max(1, ...ds); return <tr key={p}><td style={{ whiteSpace: 'nowrap' }}>{first(byId.get(p)) || p}</td>{ds.map((v, i) => <td key={i} className="n" style={{ background: v ? `color-mix(in srgb, ${ROYAL} ${Math.round((v / m) * 70) + 8}%, var(--o-card))` : undefined, color: v / m > 0.6 ? '#fff' : 'var(--o-ink2)' }}>{v || ''}</td>)}</tr>; })}</tbody>
+            <tbody>{people.map(p => { const ds = a.days[p] ?? [], m = Math.max(1, ...ds); return <tr key={p}><td style={{ whiteSpace: 'nowrap' }}>{first(byId.get(p)) || p}</td>{ds.map((v, i) => <td key={i} className="n" style={{ background: v ? `color-mix(in srgb, ${ROYAL} ${Math.round((v / m) * 70) + 8}%, var(--o-card))` : undefined, color: v / m > 0.6 ? 'var(--o-on)' : 'var(--o-ink2)' }}>{v || ''}</td>)}</tr>; })}</tbody>
           </table>
         </div>
         <div>
@@ -385,11 +386,11 @@ export function RoyalHistoryScreen({ now }: { now: number }) {
       <ReignBand now={now} head={<><h2>A thousand years of sovereigns</h2><p className="dek">{REIGNS.length} reigns since the Norman conquest, of England first, then of Great Britain (1707) and of the United Kingdom (1801).</p></>} />
       <LongestReigns now={now} shown={12} head={<h2>The longest reigns</h2>} />
       <section className="ocard"><h2>Years on the throne, by house</h2><Rank first="160px" rows={byHouse.map(({ h, rs }) => ({ k: h, label: h, v: rs.reduce((a, r) => a + (r[2] ?? new Date(now).getFullYear()) - r[1], 0), color: HOUSE_INK[h] }))} /></section>
-      <section className="ocard"><h2>Jubilees and crowns</h2>{([['1897', 'Diamond Jubilee of Victoria', 'The first sixty years ever celebrated'], ['1936', 'The year of three kings', 'George V, Edward VIII, who abdicated, George VI'], ['1917', 'The House of Windsor', 'George V drops the German name during the war'], ['1707', 'The Union', 'England and Scotland one kingdom, under Anne'], ['1649', 'The King is executed', 'Charles I; the monarchy returns in 1660'], ['1559', 'Coronation of Elizabeth I', 'Forty-four years of reign'], ['1066', 'Coronation of William I', 'Christmas Day, in Westminster Abbey']] as const).slice().sort((a, b) => +a[0] - +b[0]).map(([y, t, w]) => <div key={y} style={{ ...row, gridTemplateColumns: '44px 1fr', alignItems: 'start' }}><b style={{ color: GOLD }}>{y}</b><span><b>{t}</b><br /><small style={ink3}>{w}</small></span></div>)}</section>
+      <section className="ocard"><h2>Jubilees and crowns</h2>{([['1897', 'Diamond Jubilee of Victoria', 'The first sixty years ever celebrated'], ['1936', 'The year of three kings', 'George V, Edward VIII, who abdicated, George VI'], ['1917', 'The House of Windsor', 'George V drops the German name during the war'], ['1707', 'The Union', 'England and Scotland one kingdom, under Anne'], ['1649', 'The King is executed', 'Charles I; the monarchy returns in 1660'], ['1559', 'Coronation of Elizabeth I', 'Forty-four years of reign'], ['1066', 'Coronation of William I', 'Christmas Day, in Westminster Abbey']] as const).slice().sort((a, b) => +a[0] - +b[0]).map(([y, t, w]) => <div key={y} style={{ ...row, gridTemplateColumns: '44px 1fr', alignItems: 'start' }}><b style={{ color: 'var(--o-gold)' }}>{y}</b><span><b>{t}</b><br /><small style={ink3}>{w}</small></span></div>)}</section>
       <ModernHistory head={<h2>From Elizabeth II to Charles III</h2>} />
       <section className="ocard" data-full>
         <h2>Every sovereign</h2>
-        <div style={flow(230)}>{byHouse.map(({ h, rs }) => <div key={h} style={{ marginBottom: 12, breakInside: 'avoid' }}><div className="lab" style={{ color: HOUSE_INK[h] }}>{h}</div>{rs.map(r => <div key={r[0]} style={{ display: 'flex', gap: 10, fontSize: 13, padding: '2px 0' }}><span style={{ ...ink3, ...num, width: 74 }}>{r[1]}{r[2] === r[1] ? '' : `–${r[2] ?? ''}`}</span><b>{r[0]}</b></div>)}</div>)}</div>
+        <div style={flow(230)}>{byHouse.map(({ h, rs }) => <div key={h} style={{ marginBottom: 12, breakInside: 'avoid' }}><div className="lab" style={{ borderLeft: `4px solid ${HOUSE_INK[h]}`, paddingLeft: 6 }}>{h}</div>{rs.map(r => <div key={r[0]} style={{ display: 'flex', gap: 10, fontSize: 13, padding: '2px 0' }}><span style={{ ...ink3, ...num, width: 74 }}>{r[1]}{r[2] === r[1] ? '' : `–${r[2] ?? ''}`}</span><b>{r[0]}</b></div>)}</div>)}</div>
       </section>
     </>
   );

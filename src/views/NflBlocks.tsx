@@ -8,7 +8,7 @@ import type { NflSeasonFile, NflTeamInfo } from '../sources/nflData';
 import type { NflLeader, NflStandingRow, NflWeek } from '../sources/nflLeague';
 import { franchiseOf, pastSeason, teamInk, type NflTab } from './NflScreens';
 
-const ME = 'NE', GOLD = '#c9a227';
+const ME = 'NE';
 const ink3 = { color: 'var(--o-ink3)' };
 const num = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const;
 const row = { display: 'grid', gap: 10, alignItems: 'center', padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13 } as const;
@@ -234,7 +234,7 @@ export function EverySuperBowl({ d }: { d: NflSeasonFile }) {
           const w = franchiseOf(d, s.winner), l = franchiseOf(d, s.loser), me = w === ME || l === ME;
           return (
             <div key={s.n} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '52px minmax(0, 1fr) auto', background: me ? 'var(--o-accent-soft)' : undefined }}>
-              <b style={{ color: GOLD, fontSize: 12 }}>{s.roman}</b>
+              <b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{s.roman}</b>
               <span>{T[w] && <NflLogo abbr={w} />}<b style={{ fontWeight: 600 }}>{s.winner}</b><br /><small style={ink3}>over the {s.loser}<br />{fmt(Date.parse(s.date), { day: 'numeric', month: 'short', year: 'numeric' })}{s.venue ? ` · ${s.venue}` : ''}</small></span>
               <b style={num}>{s.ws}–{s.ls}</b>
             </div>

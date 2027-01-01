@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { ClassicsPast, FeederPast, VendeePast, WrcPast } from '../components/Archives';
-import { flow, GOLD, headTo, HomeTop, ink3, line, NewsCard, Rank, Src, tally } from '../components/cards';
+import { flow, headTo, HomeTop, ink3, line, NewsCard, Rank, Src, tally } from '../components/cards';
 import { MultiLine, useGrow, useWidth } from '../components/charts';
 import { Score, Tbc } from '../components/common';
 import { evenGrid } from '../components/evenGrid';
@@ -329,7 +329,7 @@ export function WrcScreen({ more, now }: { more: MoreData; now: number }) {
 // ---------- The two 500s ----------
 const ClassicWinners = ({ c, head }: { c: Classic; head: ReactNode }) => (
   <section className="ocard">{head}
-    {c.past.slice(0, 3).map(p => <div key={p.year} style={{ ...line, gridTemplateColumns: '40px minmax(0, 1fr)' }}><b style={{ color: GOLD, fontSize: 12 }}>{p.year}</b><Score><b style={{ fontWeight: 600 }}>{p.podium[0]?.name}</b> <small style={ink3}>{p.podium[0]?.nation}</small></Score></div>)}
+    {c.past.slice(0, 3).map(p => <div key={p.year} style={{ ...line, gridTemplateColumns: '40px minmax(0, 1fr)' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{p.year}</b><Score><b style={{ fontWeight: 600 }}>{p.podium[0]?.name}</b> <small style={ink3}>{p.podium[0]?.nation}</small></Score></div>)}
     <Src>Source: ESPN</Src>
   </section>
 );
@@ -363,7 +363,7 @@ export function ClassicsScreen({ more, now }: { more: MoreData; now: number }) {
 const fmtDays = (d: number) => `${Math.floor(d)} d ${Math.round((d % 1) * 24)} h`;
 const VendeeRecent = ({ v, head }: { v: Vendee; head: ReactNode }) => (
   <section className="ocard">{head}
-    {v.winners.slice(0, 3).map(w => <div key={w.year} style={{ ...line, gridTemplateColumns: '60px minmax(0, 1fr) auto' }}><b style={{ color: GOLD, fontSize: 12 }}>{w.edition}</b><span><b style={{ fontWeight: 600 }}>{w.winner}</b><br /><small style={ink3}>{w.boat}</small></span><small style={ink3}>{w.days ? fmtDays(w.days) : ''}</small></div>)}
+    {v.winners.slice(0, 3).map(w => <div key={w.year} style={{ ...line, gridTemplateColumns: '60px minmax(0, 1fr) auto' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{w.edition}</b><span><b style={{ fontWeight: 600 }}>{w.winner}</b><br /><small style={ink3}>{w.boat}</small></span><small style={ink3}>{w.days ? fmtDays(w.days) : ''}</small></div>)}
     <Src>Source: Wikipedia</Src>
   </section>
 );
@@ -388,7 +388,7 @@ export function VendeeScreen({ v, now }: { v: Vendee; now: number }) {
       <section className="ocard"><h2>Edition by edition</h2><Rank first="66px" last="78px" rows={ws.map(w => ({ k: w.edition, label: w.edition, title: `${w.winner}, ${w.boat}`, v: w.days!, text: fmtDays(w.days!) }))} /><Src>Winning time. Source: Wikipedia</Src></section>
       <section className="ocard" data-full>
         <h2>Every winner</h2>
-        <div style={flow(340)}>{v.winners.map(w => <div key={w.year} style={{ ...line, breakInside: 'avoid', gridTemplateColumns: '60px minmax(0, 1fr) auto' }}><b style={{ color: GOLD, fontSize: 12 }}>{w.edition}</b><span><b style={{ fontWeight: 600 }}>{w.winner}</b> <small style={ink3}>{w.nation}</small><br /><small style={ink3}>{w.boat}</small></span><small style={ink3}>{w.days ? fmtDays(w.days) : '–'}</small></div>)}</div>
+        <div style={flow(340)}>{v.winners.map(w => <div key={w.year} style={{ ...line, breakInside: 'avoid', gridTemplateColumns: '60px minmax(0, 1fr) auto' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{w.edition}</b><span><b style={{ fontWeight: 600 }}>{w.winner}</b> <small style={ink3}>{w.nation}</small><br /><small style={ink3}>{w.boat}</small></span><small style={ink3}>{w.days ? fmtDays(w.days) : '–'}</small></div>)}</div>
         <Src>Source: Wikipedia</Src>
       </section>
     </>

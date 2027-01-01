@@ -120,7 +120,7 @@ export function DrawScreen({ draws, live }: { draws: DrawOf[]; live: boolean }) 
   );
 }
 
-const RUN: Record<string, { bg: string; ink: string }> = { W: { bg: GOLD, ink: '#14110a' }, F: { bg: 'color-mix(in srgb, var(--o-s1) 75%, transparent)', ink: '#fff' }, SF: { bg: 'color-mix(in srgb, var(--o-s1) 50%, transparent)', ink: 'var(--o-ink)' }, QF: { bg: 'color-mix(in srgb, var(--o-s1) 28%, transparent)', ink: 'var(--o-ink)' } };
+const RUN: Record<string, { bg: string; ink: string }> = { W: { bg: GOLD, ink: '#14110a' }, F: { bg: 'color-mix(in srgb, var(--o-s1) 75%, transparent)', ink: 'var(--o-on)' }, SF: { bg: 'color-mix(in srgb, var(--o-s1) 50%, transparent)', ink: 'var(--o-ink)' }, QF: { bg: 'color-mix(in srgb, var(--o-s1) 28%, transparent)', ink: 'var(--o-ink)' } };
 /** How far the best-ranked players went in each Slam of the last season. */
 export function SlamRuns({ draws, t, head }: { draws: DrawOf[]; t: TennisData; head: ReactNode }) {
   const year = draws.at(-1)!.year, of = draws.filter(d => d.year === year);

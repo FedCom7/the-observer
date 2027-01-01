@@ -9,7 +9,6 @@ import type { ConfRow, NbaData } from '../sources/nba';
 import { seasonLabel, type NbaPlayer, type NbaSeasonFile, type NbaTeamInfo } from '../sources/nbaSeason';
 import { NbaLogo, franchise, marketTeam, nbaInk, type NbaTab } from './NbaScreens';
 
-const GOLD = '#c9a227';
 const ink3 = { color: 'var(--o-ink3)' };
 const num = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const;
 const row = { display: 'grid', gap: 10, alignItems: 'center', padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13 } as const;
@@ -291,7 +290,7 @@ export function EveryFinals({ d }: { d: NbaSeasonFile }) {
     <section className="ocard" data-full>
       <h2>Every Finals</h2>
       <div style={{ columns: '300px', columnGap: 28 }}>
-        {[...d.history.finals].reverse().map(x => { const w = franchise(d, x.winner); return <div key={x.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto' }}><b style={{ color: GOLD, fontSize: 12 }}>{x.year}</b><span><b style={{ fontWeight: 600 }}>{w && <NbaLogo abbr={w.abbr} />}{x.winner}</b> <small style={ink3}>{x.conf}<br />over the {x.loser}</small></span><b style={num}>{x.games}</b></div>; })}
+        {[...d.history.finals].reverse().map(x => { const w = franchise(d, x.winner); return <div key={x.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{x.year}</b><span><b style={{ fontWeight: 600 }}>{w && <NbaLogo abbr={w.abbr} />}{x.winner}</b> <small style={ink3}>{x.conf}<br />over the {x.loser}</small></span><b style={num}>{x.games}</b></div>; })}
       </div>
       <Src>Source: Wikipedia, List of NBA champions</Src>
     </section>

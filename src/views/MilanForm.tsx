@@ -148,7 +148,7 @@ export function MilanLegacy({ seasons, now }: { seasons: Season[]; now: number }
       <section className="ocard">
         <h2>Decade by decade</h2>
         <p className="dek">Average place in Serie A since 1929: the shorter the bar, the better. In gold, the titles won.</p>
-        {decades.map(x => <div key={x.d} style={{ ...line, gridTemplateColumns: '48px 1fr 34px 30px' }}><span style={{ color: 'var(--o-ink2)' }}>{x.d}s</span><Bar v={x.avg} max={worst} color={x.titles ? ROSSO : 'var(--o-other)'} /><b style={num}>{x.avg.toFixed(1)}</b><b style={{ ...num, color: GOLD }}>{x.titles ? `★${x.titles}` : ''}</b></div>)}
+        {decades.map(x => <div key={x.d} style={{ ...line, gridTemplateColumns: '48px 1fr 34px 30px' }}><span style={{ color: 'var(--o-ink2)' }}>{x.d}s</span><Bar v={x.avg} max={worst} color={x.titles ? ROSSO : 'var(--o-other)'} /><b style={num}>{x.avg.toFixed(1)}</b><b style={{ ...num, color: 'var(--o-gold)' }}>{x.titles ? `★${x.titles}` : ''}</b></div>)}
         <div className="osrc">Source: Wikipedia season lists</div>
       </section>
       <section className="ocard">

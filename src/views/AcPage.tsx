@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { AcPast } from '../components/Archives';
-import { GOLD, HomeTop, NewsCard, Rank, Src, headTo, ink3, line } from '../components/cards';
+import { HomeTop, NewsCard, Rank, Src, headTo, ink3, line } from '../components/cards';
 import { Score } from '../components/common';
 import { Hero } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
@@ -98,7 +98,7 @@ export function AcPage() {
           {hist && <LastMatches h={hist} n={8} head={<Head to="history" label="History">The last eight matches</Head>} />}
           <section className="ocard" data-full>
             <Head to="how" label="How it works">The road to the Cup</Head>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0 24px' }}>{([['Preliminary regattas', 'Fleet races in identical AC40s; the top two sail a final'], ['Louis Vuitton Cup', 'The challengers race each other in the big AC75s'], ['The Match', 'Defender against the best challenger, first to seven wins']] as const).map(([k, v], i) => <div key={k} style={{ ...line, gridTemplateColumns: '28px 1fr', alignItems: 'start' }}><b style={{ fontSize: 20, color: GOLD }}>{i + 1}</b><span><b>{k}</b><br /><small style={ink3}>{v}</small></span></div>)}</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0 24px' }}>{([['Preliminary regattas', 'Fleet races in identical AC40s; the top two sail a final'], ['Louis Vuitton Cup', 'The challengers race each other in the big AC75s'], ['The Match', 'Defender against the best challenger, first to seven wins']] as const).map(([k, v], i) => <div key={k} style={{ ...line, gridTemplateColumns: '28px 1fr', alignItems: 'start' }}><b style={{ fontSize: 20, color: 'var(--o-gold)' }}>{i + 1}</b><span><b>{k}</b><br /><small style={ink3}>{v}</small></span></div>)}</div>
           </section>
         </>}
     </>

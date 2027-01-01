@@ -15,7 +15,6 @@ import { TexasPlayoff, bowlText } from './TexasBlocks';
 import { DodgersMoves, DodgersNumbers, DodgersOctober, octoberText } from './DodgersBlocks';
 import type { MlbFile } from './MlbScreens';
 
-const GOLD = '#c9a227';
 const ink3 = { color: 'var(--o-ink3)' };
 const num = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const;
 const row = { display: 'grid', gap: 10, alignItems: 'center', padding: '6px 0', borderTop: '1px solid var(--o-line)', fontSize: 13 } as const;
@@ -116,7 +115,7 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
 
       <section className="ocard">
         <Head to="club" label="History">The great years</Head>
-        {club.years.map(([re, label]) => { const h = t.trophies.find(x => re.test(x.competition)); return h && <div key={label} style={{ ...row, gridTemplateColumns: '1fr 28px', alignItems: 'start' }}><span><b style={{ fontWeight: 600 }}>{label}</b><br /><small style={ink3}>{h.seasons.map(clean).join(', ')}</small></span><b style={{ ...num, color: GOLD, fontSize: 17 }}>{h.titles}</b></div>; })}
+        {club.years.map(([re, label]) => { const h = t.trophies.find(x => re.test(x.competition)); return h && <div key={label} style={{ ...row, gridTemplateColumns: '1fr 28px', alignItems: 'start' }}><span><b style={{ fontWeight: 600 }}>{label}</b><br /><small style={ink3}>{h.seasons.map(clean).join(', ')}</small></span><b style={{ ...num, color: 'var(--o-gold)', fontSize: 17 }}>{h.titles}</b></div>; })}
       </section>
 
       <Records seasons={t.history} soccer={soccer} texas={texas} dodgers={dodgers} head={<Head to="club" label="History">{soccer ? 'Club records' : 'Team records'}</Head>} />
@@ -125,7 +124,7 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
         <Head to="club" label="History">The last seasons</Head>
         {last.map((s, i) => <div key={s.season} data-more={i >= 7 || undefined} style={{ ...row, gridTemplateColumns: '58px 58px minmax(0, 1fr)' }}>
           <span style={{ color: 'var(--o-ink2)' }}>{s.season}</span>
-          <b style={{ color: s.champion ? GOLD : 'var(--o-ink)' }}>{soccer ? place(s) : `${s.w}-${s.l}${s.t ? `-${s.t}` : ''}`}</b>
+          <b style={{ color: s.champion ? 'var(--o-gold)' : 'var(--o-ink)' }}>{soccer ? place(s) : `${s.w}-${s.l}${s.t ? `-${s.t}` : ''}`}</b>
           <small style={ink3}>{soccer ? [s.pts != null && `${s.pts} points`, s.scorer && `${s.scorer} ${s.goals}`].filter(Boolean).join(' · ') : [texas ? bowlText(s) : dodgers ? octoberText(s) : howFar(s), dodgers ? s.awards?.replace(/ \/ /g, ', ') : s.coach].filter(Boolean).join(' · ')}</small>
         </div>)}
       </section>

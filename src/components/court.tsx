@@ -23,7 +23,7 @@ export function ShotCourt({ all, me, side, mode }: { all: Record<string, Zones>;
     if (p == null) return 'var(--o-grid)';
     return mode === 'pct' ? goodBad(p) : `color-mix(in srgb, var(--o-s1) ${Math.round(p * 80 + 5)}%, var(--o-card))`;
   };
-  const ink = (k: string) => { const { p } = rank(k); return mode === 'pct' ? goodBadInk(p) : p != null && p > 0.6 ? '#fff' : 'var(--o-ink)'; };
+  const ink = (k: string) => { const { p } = rank(k); return mode === 'pct' ? goodBadInk(p) : p != null && p > 0.6 ? 'var(--o-on)' : 'var(--o-ink)'; };
   const label = (k: string, x: number, y: number) => {
     const s = z[k], { rk } = rank(k);
     if (!s) return null;

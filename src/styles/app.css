@@ -1,6 +1,8 @@
 
 /* The Observer. Control room: a single dark operations wall. Feed left, theatre map center, T-minus board right, live + election + standings below, wire ticker at the foot. Deliberately dark-only. */
 :root {
+  /* Gold lettering, and ink on a strongly tinted cell: darker in the light styles */
+  --o-gold: #c9a227; --o-on: #fff;
   color-scheme: dark;
   --bg: #06080b;
   --panel: #0c1016;
@@ -440,7 +442,7 @@ a { color: inherit; text-decoration: none; }
 .tm-club dd { margin: 2px 0 0; }
 .tm-honours { display: flex; flex-wrap: wrap; gap: 10px 26px; }
 .tm-honours > div { display: grid; }
-.tm-honours b { font-size: 26px; line-height: 1.1; color: #c9a227; font-variant-numeric: tabular-nums; }
+.tm-honours b { font-size: 26px; line-height: 1.1; color: var(--o-gold); font-variant-numeric: tabular-nums; }
 .tm-honours span { font-size: 11.5px; color: var(--o-ink3); }
 /* Rows that fill the end of a column (components/lanes.ts shows them when there is room) */
 [data-more]:not([data-on]) { display: none !important; }
@@ -1379,7 +1381,7 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
 
 /* ===== Style: Daylight ===== */
 :root:is([data-style="daylight"], [data-style="gazette"]) {
-  color-scheme: light;
+  color-scheme: light; --o-gold: #856400; --o-on: #1d1d1f;
   --night: rgba(28, 40, 70, .16); --iss: #1d1d1f; --soon: #a85b00;
   --c-pol: #2a78d6; --c-mot: #cf4f14; --c-spa: #12855b; --c-usa: #a86f00;
   --c-cul: #c24474; --c-out: #20801f; --c-tech: #6250d6; --c-mil: #d2302f; --c-int: #0b7c8c;

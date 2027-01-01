@@ -241,7 +241,7 @@ export function EveryChampion({ d }: { d: F1SeasonFile }) {
     <section className="ocard" data-full>
       <h2>Every champion</h2>
       <div style={{ columns: '300px', columnGap: 28 }}>
-        {[...d.history.champions].reverse().map(c => <div key={c.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto' }}><b style={{ color: GOLD, fontSize: 12 }}>{c.year}</b><span><Bar c={teamInk(d, c.team)} /><b style={{ fontWeight: 600 }}>{c.driver}</b> <small style={ink3}>{c.nation}<br />{c.team}{c.constructor && c.constructor !== c.team ? ` · constructors: ${c.constructor}` : ''}</small></span><span style={num}><b>{c.points}</b><br /><small style={ink3}>{c.wins} wins</small></span></div>)}
+        {[...d.history.champions].reverse().map(c => <div key={c.year} style={{ ...row, breakInside: 'avoid', gridTemplateColumns: '40px minmax(0, 1fr) auto' }}><b style={{ color: 'var(--o-gold)', fontSize: 12 }}>{c.year}</b><span><Bar c={teamInk(d, c.team)} /><b style={{ fontWeight: 600 }}>{c.driver}</b> <small style={ink3}>{c.nation}<br />{c.team}{c.constructor && c.constructor !== c.team ? ` · constructors: ${c.constructor}` : ''}</small></span><span style={num}><b>{c.points}</b><br /><small style={ink3}>{c.wins} wins</small></span></div>)}
       </div>
       <Src>Points on the right. The constructors' championship began in 1958. Sources: Jolpica (the Ergast archive), OpenF1</Src>
     </section>

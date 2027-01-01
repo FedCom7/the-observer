@@ -486,7 +486,7 @@ export function HistoryScreen({ d }: { d: MlbFile }) {
             <thead><tr><th>Team</th>{seasons.map(y => <th key={y} className="n" style={{ padding: '4px 1px' }}>{String(y).slice(2)}</th>)}</tr></thead>
             <tbody>{DIVS.flatMap(dv => d.teams.filter(t => t.league === lg && t.division === dv)).map(t => (
               <tr key={t.id} className={t.id === LAD ? 'me' : ''}><td style={{ whiteSpace: 'nowrap' }}><MlbLogo t={t} />{t.short}</td>
-                {seasons.map(y => { const s = d.history.seasons[y]?.[t.id]; if (!s) return <td key={y} />; const mark = champ[y] === t.id ? '★' : lost[y] === t.id ? '◆' : s.div ? '•' : ''; return <td key={y} className="n" title={`${y}: ${s.w}-${s.l}`} style={{ background: `color-mix(in srgb, ${s.pct >= 0.5 ? 'var(--o-s1)' : 'var(--o-s2)'} ${Math.round(Math.min(1, Math.abs(s.pct - 0.5) * 6) * 85)}%, var(--o-card))`, color: Math.abs(s.pct - 0.5) > 0.09 ? '#fff' : 'var(--o-ink)', padding: '5px 1px', textAlign: 'center', fontWeight: 700 }}>{mark}</td>; })}
+                {seasons.map(y => { const s = d.history.seasons[y]?.[t.id]; if (!s) return <td key={y} />; const mark = champ[y] === t.id ? '★' : lost[y] === t.id ? '◆' : s.div ? '•' : ''; return <td key={y} className="n" title={`${y}: ${s.w}-${s.l}`} style={{ background: `color-mix(in srgb, ${s.pct >= 0.5 ? 'var(--o-s1)' : 'var(--o-s2)'} ${Math.round(Math.min(1, Math.abs(s.pct - 0.5) * 6) * 85)}%, var(--o-card))`, color: Math.abs(s.pct - 0.5) > 0.09 ? 'var(--o-on)' : 'var(--o-ink)', padding: '5px 1px', textAlign: 'center', fontWeight: 700 }}>{mark}</td>; })}
               </tr>
             ))}</tbody>
           </table>

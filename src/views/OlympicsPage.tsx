@@ -196,7 +196,7 @@ function CalendarGrid({ g, cal }: { g: Games; cal: Calendar }) {
                 <td style={{ padding: '2px 4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.name}</td>
                 {s.marks.map((v, i) => (
                   <td key={i} style={{ padding: 1, borderBottom: 0 }}>
-                    {v !== null && <div style={{ height: 16, borderRadius: 3, background: v ? MEDAL.gold : 'var(--o-accent-soft)', color: v ? '#fff' : 'transparent', fontSize: 10, fontWeight: 700, textAlign: 'center', lineHeight: '16px' }} title={`${s.name} · ${dayShort(Date.parse(cal.days[i]))}${v ? ` · ${v} gold` : ''}`}>{v || ''}</div>}
+                    {v !== null && <div style={{ height: 16, borderRadius: 3, background: v ? MEDAL.gold : 'var(--o-accent-soft)', color: v ? '#14181d' : 'transparent', fontSize: 10, fontWeight: 700, textAlign: 'center', lineHeight: '16px' }} title={`${s.name} · ${dayShort(Date.parse(cal.days[i]))}${v ? ` · ${v} gold` : ''}`}>{v || ''}</div>}
                   </td>
                 ))}
                 <td className="n" style={{ padding: '2px 4px' }}>{s.golds}</td>
@@ -230,7 +230,7 @@ function LastGames({ e }: { e: Edition }) {
       <p className="dek">{l.medals ? `${l.medals.nations} nations won medals. ` : ''}{ita ? `Italy finished ${ord(ita.rank)} with ${ita.gold} gold, ${ita.silver} silver and ${ita.bronze} bronze.` : ''}</p>
       <div className="tm-pair">
         <table className="otable">
-          <thead><tr><th>#</th><th>Nation</th><th className="n" style={{ color: MEDAL.gold }}>G</th><th className="n" style={{ color: MEDAL.silver }}>S</th><th className="n" style={{ color: MEDAL.bronze }}>B</th><th className="n">Tot</th></tr></thead>
+          <thead><tr><th>#</th><th>Nation</th><th className="n" style={{ color: 'var(--o-gold)' }}>G</th><th className="n" style={{ color: 'var(--o-ink2)' }}>S</th><th className="n" style={{ color: MEDAL.bronze }}>B</th><th className="n">Tot</th></tr></thead>
           <tbody>{[...top, ...(ita && !top.includes(ita) ? [ita] : [])].map(r => (
             <tr key={r.code} className={r.code === 'ITA' ? 'me' : ''}><td>{r.rank}</td><td>{NOC[r.code] ?? r.code}{r.code === l.medals?.host ? ' (host)' : ''}</td><td className="n">{r.gold}</td><td className="n">{r.silver}</td><td className="n">{r.bronze}</td><td className="n">{r.total}</td></tr>
           ))}</tbody>
