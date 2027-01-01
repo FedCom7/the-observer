@@ -185,7 +185,15 @@ function TopBar({ liveCount, next72, wall, center }: { liveCount: number; next72
   return (
     <header className="top" ref={top}>
       <div className="brand">
-        <svg viewBox="76 76 360 360" aria-hidden="true"><circle cx="256" cy="256" r="144" fill="none" stroke="currentColor" strokeWidth="72" /><circle cx="289" cy="223" r="54" fill="var(--signal)" /></svg>
+        <svg viewBox="50 76 412 360" aria-hidden="true">
+          <mask id="orb-p"><rect width="512" height="512" fill="#fff" /><path d="M62 256A194 66 0 0 0 450 256" fill="none" stroke="#000" strokeWidth="50" /><circle cx="372" cy="309" r="46" /></mask>
+          <mask id="orb-r"><rect width="512" height="512" fill="#fff" /><path d="M128 256A128 128 0 0 1 384 256Z" /><circle cx="372" cy="309" r="46" /></mask>
+          <g transform="rotate(-24 256 256)">
+          <circle cx="256" cy="256" r="112" fill="currentColor" mask="url(#orb-p)" />
+          <ellipse cx="256" cy="256" rx="194" ry="66" fill="none" stroke="currentColor" strokeWidth="22" mask="url(#orb-r)" />
+          <circle cx="372" cy="309" r="31" fill="var(--signal)" />
+          </g>
+        </svg>
         <b>OBSERVER</b><span>CONTROL ROOM</span>
       </div>
       <div className="clocks">
