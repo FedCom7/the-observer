@@ -169,12 +169,15 @@ const sideOf = p => (/democrat|dfl/i.test(p) ? 'D' : /republican/i.test(p) ? 'R'
 async function finalSeats() {
   const day = `${CYCLE}-11-${String(electionDay(CYCLE)).padStart(2, '0')}`;
   const out = { asOf: new Date().toISOString() };
+  // Seats decided in a runoff after election night, which civicAPI leaves open
+  const house = await readFile(new URL('../../public/data/elections-house.json', import.meta.url), 'utf8').then(JSON.parse).then(h => (h.year === CYCLE ? h.seats : {})).catch(() => ({}));
+  const later = r => house[`${r.province}-${Number(r.election_name.match(/US House (\d+)/)?.[1] ?? 0)}`]?.cands.find(c => c.winner)?.party;
   for (const [key, type] of [['senate', 'US Senate'], ['governor', 'Governor'], ['house', 'House of Representatives']]) {
     const j = await get(`${CIVIC}/race/search?startDate=${day}&endDate=${day}&country=US&type=${encodeURIComponent(type)}&limit=500&offset=0`, { json: true });
     const races = (j.races ?? []).filter(r => /^[A-Z]{2}$/.test(r.province ?? '') && !/^(US|DC|PR|GU|VI|AS|MP)$/.test(r.province) && (key !== 'senate' || r.election_type === 'General'));
     if (!races.length) throw new Error(`no ${key} races`);
     const t = { D: 0, R: 0, I: 0, open: 0 };
-    for (const r of races) { const w = r.candidates.find(c => c.winner); if (w) t[sideOf(w.party)]++; else t.open++; }
+    for (const r of races) { const w = r.candidates.find(c => c.winner); const p = w ? sideOf(w.party) : key === 'house' ? later(r) : null; if (p) t[p === 'O' ? 'I' : p]++; else t.open++; }
     out[key] = t;
   }
   return out;

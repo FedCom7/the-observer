@@ -217,11 +217,11 @@ export function HouseScreen({ e, live, now }: { e: ElectionData; live?: LiveData
     const held = side(inc?.party) ?? m?.incParty ?? null;
     const lead = r.reporting > 0 ? demLead(r) : null;
     const win = side(r.winner);
-    return { r, m, inc, held, lead, win, flip: Boolean(win && held && win !== held) };
+    return { r, m, inc, held, lead, win, flip: r.gain !== undefined ? Boolean(r.gain) : Boolean(win && held && win !== held) };
   });
   const won = { D: seats.filter(x => x.win === 'D').length, R: seats.filter(x => x.win === 'R').length };
   const ahead = { D: seats.filter(x => !x.win && x.lead != null && x.lead > 0).length, R: seats.filter(x => !x.win && x.lead != null && x.lead < 0).length };
-  const flips = seats.filter(x => x.flip);
+  const flips = seats.filter(x => x.flip).sort((a, b) => a.r.st.localeCompare(b.r.st) || (a.r.district ?? 0) - (b.r.district ?? 0)), settled = seats.some(x => x.r.gain !== undefined);
   const order = (x: typeof seats[number]) => (x.win === 'D' ? 1000 + (x.lead ?? 0) : x.win === 'R' ? -1000 + (x.lead ?? 0) : x.lead ?? (x.m?.margin ?? 0) / 4);
   const tiles = [...seats].sort((a, b) => order(b) - order(a));
   const byState = Object.entries(seats.reduce<Record<string, typeof seats>>((acc, x) => { (acc[x.r.st] ??= []).push(x); return acc; }, {})).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
@@ -245,8 +245,8 @@ export function HouseScreen({ e, live, now }: { e: ElectionData; live?: LiveData
               style={{ cursor: 'pointer', borderRadius: 2, background: x.win ? colorOf(x.win) : x.lead != null ? pale(x.lead >= 0 ? DEM : REP, 40) : 'var(--o-grid)', backgroundImage: x.flip ? HATCH : undefined }} />)}
           </div>
         ) : <p className="dek">The seat-by-seat count starts when the first polls close, at {hhmm(Date.parse('2026-11-03T18:00:00-05:00'))} Rome time.</p>}
-        <p className="dek">Each square is a seat, from the Democratic wins on the left to the Republican ones on the right: solid, called; tint, ahead in the count; grey, no votes yet; hatched, a flip. Click a seat for its state. {flips.length ? `${flips.filter(x => x.win === 'D').length} Democratic and ${flips.filter(x => x.win === 'R').length} Republican gains recognised${now >= RESULTS_WINDOW.to ? '; the real number is higher, as the source does not say who held the open seats' : ' so far'}.` : ''}</p>
-        <Src>civicAPI · a seat is a flip when its winner beats the sitting member's party (open seats: the party in the forecast, where known; maps redrawn in 2025–26 make some of these approximate)</Src>
+        <p className="dek">Each square is a seat, from the Democratic wins on the left to the Republican ones on the right: solid, called; tint, ahead in the count; grey, no votes yet; hatched, a flip. Click a seat for its state. {flips.length ? `${flips.filter(x => x.win === 'D').length} Democratic and ${flips.filter(x => x.win === 'R').length} Republican gains${settled ? ', including seats redrawn in 2025–26' : ' recognised so far'}.` : ''}</p>
+        <Src>{settled ? 'Count: civicAPI · seats that changed party and runoffs: Wikipedia' : "civicAPI · a seat is a flip when its winner beats the sitting member's party (open seats: the party in the forecast, where known; maps redrawn in 2025–26 make some of these approximate)"}</Src>
       </section>
 
         <div className="ocard">
@@ -484,7 +484,7 @@ function RacePanel({ r, e, live, now, c24 }: { r: LiveRace; e: ElectionData; liv
                 <small style={{ ...ink3, gridColumn: '1 / -1' }}><Score>{c.votes ? `${c.votes.toLocaleString('en-US')} votes` : ''}</Score></small>
               </div>
             ))}
-            <div style={{ fontSize: 13 }}><Score><b>{st.text}</b>{total ? ` · ${total.toLocaleString('en-US')} votes counted` : ''}{a && b && a.votes ? ` · lead ${(a.votes - b.votes).toLocaleString('en-US')} votes` : ''}</Score></div>
+            <div style={{ fontSize: 13 }}><Score><b>{st.text}{r.runoff ? ' · won in the runoff' : ''}</b>{total ? ` · ${total.toLocaleString('en-US')} votes counted` : ''}{a && b && a.votes ? ` · lead ${(a.votes - b.votes).toLocaleString('en-US')} votes` : ''}</Score></div>
             {runoff && <p className="dek" style={{ marginTop: 6 }}>Georgia needs 50% plus one: below it, the top two meet again in a runoff on 1 December.{a && r.reporting > 0 ? <Score> {a.name} is at {a.pct.toFixed(1)}%.</Score> : null}</p>}
             {rcv && r.office !== 'measure' && <p className="dek" style={{ marginTop: 6 }}>{STATE_NAME[r.st]} counts ranked choices: if no one passes 50%, the last-placed candidates are eliminated and their voters' next choices counted, usually days later.</p>}
           </div>
@@ -517,8 +517,8 @@ function RacePanel({ r, e, live, now, c24 }: { r: LiveRace; e: ElectionData; liv
             <Kpis items={[[`${counted.length}/${rows.length || '–'}`, 'Counties with votes'], [isMeasure ? '–' : flipped.length, 'Flipped since 2024'], [shifts.length ? sgn(median(shifts.map(x => x.shift!))) : '–', 'Median shift vs 2024']]} />
             {!isMeasure && shifts.length > 0 && (
               <div className="olist" style={{ marginTop: 10 }}>
-                <div className="r" style={{ gridTemplateColumns: '1fr auto' }}><div><b>Biggest move to the Democrats</b><small>{shifts[0].name}: {fmtMargin(shifts[0].lead!)} against {fmtMargin(shifts[0].was!)} in 2024</small></div><span className="x" style={{ color: DEM }}>{sgn(shifts[0].shift!)}</span></div>
-                <div className="r" style={{ gridTemplateColumns: '1fr auto' }}><div><b>Biggest move to the Republicans</b><small>{shifts[shifts.length - 1].name}: {fmtMargin(shifts[shifts.length - 1].lead!)} against {fmtMargin(shifts[shifts.length - 1].was!)}</small></div><span className="x" style={{ color: REP }}>{sgn(shifts[shifts.length - 1].shift!)}</span></div>
+                <div className="r" style={{ gridTemplateColumns: '1fr auto' }}><div><b>{shifts[0].shift! >= 0 ? 'Biggest move to the Democrats' : 'Smallest move to the Republicans'}</b><small>{shifts[0].name}: {fmtMargin(shifts[0].lead!)} against {fmtMargin(shifts[0].was!)} in 2024</small></div><span className="x" style={{ color: shifts[0].shift! >= 0 ? DEM : REP }}>{sgn(shifts[0].shift!)}</span></div>
+                <div className="r" style={{ gridTemplateColumns: '1fr auto' }}><div><b>{shifts[shifts.length - 1].shift! <= 0 ? 'Biggest move to the Republicans' : 'Smallest move to the Democrats'}</b><small>{shifts[shifts.length - 1].name}: {fmtMargin(shifts[shifts.length - 1].lead!)} against {fmtMargin(shifts[shifts.length - 1].was!)}</small></div><span className="x" style={{ color: shifts[shifts.length - 1].shift! > 0 ? DEM : REP }}>{sgn(shifts[shifts.length - 1].shift!)}</span></div>
                 {closest && <div className="r" style={{ gridTemplateColumns: '1fr auto' }}><div><b>Closest county</b><small>{closest.name}, {Math.round(closest.reporting)}% in</small></div><span className="x">{fmtMargin(closest.lead!)}</span></div>}
               </div>
             )}

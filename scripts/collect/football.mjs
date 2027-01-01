@@ -4,6 +4,7 @@
 //   matchday windows, groups once drawn) and the next World Cup (dates, hosts, how
 //   each confederation qualifies). Italy's matches and the Nations League are read live
 //   by the page from ESPN.
+import { readFile } from 'node:fs/promises';
 import { get, iso, parseDate, wikitext, zoned } from './lib.mjs';
 
 const Y = new Date().getUTCFullYear();
@@ -169,8 +170,50 @@ async function nextWorldCup() {
   return { year, from: dates?.from ?? null, to: dates?.to ?? null, hosts, centenary, qualified, formats, slots };
 }
 
+// ---------- Every final, and how Italy did (Wikipedia): the page adds the editions after its own list ----------
+const PENS = s => s.match(/\{\{pso\|(\d+)[–-](\d+)\}\}|\{\{penalties\|(\d+)[–-](\d+)\}\}|(\d+)[–-](\d+) on penalties|\((\d+)[–-](\d+) \{?\{?p/i)?.slice(1).filter(Boolean);
+const COUNTRY_NAME = { 'United States': 'the United States', Netherlands: 'the Netherlands', Turkey: 'Türkiye' };
+const join = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0] ?? '');
+function finalsOf(w) {
+  const at = w.search(/\n==\s*Results\s*==/), from = w.indexOf('{|', at), table = w.slice(from, w.indexOf('\n|}', from)).replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '');
+  return table.split(/\n\|-[^\n]*/).map(row => {
+    const cells = row.split('\n').filter(l => /^\|/.test(l)).map(l => l.slice(1));
+    const k = cells.findIndex(c => /\|(\d{4})\]\]/.test(c)), year = Number(cells[k]?.match(/\|(\d{4})\]\]/)?.[1]);
+    const code = c => c?.match(/\{\{fb-big\|([^|}]+)/)?.[1] ?? null;
+    const score = cells[k + 3]?.match(/(\d+)\s*[–-]\s*(\d+)/), winner = code(cells[k + 2]), second = code(cells[k + 4]);
+    if (!year || !winner || !second || !score) return null;
+    const pens = PENS(cells[k + 3]);
+    const hosts = [...cells[k + 1].matchAll(/\{\{flag\|([^|}]+)/g)].map(m => COUNTRY_NAME[m[1]] ?? m[1]);
+    return { year, host: join(hosts), winner, second, score: `${score[1]}–${score[2]}${pens ? ` (${pens[0]}–${pens[1]} p)` : /\{\{aet\}\}|a\.e\.t/i.test(cells[k + 3]) ? ' a.e.t.' : ''}` };
+  }).filter(Boolean);
+}
+/** "Group stage", "Did not qualify" … by year; a cell may cover several editions. */
+function italyAt(w) {
+  const out = {};
+  let held = null, left = 0;
+  for (const row of w.replace(/<!--[\s\S]*?-->/g, '').split(/\n\|-[^\n]*/)) {
+    const cells = row.split('\n').filter(l => /^\|/.test(l)).map(l => l.slice(1));
+    const year = cells[0]?.match(/\{\{flagicon[\s\S]*\|(\d{4})\]\]/)?.[1];
+    if (!year || out[year]) continue;
+    if (left > 0) { left--; out[year] = held; continue; }
+    const c = cells[1] ?? '', text = unwiki(c.replace(/^(?:\s*(?:col|row)span\s*=\s*"?\d+"?)+\s*\|/, '')).replace(/'+/g, '').trim();
+    held = text === 'Champions' ? 'Winners' : text.replace(/^(Quarter|Semi)-finals$/, '$1-final');
+    left = Number(c.match(/rowspan\s*=\s*"?(\d+)/)?.[1] ?? 1) - 1;
+    out[year] = held;
+  }
+  return out;
+}
+export async function finals() {
+  const [wc, eu, iwc, ieu] = await Promise.all(['FIFA World Cup', 'UEFA European Championship', 'Italy at the FIFA World Cup', 'Italy at the UEFA European Championship'].map(t => wikitext(t)));
+  const withItaly = (list, it) => list.map(f => ({ ...f, italy: it[f.year] ?? '–' }));
+  const out = { worldCup: withItaly(finalsOf(wc), italyAt(iwc)), euro: withItaly(finalsOf(eu), italyAt(ieu)) };
+  if (out.worldCup.length < 23 || out.euro.length < 17) throw new Error(`finals tables changed: ${out.worldCup.length} and ${out.euro.length}`);
+  return out;
+}
+
 export async function collectFootball() {
   const lastWc = 2026 + Math.floor((Y - 2026) / 4) * 4;
-  const [wc, eu, next] = await Promise.all([worldCup(lastWc), euro(), nextWorldCup()]);
-  return { updated: new Date().toISOString(), worldCup: wc, euro: eu, nextWorldCup: next };
+  const prev = await readFile(new URL('../../public/data/football.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => null);
+  const [wc, eu, next, fin] = await Promise.all([worldCup(lastWc), euro(), nextWorldCup(), finals().catch(() => prev?.finals ?? null)]);
+  return { updated: new Date().toISOString(), worldCup: wc, euro: eu, nextWorldCup: next, finals: fin };
 }

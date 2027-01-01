@@ -56,7 +56,9 @@ export function SeasonScreen({ d, now }: { d: MlbFile; now: number }) {
   const [pick, setPick] = usePick('day');
   const today = sportsDay(now);
   const lastGame = d.games.at(-1)?.date;
-  const def = lastGame && Date.parse(`${lastGame}T12:00:00Z`) < today - DAY ? sportsDay(Date.parse(`${lastGame}T18:00:00Z`)) : today;
+  // Today's games have their own card: this one opens on last night, or on the last day played when the league rests
+  const last = lastGame ? sportsDay(Date.parse(`${lastGame}T18:00:00Z`)) : today;
+  const def = last < today - 3 * DAY ? last : today - DAY;
   const day = pick ? sportsDay(Date.parse(`${pick}T18:00:00Z`)) : def;
   const [games, setGames] = useState<LeagueGame[] | null>(null);
   useEffect(() => {
@@ -71,7 +73,7 @@ export function SeasonScreen({ d, now }: { d: MlbFile; now: number }) {
   return (
     <>
       <section className="ocard" data-full={(games?.length ?? 9) > 2 || undefined}>
-        <h2>Day by day</h2>
+        <h2>Last night and every other day</h2>
         <p className="dek">Every game of {d.season}. A day runs from 07:00 to 07:00 Rome time. Open a finished game for the box score and the chance of winning through it.</p>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '4px 0 12px', flexWrap: 'wrap' }}>
           <button className="btn" onClick={() => go(day - DAY)}>‹ Previous</button>

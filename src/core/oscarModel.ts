@@ -4,26 +4,29 @@
 // eventual Oscar winners had that record than the other nominees. The ratios are damped
 // because precursors share voters and taste, so they are not independent evidence; those
 // whose voters are also Academy voters are damped less. Once the Oscar nominations are out
-// only the nominees run, and a film also nominated for Best Picture gets a bonus.
+// only the nominees run (until then a contender's chance to win is multiplied by the chance to be
+// nominated, learned from the same seasons), and a film also nominated for Best Picture gets a bonus.
 import { PERSON_CATS, filmKey, key, type Award, type AwardsData } from '../sources/awards';
 
 export interface Lr { win: number; nom: number; named: number; none: number; hit: number; n: number }
 export interface History {
   updated: string; years: [number, number];
-  weights?: { shared: string[]; sharedDamp: number; otherDamp: number; bestPicture: number };
+  weights?: { shared: string[]; sharedDamp: number; otherDamp: number; bestPicture: number; early?: number };
   hits?: { year: number; by: Record<string, Record<string, 0 | 1>> }[];
   precursors: { id: string; short: string; seasons: number }[];
   lr: Record<string, Record<string, Lr>>;
+  /** who gets nominated: the odds of anybody a precursor names, and how each standing moves them */
+  nominations?: Record<string, { odds: number; by: Record<string, Record<Status, number>> }>;
   accuracy: Record<string, { n: number; hits: number; recent: number; recentHits: number } | null>;
   upsets: { year: number; cat: string; winnerP: number; favorite: string | null; favoriteP: number; winner: string }[];
   backtest: { year: number; cat: string; signal: boolean; hit: boolean; winnerP: number; favorite: string | null; favoriteP: number; winner: string }[];
 }
 /** 'named': nominated, winners not announced yet; 'nom': nominated and lost. */
 export type Status = 'win' | 'nom' | 'named' | 'none';
-export interface Factor { award: string; short: string; status: Status; lr: number; t: number }
-export interface ForecastRow { key: string; name: string; film: string | null; p: number; score: number; factors: Factor[]; inPicture: boolean }
+export interface Factor { award: string; short: string; status: Status; lr: number; /** the same for being nominated at all, until the nominations are out */ nom?: number; t: number }
+export interface ForecastRow { key: string; name: string; film: string | null; p: number; score: number; factors: Factor[]; inPicture: boolean; /** chance of being nominated, before the nominations */ pNom?: number }
 
-const WEIGHTS_DEFAULT = { shared: ['sag', 'pga', 'dga', 'wga', 'bafta'], sharedDamp: 0.5, otherDamp: 0.28, bestPicture: 0.8 };
+const WEIGHTS_DEFAULT: NonNullable<History['weights']> = { shared: ['sag', 'pga', 'dga', 'wga', 'bafta'], sharedDamp: 0.5, otherDamp: 0.28, bestPicture: 0.8 };
 
 /** When an award's nominations and winners became (or become) known. */
 export function awardTimes(a: Award) {
@@ -109,6 +112,8 @@ export function forecastCategory(d: AwardsData, h: History, cat: string, t = Dat
   const weights = h.weights ?? WEIGHTS_DEFAULT;
   const nominated = oscarNominees(d, cat, t);
   const best = cat === 'picture' ? null : oscarNominees(d, 'picture', t);
+  // Until the nominations: chance to be nominated times chance to win once there
+  const field = nominated ? undefined : h.nominations?.[cat], early = field ? weights.early ?? 1 : 1;
   const people = [...contenders(d, cat).entries()].filter(([k]) => !nominated || nominated.has(k));
   const rows: ForecastRow[] = people.map(([k, v]) => {
     const inPicture = Boolean(best?.has(filmKey(d, nominated?.get(k) ?? (PERSON_CATS.has(cat) || cat === 'song' ? v.film : v.name))));
@@ -119,10 +124,11 @@ export function forecastCategory(d: AwardsData, h: History, cat: string, t = Dat
       const st = statusAt(d, a, cat, k, t);
       if (!st) continue;
       // A study written before 'named' existed falls back to no evidence either way
-      factors.push({ award: a.id, short: a.short, status: st, lr: L[st] ?? 1, t: (st === 'win' ? awardTimes(a).win : awardTimes(a).nom) ?? 0 });
+      factors.push({ award: a.id, short: a.short, status: st, lr: L[st] ?? 1, ...(field ? { nom: field.by[a.id]?.[st] ?? 1 } : {}), t: (st === 'win' ? awardTimes(a).win : awardTimes(a).nom) ?? 0 });
     }
-    const score = factors.reduce((s, f) => s + (weights.shared.includes(f.award) ? weights.sharedDamp : weights.otherDamp) * Math.log(f.lr), inPicture ? weights.bestPicture : 0);
-    return { key: k, name: v.name, film: v.film, p: 0, score, factors, inPicture };
+    const won = factors.reduce((s, f) => s + early * (weights.shared.includes(f.award) ? weights.sharedDamp : weights.otherDamp) * Math.log(f.lr), inPicture ? weights.bestPicture : 0);
+    const pNom = field && factors.length ? 1 / (1 + Math.exp(-factors.reduce((s, f) => s + Math.log(f.nom ?? 1), Math.log(field.odds)))) : undefined;
+    return { key: k, name: v.name, film: v.film, p: 0, score: won + (pNom != null ? Math.log(pNom) : 0), factors, inPicture, pNom };
   });
   if (!rows.length) return rows;
   const m = Math.max(...rows.map(r => r.score));

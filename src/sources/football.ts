@@ -31,6 +31,8 @@ export interface NationsGroup { name: string; rows: { rank: number; name: string
 
 export interface FootballData {
   updated: string; worldCup: WorldCup | null; euro: Euro | null; nextWorldCup: NextWorldCup | null;
+  /** Every final and how Italy did (Wikipedia) */
+  finals?: { worldCup: Final[]; euro: Final[] } | null;
   /** Italy, results and fixtures (ESPN, live) */
   italy: ObsEvent[];
   /** Nations League groups (ESPN) */
@@ -66,8 +68,12 @@ async function nations(): Promise<NationsGroup[]> {
 }
 
 export async function loadFootball(): Promise<FootballData> {
+  /* the editions played after the lists below */
   const [file, it, nl] = await Promise.allSettled([getJSON<Omit<FootballData, 'italy' | 'nations'>>(`${import.meta.env.BASE_URL}data/football.json`, 10 * MIN), italy(), nations()]);
   if (file.status === 'rejected') throw file.reason;
+  const f = file.value, last = f.worldCup;
+  for (const x of f.finals?.worldCup ?? []) if (!WC_FINALS.some(y => y.year === x.year)) { WC_FINALS.push({ ...x, ...(last?.champion && last.year === x.year ? { goals: last.goals, matches: last.matches.length } : {}) }); WC_WINNERS.push([x.year, x.winner]); }
+  for (const x of f.finals?.euro ?? []) if (!EURO_FINALS.some(y => y.year === x.year)) { EURO_FINALS.push(x); EURO_WINNERS.push([x.year, x.winner]); }
   return { ...file.value, italy: it.status === 'fulfilled' ? it.value : [], nations: nl.status === 'fulfilled' ? nl.value : [] };
 }
 
@@ -86,7 +92,7 @@ export function footballEvents(d: FootballData): ObsEvent[] {
   return out;
 }
 
-/** Every final, and how Italy did. The collector adds a World Cup played after the last one here. */
+/** Every final, and how Italy did. loadFootball adds the editions played after the last one here. */
 export interface Final { year: number; host: string; winner: string; second: string; score: string; goals?: number; matches?: number; italy: string }
 export const WC_FINALS: Final[] = [
   { year: 1930, host: 'Uruguay', winner: 'URU', second: 'ARG', score: '4–2', goals: 70, matches: 18, italy: 'Did not enter' },

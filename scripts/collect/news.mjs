@@ -8,7 +8,9 @@ const gnews = (q, days = 7) => `https://news.google.com/rss/search?q=${encodeURI
 // Fashion: the four big weeks, couture, and who designs for whom.
 const FASHION = /(?:paris|milan|new york|london)\b.*\b(?:fashion week|menswear|men'?s (?:week|calendar|shows?|fashion))|fashion week.*\b(?:paris|milan|new york|london)\b|\b(?:pfw|mfw|nyfw|lfw)\b|couture|pitti uomo|runway (?:show|debut)|catwalk|ready-to-wear|(?:creative|artistic) director/i;
 // Aggregators and local papers that reprint captions
-const NOT_FASHION = /newsbreak|daily news|daily herald|character media|sortir|\bosf\b|wwlp/i;
+const NOT_FASHION = /newsbreak|daily news|daily herald|character media|sortir|\bosf\b|wwlp|^esa$|\bnasa\b|european space|space\.com|side-line/i;
+// "Haute couture" is also the name of albums and of pictures taken from orbit
+const OFF_FASHION = /\b(?:satellites?|space station|(?:from|in) (?:space|orbit)|astronauts?|vinyl|(?:debut|new|second|third|studio) album)\b/i;
 const VENDEE = /vend[ée]e globe|\bimoca\b|route du rhum|transat jacques vabre|the ocean race atlantic/i;
 const FEEDER = /\b(?:F2|F3|Formula (?:2|3|Two|Three))\b/;
 // Milan: about the men's first team; the transfer rumours have their own panel (collector `milan`)
@@ -71,7 +73,15 @@ function google(url) {
 }
 
 /** Google News titles end with the publisher: "Shiffrin wins in Gosau - Reuters". */
-const splitTitle = t => { const i = t.lastIndexOf(' - '); return i > 0 ? [t.slice(0, i).trim(), t.slice(i + 3).trim()] : [t, null]; };
+const splitTitle = t => {
+  const i = t.lastIndexOf(' - ');
+  if (i <= 0) return [t, null];
+  const title = t.slice(0, i).trim(), pub = t.slice(i + 3).trim();
+  // FashionNetwork signs twice: "… - FashionNetwork - The World's Fashion Business News"
+  const own = title.match(/^(.*\S) - (FashionNetwork)\b[^-]*$/i);
+  return own ? [own[1], own[2]] : [title, pub];
+};
+const storyKey = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export async function collectNews() {
   const prev = await readFile(new URL('../../public/data/news.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({ items: [] }));
@@ -87,9 +97,9 @@ export async function collectNews() {
       .map(i => { const [title, pub] = isGoogle ? splitTitle(i.title) : [i.title, null]; return { ...i, title, source: pub ?? f.source }; })
       .filter(i => (!f.filter || f.filter.test(i.title)) && !f.not?.test(i.source))
       // Vogue republishes its archive as new ("Gucci Fall 1997 Ready-to-Wear"): old seasons are not news
-      .filter(i => f.passion !== 'fashion' || !oldSeason(i.title))
+      .filter(i => f.passion !== 'fashion' || (!oldSeason(i.title) && !OFF_FASHION.test(i.title)))
       // The same agency story comes back from every local paper that prints it
-      .filter(i => { const k = i.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); return !seen.has(k) && seen.add(k); })
+      .filter(i => { const k = storyKey(i.title); return !seen.has(k) && seen.add(k); })
       .slice(0, 12)
       .map(i => ({ id: `${f.source}:${i.link || i.title}`, passion: f.passion, title: i.title, source: i.source, time: new Date(i.time).toISOString(), url: i.link }));
   }));
@@ -99,7 +109,9 @@ export async function collectNews() {
     for (let n = 2; k in status; n++) k = `${f.source} (${f.passion}) ${n}`;
     status[k] = results[i].status === 'fulfilled' ? `${results[i].value.length} items` : String(results[i].reason).slice(0, 80);
   });
-  const items = results.flatMap(r => (r.status === 'fulfilled' ? r.value : []));
+  // Two feeds of the same section can carry the same headline: the first one stays
+  const told = new Set();
+  const items = results.flatMap(r => (r.status === 'fulfilled' ? r.value : [])).filter(i => { const k = `${i.passion}:${storyKey(i.title)}`; return !told.has(k) && told.add(k); });
   // A section whose feeds all failed keeps the articles it had
   for (const p of new Set(FEEDS.map(f => f.passion))) {
     const mine = FEEDS.map((f, i) => [f, results[i]]).filter(([f]) => f.passion === p);

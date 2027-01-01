@@ -24,8 +24,34 @@ export const PEOPLE = [
   { id: 'eugenie', wiki: 'Princess Eugenie', name: 'Princess Eugenie', title: 'Princess Eugenie', born: [1990, 3, 23], working: false, role: 'Granddaughter of Queen Elizabeth II' },
 ];
 
-/** Line of succession, the first five: stable, set by law. */
+/** Line of succession, the first five: used when the list on Wikipedia cannot be read. */
 export const SUCCESSION = ['william', 'george', 'charlotte', 'louis', 'harry'];
+
+/**
+ * The family of Elizabeth II from Wikipedia's line of succession: every descendant with the depth in the
+ * tree, the place in the line, the years. Births, deaths and changes of the law arrive by themselves.
+ */
+export function familyTree(w) {
+  const list = w.slice(w.indexOf('{{Tree list}}'), w.indexOf('{{Tree list/end}}')).split('\n').filter(l => l.startsWith('*'));
+  const clean = s => s.replace(/\[\[File:[^\]]*\]\]/g, '').replace(/\{\{Sup\|[\s\S]*$/i, '').replace(/<ref[\s\S]*?(?:<\/ref>|\/>)/g, '').replace(/\{\{Tree list\/final branch\}\}/gi, '');
+  const from = list.findIndex(l => /\[\[Elizabeth II\]\]/.test(l));
+  if (from < 0) return null;
+  const level = l => l.match(/^\*+/)[0].length, root = level(list[from]);
+  const out = [];
+  for (const [i, raw] of list.slice(from).entries()) {
+    if (i && level(raw) <= root) break;
+    const l = clean(raw.replace(/^\*+/, ''));
+    const page = l.match(/\[\[([^\]|]+)/)?.[1] ?? null, place = Number(l.match(/\{\{strong\|\((\d+)\)\}\}/i)?.[1]) || null;
+    const text = l.replace(/\{\{strong\|\(\d+\)\}\}/gi, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/\{\{(?:em|strong|nowrap)\|([^{}]*)\}\}/gi, '$1').replace(/\{\{[^{}]*\}\}|'{2,}/g, '').trim();
+    const born = text.match(/\((?:née [^;]*; )?born (\d{4})\)/), lived = text.match(/\((\d{4}[–-]\d{4})\)/);
+    out.push({ depth: level(raw) - root, line: place, page, name: text.replace(/\s*\((?:née|born|\d{4}).*$/, '').trim(), years: born ? `b. ${born[1]}` : lived ? lived[1].replace('-', '–') : '', reigning: /gold crown/i.test(raw) });
+  }
+  const places = out.filter(x => x.line).map(x => x.line);
+  return places.length >= 15 && new Set(places).size === places.length && Math.min(...places) === 1 ? out : null;
+}
+const bare = s => (s ?? '').replace(/\s*\(.*$/, '').trim();
+/** The roster's id of somebody in the line, or null. */
+export const idOf = x => PEOPLE.find(p => [bare(x.page), bare(x.name)].includes(bare(p.wiki)))?.id ?? null;
 
 /** The Diary and the Court Circular name people by title; this maps a title (or its start) to ids. */
 export function peopleIn(text) {

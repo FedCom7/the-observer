@@ -4,13 +4,15 @@
 // - Open America: the states' own official counts (22 states publish a readable feed),
 //   shown next to civicAPI's numbers; it never calls races.
 import { RESULTS_WINDOW, STATE_NAME } from '../core/elections';
+import { getJSON } from '../core/fetcher';
+import { HOUR } from '../core/time';
 
 const CIVIC = 'https://civicapi.org/api/v2';
 const OA = 'https://openamerica.io/elections/results.json';
 
 export type Side = 'D' | 'R' | 'I' | 'O';
 export interface LiveCand { name: string; party: Side; votes: number; pct: number; winner: boolean; inc: boolean }
-export interface LiveRace { id: number; office: 'senate' | 'governor' | 'house' | 'measure' | 'other'; kind?: string; st: string; district: number | null; name: string; reporting: number; cands: LiveCand[]; winner: Side | null; winnerName: string | null }
+export interface LiveRace { id: number; office: 'senate' | 'governor' | 'house' | 'measure' | 'other'; kind?: string; st: string; district: number | null; name: string; reporting: number; cands: LiveCand[]; winner: Side | null; winnerName: string | null; /** the party that took the seat from the other; null: held (absent while only the count is known) */ gain?: Side | null; runoff?: boolean }
 export interface OfficialRace { leader: string; pctIn: number; total: number; cands: { n: string; p: string; v: number; pct: number }[] }
 export interface LiveData {
   fetched: number;
@@ -69,6 +71,19 @@ async function part<K extends keyof typeof PACE>(k: K, now: number, fn: () => Pr
   }
 }
 
+interface HouseFile { year: number; seats: Record<string, { gain: Side | null; runoff?: boolean; cands: { name: string; party: Side; pct: number | null; winner?: boolean }[] }> }
+/** After the count: which seats changed party, and the winners of the runoffs civicAPI does not follow (elections-house.json). */
+async function settled(races: LiveRace[]): Promise<LiveRace[]> {
+  const f = await getJSON<HouseFile>(`${import.meta.env.BASE_URL}data/elections-house.json`, HOUR).catch(() => null);
+  if (!f) return races;
+  return races.map(r => {
+    const s = f.seats[`${r.st}-${r.district ?? 0}`], w = s?.cands.find(c => c.winner);
+    if (!s || !w) return r;
+    if (r.winner) return { ...r, gain: s.gain };
+    return { ...r, gain: s.gain, runoff: s.runoff, reporting: 100, winner: w.party, winnerName: w.name, cands: s.cands.map(c => ({ name: c.name, party: c.party, votes: 0, pct: c.pct ?? 0, winner: Boolean(c.winner), inc: false })) };
+  });
+}
+
 /** Everything counted so far. Outside the results window it returns null without any request, unless the elections page asks for the final results. */
 export async function loadLive(now = Date.now(), final = false, early?: (d: LiveData) => void): Promise<LiveData | null> {
   if ((now < RESULTS_WINDOW.from || now > RESULTS_WINDOW.to) && !liveForced() && !final) return null;
@@ -76,7 +91,7 @@ export async function loadLive(now = Date.now(), final = false, early?: (d: Live
   // By race type: on election night civicAPI's text search times out or misses races ("US Senate" found 2 of 35)
   const senate = await part('senate', now, async () => (await search('US Senate', day, 0, 100, 'type')).filter(r => r.election_type === 'General' && r.province !== 'US').map(r => toLive(r, 'senate')));
   const governor = await part('governor', now, async () => (await search('Governor', day, 0, 200, 'type')).filter(r => r.province !== 'US' && STATE_NAME[r.province]).map(r => toLive(r, 'governor')));
-  const house = await part('house', now, async () => (await search('House of Representatives', day, 0, 500, 'type')).filter(r => STATE_NAME[r.province]).map(r => toLive(r, 'house')));
+  const house = await part('house', now, async () => (await search('House of Representatives', day, 0, 500, 'type')).filter(r => STATE_NAME[r.province]).map(r => toLive(r, 'house'))).then(h => (h && now > RESULTS_WINDOW.to && !replay2024() ? settled(h) : h));
   // The ballot measures and the official counts are slower: a page opened after the count need not wait for them
   if (early && senate && house) early({ fetched: now, senate, governor: governor ?? [], house, measures: [], official: { senate: {}, house: {}, governor: {}, asOf: null, live: false } });
   const measures = await part('measures', now, async () => {

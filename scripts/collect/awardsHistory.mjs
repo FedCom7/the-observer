@@ -144,13 +144,48 @@ export function learn(seasons, skipYear = null) {
 }
 
 /**
+ * Before the Oscar nominations half the question is who will be nominated. Same idea as `learn`, over everybody
+ * a precursor named in a season: nom[cat] = { odds, by: { precursor: { win, nom, named, none } } }, how much more
+ * common each standing was among the future nominees than among those the Academy left out.
+ */
+export function learnNominations(seasons, skipYear = null) {
+  const acc = {}, zero = () => ({ Y: 0, N: 0 });
+  for (const s of seasons) {
+    if (s.year === skipYear) continue;
+    const w = weightOf(s.year);
+    for (const [cat, o] of Object.entries(s.oscars)) {
+      const A = (acc[cat] ??= { ...zero(), by: {} });
+      for (const k of new Set(Object.values(s.precursors).flatMap(p => p[cat]?.noms ?? []))) {
+        const side = o.noms.includes(k) ? 'Y' : 'N';
+        A[side] += w;
+        for (const [pid, pr] of Object.entries(s.precursors)) {
+          if (!pr[cat]) continue;
+          const B = (A.by[pid] ??= { t: zero(), win: zero(), nom: zero(), none: zero() });
+          B.t[side] += w; B[statusOf(pr[cat], k)][side] += w;
+        }
+      }
+    }
+  }
+  return Object.fromEntries(Object.entries(acc).filter(([, A]) => A.Y && A.N).map(([cat, A]) => [cat, {
+    odds: +((A.Y + 1) / (A.N + 1)).toFixed(4),
+    by: Object.fromEntries(Object.entries(A.by).map(([pid, B]) => {
+      const ratio = (b, k = 1) => +(((b.Y + k) / (B.t.Y + 3)) / ((b.N + k) / (B.t.N + 3))).toFixed(3);
+      return [pid, { win: ratio(B.win), nom: ratio(B.nom), none: ratio(B.none), named: ratio({ Y: B.win.Y + B.nom.Y, N: B.win.N + B.nom.N }, 2) }];
+    })),
+  }]));
+}
+
+/**
  * How much each piece of evidence counts (see scripts/collect/awardsHistory.mjs back-test).
  * Precursors share voters and taste, so their ratios are damped; those whose voters are also
  * Academy voters (the actors', producers', directors' and writers' guilds, BAFTA) count more.
  * bestPicture: bonus outside Best Picture when the contender's film is a Best Picture nominee.
  * Chosen on the 2005–2026 back-test, also forecasting each season from the earlier ones only.
  */
-export const WEIGHTS = { shared: ['sag', 'pga', 'dga', 'wga', 'bafta'], sharedDamp: 0.5, otherDamp: 0.28, bestPicture: 0.8 };
+export const WEIGHTS = { shared: ['sag', 'pga', 'dga', 'wga', 'bafta'], sharedDamp: 0.5, otherDamp: 0.28, bestPicture: 0.8,
+  // Before the nominations the field is wide and the few awards that have spoken count a little more (on the same
+  // back-test, replayed as of early January and as of the eve of the nominations)
+  early: 1.5 };
 
 /** Naive-Bayes forecast for one category: probabilities for the given contenders. */
 export function forecast(lr, cat, contenders, statusFn, inPicture = () => false) {
@@ -232,7 +267,7 @@ export async function collectAwardsHistory() {
   return {
     updated: new Date().toISOString(), status, years: [FIRST, LAST],
     precursors: PRECURSORS.map(p => ({ id: p.id, short: p.short, seasons: seasons.filter(s => s.precursors[p.id]).length })),
-    weights: WEIGHTS, lr, accuracy: byCat, upsets, backtest,
+    weights: WEIGHTS, lr, nominations: learnNominations(seasons), accuracy: byCat, upsets, backtest,
     // How often each precursor's winner went on to win the Oscar, season by season (for the study's charts)
     hits: seasons.map(s => ({ year: s.year, by: Object.fromEntries(Object.entries(s.precursors).map(([pid, cats]) => [pid, Object.fromEntries(Object.entries(cats).filter(([c]) => s.oscars[c]?.wins.length).map(([c, r]) => [c, r.wins.some(k => s.oscars[c].wins.includes(k)) ? 1 : 0]))])) })),
   };

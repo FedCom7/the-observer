@@ -5,6 +5,7 @@ import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
 import { evenGrid } from '../components/evenGrid';
 import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
+import { usePhone } from '../components/usePhone';
 import { useData } from '../core/store';
 import { countdown, dayLong, dayShort, hhmm, newsTime } from '../core/time';
 import { nbaLeaders, type Conference, type NbaLeader, type Series } from '../sources/nba';
@@ -35,6 +36,7 @@ export function NbaPage() {
   const leaders = useLeaders();
   const [tab, setTab] = useTab(NBA_TABS);
   const season = useNbaSeason();
+  const phone = usePhone();
   if (!nba) return <Hero id="nba" dek="Loading the NBA…" />;
   const inPlayoffs = nba.series.length > 0;
   const bracketSeries = inPlayoffs ? nba.series : nba.last?.series ?? [];
@@ -106,6 +108,7 @@ export function NbaPage() {
         : tab === 'awards' ? <AwardsScreen d={season} />
         : tab === 'history' ? <><HistoryScreen d={season} bracket={inPlayoffs ? null : bracket} /><LeaguePast id="nba" /></>
         : <HowScreen d={season} />) : <>
+      {phone && lead}
       {inPlayoffs && bracket}
       {day && day.today.length > 0 && (
         <section className="ocard" data-full>
@@ -116,7 +119,7 @@ export function NbaPage() {
         </section>
       )}
 
-      {lead}
+      {!phone && lead}
       {seasonCard}
       {(best || champ) && <section className="ocard">
           <div className="lab">{best ? 'The best record' : champ ? `${seasonLabel(bracketSeason)} champions` : 'Title race'}</div>

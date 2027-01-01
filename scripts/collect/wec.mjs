@@ -201,7 +201,7 @@ export async function collectWec() {
         if (!s) continue;
         const x = JSON.parse(await readFile(new URL(`../../public/data/wec-sessions/${ws.year}/${s.id}.json`, import.meta.url), 'utf8'));
         const rows = x.rows.map(r => { const c = ws.cars?.[r.number]; return { pos: r.pos, number: r.number, team: r.team, vehicle: c?.vehicle ?? r.brand ?? '', cls: r.cls ?? (c?.cls ?? 'Hypercar').toUpperCase(), drivers: c?.drivers ?? [], laps: r.laps, gap: r.gap === '-' ? '' : r.gap ?? '', time: r.time ?? '', status: r.pos ? 'Classified' : 'Not classified', bestLap: r.best ?? '' }; });
-        results[rd.round] = { event: rd.name, sessions: [{ session: 'Race', kind: 'race', hour: null, final: true, rows }] };
+        results[rd.round] = { event: rd.name, sessions: [{ session: 'Race', kind: 'race', hour: null, final: !x.running, rows }] };
       }
     } catch { /* no fallback yet */ }
   }

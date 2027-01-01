@@ -8,7 +8,7 @@ import { evenGrid } from '../components/evenGrid';
 import { Chips } from '../components/tabs';
 import { getJSON } from '../core/fetcher';
 import { dayLong, dayShort, fmt } from '../core/time';
-import type { RoyalData, RoyalPerson } from '../sources/royal';
+import type { RoyalData, RoyalKin, RoyalPerson } from '../sources/royal';
 
 export const ROYAL_TABS = [['home', 'Home'], ['now', 'Now'], ['family', 'Family & succession'], ['workload', 'Workload'], ['travels', 'Travels'], ['patronages', 'Patronages'], ['ceremonies', 'Ceremonies'], ['history', 'History']] as const;
 export type RoyalTab = typeof ROYAL_TABS[number][0];
@@ -35,28 +35,35 @@ export const first = (p?: RoyalPerson) => p?.title ?? '';
 /* ───────────────────────────── Family & succession ───────────────────────────── */
 
 interface Node { name: string; years: string; spouse?: string; note?: string; kids?: Node[]; line?: number; working?: boolean }
-// The descendants of Elizabeth II. Stable facts: change them only for a birth, a marriage or a death.
-const TREE: Node = {
-  name: 'Queen Elizabeth II', years: '1926–2022', spouse: 'Prince Philip, Duke of Edinburgh (1921–2021)', note: 'Queen 1952–2022, the longest reign in British history',
-  kids: [
-    { name: 'King Charles III', years: 'b. 1948', spouse: 'Queen Camilla (m. 2005); first marriage to Diana, Princess of Wales (1981–1996, d. 1997)', working: true, kids: [
-      { name: 'William, Prince of Wales', years: 'b. 1982', spouse: 'Catherine, Princess of Wales (m. 2011)', line: 1, working: true, kids: [
-        { name: 'Prince George', years: 'b. 2013', line: 2 }, { name: 'Princess Charlotte', years: 'b. 2015', line: 3 }, { name: 'Prince Louis', years: 'b. 2018', line: 4 }] },
-      { name: 'Prince Harry, Duke of Sussex', years: 'b. 1984', spouse: 'Meghan, Duchess of Sussex (m. 2018)', line: 5, note: 'Stepped back from royal duties in 2020; lives in California', kids: [
-        { name: 'Prince Archie', years: 'b. 2019', line: 6 }, { name: 'Princess Lilibet', years: 'b. 2021', line: 7 }] },
-    ] },
-    { name: 'Anne, Princess Royal', years: 'b. 1950', spouse: 'Sir Timothy Laurence (m. 1992); first marriage to Mark Phillips (1973–1992)', line: 19, working: true, kids: [
-      { name: 'Peter Phillips', years: 'b. 1977', line: 20, kids: [{ name: 'Savannah Phillips', years: 'b. 2010', line: 21 }, { name: 'Isla Phillips', years: 'b. 2012', line: 22 }] },
-      { name: 'Zara Tindall', years: 'b. 1981', spouse: 'Mike Tindall (m. 2011)', line: 23, kids: [{ name: 'Mia Tindall', years: 'b. 2014', line: 24 }, { name: 'Lena Tindall', years: 'b. 2018', line: 25 }, { name: 'Lucas Tindall', years: 'b. 2021', line: 26 }] },
-    ] },
-    { name: 'Andrew Mountbatten Windsor', years: 'b. 1960', spouse: 'Sarah Ferguson (1986–1996)', line: 8, note: 'Stripped of his titles, including “Prince”, in 2025; still in the line of succession', kids: [
-      { name: 'Princess Beatrice', years: 'b. 1988', spouse: 'Edoardo Mapelli Mozzi (m. 2020)', line: 9, kids: [{ name: 'Sienna Mapelli Mozzi', years: 'b. 2021', line: 10 }, { name: 'Athena Mapelli Mozzi', years: 'b. 2025', line: 11 }] },
-      { name: 'Princess Eugenie', years: 'b. 1990', spouse: 'Jack Brooksbank (m. 2018)', line: 12, kids: [{ name: 'August Brooksbank', years: 'b. 2021', line: 13 }, { name: 'Ernest Brooksbank', years: 'b. 2023', line: 14 }, { name: 'Adelaide Brooksbank', years: 'b. 2026', line: 15 }] },
-    ] },
-    { name: 'Prince Edward, Duke of Edinburgh', years: 'b. 1964', spouse: 'Sophie, Duchess of Edinburgh (m. 1999)', line: 16, working: true, kids: [
-      { name: 'Lady Louise Mountbatten-Windsor', years: 'b. 2003', line: 18 }, { name: 'James, Earl of Wessex', years: 'b. 2007', line: 17 }] },
-  ],
-};
+// What the list does not say: marriages, notes, the name in use. Births, deaths and places come from royal.json.
+const MORE: [RegExp, Partial<Node>][] = [
+  [/^Queen Elizabeth II/, { spouse: 'Prince Philip, Duke of Edinburgh (1921–2021)', note: 'Queen 1952–2022, the longest reign in British history' }],
+  [/^King Charles III/, { spouse: 'Queen Camilla (m. 2005); first marriage to Diana, Princess of Wales (1981–1996, d. 1997)' }],
+  [/^William,|^King William/, { spouse: 'Catherine, Princess of Wales (m. 2011)' }],
+  [/^Prince Harry/, { spouse: 'Meghan, Duchess of Sussex (m. 2018)', note: 'Stepped back from royal duties in 2020; lives in California' }],
+  [/^Anne,/, { spouse: 'Sir Timothy Laurence (m. 1992); first marriage to Mark Phillips (1973–1992)' }],
+  [/^Zara Tindall/, { spouse: 'Mike Tindall (m. 2011)' }],
+  [/^Andrew /, { spouse: 'Sarah Ferguson (1986–1996)', note: 'Stripped of his titles, including “Prince”, in 2025' }],
+  [/^Princess Beatrice/, { spouse: 'Edoardo Mapelli Mozzi (m. 2020)' }],
+  [/^Princess Eugenie/, { spouse: 'Jack Brooksbank (m. 2018)' }],
+  [/^Prince Edward/, { spouse: 'Sophie, Duchess of Edinburgh (m. 1999)' }],
+];
+const tidyName = (n: string) => n.replace(/ of (?:Wales|Sussex)$/, '');
+/** The flat list of royal.json as a tree, brothers and sisters by age. */
+function familyOf(list: RoyalKin[], roster: RoyalPerson[]): Node | null {
+  const path: Node[] = [];
+  for (const x of list) {
+    const more = MORE.find(([re]) => re.test(x.name))?.[1];
+    const n: Node = { name: /^(?:Prince|Princess) \w+ of /.test(x.name) ? tidyName(x.name) : x.name, years: x.years, line: x.line ?? undefined, working: roster.some(p => p.working && p.name === x.name), ...more, kids: [] };
+    if (/^Andrew /.test(x.name) && x.line) n.note += '; still in the line of succession';
+    path[x.depth] = n;
+    if (x.depth) path[x.depth - 1]?.kids!.push(n);
+  }
+  const born = (n: Node) => Number(n.years.match(/\d{4}/)?.[0] ?? 0);
+  const sort = (n: Node) => { n.kids!.sort((a, b) => born(a) - born(b)); n.kids!.forEach(sort); };
+  if (path[0]) sort(path[0]);
+  return path[0] ?? null;
+}
 
 function TreeNode({ n, depth = 0 }: { n: Node; depth?: number }) {
   return (
@@ -76,7 +83,8 @@ function TreeNode({ n, depth = 0 }: { n: Node; depth?: number }) {
 const flatLine = (n: Node): Node[] => [...(n.line ? [n] : []), ...(n.kids ?? []).flatMap(flatLine)];
 
 export function FamilyScreen({ royal, now }: { royal: RoyalData; now: number }) {
-  const line = flatLine(TREE).sort((a, b) => a.line! - b.line!);
+  const tree = familyOf(royal.family ?? [], royal.roster ?? []);
+  const line = tree ? flatLine(tree).sort((a, b) => a.line! - b.line!) : [];
   const working = (royal.roster ?? []).filter(p => p.working);
   const others = (royal.roster ?? []).filter(p => !p.working);
   const avg = working.reduce((a, p) => a + ageOn(p.born, now), 0) / (working.length || 1);
@@ -96,11 +104,11 @@ export function FamilyScreen({ royal, now }: { royal: RoyalData; now: number }) 
         {others.length > 0 && <p className="dek" style={{ marginTop: 12 }}>Not working royals: {others.map(p => `${p.name} (${ageOn(p.born, now)})`).join(', ')}.</p>}
         <Src>Source: royal.uk, Wikipedia (portraits)</Src>
       </section>
-      <section className="ocard" data-full><div className="tm-pair" style={{ gap: 30 }}>
+      {tree && <section className="ocard" data-full><div className="tm-pair" style={{ gap: 30 }}>
         <div>
           <h2>The family of Elizabeth II</h2>
           <p className="dek">Her four children and their descendants. The number is the place in the line of succession.</p>
-          <TreeNode n={TREE} />
+          <TreeNode n={tree} />
         </div>
         <div>
           <h2>The line of succession</h2>
@@ -110,7 +118,7 @@ export function FamilyScreen({ royal, now }: { royal: RoyalData; now: number }) 
           </ol>
           <p className="dek" style={{ fontSize: 11.5, marginTop: 8 }}>The first {line.length} of a line that runs to thousands of people. A new birth among the King's descendants shifts everyone below.</p>
         </div>
-      </div></section>
+      </div><Src>Births, deaths and places in the line: Wikipedia, read with every update</Src></section>}
     </>
   );
 }

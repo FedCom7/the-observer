@@ -200,7 +200,7 @@ export function ForecastScreen({ d, h, now }: { d: AwardsData; h: History | null
     <>
       <section className="ocard" data-full>
         <h2>Who wins? Every category at a glance</h2>
-        <p className="dek">The Observer forecast weighs each contender's record at the precursors by how well those precursors have called the Oscar since 2005, giving more weight to the guilds and BAFTA, whose voters are also Academy voters. Next to it, the favourites of Gold Derby's experts{d.odds?.stage === 'winners' ? '' : ' (their top pick: until the nominations they rank chances of a nomination, not of a win)'} and of the two prediction markets, with their chance to win.</p>
+        <p className="dek">The Observer forecast weighs each contender's record at the precursors by how well those precursors have called the Oscar since 2005, giving more weight to the guilds and BAFTA, whose voters are also Academy voters{d.awards.find(a => a.id === 'oscars')?.edition?.categories?.length ? '' : '; until the nominations it also weighs how often names with that record were nominated at all'}. Next to it, the favourites of Gold Derby's experts{d.odds?.stage === 'winners' ? '' : ' (their top pick: until the nominations they rank chances of a nomination, not of a win)'} and of the two prediction markets, with their chance to win.</p>
         <Glance d={d} h={h} now={now} onPick={c => { setCat(c); setPick(null); }} />
       </section>
       <section className="ocard" data-full>
@@ -208,12 +208,12 @@ export function ForecastScreen({ d, h, now }: { d: AwardsData; h: History | null
         <p className="dek">Each row a contender, each dot a forecast. {ev ? `The Observer model has heard from ${ev} precursor${ev > 1 ? 's' : ''} so far` : 'No precursor has announced in this category yet, so the Observer model has nothing to go on'}{d.odds?.stage === 'winners' ? '' : '. Gold Derby joins the chart once the nominations are out: until then its experts rank chances of a nomination'}. Click a row for the reasons behind the Observer number.</p>
         <CatChips d={d} cat={cat} set={c => { setCat(c); setPick(null); }} />
         <DotCompare d={d} cat={cat} rows={cmp} onPick={setPick} sel={sel?.key ?? null} />
-        {acc && <div className="osrc">Track record in this category: the model picked the winner {acc.hits} times out of {acc.n} since 2005 ({acc.recentHits} of {acc.recent} since 2016), re-forecasting each season with the weights of the others.</div>}
+        {acc && <div className="osrc">Track record in this category: the model picked the winner {acc.hits} times out of {acc.n} since 2005 ({acc.recentHits} of {acc.recent} since 2016), re-forecasting each season with the weights of the others and all its awards known. Earlier in the season it is much less sure.</div>}
       </section>
       {sel && sel.factors.length > 0 && (
         <section className="ocard" data-full>
           <h2>Why {sel.name} is at {pct(sel.p)}</h2>
-          <p className="dek">Each bar is one precursor's evidence: to the right, records more common among past Oscar winners than among the other nominees; to the left, the opposite. The number is how many times more common; in the total, the actors', producers', directors' and writers' guilds and BAFTA count more than the others.{sel.inPicture ? ' Its film is also nominated for Best Picture, which adds to its chances.' : ''}</p>
+          <p className="dek">Each bar is one precursor's evidence: to the right, records more common among past Oscar winners than among the other nominees; to the left, the opposite. The number is how many times more common; in the total, the actors', producers', directors' and writers' guilds and BAFTA count more than the others.{sel.pNom != null ? ` Before the nominations this is multiplied by the chance of being nominated, here ${pct(sel.pNom)}.` : ''}{sel.inPicture ? ' Its film is also nominated for Best Picture, which adds to its chances.' : ''}</p>
           <WhyBars row={sel} />
         </section>
       )}

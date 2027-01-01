@@ -14,6 +14,13 @@ const secs = t => { if (!t || t === '-') return null; const p = t.replace(/'/g, 
 const strip = s => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const title = s => s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 
+/** When a race is surely over: its length from the name, the formation lap and red flags (the clock never stops), and the time to publish. */
+export function raceOverAt(name, start) {
+  const t = Date.parse(start ?? '');
+  const hours = /24 Hours/i.test(name) ? 24 : /1812/.test(name) ? 10 : Number(name.match(/(\d+) Hours/i)?.[1]) || (/Bahrain/i.test(name) ? 8 : 6);
+  return Number.isFinite(t) ? t + (hours + 1) * 3600e3 : null;
+}
+
 const RESULTS = 'Editorial:CMS:CompleteResultsComponent';
 let menu = null;
 /** The results page as first opened: the state its menus start from, and the ids of the seasons and classes. */
@@ -190,7 +197,9 @@ export async function collectWecSeason() {
         if (elsewhere === classesOf(s.name, r.name).length && !x?.classes) continue;
         if (!whole) missed = true;
         if (rows.length) {
-          x = { id: s.id, round: n, race: r.name, name: s.name, classes, rows, final: whole && ended };
+          // The page shows the order of the moment while the race runs: until it is surely over, the file says so
+          const overAt = /^race$/i.test(s.name) ? raceOverAt(r.name, r.sessions?.find(k => k.kind === 'race')?.start) ?? Date.parse(r.end ?? r.start) + 86400e3 : 0;
+          x = { id: s.id, round: n, race: r.name, name: s.name, classes, rows, final: whole && ended, ...(Date.now() < overAt ? { running: true } : {}) };
           await writeFile(new URL(file, dir), JSON.stringify(x));
         }
       }
@@ -208,7 +217,7 @@ export async function collectWecSeason() {
     for (const s of rd.sessions) {
       const x = JSON.parse(await readFile(new URL(`${s.id}.json`, dir), 'utf8'));
       const kind = /^race$/i.test(s.name) ? 'race' : /hyperpole/i.test(s.name) ? 'hyperpole' : /qualifying/i.test(s.name) ? 'quali' : null;
-      if (!kind) continue;
+      if (!kind || x.running) continue;
       const bestBy = {};
       const hyper = x.rows.filter(row => /hypercar/i.test(cars[row.number]?.cls ?? ''));
       if (!hyper.length) continue;

@@ -4,6 +4,7 @@ import { Score } from '../components/common';
 import { LeagueGameGrid, useLeagueGames } from '../components/LeagueGames';
 import { Hero, Row } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
+import { usePhone } from '../components/usePhone';
 import { AboveFive, AwardsScreen, HistoryScreen, HowScreen, MLB_TABS, MlbLogo, OffseasonScreen, PlayersScreen, PowerScreen, SeasonScreen, TeamsScreen, useMlbSeason, type MlbFile } from './MlbScreens';
 import { evenGrid } from '../components/evenGrid';
 import { FinalGames, MlbHome, Moves, Seeds, teamOf, type LeagueRow } from './MlbBlocks';
@@ -29,6 +30,7 @@ export function MlbPage() {
   const spotlight = ws ?? [...series].reverse().find(s => !s.done) ?? series[series.length - 1];
   const live = day?.today.filter(g => g.state === 'in') ?? [];
   const next = day?.today.find(g => g.state === 'pre');
+  const phone = usePhone(), first = phone && Boolean(live.length || next);
   const all = (mlb?.divisions ?? []).flatMap(d => d.rows.map(r => ({ ...r, league: d.league, div: d.name })));
   const best = [...all].sort((a, b) => pct(b) - pct(a) || b.diff - a.diff)[0];
   const upcoming = (mlb?.postseasonEvents ?? []).filter(e => e.state !== 'post').slice(0, 8);
@@ -76,6 +78,7 @@ export function MlbPage() {
         : tab === 'awards' ? <AwardsScreen d={season} />
         : tab === 'offseason' ? <OffseasonScreen d={season} />
         : <><HistoryScreen d={season} /><LeaguePast id="mlb" /></>) : <>
+      {first && lead}
       {day && day.today.length > 0 && (
         <section className="ocard" data-full>
           <h2>Today's games</h2>
@@ -93,7 +96,7 @@ export function MlbPage() {
         </section>
       )}
 
-      {lead}
+      {!first && lead}
       {series_}
       {best && <section className="ocard">
         <div className="lab">The best record</div>
@@ -128,7 +131,8 @@ export function MlbPage() {
       {season && mlb?.phase !== 'regular' && mlb?.phase !== 'post' && <Moves d={season} shown={4} head={<h2>The latest moves</h2>} />}
       {season && <SeasonScreen d={season} now={now} />}
 
-      {day && day.yesterday.length > 0 && (
+      {/* Day by day opens on last night: the plain list is for when the season file is missing */}
+      {!season && day && day.yesterday.length > 0 && (
         <section className="ocard" data-full>
           <h2>Last night's results</h2>
           <LeagueGameGrid games={day.yesterday} />

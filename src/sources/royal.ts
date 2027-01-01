@@ -23,10 +23,13 @@ export interface RoyalPerson { id: string; name: string; title: string; born: [n
 export interface RoyalNews { title: string; url: string; kind: string; date: string; image: string | null; alt: string | null }
 /** Last engagement with a place in the Court Circular, and where the sovereign last held audiences. */
 export interface RoyalWhere { seen?: { t: string; title: string; place?: string; loc?: [number, number] }; residence?: { t: string; name: string } }
+export interface RoyalHeir { id: string | null; name: string; years: string }
+/** A descendant of Elizabeth II, in the order of the tree: depth 0 is the Queen herself. */
+export interface RoyalKin { depth: number; line: number | null; page: string | null; name: string; years: string; reigning?: boolean }
 export interface RoyalAlert { title: string; source: string; time: string; url: string }
 export interface RoyalData {
   updated: string; diaryFetched?: string; events: RoyalEvent[]; alerts: RoyalAlert[]; press?: RoyalAlert[];
-  recent?: RoyalDone[]; roster?: RoyalPerson[]; news?: RoyalNews[]; succession?: string[]; activity?: Record<string, number>; whereabouts?: Record<string, RoyalWhere>;
+  recent?: RoyalDone[]; roster?: RoyalPerson[]; news?: RoyalNews[]; succession?: (string | RoyalHeir)[]; family?: RoyalKin[] | null; activity?: Record<string, number>; whereabouts?: Record<string, RoyalWhere>;
 }
 
 export const loadRoyal = () => getJSON<RoyalData>(`${import.meta.env.BASE_URL}data/royal.json`, 10 * MIN);

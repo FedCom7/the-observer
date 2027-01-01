@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01T08:11:11.879Z",
- "diaryFetched": "2027-01-01T08:11:09.658Z",
+ "updated": "2027-01-01T10:57:21.090Z",
+ "diaryFetched": "2027-01-01T10:45:37.689Z",
  "events": [
   {
    "id": "royal:trip:2026-11-16:India",
@@ -1028,9 +1028,9 @@
   },
   {
    "title": "UK royals will attend Christmas service before King Charles' broadcast; queen absent because of flu",
-   "source": "CityNews Toronto",
-   "time": "2026-12-25T05:00:00.000Z",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPemQzTk9KeDlNcG5mQzdZVmhENzNrTDZuZUw0aWl2U3hWTHRGZE1kcGcwWXF4TUpISGViaWxoZU1NRjNFal8yQnBONVNyeHMzdDBGNHZTUmVwM01QSmw1bGp4aktIZk11eklySGFEZ1BSRkJsTHA0RWVUUERWdWJieWs4V2daVjJ0cnJVaGFqU1RLcTRBR3pTbVRFU1JNZjUweDRablBHV0Q1YkROLWtfYW9Wc3ZzYTlkalNnRndwTExybXBqQ3U3c0kzTnY4V3NxTUZZ?oc=5"
+   "source": "CityNews Vancouver",
+   "time": "2026-12-24T08:00:00.000Z",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPTVVOWFJDVXplZlRZdnJRbzd5T2RvdHYtMzFUbW1Hd091cUs2U1pnMEc0UWRlSTNEUGpPdWpCLTJWZWhVY2VES2tzMks5bEpsZmpFVVh2MFlzSVpYOWJWNElzSlcwSkNZN0Z3SU9sNkl0V3lNV3N6bEVpNXBMU3c3RzVmZXp1a0NPRVRVdFhlSGdEM1IwUmRJcnZNODRFR1JfSlBMdkhuVVRncll2eW5GQjFjS2VkOVVJVTZXNFNaeklxX1VZVDFKVUNVWkgtdHZPYldVMlEwUktqVndxQ0ZqUl9iX21DUQ?oc=5"
   }
  ],
  "recent": [
@@ -1460,24 +1460,6 @@
     57.5377
    ],
    "locPrecise": false
-  },
-  {
-   "id": "royal:cc:2026-12-11:william:dbxr8i",
-   "people": [
-    "william"
-   ],
-   "who": "The Prince of Wales",
-   "start": "2026-12-11T10:00:00.000Z",
-   "title": "Took the salute at the Sovereign’s Parade at the Royal Military Academy Sandhurst",
-   "role": "The Prince of Wales",
-   "detail": "The Prince of Wales this morning took the salute at the Sovereign’s Parade at the Royal Military Academy Sandhurst, Camberley, Surrey",
-   "place": "Camberley, Surrey",
-   "residence": "Kensington Palace",
-   "loc": [
-    -0.7533,
-    51.3375
-   ],
-   "locPrecise": false
   }
  ],
  "roster": [
@@ -1731,8 +1713,8 @@
    "url": "https://www.royal.uk/news-and-activity/2026-12-21/the-queen-invites-children-to-a-festive-celebration-at-clarence-house",
    "kind": "News",
    "date": "2026-12-21",
-   "image": "https://www.royal.uk/sites/default/files/styles/grid_3x2/public/images/2026-12/IMG_3130.JPG.webp?h=049b7f0d&itok=LUzjJ6dx",
-   "alt": "The Queen's Christmas Tree Decorating"
+   "image": "https://www.royal.uk/sites/default/files/styles/grid_3x2/public/images/2026-12/image00003.jpeg.webp?itok=eunUljKV",
+   "alt": "Children attend Christmas tree decorating at Clarence House"
   },
   {
    "title": "The King and Queen celebrate those tackling loneliness at Christmas",
@@ -1751,7 +1733,7 @@
    "alt": "The Trust on Netflix"
   },
   {
-   "title": "The Queen hosts winners of The Queen’s Commonwealth Writing Competition",
+   "title": "The Queen Hosted Reception for Winners of The Queen’s Commonwealth Writing Competition",
    "url": "https://www.royal.uk/news-and-activity/2026-11-20/the-queen-hosts-winners-of-the-queens-commonwealth-writing-competition",
    "kind": "News",
    "date": "2026-11-20",
@@ -1808,16 +1790,262 @@
   }
  ],
  "succession": [
-  "william",
-  "george",
-  "charlotte",
-  "louis",
-  "harry"
+  {
+   "id": "william",
+   "name": "William, Prince of Wales",
+   "years": "b. 1982"
+  },
+  {
+   "id": "george",
+   "name": "Prince George of Wales",
+   "years": "b. 2013"
+  },
+  {
+   "id": "charlotte",
+   "name": "Princess Charlotte of Wales",
+   "years": "b. 2015"
+  },
+  {
+   "id": "louis",
+   "name": "Prince Louis of Wales",
+   "years": "b. 2018"
+  },
+  {
+   "id": "harry",
+   "name": "Prince Harry, Duke of Sussex",
+   "years": "b. 1984"
+  }
+ ],
+ "family": [
+  {
+   "depth": 0,
+   "line": null,
+   "page": "Elizabeth II",
+   "name": "Queen Elizabeth II",
+   "years": "1926–2022",
+   "reigning": false
+  },
+  {
+   "depth": 1,
+   "line": null,
+   "page": "Charles III",
+   "name": "King Charles III",
+   "years": "b. 1948",
+   "reigning": true
+  },
+  {
+   "depth": 2,
+   "line": 1,
+   "page": "William, Prince of Wales",
+   "name": "William, Prince of Wales",
+   "years": "b. 1982",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 2,
+   "page": "Prince George of Wales",
+   "name": "Prince George of Wales",
+   "years": "b. 2013",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 3,
+   "page": "Princess Charlotte of Wales (born 2015)",
+   "name": "Princess Charlotte of Wales",
+   "years": "b. 2015",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 4,
+   "page": "Prince Louis of Wales",
+   "name": "Prince Louis of Wales",
+   "years": "b. 2018",
+   "reigning": false
+  },
+  {
+   "depth": 2,
+   "line": 5,
+   "page": "Prince Harry, Duke of Sussex",
+   "name": "Prince Harry, Duke of Sussex",
+   "years": "b. 1984",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 6,
+   "page": "Prince Archie of Sussex",
+   "name": "Prince Archie of Sussex",
+   "years": "b. 2019",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 7,
+   "page": "Princess Lilibet of Sussex",
+   "name": "Princess Lilibet of Sussex",
+   "years": "b. 2021",
+   "reigning": false
+  },
+  {
+   "depth": 1,
+   "line": 8,
+   "page": "Andrew Mountbatten-Windsor",
+   "name": "Andrew Mountbatten-Windsor",
+   "years": "b. 1960",
+   "reigning": false
+  },
+  {
+   "depth": 2,
+   "line": 9,
+   "page": "Princess Beatrice",
+   "name": "Princess Beatrice",
+   "years": "b. 1988",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 10,
+   "page": null,
+   "name": "Sienna Mapelli Mozzi",
+   "years": "b. 2021",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 11,
+   "page": null,
+   "name": "Athena Mapelli Mozzi",
+   "years": "b. 2025",
+   "reigning": false
+  },
+  {
+   "depth": 2,
+   "line": 12,
+   "page": "Princess Eugenie",
+   "name": "Princess Eugenie",
+   "years": "b. 1990",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 13,
+   "page": null,
+   "name": "August Brooksbank",
+   "years": "b. 2021",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 14,
+   "page": null,
+   "name": "Ernest Brooksbank",
+   "years": "b. 2023",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 15,
+   "page": null,
+   "name": "Adelaide Brooksbank",
+   "years": "b. 2026",
+   "reigning": false
+  },
+  {
+   "depth": 1,
+   "line": 16,
+   "page": "Prince Edward, Duke of Edinburgh",
+   "name": "Prince Edward, Duke of Edinburgh",
+   "years": "b. 1964",
+   "reigning": false
+  },
+  {
+   "depth": 2,
+   "line": 17,
+   "page": "James, Earl of Wessex",
+   "name": "James, Earl of Wessex",
+   "years": "b. 2007",
+   "reigning": false
+  },
+  {
+   "depth": 2,
+   "line": 18,
+   "page": "Lady Louise Windsor",
+   "name": "Lady Louise Windsor",
+   "years": "b. 2003",
+   "reigning": false
+  },
+  {
+   "depth": 1,
+   "line": 19,
+   "page": "Anne, Princess Royal",
+   "name": "Anne, Princess Royal",
+   "years": "b. 1950",
+   "reigning": false
+  },
+  {
+   "depth": 2,
+   "line": 20,
+   "page": "Peter Phillips",
+   "name": "Peter Phillips",
+   "years": "b. 1977",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 21,
+   "page": null,
+   "name": "Savannah Phillips",
+   "years": "b. 2010",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 22,
+   "page": null,
+   "name": "Isla Phillips",
+   "years": "b. 2012",
+   "reigning": false
+  },
+  {
+   "depth": 2,
+   "line": 23,
+   "page": "Zara Tindall",
+   "name": "Zara Tindall",
+   "years": "b. 1981",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 24,
+   "page": null,
+   "name": "Mia Tindall",
+   "years": "b. 2014",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 25,
+   "page": null,
+   "name": "Lena Tindall",
+   "years": "b. 2018",
+   "reigning": false
+  },
+  {
+   "depth": 3,
+   "line": 26,
+   "page": null,
+   "name": "Lucas Tindall",
+   "years": "b. 2021",
+   "reigning": false
+  }
  ],
  "activity": {
   "king": 8,
   "queen": 2,
-  "william": 7,
+  "william": 6,
   "catherine": 0,
   "anne": 5,
   "edward": 1,
@@ -1848,10 +2076,6 @@
      -1.0301,
      51.4541
     ]
-   },
-   "residence": {
-    "t": "2026-12-10T12:00:00.000Z",
-    "name": "Buckingham Palace"
    }
   },
   "william": {
@@ -1863,13 +2087,6 @@
      -0.1426,
      51.4837
     ]
-   }
-  },
-  "catherine": {
-   "seen": {
-    "t": "2026-12-09T10:00:00.000Z",
-    "title": "Held a Christmas Gathering at Royal Horticultural Society Garden Hyde Hall",
-    "place": "Chelmsford"
    }
   },
   "anne": {
@@ -1925,13 +2142,6 @@
      -0.1345,
      51.4942
     ]
-   }
-  },
-  "kent": {
-   "seen": {
-    "t": "2026-12-09T19:00:00.000Z",
-    "title": "Attended the Royal Alpha No.16 Installation Ceremony at Freemasons’ Hall",
-    "place": "60 Great Queen Street, London WC2"
    }
   }
  },

@@ -51,7 +51,7 @@ export function WecPage() {
   );
   const latestCard = latest && latestRace && (
     <section className="ocard">
-      <div className="lab">Latest race · {latestRace.name}{latest.hour && !latest.final ? ` · after hour ${latest.hour}` : ''}</div>
+      <div className="lab">Latest race · {latestRace.name}{latest.final ? '' : latest.hour ? ` · after hour ${latest.hour}` : <b style={{ color: '#ff453a' }}> · still running, not the result</b>}</div>
       <Podium rows={latest.rows} />
       <div className="osrc">Source: fiawec.com</div>
     </section>
@@ -79,7 +79,7 @@ export function WecPage() {
       {weekend && schedule}
       {weekend && latest && latestRace && !latest.final && (
         <section className="ocard" data-full>
-          <h2>{latestRace.name}: {latest.session} after hour {latest.hour}</h2>
+          <h2>{latestRace.name}: {latest.session} {latest.hour ? `after hour ${latest.hour}` : 'so far, not the result'}</h2>
           <div className="tm-pair">
             <ClassTable title="Hypercar" rows={latest.rows.filter(r => /HYPERCAR/i.test(r.cls)).slice(0, 10)} />
             <ClassTable title="LMGT3" rows={latest.rows.filter(r => /GT3/i.test(r.cls)).slice(0, 10)} />
@@ -172,7 +172,7 @@ function Schedule({ race, results, now }: { race: WecRace; results: WecResult[];
                   <time>{s.tbc ? 'TBC' : hhmm(t)}</time>
                   <div>
                     <b style={{ fontWeight: s.kind === 'race' ? 700 : 550 }}>{s.name}</b>
-                    {live && <small style={{ color: '#ff453a' }}>● Live{res?.hour ? ` · after hour ${res.hour}: #${p1?.number} leads` : ''}</small>}
+                    {live && <small style={{ color: '#ff453a' }}>● Live{res?.hour ? ` · after hour ${res.hour}: #${p1?.number} leads` : res && p1 ? ` · #${p1.number} leads at the last reading` : ''}</small>}
                     {res?.final && p1 && <Score as="span"><small>P1 #{p1.number} {p1.team}{p1.bestLap && s.kind !== 'race' ? ` · ${p1.bestLap}` : ''}</small></Score>}
                     {!res && !live && t > now && <small>in {countdown(t - now)}</small>}
                   </div>

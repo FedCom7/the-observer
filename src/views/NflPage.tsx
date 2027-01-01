@@ -5,6 +5,7 @@ import { useGrow, useWidth } from '../components/charts';
 import { NflLogo, Score } from '../components/common';
 import { Hero } from '../components/sheet';
 import { ScreenTabs, useTab } from '../components/tabs';
+import { usePhone } from '../components/usePhone';
 import { useData } from '../core/store';
 import { countdown, dayLong, fmt, hhmm, newsTime } from '../core/time';
 import { NflHome, Seeds } from './NflBlocks';
@@ -53,6 +54,7 @@ export function NflPage() {
   const winless = table?.filter(r => r.w === 0 && r.l > 0).map(r => r.abbr) ?? [];
   const [tab, setTab] = useTab(NFL_TABS);
   const season = useNflSeason();
+  const phone = usePhone();
   const mine = news.filter(n => n.passion === 'nfl');
   const kickoff = (
         <div className="ocard s-next">
@@ -80,6 +82,7 @@ export function NflPage() {
         : tab === 'race' ? <RaceScreen d={season} now={now} />
         : tab === 'history' ? <><HistoryScreen d={season} /><LeaguePast id="nfl" /></>
         : <HowScreen d={season} />) : <>
+      {phone && kickoff}
       {week && (
         <section className="ocard" data-full>
           <h2>{week.label}: every game</h2>
@@ -92,7 +95,7 @@ export function NflPage() {
       )}
 
       <section className="s-top">
-        {kickoff}
+        {!phone && kickoff}
         <div className="ocard">
           <div className="lab">The best record</div>
           {best && <><h3 style={{ margin: 0 }}><NflLogo abbr={best.abbr} />{best.name}</h3><div className="kpis" style={{ gridTemplateColumns: '1fr 1fr 1fr', marginTop: 8 }}>

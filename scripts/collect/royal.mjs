@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { get, iso, parseDate, parseFeed, wikitext, zoned } from './lib.mjs';
-import { PEOPLE, SUCCESSION, familyDates } from './royalPeople.mjs';
+import { PEOPLE, SUCCESSION, familyDates, familyTree, idOf } from './royalPeople.mjs';
 import { collectCircular, collectDiary, collectNews, countryLoc, saveGeo } from './royalDiary.mjs';
 
 const FILE = join(dirname(fileURLToPath(import.meta.url)), '../../public/data/royal.json');
@@ -235,7 +235,11 @@ export async function collectRoyal() {
   const since = Date.now() - 21 * DAY;
   const activity = Object.fromEntries(PEOPLE.filter(p => p.diary).map(p => [p.id, recent.filter(r => r.people.includes(p.id) && Date.parse(r.start) > since).length]));
   const photos = await portraits(prev);
-  const roster = PEOPLE.map(({ id, name, title, born, working, role, lead, homes }) => ({ id, name, title, born, working, role, lead, homes, photo: photos[id] ?? null }));
+  const family = await wikitext('Succession to the British throne').then(w => familyTree(w ?? '')).catch(() => null) ?? prev?.family ?? null;
+  const heirs = (family ?? []).filter(x => x.line).sort((x, y) => x.line - y.line).slice(0, 5).map(x => ({ id: idOf(x), name: x.name, years: x.years }));
+  const PLACE = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'];
+  const placed = (id, lead) => { const at = (family ?? []).find(x => x.line && idOf(x) === id)?.line; return at && PLACE[at - 1] ? lead?.replace(/^\w+(?= in line to the throne)/, PLACE[at - 1]) : lead; };
+  const roster = PEOPLE.map(({ id, name, title, born, working, role, lead, homes }) => ({ id, name, title, born, working, role: placed(id, role), lead: placed(id, lead), homes, photo: photos[id] ?? null }));
   // The Palace's own news, with photographs (one page read each run; the previous list if it fails)
   const news = await collectNews().catch(err => { console.warn('royal news:', err.message); return prev?.news ?? []; });
   // Where each royal was last seen (latest engagement with a place) and where the sovereign last held audiences
@@ -245,5 +249,5 @@ export async function collectRoyal() {
     const stay = stays.filter(x => x.people.includes(p.id)).sort((a, b) => Date.parse(b.start) - Date.parse(a.start))[0];
     if (seen || stay) whereabouts[p.id] = { ...(seen ? { seen: { t: seen.start, title: seen.title, place: seen.place, loc: seen.loc } } : {}), ...(stay ? { residence: { t: stay.start, name: stay.residence } } : {}) };
   }
-  return { updated: new Date().toISOString(), diaryFetched, events, alerts: al, press, recent: recent.filter(r => Date.parse(r.start) > Date.now() - 21 * DAY), roster, news, succession: SUCCESSION, activity, whereabouts, stays: stays.filter(x => Date.parse(x.start) > Date.now() - 21 * DAY) };
+  return { updated: new Date().toISOString(), diaryFetched, events, alerts: al, press, recent: recent.filter(r => Date.parse(r.start) > Date.now() - 21 * DAY), roster, news, succession: heirs.length === 5 ? heirs : SUCCESSION.map(id => { const p = PEOPLE.find(x => x.id === id); return { id, name: p.name, years: `b. ${p.born[0]}` }; }), family, activity, whereabouts, stays: stays.filter(x => Date.parse(x.start) > Date.now() - 21 * DAY) };
 }

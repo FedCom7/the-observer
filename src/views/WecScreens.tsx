@@ -14,7 +14,7 @@ export const WEC_TABS = [['home', 'Home'], ['now', 'Now'], ['power', 'Power'], [
 export type WecTab = typeof WEC_TABS[number][0];
 
 export interface WecRow { cls?: string; pos: number | null; number: string; brand: string | null; team: string; laps: number | null; time: string | null; gap: string | null; avg: number | null; best: string | null; bestOn: number | null }
-export interface WecSessionFile { id: string; round: number; race: string; name: string; classes?: string[]; rows: WecRow[] }
+export interface WecSessionFile { id: string; round: number; race: string; name: string; classes?: string[]; /** read while the race was on */ running?: boolean; rows: WecRow[] }
 export interface WecWins { name: string; nation: string | null; wins: number; years: number[] }
 export interface WecEdition { year: number; drivers: string[]; team: string | null; car: string; laps: number | null; km: number | null }
 export interface WecSeasonFile {
@@ -72,6 +72,7 @@ export function SeasonScreen({ d }: { d: WecSeasonFile }) {
       <Chips label="Round" items={d.rounds.map(x => ({ k: String(x.round), label: `${x.round} ${short(x.name)}` }))} value={String(r.round)} set={k => { setR(k); setS(null); }} />
       <Chips label="Session" items={[...r.sessions].sort((a, b) => ORDER.findIndex(o => o.test(a.name)) - ORDER.findIndex(o => o.test(b.name)) || a.name.localeCompare(b.name)).map(x => ({ k: x.id, label: sessionLabel(x.name) }))} value={sid ?? ''} set={setS} />
       {(s?.classes?.length ?? 0) > 1 && <Chips label="Class" items={s!.classes!.map(k => ({ k, label: k === 'HYPERCAR' ? 'Hypercar' : k }))} value={cls ?? ''} set={setC} />}
+      {s?.running && <p className="dek"><b style={{ color: '#ff453a' }}>Race still running</b>: the order at the last reading, not the result.</p>}
       {!s ? <p className="dek">Loading…</p> : <>
         <p className="dek">{r.name} · {dayShort(Date.parse(r.start))} to {dayShort(Date.parse(r.end))} · {sessionLabel(s.name)}</p>
         <div style={{ overflowX: 'auto' }}>
