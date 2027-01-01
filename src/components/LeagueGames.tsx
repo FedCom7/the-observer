@@ -6,7 +6,9 @@ import { LEAGUES, leagueDay, type LeagueGame } from '../sources/leagueDay';
 import { evenGrid } from './evenGrid';
 import { Score, inOrder } from './common';
 import { Crest } from './NextGame';
+import { GameTile } from './GameTile';
 import { LiveWidget } from './LiveWidget';
+import { useHub } from '../core/look';
 import { matchAttrs } from './matchAttrs';
 
 /** Last night's games and today's (Rome sports days), refreshed every 30 s while one is on. */
@@ -32,13 +34,14 @@ export function useLeagueGames(key: 'mlb' | 'nba', now: number): { today: League
 
 /** One game: both teams with crest and score, then the line that matters for its state. */
 export function LeagueGameCard({ g }: { g: LeagueGame }) {
-  const L = g.line;
+  const L = g.line, hub = useHub();
   const live = g.state === 'in';
   const sides = inOrder(g) ?? [];
   if (live) return <LiveWidget e={g} />;
   const detail = g.state === 'pre'
     ? [L.series, L.probables && `SP ${L.probables}`, g.tv].filter(Boolean).join(' · ')
     : live ? [L.situation, L.lastPlay].filter(Boolean).join(' · ') : [L.series, L.leaders ?? L.headline].filter(Boolean).join(' · ');
+  if (hub) return <GameTile e={{ ...g, tv: undefined }} foot={<><Score>{detail}</Score>{detail && g.place ? ' · ' : ''}{g.place}</>} />;
   return (
     <div {...matchAttrs(g.espn)} style={{ border: `1px solid ${live ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '10px 12px', background: live ? 'color-mix(in srgb, #ff453a 7%, var(--o-card))' : 'var(--o-card)', fontSize: 13 }}>
       {sides.map(s => (

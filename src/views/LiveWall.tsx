@@ -1,9 +1,11 @@
+import { GameTile } from '../components/GameTile';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CastBody, CastHead } from '../components/GameCast';
 import { LiveWidget } from '../components/LiveWidget';
 import { Score } from '../components/common';
 import { Crest } from '../components/NextGame';
+import { pageGap, useHub } from '../core/look';
 import { PASSION } from '../core/passions';
 import { useData } from '../core/store';
 import { DAY, MIN, dayLong, dayShort, hhmm, isNight, sportsDay } from '../core/time';
@@ -86,7 +88,7 @@ function GameBlock({ e, now, open }: { e: ObsEvent; now: number; open: (p: Passi
 // ---------- A whole league in one block ----------
 function GameRow({ g, sport, now }: { g: LeagueGame; sport: string; now: number }) {
   const [openRow, setOpen] = useState(false);
-  const soccer = sport === 'soccer';
+  const soccer = sport === 'soccer', hub = useHub();
   const sides = g.home && g.away ? (soccer ? [['home', g.home], ['away', g.away]] as const : [['away', g.away], ['home', g.home]] as const) : [];
   if (g.state === 'in') return <LiveWidget e={g} />;
   const L = g.line;
@@ -99,6 +101,7 @@ function GameRow({ g, sport, now }: { g: LeagueGame; sport: string; now: number 
   if (L.series && g.state === 'pre') detail.push(<span key="se">{L.series}</span>);
   if (g.place) detail.push(<span key="v">{g.place}</span>);
   const mine = g.home?.mine || g.away?.mine;
+  if (hub && g.home && g.away) return <><GameTile e={{ ...g, tv: undefined }} foot={detail.reduce<ReactNode[]>((a, d, i) => (i ? [...a, <i key={`d${i}`}> · </i>, d] : [d]), [])} onOpen={() => setOpen(o => !o)} />{openRow && <RowCast g={g} now={now} />}</>;
   return (
     <>
       <div className={`lw-game${mine ? ' mine' : ''}${openRow ? ' open' : ''}`} tabIndex={0} role="button" aria-expanded={openRow}
@@ -154,7 +157,7 @@ function useMasonry() {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const fit = (x: HTMLElement) => { x.style.gridRowEnd = `span ${Math.ceil((x.getBoundingClientRect().height + 8) / 4)}`; };
+    const fit = (x: HTMLElement) => { x.style.gridRowEnd = `span ${Math.ceil((x.getBoundingClientRect().height + pageGap()) / 4)}`; };
     const ro = new ResizeObserver(entries => entries.forEach(en => fit(en.target as HTMLElement)));
     const watch = () => el.querySelectorAll<HTMLElement>(':scope > .lw-block').forEach(x => { fit(x); ro.observe(x); });
     watch();

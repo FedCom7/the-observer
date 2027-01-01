@@ -1,10 +1,11 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { GameTile } from '../components/GameTile';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Score, Tbc, useSpoiler } from '../components/common';
 import { matchAttrs } from '../components/matchAttrs';
 import { Crest, NextGame } from '../components/NextGame';
 import { ScreenTabs, useTab } from '../components/tabs';
-import { LAYOUTS, STYLES, setLook, togglePin, useLook } from '../core/look';
+import { LAYOUTS, STYLES, setLook, togglePin, useHub, useLook } from '../core/look';
 import { CATS, PASSION, PASSIONS, passionColor } from '../core/passions';
 import { dayWindow, eventText, hasAll, norm, parse, searchEvents, searchNews, section, type Query } from '../core/search';
 import { useData } from '../core/store';
@@ -352,12 +353,13 @@ function Answer({ s, q, now, rival, table, stories = [], pages = [] }: { s: Retu
 const FIRST = 8;
 function Games({ title, list, now, empty, full }: { title: string; list: ObsEvent[]; now: number; empty?: string; full?: boolean }) {
   const [all, setAll] = useState(false);
-  const rows = all ? list : list.slice(0, FIRST);
+  const rows = all ? list : list.slice(0, FIRST), hub = useHub();
   return (
     <section className="ocard">
       <div className="lab">{title}{list.length > 0 && ` · ${list.length}`}</div>
       {!list.length && empty && <p className="ctr-note">{empty}</p>}
       {rows.map(e => {
+        if (hub && e.home && e.away) return <div key={e.id} className="gt-row"><GameTile e={e} foot={[full ? PASSION[e.passion].name : null, e.sub, e.place].filter(Boolean).join(' · ')} extra={e.state === 'pre' ? `in ${countdown(e.start - now)}` : undefined} /></div>;
         const opp = full ? null : sidesOf(e)?.opp;
         return (
           <div key={e.id} className="ctr-game" {...matchAttrs(e.state === 'pre' ? null : e.espn, e.state === 'in')}>
@@ -427,7 +429,7 @@ function Options<T extends string>({ title, note, items, value, set, mini }: { t
   return (
     <section className="ocard ctr-set">
       <h2>{title}</h2><p className="ctr-note">{note}</p>
-      <div className="ctr-opts" role="radiogroup" aria-label={title}>
+      <div className="ctr-opts" style={{ '--n': items.length } as CSSProperties} role="radiogroup" aria-label={title}>
         {items.map(x => (
           <button key={x.id} role="radio" aria-checked={x.id === value} className="ctr-opt" onClick={() => set(x.id)}>
             {mini(x.id)}<b>{x.name}{x.id === value && <em>In use</em>}</b><small>{x.note}</small>

@@ -3,13 +3,16 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { dayShort } from '../core/time';
 import { loadResults, type Result, type ResultTeam } from '../sources/results';
 import { Score } from './common';
+import { GameTile, tileOf } from './GameTile';
 import { matchAttrs } from './matchAttrs';
+import { useHub } from '../core/look';
 import { Chips } from './tabs';
 
 const SHOWN = 12;
 
 /** One played game; with `me`, marked won, drawn or lost from that team's side. */
 export function GameRow({ g, sport, league, me }: { g: Result; sport: ResultTeam['sport']; league: string; me?: string }) {
+  const hub = useHub();
   const [mine, other] = g.home.id === me ? [g.home, g.away] : [g.away, g.home];
   const res = mine.winner ? 'W' : other.winner ? 'L' : 'D';
   const row = (s: Result['home']) => (
@@ -18,6 +21,7 @@ export function GameRow({ g, sport, league, me }: { g: Result; sport: ResultTeam
       <Score as="b">{s.score ?? ''}{s.pens != null ? ` (${s.pens})` : ''}</Score>
     </span>
   );
+  if (hub) return <GameTile e={tileOf(g, sport, league, me)} />;
   return (
     <div className="rs-game" role="button" {...matchAttrs({ sport, league: sport === 'soccer' ? 'all' : league, id: g.id })}>
       <small>{dayShort(g.date)}{[g.comp, g.round].some(Boolean) ? ' · ' : ''}{[g.comp, g.round].filter(Boolean).join(' · ')}{me && <Score><em className={`r-${res}`}>{res}</em></Score>}</small>

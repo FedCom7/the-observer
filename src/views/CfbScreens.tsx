@@ -1,6 +1,8 @@
 // College football screens beyond the home: every game week by week, team strength,
 // the polls, the conferences, the Heisman race, history and the rules; and the Texas
 // Season and Power screens. Data: public/data/cfb-season.json (CollegeFootballData, ESPN).
+import { GameTile, ncaaLogo } from '../components/GameTile';
+import { useHub } from '../core/look';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BumpChart, DiffBars } from '../components/charts';
 import { PercentileGrid, ProbCell, QuadrantScatter, RankStrips, ordinal, ranks, type GridCol, type StripMetric } from '../components/power';
@@ -99,7 +101,8 @@ export function SeasonScreen({ d }: { d: CfbFile }) {
 }
 
 export function CfbGameCard({ g, T, rk }: { g: CfbGame; T: Record<string, CfbTeam>; rk: Record<string, number> }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), hub = useHub();
+  const side = (school: string, score: number | null, won: boolean) => { const t = T[school]; return { abbr: t?.abbr ?? school, name: `${rk[school] ? `${rk[school]} ` : ''}${school}`, color: t?.color ?? undefined, alt: t?.alt ?? undefined, score: score == null ? undefined : String(score), winner: won || undefined, mine: school === ME || undefined, ...(t ? ncaaLogo(t.id) : {}) }; };
   const row = (school: string, score: number | null, won: boolean) => (
     <div style={{ display: 'flex', gap: 6, fontSize: 13, fontWeight: won ? 700 : 400, color: g.done && !won ? 'var(--o-ink3)' : 'var(--o-ink)' }}>
       <span style={{ flex: 1 }}>{rk[school] ? <small style={{ color: 'var(--o-ink3)', marginRight: 3 }}>{rk[school]}</small> : null}<CfbLogo t={T[school]} />{school}</span><b style={{ fontVariantNumeric: 'tabular-nums' }}>{g.done ? score : ''}</b>
@@ -108,12 +111,12 @@ export function CfbGameCard({ g, T, rk }: { g: CfbGame; T: Record<string, CfbTea
   const hw = g.done && (g.hs ?? 0) > (g.as ?? 0);
   const me = g.h === ME || g.a === ME;
   return (
-    <div style={{ border: `1px solid ${me ? BURNT : 'var(--o-line)'}`, borderRadius: 10, padding: '8px 10px', gridColumn: open ? '1 / -1' : undefined }}>
-      <button onClick={() => setOpen(!open)} disabled={!g.done} style={{ all: 'unset', display: 'block', width: '100%', cursor: g.done ? 'pointer' : 'default' }} aria-expanded={open}>
+    <div className={hub ? 'gt-box' : undefined} style={{ border: `1px solid ${me ? BURNT : 'var(--o-line)'}`, borderRadius: 10, padding: '8px 10px', gridColumn: open ? '1 / -1' : undefined }}>
+      {hub ? <GameTile e={{ state: g.done ? 'post' : 'pre', start: Date.parse(g.start), home: side(g.h, g.hs, hw), away: side(g.a, g.as, g.done && !hw) }} onOpen={g.done ? () => setOpen(!open) : undefined} foot={[g.notes, g.venue && `${g.venue}${g.neutral ? ' (neutral)' : ''}`].filter(Boolean).join(' · ')} extra={g.hwp != null && g.done ? `win expectancy ${pc(hw ? g.hwp : 1 - g.hwp)}` : undefined} /> : <button onClick={() => setOpen(!open)} disabled={!g.done} style={{ all: 'unset', display: 'block', width: '100%', cursor: g.done ? 'pointer' : 'default' }} aria-expanded={open}>
         {g.notes && <div className="lab" style={{ marginBottom: 2 }}>{g.notes}</div>}
         {row(g.a, g.as, g.done && !hw)}{row(g.h, g.hs, hw)}
         <div style={{ fontSize: 11, color: 'var(--o-ink3)', marginTop: 2 }}>{g.done ? `Final${g.hwp != null ? ` · post-game win expectancy ${pc(hw ? g.hwp : 1 - g.hwp)}` : ''}` : `${hhmm(Date.parse(g.start))} Rome`}{g.venue ? ` · ${g.venue}` : ''}{g.neutral ? ' (neutral)' : ''}{g.done && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}</div>
-      </button>
+      </button>}
       {open && <FootballBox id={g.id} live={false} league="college-football" away={{ abbr: T[g.a]?.abbr ?? g.a, name: g.a, color: cfbInk(T[g.a]) }} home={{ abbr: T[g.h]?.abbr ?? g.h, name: g.h, color: cfbInk(T[g.h]) }} Logo={ab => <CfbLogo t={Object.values(T).find(t => t.abbr === ab)} />} />}
     </div>
   );

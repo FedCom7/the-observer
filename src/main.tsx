@@ -7,6 +7,7 @@ import { MatchSheet } from './components/MatchSheet';
 import { applyLook } from './core/look';
 import { DataProvider } from './core/store';
 import './styles/app.css';
+import './styles/hub.css';
 import { ControlRoom } from './views/ControlRoom';
 
 applyLook();

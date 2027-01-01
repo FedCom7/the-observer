@@ -2,6 +2,8 @@
 // Every card is a summary and opens the screen with the detail.
 import { useMemo, type ReactNode } from 'react';
 import { Score } from '../components/common';
+import { StarCard } from '../components/StarCard';
+import { useHub } from '../core/look';
 import { newsTime } from '../core/time';
 import type { NewsItem, Standing } from '../core/types';
 import type { MilanFile } from '../sources/milan';
@@ -164,8 +166,9 @@ function TableCard({ table, head }: { table: Standing; head: ReactNode }) {
 }
 
 function Leaders({ id, rosters, head }: { id: HomeId; rosters: RostersFile; head: ReactNode }) {
+  const hub = useHub();
   const groups = useMemo(() => {
-    const top = <P extends { name: string }>(ps: P[], f: (p: P) => number | null | undefined) => ps.map(p => ({ name: p.name, v: f(p) ?? 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3);
+    const top = <P extends { name: string }>(ps: P[], f: (p: P) => number | null | undefined) => ps.map(p => ({ name: p.name, v: f(p) ?? 0, photo: (p as { photo?: string | null }).photo })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3);
     if (id === 'milan') {
       const P: SoccerRosterPlayer[] = rosters.milan?.players ?? [];
       return [['Goals', 'totalGoals'], ['Assists', 'goalAssists'], ['Appearances', 'appearances']].map(([label, k]) => ({ label, rows: top(P, p => p.stats?.[k]) }));
@@ -185,7 +188,7 @@ function Leaders({ id, rosters, head }: { id: HomeId; rosters: RostersFile; head
   return (
     <section className="ocard">
       {head}
-      {groups.map(g => <div key={g.label}><div className="lab" style={{ margin: '6px 0 2px' }}>{g.label}</div>{g.rows.map((r, i) => <div key={r.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', fontSize: 13, fontWeight: i ? 400 : 600 }}><span>{r.name}</span><Score as="b">{r.v.toLocaleString('en-GB')}</Score></div>)}</div>)}
+      {groups.map((g, k) => <div key={g.label}>{hub ? <StarCard label={g.label} value={g.rows[0].v.toLocaleString('en-GB')} name={g.rows[0].name} photo={g.rows[0].photo} i={k} /> : <div className="lab" style={{ margin: '6px 0 2px' }}>{g.label}</div>}{g.rows.map((r, i) => hub && !i ? null : <div key={r.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', fontSize: 13, fontWeight: i ? 400 : 600 }}><span>{r.name}</span><Score as="b">{r.v.toLocaleString('en-GB')}</Score></div>)}</div>)}
       <div className="osrc">{id === 'milan' ? 'ESPN, Serie A' : id === 'texas' ? 'CollegeFootballData' : id === 'dodgers' ? 'MLB Stats API' : 'nflverse'}</div>
     </section>
   );

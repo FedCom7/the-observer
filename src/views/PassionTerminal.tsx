@@ -1,8 +1,10 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SeasonStrip } from '../components/charts';
 import { Theatre } from '../components/Theatre';
 import { PASSION } from '../core/passions';
+import { pageGap } from '../core/look';
+import { tintVars } from '../components/passionArt';
 import { useData } from '../core/store';
 import type { PassionId } from '../core/types';
 import { PassionBody } from './PassionSheet';
@@ -37,7 +39,7 @@ export function PassionTerminal({ id, open }: { id: PassionId; open: (p: Passion
   const tab = params.get('tab');
   const map = tab ? undefined : MAP_PASSIONS[id];
   return (
-    <div className="term">
+    <div className="term" style={tintVars(id) as CSSProperties}>
       <div key={lanes ? id : 'grid'} className={`obs term-body${lanes ? ' lanes' : ''}`} ref={body}>
         <PassionBody id={id} />
         {/* The map sits in the middle column, with the panels on either side */}
@@ -59,7 +61,7 @@ function useMasonry(key: string, on: boolean) {
     const el = ref.current;
     if (!el || !on) return;
     const items = () => [...el.querySelectorAll<HTMLElement>('.ocard, .s-hero')].filter(x => !x.parentElement?.closest('.ocard'));
-    const fit = (x: HTMLElement) => { x.style.gridRowEnd = `span ${Math.ceil((x.getBoundingClientRect().height + 8) / 4)}`; };
+    const fit = (x: HTMLElement) => { x.style.gridRowEnd = `span ${Math.ceil((x.getBoundingClientRect().height + pageGap()) / 4)}`; };
     const ro = new ResizeObserver(entries => entries.forEach(e => fit(e.target as HTMLElement)));
     const watch = () => items().forEach(x => { fit(x); ro.observe(x); });
     watch();

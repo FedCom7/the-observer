@@ -1,3 +1,5 @@
+import { GameTile } from '../components/GameTile';
+import { useHub } from '../core/look';
 import { LiveOcard, LiveWidget } from '../components/LiveWidget';
 import { matchAttrs } from '../components/matchAttrs';
 import { evenGrid } from '../components/evenGrid';
@@ -144,7 +146,7 @@ export function NflPage() {
         {lastWeek && (
           <div className="ocard">
             <h2>{lastWeek.label} results</h2>
-            <div style={{ display: 'grid', gap: 6 }}>{lastWeek.games.map((g, i) => <div key={g.id} data-more={i >= 5 || undefined}><GameLine g={g} /></div>)}</div>
+            <div style={{ display: 'grid', gap: 6 }}>{lastWeek.games.map((g, i) => <div key={g.id} data-more={i >= 5 || undefined}><LastGame g={g} /></div>)}</div>
           </div>
         )}
       </section>
@@ -173,8 +175,13 @@ function GameLine({ g, big }: { g: NflGame; big?: boolean }) {
   );
 }
 
+/** A game already played, in the list of last week's. */
+const LastGame = ({ g }: { g: NflGame }) => (useHub() ? <GameTile e={g.ev} /> : <GameLine g={g} />);
+
 function GameCard({ g }: { g: NflGame }) {
+  const hub = useHub();
   if (g.state === 'in') return <LiveWidget e={g.ev} title={g.note ?? 'NFL'} />;
+  if (hub) return <GameTile e={{ ...g.ev, home: g.ev.home && { ...g.ev.home, record: g.ev.home.record ?? g.home.record ?? undefined }, away: g.ev.away && { ...g.ev.away, record: g.ev.away.record ?? g.away.record ?? undefined } }} foot={[g.ev.place, g.note].filter(Boolean).join(' · ')} extra={g.state === 'post' && g.leaders.length > 0 ? <Score>{g.leaders.map(l => `${l.who} ${l.line}`).join(' · ')}</Score> : undefined} />;
   return (
     <div {...matchAttrs(g.ev.espn)} style={{ border: '1px solid var(--o-line)', borderRadius: 10, padding: '10px 12px', background: 'var(--o-card)' }}>
       <GameLine g={g} />

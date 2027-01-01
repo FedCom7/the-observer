@@ -5,13 +5,13 @@ import { memJSON } from './gamecast';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports';
 
-export interface ResultSide { id: string; name: string; logo?: string; score: number | null; pens: number | null; winner: boolean }
+export interface ResultSide { id: string; name: string; abbr?: string; logo?: string; score: number | null; pens: number | null; winner: boolean }
 export interface Result { id: string; date: number; comp: string; round: string; venue?: string; home: ResultSide; away: ResultSide }
 export interface ResultTeam { sport: 'soccer' | 'football' | 'baseball' | 'basketball'; league: string; id: string }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const resultSide = (c: any): ResultSide => ({
-  id: String(c?.team?.id ?? c?.id ?? ''), name: c?.team?.shortDisplayName ?? c?.team?.displayName ?? '',
+  id: String(c?.team?.id ?? c?.id ?? ''), name: c?.team?.shortDisplayName ?? c?.team?.displayName ?? '', abbr: c?.team?.abbreviation,
   logo: (isLight() ? undefined : c?.team?.logos?.[1]?.href) ?? c?.team?.logos?.[0]?.href,
   score: c?.score == null || c.score === '' ? null : Number(c.score.value ?? c.score.displayValue ?? c.score),
   pens: c?.score?.shootoutScore ?? null, winner: Boolean(c?.winner),

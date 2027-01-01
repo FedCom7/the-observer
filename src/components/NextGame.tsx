@@ -1,3 +1,6 @@
+import type { CSSProperties } from 'react';
+import { tileInk } from '../core/gameLook';
+import { useInks } from '../core/logoInk';
 import { Score, Tbc, inOrder } from './common';
 import { countdown, dayLong, hhmm, isNight } from '../core/time';
 import type { ObsEvent, Side } from '../core/types';
@@ -33,9 +36,9 @@ export function NextGame({ e, now, rival, label = 'Next up' }: { e: ObsEvent; no
   const a = rival?.allTime;
   const s = rival?.since2001;
   const soccer = e.espn?.sport === 'soccer';
-  const [first, second] = inOrder(e) ?? [];
+  const [first, second] = inOrder(e) ?? [], [ca, cb] = tileInk(...useInks(first, second));
   return (
-    <div className="ocard s-next ng">
+    <div className="ocard s-next ng" style={first && second ? { '--a': ca, '--b': cb } as CSSProperties : undefined}>
       <div className="lab">{e.state === 'in' ? <span style={{ color: '#ff453a' }}>● Live · {e.clock}</span> : label}{e.sub ? ` · ${e.sub}` : ''}</div>
       {first && second ? (
         <div className="ng-vs">

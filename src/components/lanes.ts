@@ -2,8 +2,9 @@
 // Some cards have a fixed place, the others go wherever they balance the columns best, and the
 // space left is filled: more rows in the lists, taller charts, lists that open up. Tables and other full-width cards close the page.
 import { useLayoutEffect, useRef } from 'react';
+import { pageGap } from '../core/look';
 
-const ROW = 4, GAP = 8;
+const ROW = 4;
 /** Below this a column is too narrow for a chart with its labels on the side (`data-wide`) */
 const WIDE = 400;
 
@@ -43,6 +44,7 @@ export function useLanes(on: boolean, plan: LanePlan) {
     const place = new Map<HTMLElement, number>();
     let sig = '', gap = 0, tries = 0, frame = 0, count = 0;
     const cards = () => [...el.querySelectorAll<HTMLElement>('.ocard, .s-hero')].filter(x => !x.parentElement?.closest('.ocard') && getComputedStyle(x).display !== 'none');
+    const GAP = pageGap();
     const isFull = (x: HTMLElement) => x.matches('.s-hero, nav, [data-full]') || Boolean(x.querySelector('.rs-grid, table.otable th:nth-child(8)'));
     /** Height without what its charts have already grown */
     const natural = (x: HTMLElement) => x.getBoundingClientRect().height - [...x.querySelectorAll<HTMLElement>('[data-grow]')].reduce((a, c) => a + (Number(c.dataset.grow) || 0), 0);

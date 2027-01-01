@@ -16,6 +16,13 @@ export function widgetInk(a?: Side, b?: Side): [string, string] {
   return [x, y];
 }
 
+/** The same for a tile, whose halves touch: two alike become a light and a dark one, rather than one without colour. */
+export function tileInk(a?: Side, b?: Side): [string, string] {
+  const [x, y] = widgetInk(a, b), [r, g, bl] = rgb(y);
+  if (!b?.color || Math.max(r, g, bl) - Math.min(r, g, bl) > 30 || near(y, dark(b.color))) return [x, y];
+  return [x, `#${rgb(dark(b.color)).map(v => Math.round(v * 0.5).toString(16).padStart(2, '0')).join('')}`];
+}
+
 /** "9:29 - 1st" reads "1st 9:29", as on a scoreboard. */
 export const clockText = (c?: string) => (c ?? '').replace(/^(\d+:\d+|\d+\.\d+) - (.+)$/, '$2 $1');
 

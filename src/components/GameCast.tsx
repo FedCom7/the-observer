@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { tileInk } from '../core/gameLook';
+import { useInks } from '../core/logoInk';
 import { Score } from './common';
 import { Crest } from './NextGame';
 import { countdown, dayShort, hhmm, isNight } from '../core/time';
@@ -237,6 +239,8 @@ const sideOfCast = (s: Side | undefined, t: CastTeam | undefined): Side | undefi
 /** The scoreboard at the top of a game block: crests, names, records, score and clock. */
 export function CastHead({ e, c, now }: { e: ObsEvent; c?: Cast | null; now: number }) {
   const away = sideOfCast(e.away, c?.teams.away), home = sideOfCast(e.home, c?.teams.home);
+  const ks = sideKeys(e.espn?.sport ?? c?.sport), inked = (k: 'home' | 'away', s?: Side) => s && { ...s, color: s.color ?? c?.teams[k].color, alt: s.alt ?? c?.teams[k].alt };
+  const ink = tileInk(...useInks(inked(ks[0], { away, home }[ks[0]]), inked(ks[1], { away, home }[ks[1]])));
   const state = c?.state ?? e.state;
   const clock = c?.clock ?? e.clock;
   if (!away || !home) return null;
@@ -248,7 +252,7 @@ export function CastHead({ e, c, now }: { e: ObsEvent; c?: Cast | null; now: num
     </div>
   );
   return (
-    <div className="lw-board">
+    <div className="lw-board" style={{ '--a': ink[0], '--b': ink[1] } as CSSProperties}>
       {team(side[a], c?.teams[a])}
       <div className="lw-mid">
         {state === 'pre' ? (

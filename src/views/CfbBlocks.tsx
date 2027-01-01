@@ -1,5 +1,8 @@
 // College football's own cards: the whole sport at a glance on the Home screen, the bowls,
 // how the conferences measure up, and what the champions since 1998 add up to.
+import { GameTile, bowlTile } from '../components/GameTile';
+import { evenGrid } from '../components/evenGrid';
+import { useHub } from '../core/look';
 import { useMemo, type ReactNode } from 'react';
 import { Score } from '../components/common';
 import { DAY, countdown, dayLong, dayShort, hhmm, isNight, newsTime } from '../core/time';
@@ -123,12 +126,14 @@ export function ConferenceStrength({ d, head }: { d: CfbFile; head: ReactNode })
 
 /** The next bowls and playoff games. */
 export function Coming({ post, now, head, shown }: { post: PostGame[]; now: number; head: ReactNode; shown: number }) {
-  const list = post.filter(g => g.state !== 'post' && g.start > now - DAY);
+  const hub = useHub(), open = post.filter(g => g.state !== 'post' && g.start > now - DAY);
+  // In the card style the one live game already has its widget right above
+  const list = hub && open.filter(g => g.state === 'in').length === 1 ? open.filter(g => g.state !== 'in') : open;
   if (!list.length) return null;
   return (
     <section className="ocard">
       {head}
-      {list.map((g, i) => <div key={g.id} data-more={i >= shown || undefined} style={{ ...row, gridTemplateColumns: '84px minmax(0, 1fr) auto' }}>
+      {list.map((g, i) => hub && bowlTile(g) ? <div key={g.id} data-more={i >= shown || undefined} className="gt-row"><GameTile e={bowlTile(g)!} foot={[g.cfp, g.bowl, g.venue].filter((x, k, l) => x && l.indexOf(x) === k).join(' · ')} extra={`in ${countdown(g.start - now)}`} /></div> : <div key={g.id} data-more={i >= shown || undefined} style={{ ...row, gridTemplateColumns: '84px minmax(0, 1fr) auto' }}>
         <small style={ink3}>{dayShort(g.start)}<br />{g.timeValid ? `${hhmm(g.start)}${isNight(g.start) ? ' · night' : ''}` : 'Time to come'}</small>
         <span>{g.teams.every(t => !t.id) ? g.bowl : g.teams.map((t, k) => <span key={k} style={{ fontWeight: t.id === TEXAS ? 700 : 500 }}>{k ? ' v ' : ''}{t.id ? t.name : 'TBD'}</span>)}<br /><small style={ink3}>{[g.cfp, g.bowl === g.cfp || g.cfp === 'First Round' ? null : g.bowl, g.venue === g.bowl ? g.city : g.venue, g.tv].filter(Boolean).join(' · ')}</small></span>
         {g.state === 'in' ? <Score as="b">{g.teams.map(t => t.score).join('–')}</Score> : <small style={{ ...num, color: 'var(--o-ink2)' }}>{countdown(g.start - now)}</small>}
@@ -140,14 +145,14 @@ export function Coming({ post, now, head, shown }: { post: PostGame[]; now: numb
 
 /** All the bowls outside the playoff, in columns. */
 export function Bowls({ post, now }: { post: PostGame[]; now: number }) {
-  const bowls = post.filter(g => !g.cfp);
+  const bowls = post.filter(g => !g.cfp), hub = useHub();
   if (!bowls.length) return null;
   return (
     <section className="ocard" data-full>
       <h2>Bowl season: {bowls.length} games</h2>
       <p className="dek">The bowls outside the playoff. Rome time.</p>
-      <div className="olist" style={{ display: 'block', columns: '320px', columnGap: 28 }}>
-        {bowls.map(g => (
+      <div className={hub ? undefined : 'olist'} style={hub ? evenGrid(bowls.length, [5, 4, 3], 230) : { display: 'block', columns: '320px', columnGap: 28 }}>
+        {bowls.map(g => (hub && bowlTile(g) ? <GameTile key={g.id} e={bowlTile(g)!} foot={[g.bowl, g.venue, g.city].filter(Boolean).join(' · ')} /> :
           <div key={g.id} className={`r${g.state === 'post' ? ' past' : ''}`} style={{ breakInside: 'avoid' }}>
             <time>{dayShort(g.start)}<small>{g.timeValid ? hhmm(g.start) : 'TBC'}{g.timeValid && isNight(g.start) ? ' · night' : ''}</small></time>
             <div><b>{g.bowl}</b><small>{g.teams.every(t => t.id) ? g.teams.map(t => t.name).join(' vs ') : 'Teams TBD'} · {[g.venue, g.city].filter(Boolean).join(', ')}{g.tv ? ' · ' + g.tv : ''}</small></div>

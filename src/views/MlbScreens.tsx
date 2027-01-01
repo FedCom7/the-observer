@@ -1,6 +1,8 @@
 // MLB screens beyond the home: the season day by day, team strength, every team, the
 // players, the awards race, the off-season moves, history and the rules (the
 // Dodgers' own cards are in DodgersBlocks). Data: public/data/mlb-season.json (MLB Stats API) and ESPN live.
+import { GameTile } from '../components/GameTile';
+import { useHub } from '../core/look';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DiffBars } from '../components/charts';
 import { Score } from '../components/common';
@@ -90,14 +92,14 @@ export function SeasonScreen({ d, now }: { d: MlbFile; now: number }) {
 }
 
 function DayGame({ g }: { g: LeagueGame }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), hub = useHub();
   const live = g.state === 'in';
   return (
-    <div style={{ border: `1px solid ${live ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '8px 10px', gridColumn: open ? '1 / -1' : undefined }}>
-      <button onClick={() => setOpen(!open)} disabled={g.state === 'pre'} aria-expanded={open} style={{ all: 'unset', display: 'block', width: '100%', cursor: g.state === 'pre' ? 'default' : 'pointer' }}>
+    <div className={hub ? 'gt-box' : undefined} style={{ border: `1px solid ${live ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '8px 10px', gridColumn: open ? '1 / -1' : undefined }}>
+      {hub ? <GameTile e={{ ...g, tv: undefined }} onOpen={g.state === 'pre' ? undefined : () => setOpen(!open)} foot={[g.line.series, g.state === 'post' ? null : g.tv, g.place].filter(Boolean).join(' · ')} extra={g.state !== 'pre' && g.line.leaders ? <Score>{g.line.leaders}</Score> : undefined} /> : <button onClick={() => setOpen(!open)} disabled={g.state === 'pre'} aria-expanded={open} style={{ all: 'unset', display: 'block', width: '100%', cursor: g.state === 'pre' ? 'default' : 'pointer' }}>
         {g.away && g.home && [g.away, g.home].map(s => <div key={s.abbr} style={{ display: 'flex', fontSize: 13, fontWeight: s.winner ? 700 : 400, color: g.state === 'post' && s.winner === false ? 'var(--o-ink3)' : 'var(--o-ink)' }}><span style={{ flex: 1 }}>{s.name}</span>{g.state !== 'pre' && <Score as="b">{s.score}</Score>}</div>)}
         <div style={{ fontSize: 11, color: live ? '#ff453a' : 'var(--o-ink3)', marginTop: 2 }}>{g.state === 'pre' ? `${hhmm(g.start)} Rome` : g.clock ?? (live ? 'Live' : 'Final')}{g.line.series ? ` · ${g.line.series}` : ''}{g.state !== 'pre' && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}</div>
-      </button>
+      </button>}
       {open && g.espn && <BaseballBox id={g.espn.id} live={live} />}
     </div>
   );

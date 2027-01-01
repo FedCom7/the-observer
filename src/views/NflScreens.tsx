@@ -1,6 +1,9 @@
 // The NFL screens beyond the home: the whole season, team strength, every team,
 // leaders, the playoff race, history and the rules. Data: public/data/nfl.json
 // (scripts/collect/nfl.mjs) plus ESPN live for box scores and leaders.
+import { GameTile } from '../components/GameTile';
+import { StarCard } from '../components/StarCard';
+import { useHub } from '../core/look';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BumpChart, DiffBars } from '../components/charts';
 import { NflLogo, Score } from '../components/common';
@@ -74,7 +77,8 @@ export function SeasonScreen({ d }: { d: NflSeasonFile }) {
 }
 
 export function SeasonGame({ g, T, open: start = false }: { g: NflSeasonGame; T: Record<string, NflTeamInfo>; open?: boolean }) {
-  const [open, setOpen] = useState(start);
+  const [open, setOpen] = useState(start), hub = useHub();
+  const side = (a: string, score: number | null, won: boolean) => ({ abbr: a, name: T[a]?.short ?? a, color: T[a]?.color ?? undefined, alt: T[a]?.alt ?? undefined, score: score == null ? undefined : String(score), winner: won || undefined, mine: a === ME || undefined, logo: `https://a.espncdn.com/i/teamlogos/nfl/500/${a.toLowerCase()}.png`, logoDark: `https://a.espncdn.com/i/teamlogos/nfl/500-dark/${a.toLowerCase()}.png` });
   const t0 = Date.parse(g.start);
   const line = (abbr: string, score: number | null, lines: number[], won: boolean) => (
     <tr style={{ fontWeight: won ? 700 : 400, color: g.st === 'post' && !won ? 'var(--o-ink3)' : 'var(--o-ink)' }}>
@@ -85,8 +89,8 @@ export function SeasonGame({ g, T, open: start = false }: { g: NflSeasonGame; T:
   );
   const hw = g.hs != null && g.as != null && g.hs > g.as, aw = g.hs != null && g.as != null && g.as > g.hs;
   return (
-    <div style={{ border: `1px solid ${g.st === 'in' ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '8px 10px', gridColumn: open ? '1 / -1' : undefined }}>
-      <button onClick={() => setOpen(!open)} disabled={g.st === 'pre'} style={{ all: 'unset', display: 'block', width: '100%', cursor: g.st === 'pre' ? 'default' : 'pointer' }} aria-expanded={open}>
+    <div className={hub ? 'gt-box' : undefined} style={{ border: `1px solid ${g.st === 'in' ? '#ff453a' : 'var(--o-line)'}`, borderRadius: 10, padding: '8px 10px', gridColumn: open ? '1 / -1' : undefined }}>
+      {hub ? <GameTile e={{ state: g.st, start: t0, home: side(g.h, g.hs, hw), away: side(g.a, g.as, aw), clock: g.detail, tv: g.tv ?? undefined }} onOpen={g.st === 'pre' ? undefined : () => setOpen(!open)} foot={[g.note, g.venue].filter(Boolean).join(' · ')} /> : <button onClick={() => setOpen(!open)} disabled={g.st === 'pre'} style={{ all: 'unset', display: 'block', width: '100%', cursor: g.st === 'pre' ? 'default' : 'pointer' }} aria-expanded={open}>
         {g.note && <div className="lab" style={{ marginBottom: 2 }}>{g.note}</div>}
         <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse', fontVariantNumeric: 'tabular-nums' }}><tbody>
           {line(g.a, g.as, g.al, aw)}{line(g.h, g.hs, g.hl, hw)}
@@ -95,7 +99,7 @@ export function SeasonGame({ g, T, open: start = false }: { g: NflSeasonGame; T:
           {g.st === 'pre' ? `${hhmm(t0)} Rome${g.tv ? ` · ${g.tv}` : ''}${g.venue ? ` · ${g.venue}` : ''}` : `${g.detail}${g.venue ? ` · ${g.venue}` : ''}`}
           {g.st !== 'pre' && <span style={{ float: 'right' }}>{open ? 'Close ▲' : 'Box score ▼'}</span>}
         </div>
-      </button>
+      </button>}
       {open && <GameDetail g={g} T={T} />}
     </div>
   );
@@ -511,7 +515,7 @@ async function nflLeadersAll(): Promise<Leader[]> {
 }
 
 export function LeadersScreen({ d }: { d: NflSeasonFile }) {
-  const T = useTeams(d);
+  const T = useTeams(d), hub = useHub();
   const [L, setL] = useState<Leader[] | null>(null);
   useEffect(() => { nflLeadersAll().then(setL).catch(() => setL([])); }, []);
   const qbs = d.pbp?.qbs.filter(q => q.cpoe != null) ?? [];
@@ -530,10 +534,10 @@ export function LeadersScreen({ d }: { d: NflSeasonFile }) {
           <tbody>{qbs.slice(0, 20).map((q, i) => <tr key={q.name + q.team} className={q.team === ME ? 'me' : ''}><td>{i + 1}</td><td><NflLogo abbr={q.team} />{q.name}</td><td className="n">{q.dropbacks}</td><td className="n">{sign(q.epa)}</td><td className="n">{sign(q.cpoe!, 1)}</td><td className="n">{pct(q.sr)}</td></tr>)}</tbody>
         </table>
       </div></div></section>}
-      {!L ? <section className="ocard"><p className="dek">Loading…</p></section> : L.map(c => (
+      {!L ? <section className="ocard"><p className="dek">Loading…</p></section> : L.map((c, k) => (
         <section key={c.cat} className="ocard">
-          <h2>{c.label}</h2>
-          {c.rows.map((r, i) => (
+          {hub && c.rows[0] ? <StarCard label={c.label} value={c.rows[0].value} name={c.rows[0].name} sub={c.rows[0].team} photo={c.rows[0].photo} i={k} /> : <h2>{c.label}</h2>}
+          {c.rows.map((r, i) => (hub && i === 0 ? null :
             <div key={r.name} data-more={i >= 5 || undefined} style={{ display: 'grid', gridTemplateColumns: i === 0 ? '44px 1fr auto' : '16px 1fr auto', gap: 8, alignItems: 'center', fontSize: i === 0 ? 13.5 : 12.5, padding: '3px 0', borderBottom: '1px solid var(--o-line)', fontWeight: r.team === ME ? 700 : 400 }}>
               {i === 0 && r.photo ? <img src={r.photo} alt="" style={{ width: 44, height: 32, objectFit: 'cover', objectPosition: 'top' }} loading="lazy" /> : <span style={{ color: 'var(--o-ink3)' }}>{i + 1}</span>}
               <span>{r.name} <small style={{ color: 'var(--o-ink3)' }}><NflLogo abbr={r.team} />{r.team}</small></span>

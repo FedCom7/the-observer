@@ -1348,7 +1348,7 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
 .ctr-line { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .ctr-line .ctr-note { margin: 0; }
 .ctr-line .btn { min-width: 64px; min-height: 34px; }
-.ctr-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ctr-opts { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; }
 .ctr-opt { display: flex; flex-direction: column; gap: 6px; text-align: left; background: none; border: 1px solid var(--edge); border-radius: 10px; padding: 10px; cursor: pointer; }
 .ctr-opt:hover { border-color: var(--ink-3); }
 .ctr-opt[aria-checked="true"] { border-color: var(--now); box-shadow: 0 0 0 1px var(--now); }

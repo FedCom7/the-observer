@@ -1,3 +1,5 @@
+import { GameTile } from '../components/GameTile';
+import { useHub } from '../core/look';
 import { LiveOcard } from '../components/LiveWidget';
 import { useState, type ReactNode } from 'react';
 import { PointsBars } from '../components/charts';
@@ -151,7 +153,8 @@ const GroupTable = ({ teams }: { teams: QualTeam[] }) => (
 
 function ItalyRow({ e, more }: { e: ObsEvent; more?: boolean }) {
   const me = e.home?.mine ? e.home : e.away, them = e.home?.mine ? e.away : e.home;
-  const done = e.state === 'post';
+  const done = e.state === 'post', hub = useHub();
+  if (hub && e.home && e.away) return <div data-more={more || undefined} className="r gt-row"><GameTile e={e} /></div>;
   const res = done && me?.score != null && them?.score != null ? (Number(me.score) > Number(them.score) ? 'W' : Number(me.score) < Number(them.score) ? 'L' : 'D') : null;
   const color = res === 'W' ? 'var(--o-s3)' : res === 'L' ? 'var(--o-s2)' : 'var(--o-ink3)';
   return (

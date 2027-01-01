@@ -4,6 +4,8 @@ import { PassionTerminal } from './PassionTerminal';
 import { LiveWall } from './LiveWall';
 import { Center } from './Center';
 import { GamePage } from './GamePage';
+import { HubHome } from './HubHome';
+import { useHub } from '../core/look';
 import { LiveTile, LiveWidget } from '../components/LiveWidget';
 import { Score, Tag, Tbc, inOrder, useSpoiler } from '../components/common';
 import { Theatre } from '../components/Theatre';
@@ -82,6 +84,7 @@ export function ControlRoom() {
   const live = events.filter(e => e.state === 'in');
   const next72 = events.filter(e => e.state === 'pre' && e.start > now && e.start - now < 72 * HOUR);
 
+  const hub = useHub();
   const room = useRoomFit(game ? 'game' : wall ? 'live' : center ? 'center' : current);
 
   if (game) {
@@ -124,6 +127,17 @@ export function ControlRoom() {
         <Rail live={live} open={open} active={current} />
         <PassionTerminal id={current} open={open} />
         <MobileNav live={live} open={open} active={current} />
+      </div>
+    );
+  }
+
+  if (hub) {
+    return (
+      <div className="room room-term" id="room">
+        <TopBar liveCount={live.length} next72={next72} />
+        <Rail live={live} open={open} />
+        <HubHome open={open} elections={<Elections open={open} />} standings={<StandingsStrip open={open} />} />
+        <MobileNav live={live} open={open} />
       </div>
     );
   }
