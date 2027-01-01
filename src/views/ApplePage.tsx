@@ -1,3 +1,4 @@
+import { Phased } from '../components/Phased';
 import type { ReactNode } from 'react';
 import { GOLD, HomeTop, Rank, Src, cut, headTo, ink3, line } from '../components/cards';
 import { evenGrid } from '../components/evenGrid';
@@ -129,15 +130,15 @@ function HomeScreen({ d, now, go }: { d: AppleData; now: number; go: (t: typeof 
   const ios = osStatus(d).find(s => s.os === 'iOS')?.release;
   const phone = d.lines.filter(l => /^iPhone/.test(l.name)).flatMap(l => l.releases).filter(r => Date.parse(r.date) <= now).sort((a, b) => b.date.localeCompare(a.date))[0];
   return (
-    <>
+    <Phased id="apple">
       <HomeTop title="Apple" facts={[
         ...(last ? [['Last event', `${last.tagline ? `“${last.tagline}”` : last.title}, ${fullDate(historyTime(last))}`] as [string, ReactNode]] : []),
         ...(phone ? [['Newest iPhone', phone.models[0]] as [string, ReactNode]] : []),
         ...(ios ? [['iOS', ios.version] as [string, ReactNode]] : []),
         ...(d.stock ? [['AAPL', `$${d.stock.price.toFixed(2)} (${d.stock.pct >= 0 ? '+' : ''}${d.stock.pct.toFixed(1)}%)`] as [string, ReactNode]] : []),
       ]} honours={[[past.length, 'events since 1984'], [d.archiveCount.toLocaleString('en-GB'), 'Newsroom stories'], ...(fy ? [[`$${Math.round(fy[1])}B`, `revenue, fiscal ${fy[0]}`] as [ReactNode, string]] : [])]} />
-      <NextEvent d={d} now={now} />
-      <Results d={d} now={now} />
+      <NextEvent key="next" d={d} now={now} />
+      <Results key="results" d={d} now={now} />
       <LatestProducts d={d} now={now} shown={7} head={<Head to="products" label="Products">The latest products</Head>} />
       <Waiting d={d} now={now} shown={7} head={<Head to="products" label="Products">Waiting for an update</Head>} />
       <Systems d={d} head={<Head to="software" label="Software">Systems</Head>} />
@@ -149,7 +150,7 @@ function HomeScreen({ d, now, go }: { d: AppleData; now: number; go: (t: typeof 
       <section className="ocard" data-full><Head to="events" label="Events">Every Apple event since 1984</Head><RhythmChart events={events} onSel={() => go('events')} now={now} /></section>
       {d.stock && <section className="ocard" data-full><Head to="aapl" label="AAPL">AAPL and the Apple calendar, one year</Head><PriceChart d={d} range={1} /></section>}
       <section className="ocard" data-full><Head to="aapl" label="AAPL">Revenue, quarter by quarter</Head><RevenueBars quarters={quarters} /></section>
-    </>
+    </Phased>
   );
 }
 

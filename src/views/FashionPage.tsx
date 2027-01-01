@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { HomeTop, Mark, NewsCard, Rank, Src, cut, flow, headTo, ink3, line, num } from '../components/cards';
 import { Chips, ScreenTabs, useTab } from '../components/tabs';
 import { BrandsScreen, CITY, CitiesScreen, CollectionsScreen, DayBars, FASHION_TABS, HowScreen as FashionHow, Milestones, Reviewed, type FashionFile } from './FashionScreens';
@@ -160,14 +161,14 @@ export function FashionPage() {
             ) : <p className="dek">No show schedule yet.</p>}
           </section>
           <CollectionsScreen d={file} />
-        </> : <>
+        </> : <Phased id="fashion">
           <HomeTop title="The fashion weeks" facts={[
             [current.length ? 'On now' : 'Next', coming[0] ? weekName(coming[0]) : '–'],
             ['Dates', coming[0] ? `${dayRange(coming[0])} ${fmt(weekStart(coming[0]), { year: 'numeric' })}` : '–'],
             ['Season on the runway', coming[0]?.season ?? '–'],
             ['Capitals', CITIES.join(', ')],
           ]} honours={[[year.length, 'weeks in the next year'], [fashion.shows.filter(s => s.type === 'show').length, 'shows on file'], [houses, 'houses on file']]} />
-          {nextCard}
+          <Fragment key="next">{nextCard}</Fragment>
           {capitals(<Head to="cities" label="Cities">Next in each capital</Head>)}
           {first && <section className="ocard">
             <Head to="now" label="Calendar">{`Who opens ${weekName(first).replace(/ (?:Fashion|Haute Couture) Week$/, '')}`}</Head>
@@ -179,7 +180,7 @@ export function FashionPage() {
           <Milestones shown={5} head={<Head to="how" label="How it works">How the weeks were born</Head>} />
           {yearCard(<Head to="now" label="Calendar">The fashion year</Head>)}
           <DayBars d={file} now={now} head={<Head to="cities" label="Cities">Shows per day, week by week</Head>} />
-        </>}
+        </Phased>}
     </>
   );
 }

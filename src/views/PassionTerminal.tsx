@@ -1,20 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { SeasonStrip } from '../components/charts';
 import { Theatre } from '../components/Theatre';
-import { PASSION } from '../core/passions';
 import { pageGap } from '../core/look';
 import { tintVars } from '../components/passionArt';
-import { useData } from '../core/store';
 import type { PassionId } from '../core/types';
 import { PassionBody } from './PassionSheet';
 import { useLanes, type LanePlan } from '../components/lanes';
 
 /** Passions whose events happen in many places: the terminal keeps the map for them. */
 const MAP_PASSIONS: Partial<Record<PassionId, 'atl' | 'world'>> = {};
-
-/** Sections already reorganised: the year strip stays on their first screen, the others keep only their own subject. */
-const REORGANISED = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'more', 'space', 'cicl', 'sci', 'tennis', 'ac', 'royal', 'awards', 'fashion', 'wc', 'oly', 'apple', 'elez']);
 
 /** Sections whose cards fill balanced columns, with no holes. Milan: the places the user chose for the first screen. */
 const LANES = new Set<PassionId>(['milan', 'pats', 'texas', 'dodgers', 'nfl', 'cfb', 'mlb', 'nba', 'f1', 'wec', 'dakar', 'more', 'space', 'cicl', 'sci', 'tennis', 'ac', 'royal', 'awards', 'fashion', 'wc', 'oly', 'apple', 'elez']);
@@ -30,7 +24,6 @@ const PLAN: LanePlan = {
  */
 export function PassionTerminal({ id, open }: { id: PassionId; open: (p: PassionId) => void }) {
   useEffect(() => { window.scrollTo({ top: 0 }); }, [id]);
-  const { now } = useData();
   const lanes = LANES.has(id);
   const masonry = useMasonry(id, !lanes), balanced = useLanes(lanes, PLAN);
   const body = lanes ? balanced : masonry;
@@ -44,8 +37,6 @@ export function PassionTerminal({ id, open }: { id: PassionId; open: (p: Passion
         <PassionBody id={id} />
         {/* The map sits in the middle column, with the panels on either side */}
         {map && <section className="panel map term-map"><Theatre key={id} open={open} only={id} initial={map} /></section>}
-        {/* When in the year this passion is busiest (it was on the generic page before the dedicated ones) */}
-        {!(REORGANISED.has(id) && tab) && <div className="ocard" data-fixed><div className="lab">The season ahead</div><SeasonStrip heat={PASSION[id].heat} now={now} /></div>}
       </div>
     </div>
   );

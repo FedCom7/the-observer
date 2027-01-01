@@ -1,6 +1,7 @@
 // Baseball's own cards: the league at a glance on the Home screen, the World Series game by
 // game, the leaders, the market, and what more than a century of World Series add up to.
-import { useMemo, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import { Score } from '../components/common';
 import { Spaghetti } from '../components/power';
 import { dayLong, dayShort, newsTime } from '../core/time';
@@ -35,7 +36,7 @@ export function MlbHome({ d, mlb, all, news, now, go, next, spotlight }: MlbHome
   const facts: [string, string][] = [['National League', '1876'], ['American League', '1901'], ['Teams', '30, in six divisions'], ['Season', mlb ? `${mlb.season}, ${{ off: 'finished', pre: 'about to start', regular: `week ${mlb.week ?? '–'}`, post: 'the postseason' }[mlb.phase]}` : '–'],
     ...(mlb?.phase === 'pre' && mlb.regStart ? [['Opening day', dayLong(mlb.regStart)] as [string, string]] : [])];
   return (
-    <>
+    <Phased id="mlb">
       <section className="ocard" data-full>
         <div className="tm-club">
           <img className="lg-light" src="https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png" alt="" /><img className="lg-dark" src="https://a.espncdn.com/i/teamlogos/leagues/500-dark/mlb.png" alt="" />
@@ -47,8 +48,8 @@ export function MlbHome({ d, mlb, all, news, now, go, next, spotlight }: MlbHome
         </div>
       </section>
 
-      {next}
-      {spotlight}
+      <Fragment key="next">{next}</Fragment>
+      <Fragment key="spotlight">{spotlight}</Fragment>
       {(['AL', 'NL'] as const).map(l => <Seeds key={l} lg={l} all={all} d={d} phase={mlb?.phase} head={<Head to="now" label="Games & standings">{LEAGUE[l]}: the playoff teams</Head>} />)}
       <BestTeams d={d} all={all} head={<Head to="power" label="Power">The best run differentials</Head>} />
 
@@ -72,7 +73,7 @@ export function MlbHome({ d, mlb, all, news, now, go, next, spotlight }: MlbHome
         </section>
         <Best d={d} shown={8} head={<Head to="history" label="History">The best since 2000</Head>} />
       </>}
-    </>
+    </Phased>
   );
 }
 

@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { SlamArchive } from '../components/Archives';
 import { GOLD, HomeTop, Mark, NewsCard, Rank, Src, cut, headTo, ink3, tally } from '../components/cards';
 import { useWidth } from '../components/charts';
@@ -86,7 +87,7 @@ export function TennisPage() {
           {draws.length > 0 && <SlamRuns draws={draws} t={d} head={<h2>The top players at the Slams of {year}</h2>} />}
           {strip}
           <DrawScreen draws={draws} live={Boolean(live?.length)} />
-        </> : <>
+        </> : <Phased id="tennis">
           <HomeTop title="Men's Grand Slam tennis" facts={[
             ['World No. 1', one?.name ?? '–'],
             ['Last Slam', <Score key="l">{champ && last ? `${champ.name}, ${last.slam} ${last.year}` : '–'}</Score>],
@@ -96,7 +97,8 @@ export function TennisPage() {
             ...(titles[0] ? [[titles[0][1], `titles, ${titles[0][0]}, the record`] as [number, string]] : []),
             [d.champions.filter(c => c.country === 'ITA').length, 'Slams won by Italians'],
           ]} />
-          {nextCard}
+          {live && <OnCourt key="court" matches={live} now={now} color={slamColor(current?.name ?? '')} />}
+          <Fragment key="next">{nextCard}</Fragment>
           {last && <section className="ocard">
             <Head to="now" label="Scores & ranking">The champions of {year}</Head>
             <div className="olist">{draws.filter(x => x.year === year).map(x => {
@@ -117,7 +119,7 @@ export function TennisPage() {
           <RecordRace t={d} head={<Head to="history" label="History">The race for the record</Head>} />
           {strip}
           <section className="ocard" data-full><Head to="slams" label="The Slams">The last ten years</Head><RecentChampions d={d} n={10} /></section>
-        </>}
+        </Phased>}
     </>
   );
 }

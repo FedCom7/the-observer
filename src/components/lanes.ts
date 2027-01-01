@@ -8,7 +8,8 @@ const ROW = 4;
 /** Below this a column is too narrow for a chart with its labels on the side (`data-wide`) */
 const WIDE = 400;
 
-/** `data-first` on a card: always at the top of the first column. */
+/** `data-first` on a card: always at the top of the first column. `data-phased="n"` on a page's phase card: the first n cards of the page open the columns, one each;
+ *  `data-keep` more follow in their order, and the rest (history, what can wait) goes where it fills the columns best. */
 
 /** Which column a card belongs to, with 4, 3 and 2 columns; no entry (or null) = wherever it fits best. */
 export type Pins = [selector: string, lanes: [number | null, number | null, number | null]][];
@@ -65,19 +66,28 @@ export function useLanes(on: boolean, plan: LanePlan) {
       const body = rest.filter(x => !isFull(x)), foot = rest.filter(isFull);
       [...head, ...foot].forEach(x => { x.style.gridColumn = '1 / -1'; });
 
-      const pin = (x: HTMLElement, n: number) => { if (!custom && x.matches('[data-first]')) return 0; if (!custom || n < 2) return null; const p = plan.pins.find(([s]) => x.matches(s)); return p ? p[1][4 - n] : null; };
+      const phased = custom ? null : el.querySelector<HTMLElement>('[data-phased]'), opening = Number(phased?.dataset.phased ?? 0), keep = Number(phased?.dataset.keep ?? 0);
+      const pin = (x: HTMLElement, n: number) => { if (!phased && !custom && x.matches('[data-first]')) return 0; if (!custom || n < 2) return null; const p = plan.pins.find(([s]) => x.matches(s)); return p ? p[1][4 - n] : null; };
       const columns = (n: number) => { el.style.gridTemplateColumns = custom && plan.tracks[n] ? plan.tracks[n] : equal(n); };
       const put = (x: HTMLElement, l: number) => { place.set(x, l); x.style.gridColumn = String(l + 1); };
       const totals = (n: number) => { const t = Array<number>(n).fill(0); body.forEach(x => { t[place.get(x)!] += span(x); }); return t; };
       /** How much of the page would be empty */
       const waste = (t: number[]) => { const m = Math.max(1, ...t); return 1 - t.reduce((a, b) => a + b, 0) / (m * t.length); };
-      const solve = (n: number) => {
+      const solve = (n: number): number => {
+        if (!phased || n < 2) return fill(n, 0);
+        // The order of the moment as far as it goes, as long as the page stays full
+        const tried = [...new Set([keep, opening, Math.min(n, opening)])].map(k => [k, fill(n, k)] as const);
+        const best = tried.find(t => t[1] < 0.06) ?? tried.reduce((a, b) => (b[1] < a[1] ? b : a));
+        return fill(n, best[0]);
+      };
+      const fill = (n: number, inOrder: number) => {
         columns(n);
         const tracks = getComputedStyle(el).gridTemplateColumns.split(' ').map(parseFloat);
         const all = tracks.map((_, i) => i), wide = all.filter(i => tracks[i] >= WIDE);
         const base = all.map(() => 0), free: { x: HTMLElement; h: number; ok: number[] }[] = [];
-        body.forEach(x => {
-          const p = pin(x, n), ok = p != null ? [p] : x.matches('[data-wide]') && wide.length ? wide : all;
+        body.forEach((x, i) => {
+          // One card for each column, then always the shortest
+          const p = i < inOrder ? (i < n ? i : base.indexOf(Math.min(...base))) : pin(x, n), ok = p != null ? [p] : x.matches('[data-wide]') && wide.length ? wide : all;
           put(x, ok[0]);
           if (ok.length === 1) base[ok[0]] += span(x); else free.push({ x, h: span(x), ok });
         });
@@ -87,7 +97,7 @@ export function useLanes(on: boolean, plan: LanePlan) {
         return waste(totals(n));
       };
 
-      const s = `${most}|${Math.round(W / 40)}|${body.length}`;
+      const s = `${most}|${Math.round(W / 40)}|${body.length}|${phased?.dataset.order ?? ''}`;
       if (s !== sig) { sig = s; gap = Infinity; tries = 0; }
       const kept = gap !== Infinity && body.every(x => place.has(x));
       if (kept) { columns(count); body.forEach(x => put(x, place.get(x)!)); }

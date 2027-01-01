@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useState, type ReactNode } from 'react';
 import { HomeTop, NewsCard, Rank, Src, cut, flow, headTo, ink3, line } from '../components/cards';
 import { useWidth } from '../components/charts';
 import { Tbc } from '../components/common';
@@ -167,7 +168,7 @@ export function RoyalPage() {
             {retired.length > 0 && <p className="dek" style={{ fontSize: 13, marginTop: 10 }}>No longer full-time: {retired.map(p => `${p.title} (${p.role.split(';')[1]?.trim() ?? p.role})`).join(' · ')}.</p>}
           </section>
           {travels(<h2>Royal travels</h2>)}
-        </> : <>
+        </> : <Phased id="royal">
           {alerts}
           <HomeTop title="The Royal Family" facts={[
             ['Sovereign', king?.name ?? 'King Charles III'],
@@ -179,7 +180,7 @@ export function RoyalPage() {
             [working.length, 'working royals'],
             ...(archive?.since ? [[archive.total, `engagements since ${dayShort(Date.parse(archive.since)).split(' ').slice(1).join(' ')}`] as [number, string]] : []),
           ]} />
-          {nextCard}
+          <Fragment key="next">{nextCard}</Fragment>
           {todayCard(<Head to="now" label="Diary">In the diary</Head>, 3)}
           {archive && <section className="ocard">
             <Head to="workload" label="Workload">Who works the most</Head>
@@ -201,7 +202,7 @@ export function RoyalPage() {
           {archive && <TripsPerYear a={archive} who="king" head={<Head to="travels" label="Travels">The King’s travels, year by year</Head>} />}
           <ReignBand now={now} head={<Head to="history" label="History">A thousand years of sovereigns</Head>} />
           <ModernHistory head={<Head to="history" label="History">From Elizabeth II to Charles III</Head>} />
-        </>}
+        </Phased>}
     </>
   );
 }

@@ -1,7 +1,8 @@
+import { Phased } from '../components/Phased';
 import { GameTile } from '../components/GameTile';
 import { useHub } from '../core/look';
 import { LiveOcard } from '../components/LiveWidget';
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { PointsBars } from '../components/charts';
 import { CupsPast } from '../components/Archives';
 import { HomeTop, NewsCard, Rank, Src, cut, flow, headTo, ink3, line, num } from '../components/cards';
@@ -106,14 +107,14 @@ export function FootballPage() {
       {tab === 'history' ? <><HistoryScreen latest={latest} /><CupsPast /></> : tab === 'how' ? <WcHowScreen />
         : tab === 'power' || tab === 'italy' ? (!fs ? <section className="ocard" data-full><p className="dek">Loading…</p></section> : tab === 'power' ? <WcPowerScreen s={fs} /> : <ItalyScreen s={fs} />)
         : tab === 'home' ? (
-          <>
+          <Phased id="wc">
             <HomeTop title="World Cup & Euros" facts={[
               ...(wc?.champion ? [['World champions', <Score>{wc.champion.name}</Score>] as [string, ReactNode]] : []),
               ...(euro?.holder ? [['European champions', euro.holder] as [string, ReactNode]] : []),
               ...(mine ? [[`Euro ${euro!.year} qualifying`, `Italy in ${mine.name}`] as [string, ReactNode]] : []),
               ...(nwc ? [['Next World Cup', `${nwc.year}, ${nwc.hosts.join(', ')}`] as [string, ReactNode]] : []),
             ]} honours={[[WC_WINNERS.filter(x => x[1] === 'ITA').length, 'World Cups of Italy'], [EURO_WINNERS.filter(x => x[1] === 'ITA').length, 'Euros of Italy'], ...(italyElo ? [[`${italyElo.rank}${['th', 'st', 'nd', 'rd'][italyElo.rank % 100 >= 11 && italyElo.rank % 100 <= 13 ? 0 : italyElo.rank % 10] ?? 'th'}`, 'in the Elo ranking'] as [ReactNode, string]] : [])]} />
-            {next}
+            <Fragment key="next">{next}</Fragment>
             {ahead(<Head to="now" label="Road to the Euros">The next tournaments</Head>)}
             {myGroup(<Head to="now" label="Road to the Euros">{`Italy's group: ${mine?.name.replace('Group ', '')}`}</Head>, 4)}
             {fs?.elo && <section className="ocard"><Head to="power" label="Power">The strongest teams</Head><Rank shown={8} rows={fs.elo.table.slice(0, 20).map(t => ({ k: t.code, label: `${t.rank}. ${t.name}`, v: t.rating - fs.elo!.table[39].rating + 40, text: t.rating, color: t.code === 'IT' ? AZZURRO : 'var(--o-s1)' }))} /><Src>World Football Elo</Src></section>}
@@ -124,7 +125,7 @@ export function FootballPage() {
             {fs?.elo && <ItalyForm e={fs.elo} head={<Head to="italy" label="Italy">Italy, match by match</Head>} />}
             {fs?.elo && <BigNations e={fs.elo} head={<Head to="power" label="Power">The big nations since 2000</Head>} />}
             <GoalsPerMatch latest={latest} head={<Head to="history" label="History">Goals per match at every World Cup</Head>} />
-          </>
+          </Phased>
         ) : (
           <>
             {next}

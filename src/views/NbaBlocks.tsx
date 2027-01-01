@@ -1,6 +1,7 @@
 // The NBA's own cards: the league at a glance on the Home screen, the form of the teams,
 // the forecasts, the leaders, and what eighty Finals add up to.
-import { useMemo, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import { Score } from '../components/common';
 import { Spaghetti } from '../components/power';
 import { newsTime } from '../core/time';
@@ -32,7 +33,7 @@ export function NbaHome({ d, nba, confs, final, news, now, go, next, spotlight }
   const fin = d?.history.finals ?? [], won = (c: string) => fin.filter(f => f.conf === c).length;
   const facts: [string, string][] = [['Founded', '1946'], ['Teams', '30, in two conferences'], ['Season', `${seasonLabel(nba.season)}, ${{ off: 'finished', pre: 'about to start', regular: `week ${nba.week ?? '–'}`, post: 'the playoffs' }[nba.phase]}`]];
   return (
-    <>
+    <Phased id="nba">
       <section className="ocard" data-full>
         <div className="tm-club">
           <img className="lg-light" src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt="" /><img className="lg-dark" src="https://a.espncdn.com/i/teamlogos/leagues/500-dark/nba.png" alt="" />
@@ -44,8 +45,8 @@ export function NbaHome({ d, nba, confs, final, news, now, go, next, spotlight }
         </div>
       </section>
 
-      {next}
-      {spotlight}
+      <Fragment key="next">{next}</Fragment>
+      <Fragment key="spotlight">{spotlight}</Fragment>
       {confs.map(c => <Seeds key={c.name} c={c} head={<Head to="now" label="Games & standings">{c.name}: {final ? 'the final table' : 'if the season ended today'}</Head>} />)}
       {d && <>
         <NetRating d={d} shown={7} head={<Head to="power" label="Power">The strongest teams</Head>} />
@@ -66,7 +67,7 @@ export function NbaHome({ d, nba, confs, final, news, now, go, next, spotlight }
         </section>
         <Best d={d} shown={8} head={<Head to="history" label="History">The best since 2004–05</Head>} />
       </>}
-    </>
+    </Phased>
   );
 }
 

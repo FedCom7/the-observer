@@ -1,6 +1,7 @@
 // The first screen of a followed team: the whole club on one page, today and its history.
 // Every card is a summary and opens the screen with the detail.
-import { useMemo, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import { Score } from '../components/common';
 import { StarCard } from '../components/StarCard';
 import { useHub } from '../core/look';
@@ -64,7 +65,7 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
   const la = mlb?.standings['119'], runs = la ? la.rs - la.ra : 0, latest = t.history[t.history.length - 1];
   const last = [...t.history].reverse().slice(0, 14);
   return (
-    <>
+    <Phased id={id}>
       <section className="ocard" data-full>
         <div className="tm-club">
           {c?.logo && <img src={c.logo} alt="" />}
@@ -76,9 +77,9 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
         </div>
       </section>
 
-      {next}
+      <Fragment key="next">{next}</Fragment>
 
-      <section className="ocard">
+      <section key="This season" className="ocard">
         <Head to="now" label="This season">{idle ? `Last season, ${latest?.season}` : 'This season'}</Head>
         <div className="kpis">{(soccer
           ? [[c?.pos ? nth(c.pos) : '–', 'In Serie A'], [c?.pts ?? '–', 'Points'], [c ? `${c.w}-${c.d}-${c.l}` : '–', 'Won, drawn, lost']]
@@ -96,11 +97,11 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
       {texas && <TexasPlayoff d={cfb} post={post} head={<Head to="now" label="This season">The playoff</Head>} />}
       {rosters && <Leaders id={id} rosters={rosters} head={<Head to="roster" label={soccer ? 'Squad' : 'Roster'}>Season leaders</Head>} />}
 
-      {soccer && milan?.absences && <section className="ocard">
+      {soccer && milan?.absences && <section key="players out" className="ocard">
         <Head to="roster" label="Squad">{milan.absences.out.length ? `${milan.absences.out.length} players out` : 'Everyone is fit'}</Head>
         {milan.absences.out.map(p => <div key={p.name} style={{ ...row, gridTemplateColumns: '1fr auto' }}><span>{p.name}</span><small style={ink3}>{p.over ? 'Out for the season' : p.back ? p.back.text : p.doubt ? 'Being assessed' : 'No date yet'}</small></div>)}
       </section>}
-      {id === 'pats' && rosters && <PatsOut players={rosters.pats.players} head={n => <Head to="roster" label="Roster">{n} on the injury list</Head>} shown={7} />}
+      {id === 'pats' && rosters && <PatsOut key="injury" players={rosters.pats.players} head={n => <Head to="roster" label="Roster">{n} on the injury list</Head>} shown={7} />}
 
       {soccer && milan?.market && <Market m={milan.market} now={now} head={<Head to="market" label="Transfers">Transfers</Head>} />}
 
@@ -141,7 +142,7 @@ export function TeamHome({ id, t, now, go, next, form, history, news, table, mil
             <Score as="b">{a.w}-{a.d ? `${a.d}-` : ''}{a.l}</Score></div>;
         })}
       </section>
-    </>
+    </Phased>
   );
 }
 

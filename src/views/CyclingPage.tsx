@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { HomeTop, NewsCard, Rank, Src, headTo, tally } from '../components/cards';
 import { useGrow, useWidth } from '../components/charts';
 import { Score } from '../components/common';
@@ -167,7 +168,7 @@ export function CyclingPage() {
           </section>
           <JerseyWearers races={races} nationals={cycling.nationals ?? null} now={now} teamOf={teamOf} />
           <WinnersCard races={inSeason} now={now} year={year} />
-        </> : <>
+        </> : <Phased id="cicl">
           <HomeTop title="Road cycling" facts={[
             ['World champion', <Score key="w">{champ('worlds', /road race/i) ?? '–'}</Score>],
             ['European champion', <Score key="e">{champ('euros', /road race/i) ?? '–'}</Score>],
@@ -178,8 +179,8 @@ export function CyclingPage() {
             ...(top('grands') ? [[top('grands')!.n, `Grand Tours won by ${top('grands')!.name}, the record`] as [ReactNode, string]] : []),
             ...(top('monuments') ? [[top('monuments')!.n, `Monuments won by ${top('monuments')!.name}, the record`] as [ReactNode, string]] : []),
           ]} />
-          {nextCard}
-          {ahead}
+          <Fragment key="next">{nextCard}</Fragment>
+          <Fragment key="ahead">{ahead}</Fragment>
           <GrandTiles races={done} now={now} open={openGrand} head={<Head to="grand" label="Grand Tours">Grand Tours, {last}</Head>} />
           <section className="ocard">
             <Head to="monument" label="Monuments">Monuments, {last}</Head>
@@ -192,7 +193,7 @@ export function CyclingPage() {
           <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="This season">Headlines</Head>} />
           {chart(comingYear ? races.filter(r => r.year === comingYear) : done, comingYear ?? last, <Head to="now" label="This season">{comingYear ? `The ${comingYear} season ahead` : `The ${last} season at a glance`}</Head>)}
           <JerseyWearers races={races} nationals={cycling.nationals ?? null} now={now} teamOf={teamOf} />
-        </>}
+        </Phased>}
     </>
   );
 }

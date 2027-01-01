@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { HomeTop, NewsCard, Src, cut, flow, headTo, ink3, line, num } from '../components/cards';
 import { useWidth } from '../components/charts';
 import { Score } from '../components/common';
@@ -160,14 +161,14 @@ export function AwardsPage() {
             <SeasonChart d={d} now={now} />
             <Src>Dates: <a href={d.calendarUrl ?? '#'} target="_blank" rel="noreferrer">Gold Derby season calendar</a> and Wikipedia</Src>
           </section>
-        </> : <>
+        </> : <Phased id="awards">
           <HomeTop title={`The ${nth}th Oscars season`} facts={[
             ['Oscar nominations', noms ? dayLong(Date.parse(noms.date)) : 'To be announced'],
             ['Ceremony', ceremony ? `${dayLong(Date.parse(ceremony.date) - 8 * 3600e3)}, Dolby Theatre` : 'To be announced'],
             ['Best Picture favourite', bp?.name ?? '–'],
             ...(lastPic ? [['Reigning Best Picture', lastPic.picture[0]] as [string, string]] : []),
           ]} honours={[[noms && Date.parse(noms.date) > now ? Math.ceil((Date.parse(noms.date) - now) / DAY) : ceremony ? Math.max(0, Math.ceil((Date.parse(ceremony.date) - now) / DAY)) : 0, noms && Date.parse(noms.date) > now ? 'days to the nominations' : 'days to the Oscars'], [`${done}/${d.awards.length}`, 'awards already given'], ...(hall ? [[hall.films.length.toLocaleString('en-GB'), 'films with an Oscar'] as [string, string]] : [])]} />
-          {nextCard}
+          <Fragment key="next">{nextCard}</Fragment>
           {coming(<Head to="now" label="This season">Coming up</Head>, 4)}
           {favourites(<Head to="forecast" label="Forecast">Best Picture, the favourites</Head>, 8)}
           {league(<Head to="tracker" label="Tracker">The most honoured films so far</Head>, 10)}
@@ -179,7 +180,7 @@ export function AwardsPage() {
           {hist && <section className="ocard" data-full><Head to="forecast" label="Forecast">Who wins, category by category</Head><Glance d={d} h={hist} now={now} onPick={() => setTab('forecast')} main /></section>}
           {road(<Head to="now" label="This season">{`The road to the ${nth}th Oscars`}</Head>)}
           {hall && <PictureOscars h={hall} head={<Head to="history" label="History">The Oscars of every Best Picture, since 1929</Head>} />}
-        </>}
+        </Phased>}
     </>
   );
 }

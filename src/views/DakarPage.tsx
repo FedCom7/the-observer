@@ -1,4 +1,5 @@
-import { useMemo, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import { DakarPast } from '../components/Archives';
 import { Score } from '../components/common';
 import { Hero } from '../components/sheet';
@@ -66,7 +67,7 @@ export function DakarPage() {
           {live && <ResultsScreen dk={dakar} />}
           {route(<h2>The {dakar.edition} route, day by day</h2>)}
           {!live && <ResultsScreen dk={dakar} />}
-        </> : <>
+        </> : <Phased id="dakar">
           <section className="ocard" data-full>
             <div className="tm-club">
               <div>
@@ -76,9 +77,10 @@ export function DakarPage() {
               {ds && <div className="tm-honours">{([[held.length, 'editions held'], ...(['car', 'bike'] as const).map(k => [best(k)?.[1], `${best(k)?.[0]}, most wins by ${k}`])] as [number, string][]).map(([n, k]) => <div key={k}><b>{n}</b><span>{k}</span></div>)}</div>}
             </div>
           </section>
-          {next}
-          <LeadersCard dk={dakar} head={<Head to="now" label="This edition">{live ? `Leaders after ${r?.stage ? `stage ${r.stage}` : 'the prologue'}` : `Champions of ${r?.edition}`}</Head>} />
+          <Fragment key="next">{next}</Fragment>
+          <LeadersCard key="leaders" dk={dakar} head={<Head to="now" label="This edition">{live ? `Leaders after ${r?.stage ? `stage ${r.stage}` : 'the prologue'}` : `Champions of ${r?.edition}`}</Head>} />
           <NumbersCard stages={stages} head={<Head to="route" label="Route">The route in numbers</Head>} />
+          {live && r?.evolution && <Attrition key="attrition" ev={r.evolution} edition={r.edition} />}
           {ds && <>
             <MakesCard s={ds} since={2009} head={<Head to="power" label="Manufacturers">The winning makes</Head>} />
             <DakarTally s={ds} k="car" by="make" shown={6} head={<Head to="power" label="Manufacturers">Car wins by make</Head>} />
@@ -88,7 +90,7 @@ export function DakarPage() {
           </>}
           <Headlines shown={4} head={<Head to="now" label="This edition">Headlines</Head>} />
           {route(<Head to="route" label="Route">The {dakar.edition} route</Head>)}
-        </>}
+        </Phased>}
     </>
   );
 }

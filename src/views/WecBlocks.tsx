@@ -1,6 +1,7 @@
 // The endurance section's own cards: the championship and Le Mans at a glance on the Home
 // screen, the standings of both classes, the winners, and a century of the 24 Hours.
-import type { ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, type ReactNode } from 'react';
 import { onColor } from '../components/cards';
 import { MultiLine } from '../components/charts';
 import { Score } from '../components/common';
@@ -260,7 +261,7 @@ export function WecHome({ wec, d, status, news, now, go, next, latest, leMans }:
   const Head = ({ children, to, label }: { children: ReactNode; to: WecTab; label: string }) => <div className="tm-head"><h2>{children}</h2><button onClick={() => go(to)}>{label} →</button></div>;
   const C = d?.champions ?? [], lm = d?.leMans, cars = Object.values(d?.cars ?? {}), of = (k: string) => cars.filter(c => c?.cls?.toLowerCase() === k).length;
   return (
-    <>
+    <Phased id="wec">
       <section className="ocard" data-full>
         <div className="tm-club">
           <div>
@@ -270,8 +271,8 @@ export function WecHome({ wec, d, status, news, now, go, next, latest, leMans }:
           {lm?.editions && <div className="tm-honours">{([[lm.editions.length, 'Le Mans run'], [lm.manufacturers.length, 'Makes that won it'], [C.length, 'WEC seasons']] as const).map(([n, k]) => <div key={k}><b>{n}</b><span>{k}</span></div>)}</div>}
         </div>
       </section>
-      {next}
-      {latest}
+      <Fragment key="next">{next}</Fragment>
+      <Fragment key="latest">{latest}</Fragment>
       {leMans && <LeMansNext race={leMans} d={d} now={now} head={<Head to="lemans" label="Le Mans">24 Hours of Le Mans {leMans.year}</Head>} />}
       <CrewPoints wec={wec} shown={8} head={<Head to="now" label="Race weekend">Hypercar drivers, {wec.season}</Head>} />
       <MakePoints wec={wec} head={<Head to="now" label="Race weekend">Hypercar manufacturers, {wec.season}</Head>} />
@@ -289,6 +290,6 @@ export function WecHome({ wec, d, status, news, now, go, next, latest, leMans }:
         <Head to="now" label="Race weekend">Headlines</Head>
         <div className="onews">{news.slice(0, 14).map((n, i) => <a key={n.id} data-more={i >= 4 || undefined} className="r" href={n.url} target="_blank" rel="noreferrer"><time>{newsTime(n.time, now)} · {n.source}</time><p>{n.title}</p></a>)}</div>
       </section>}
-    </>
+    </Phased>
   );
 }

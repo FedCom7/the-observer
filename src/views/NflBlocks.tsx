@@ -1,6 +1,7 @@
 // The NFL's own cards: the league at a glance on the Home screen, the games that decide the
 // playoffs, and what sixty Super Bowls add up to.
-import { useMemo, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import { NflLogo, Score } from '../components/common';
 import { newsTime, dayLong, dayShort, fmt, hhmm } from '../core/time';
 import type { NewsItem } from '../core/types';
@@ -28,7 +29,7 @@ export function NflHome({ d, week, table, leaders, news, now, go, next }: NflHom
   const facts: [string, string][] = [['Founded', '1920'], ['Teams', '32, in two conferences'], ['Season', d ? `${d.season}${week ? `, ${week.label.toLowerCase()}` : ''}` : '–'], ['Super Bowl', final ? dayLong(Date.parse(final.start)) : 'February']];
   const steps = d ? calendar(d) : [];
   return (
-    <>
+    <Phased id="nfl">
       <section className="ocard" data-full>
         <div className="tm-club">
           <img src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" />
@@ -40,7 +41,7 @@ export function NflHome({ d, week, table, leaders, news, now, go, next }: NflHom
         </div>
       </section>
 
-      {next}
+      <Fragment key="next">{next}</Fragment>
       {d && <TitleRace d={d} head={<Head to="race" label="Playoff race">Who wins the Super Bowl</Head>} />}
 
       {table && (['AFC', 'NFC'] as const).map(c => <Seeds key={c} conf={c} table={table} head={<Head to="now" label="Games & standings">{c} playoff places</Head>} />)}
@@ -73,7 +74,7 @@ export function NflHome({ d, week, table, leaders, news, now, go, next }: NflHom
         </section>
         <Best d={d} shown={8} head={<Head to="history" label="History">The best since 2002</Head>} />
       </>}
-    </>
+    </Phased>
   );
 }
 

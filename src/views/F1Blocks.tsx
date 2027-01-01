@@ -1,6 +1,7 @@
 // Formula 1's own cards: the championship at a glance on the Home screen, the standings,
 // the team-mates, a driver's season and career, and what 75 years of racing add up to.
-import type { ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, type ReactNode } from 'react';
 import { MultiLine } from '../components/charts';
 import { Score } from '../components/common';
 import { newsTime } from '../core/time';
@@ -35,7 +36,7 @@ export function F1Home({ d, f1, status, news, now, go, next, latest, weekend }: 
   const Head = ({ children, to, label }: { children: ReactNode; to: F1Tab; label: string }) => <div className="tm-head"><h2>{children}</h2><button onClick={() => go(to)}>{label} →</button></div>;
   const H = d?.history, uniq = (xs: string[]) => new Set(xs).size;
   return (
-    <>
+    <Phased id="f1">
       <section className="ocard" data-full>
         <div className="tm-club">
           <img className="lg-light" src="https://a.espncdn.com/i/teamlogos/leagues/500/f1.png" alt="" /><img className="lg-dark" src="https://a.espncdn.com/i/teamlogos/leagues/500-dark/f1.png" alt="" />
@@ -47,11 +48,11 @@ export function F1Home({ d, f1, status, news, now, go, next, latest, weekend }: 
         </div>
       </section>
 
-      {next}
-      {latest}
+      <Fragment key="next">{next}</Fragment>
+      <Fragment key="latest">{latest}</Fragment>
       <PointsCard d={d} rows={f1.drivers} shown={8} head={<Head to="now" label="Race weekend">Drivers, {f1.season}</Head>} />
       <PointsCard d={d} rows={f1.constructors} teams shown={8} head={<Head to="now" label="Race weekend">Constructors, {f1.season}</Head>} />
-      {weekend}
+      <Fragment key="weekend">{weekend}</Fragment>
       {d && <FastCars d={d} head={<Head to="power" label="Power">The fastest cars</Head>} />}
       {d && <TeamMates d={d} shown={6} head={<Head to="power" label="Power">Team-mates in qualifying</Head>} />}
       {news.length > 0 && <section className="ocard">
@@ -67,7 +68,7 @@ export function F1Home({ d, f1, status, news, now, go, next, latest, weekend }: 
           <Src>Sources: Jolpica (the Ergast archive), OpenF1</Src>
         </section>
       </>}
-    </>
+    </Phased>
   );
 }
 

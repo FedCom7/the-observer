@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, type ReactNode } from 'react';
 import { AcPast } from '../components/Archives';
 import { HomeTop, NewsCard, Rank, Src, headTo, ink3, line } from '../components/cards';
 import { Score } from '../components/common';
@@ -73,7 +74,7 @@ export function AcPage() {
               <div style={{ overflowX: 'auto' }}><table className="otable"><thead><tr><th>Day</th><th>Race</th><th>Winner</th></tr></thead><tbody>{mine.slice(0, 19).map(e => <tr key={e.id}><td>{dayShort(e.start)}</td><td><b>{e.title}</b></td><td>{e.state === 'post' ? <Score>{e.sub?.replace(/^1\. /, '')}</Score> : <span style={ink3}>in {countdown(e.start - now)}</span>}</td></tr>)}</tbody></table></div>
             </div>
           </section>
-        </> : <>
+        </> : <Phased id="ac">
           <HomeTop title="America's Cup" facts={[
             ['Holder', holder ? (holder.winner === 'defender' ? holder.defender : holder.challenger).split(',')[0] : '–'],
             ['Next edition', `${ac.edition.replace(/ America's Cup/, '')}, Naples 2027`],
@@ -83,7 +84,7 @@ export function AcPage() {
             [132, 'years in New York, 1851–1983'],
             [cups.filter(m => /New Zealand/.test(m.winner === 'defender' ? m.defender : m.challenger)).length, 'Cups won by Team New Zealand'],
           ] : []} />
-          {nextCard}
+          <Fragment key="next">{nextCard}</Fragment>
           {ac.regattas.at(-1) && standings(ac.regattas.at(-1)!, <Head to="now" label="Regattas">{ac.regattas.at(-1)!.name}, the last regatta</Head>)}
           <section className="ocard">
             <Head to="power" label="Power">Who sails fastest</Head>
@@ -100,7 +101,7 @@ export function AcPage() {
             <Head to="how" label="How it works">The road to the Cup</Head>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0 24px' }}>{([['Preliminary regattas', 'Fleet races in identical AC40s; the top two sail a final'], ['Louis Vuitton Cup', 'The challengers race each other in the big AC75s'], ['The Match', 'Defender against the best challenger, first to seven wins']] as const).map(([k, v], i) => <div key={k} style={{ ...line, gridTemplateColumns: '28px 1fr', alignItems: 'start' }}><b style={{ fontSize: 20, color: 'var(--o-gold)' }}>{i + 1}</b><span><b>{k}</b><br /><small style={ink3}>{v}</small></span></div>)}</div>
           </section>
-        </>}
+        </Phased>}
     </>
   );
 }

@@ -1,9 +1,10 @@
 // College football's own cards: the whole sport at a glance on the Home screen, the bowls,
 // how the conferences measure up, and what the champions since 1998 add up to.
+import { Phased } from '../components/Phased';
 import { GameTile, bowlTile } from '../components/GameTile';
 import { evenGrid } from '../components/evenGrid';
 import { useHub } from '../core/look';
-import { useMemo, type ReactNode } from 'react';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import { Score } from '../components/common';
 import { DAY, countdown, dayLong, dayShort, hhmm, isNight, newsTime } from '../core/time';
 import type { NewsItem } from '../core/types';
@@ -23,10 +24,10 @@ const paint = (t?: CfbTeam) => (t?.school === ME ? BURNT : cfbInk(t));
 const useT = (d: CfbFile): Record<string, CfbTeam | undefined> => useMemo(() => Object.fromEntries(d.teams.map(t => [t.school, t])), [d]);
 const tally = (xs: string[]) => Object.entries(xs.reduce<Record<string, number>>((a, x) => { a[x] = (a[x] ?? 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
 
-export interface CfbHomeProps { d: CfbFile | null; cfb: CfbData; news: NewsItem[]; now: number; go: (tab: CfbTab) => void; next: ReactNode }
+export interface CfbHomeProps { d: CfbFile | null; cfb: CfbData; news: NewsItem[]; now: number; go: (tab: CfbTab) => void; next: ReactNode; bracket?: ReactNode }
 
 /** The first screen: the sport on one page, today and its history. Every card opens the screen with the detail. */
-export function CfbHome({ d, cfb, news, now, go, next }: CfbHomeProps) {
+export function CfbHome({ d, cfb, news, now, go, next, bracket }: CfbHomeProps) {
   const Head = ({ children, to, label }: { children: ReactNode; to: CfbTab; label: string }) => <div className="tm-head"><h2>{children}</h2><button onClick={() => go(to)}>{label} →</button></div>;
   const final = cfb.post.find(g => g.cfp === 'National Championship');
   const confs = d ? new Set(d.teams.map(t => t.conference).filter(c => !/Independent/.test(c))).size : 0;
@@ -34,7 +35,7 @@ export function CfbHome({ d, cfb, news, now, go, next }: CfbHomeProps) {
   const facts: [string, string][] = [['First game', '1869'], ['Teams', d ? `${d.teams.length}, in ${confs} conferences` : '–'], ['Season', `${cfb.season}, ${cfb.bowlTime ? 'bowls and playoff' : `week ${cfb.week ?? '–'}`}`], ['National final', final ? dayLong(final.start) : 'January']];
   const poll = cfb.cfp ?? cfb.ap;
   return (
-    <>
+    <Phased id="cfb">
       <section className="ocard" data-full>
         <div className="tm-club">
           <img className="lg-light" src="https://a.espncdn.com/i/espn/misc_logos/500/ncaa_football.png" alt="" />
@@ -47,7 +48,8 @@ export function CfbHome({ d, cfb, news, now, go, next }: CfbHomeProps) {
         </div>
       </section>
 
-      {next}
+      <Fragment key="next">{next}</Fragment>
+      <Fragment key="bracket">{bracket}</Fragment>
       <TexasPlayoff d={d} post={cfb.post} head={<Head to="now" label="Games & bowls">Who wins the title</Head>} />
 
       <section className="ocard">
@@ -76,7 +78,7 @@ export function CfbHome({ d, cfb, news, now, go, next }: CfbHomeProps) {
           <Src>By season, from the final AP poll. Source: CollegeFootballData</Src>
         </section>
       </>}
-    </>
+    </Phased>
   );
 }
 

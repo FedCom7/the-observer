@@ -8,13 +8,14 @@ import { BowlBadge, CfpBracket, PlayoffBowls } from './CfpBracket';
 import { TexasPlayoff } from './TexasBlocks';
 import { CFB_TABS, CfbLogo, ConferencesScreen, HeismanScreen, HistoryScreen, HowScreen, PowerScreen, RankingsScreen, SeasonScreen, useCfbSeason, type CfbFile } from './CfbScreens';
 import { Hero } from '../components/sheet';
+import { usePhase } from '../core/focus';
 import { useData } from '../core/store';
 import { DAY, countdown, dayLong, dayShort, hhmm, isNight, newsTime } from '../core/time';
 import { TEXAS, type RankRow } from '../sources/cfb';
 
 /** College football: Top 25 race now, the 12-team playoff and every bowl later. */
 export function CfbPage() {
-  const { cfb, events, news, now } = useData();
+  const { cfb, events, news, now } = useData(), phase = usePhase('cfb');
   const [tab, setTab] = useTab(CFB_TABS);
   const season = useCfbSeason();
   if (!cfb) return <Hero id="cfb" dek="Loading college football…" />;
@@ -55,7 +56,7 @@ export function CfbPage() {
     <>
       <Hero id="cfb" dek={cfb.bowlTime ? `Bowl season ${cfb.season}. ${nextCfp ? `Next in the 12-team playoff: ${nextCfp.cfp}${nextCfp.cfp === 'First Round' ? '' : `, ${nextCfp.bowl}`}, ${dayLong(nextCfp.start)}.` : 'The playoff is over.'}` : `Week ${cfb.week ?? ''} of the ${cfb.season} season. ${cfb.cfp ? 'The playoff committee has released its rankings.' : 'The first playoff committee rankings arrive in November.'} The 12-team playoff starts ${cfb.firstGame ? dayLong(cfb.firstGame) : 'in December'}.`} />
       <ScreenTabs tabs={CFB_TABS} tab={tab} set={setTab} label="College football screens" />
-      {tab === 'home' ? <CfbHome d={season} cfb={cfb} news={myNews} now={now} go={setTab} next={kickoff} />
+      {tab === 'home' ? <CfbHome d={season} cfb={cfb} news={myNews} now={now} go={setTab} next={kickoff} bracket={seeded && phase.kind === 'peak' ? bracket : null} />
         : tab === 'playoff' ? <>
           {bracket || <section className="ocard"><p className="dek">The bracket appears in December.</p></section>}
           {kickoff}

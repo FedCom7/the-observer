@@ -2,11 +2,14 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GameTile } from '../components/GameTile';
+import { useFocusLine } from '../components/focusLine';
 import { LiveTile, LiveWidget } from '../components/LiveWidget';
 import { Art, tintVars } from '../components/passionArt';
 import { Theatre } from '../components/Theatre';
 import { Tbc, inOrder } from '../components/common';
-import { CATS, PASSION, PASSIONS } from '../core/passions';
+import { PASSION } from '../core/passions';
+import { useFocus } from '../core/focus';
+import type { Focus } from '../core/phases';
 import { useData } from '../core/store';
 import { DAY, HOUR, countdown, dayLong, dayShort, hhmm, newsTime } from '../core/time';
 import type { ObsEvent, PassionId } from '../core/types';
@@ -40,23 +43,42 @@ function watchLine(live: ObsEvent[], games: ObsEvent[]): string {
   return `${names(next)[0]} ${next.neutral || next.espn?.sport === 'soccer' ? 'against' : 'at'} ${names(next)[1]} is the one to watch.`;
 }
 
+const focusLine = (top: Focus[]) => { const n = top.map(f => PASSION[f.id].name.replace(/^The /, 'the ')); return `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}.`; };
+
 export function HubHome({ open, elections, standings }: { open: Open; elections: ReactNode; standings: ReactNode }) {
   const { events, now, news, standings: tables } = useData();
-  const nav = useNavigate();
+  const nav = useNavigate(), focus = useFocus(), line = useFocusLine();
+  const weightNow = new Map(focus.map(f => [f.id, f.score]));
   const live = events.filter(e => e.state === 'in').sort((a, b) => weight(b) - weight(a));
   const games = events.filter(e => isGame(e) && e.state !== 'in' && weight(e) >= 2 && !e.tbc && (e.state === 'post' ? now - e.start < 36 * HOUR : e.start > now && e.start - now < 4 * DAY));
   const shown = rows([...games].sort((a, b) => weight(b) - weight(a) || Math.abs(a.start - now) - Math.abs(b.start - now)), 12).sort((a, b) => a.start - b.start);
   const seen = new Set<PassionId>();
-  const coming = rows(events.filter(e => !isGame(e) && e.state === 'pre' && e.start > now && (e.weight ?? 1) >= 2 && !seen.has(e.passion) && seen.add(e.passion)), 8);
-  const nextOf = (id: PassionId) => events.find(e => e.passion === id && e.state === 'pre' && e.start > now);
-  const liveIn = new Set(live.map(e => e.passion));
+  // One date for each passion: the eight that matter most, in order of time
+  const coming = rows(events.filter(e => !isGame(e) && e.state === 'pre' && e.start > now && (e.weight ?? 1) >= 2 && !seen.has(e.passion) && seen.add(e.passion))
+    .sort((a, b) => (weightNow.get(b.passion) ?? 0) - (weightNow.get(a.passion) ?? 0)), 8).sort((a, b) => a.start - b.start);
+  // Four passions of the moment, then those under way or close, then the quiet ones: whole rows, and none is left out
+  const top = focus.slice(0, 4), others = focus.slice(4), n = Math.min(12, Math.max(4, Math.round(others.filter(f => f.phase.kind !== 'off' || f.score > 1.5).length / 4) * 4));
+  const busy = others.slice(0, n), quiet = others.slice(n);
   const places = Object.values(tables).flatMap(t => { const r = t?.rows.find(x => x.mine); return r && Number(r.rank) > 0 ? [`${r.name} ${nth(Number(r.rank))}`] : []; });
-  const stories = news.slice(0, 12);
+  // The latest stories, three for each passion at most, more room for the ones in focus
+  const told = new Map<PassionId, number>(), room = (id: PassionId) => (top.some(f => f.id === id) ? 3 : 1);
+  const stories = news.filter(x => { const c = told.get(x.passion) ?? 0; if (c >= room(x.passion)) return false; told.set(x.passion, c + 1); return true; }).slice(0, 12);
   return (
     <main className="hb">
       <Chapter title={dayLong(now)} answer={watchLine(live, games)} link="Live wall" go={() => nav('/live')}>
         {live.length > 0 && <div className="hb-live">{live.slice(0, 6).map(e => (isGame(e) && e.espn ? <LiveWidget key={e.id} e={e} /> : <LiveTile key={e.id} e={e} onOpen={() => open(e.passion)} />))}</div>}
         {shown.length > 0 && <div className="hb-four">{shown.map(e => <GameTile key={e.id} e={e} onOpen={e.state === 'pre' || !e.espn ? () => open(e.passion) : undefined} extra={e.state === 'pre' ? `in ${countdown(e.start - now)}` : undefined} />)}</div>}
+      </Chapter>
+
+      <Chapter title="In focus" answer={focusLine(top)}>
+        <div className="hb-focus">{top.map(f => (
+          <button key={f.id} className="pc pc-top" style={tintVars(f.id) as CSSProperties} onClick={() => open(f.id)}>
+            <Art id={f.id} /><small>{f.phase.name}</small><strong>{PASSION[f.id].name}</strong>
+            {f.next && <b>{f.live && <i className="live-dot" />}{line(f.next)}</b>}
+            <span>{f.phase.say}</span>
+            {f.story && <em>{f.story.title}</em>}
+          </button>))}
+        </div>
       </Chapter>
 
       {coming.length > 0 && <Chapter title="Coming up" answer={`${PASSION[coming[0].passion].name} is next, in ${countdown(coming[0].start - now)}.`}>
@@ -68,11 +90,16 @@ export function HubHome({ open, elections, standings }: { open: Open; elections:
         </div>
       </Chapter>}
 
-      <Chapter title="Your passions" answer={`${PASSIONS.length} sections, one card each.`} link="Search" go={() => nav('/center')}>
-        <div className="hb-four hb-doors">{PASSIONS.map(p => { const e = nextOf(p.id); return (
-          <button key={p.id} className="pc" style={tintVars(p.id) as CSSProperties} onClick={() => open(p.id)}>
-            <Art id={p.id} /><strong>{p.name}</strong><span>{liveIn.has(p.id) ? <><i className="live-dot" /> Live now</> : e ? `${dayShort(e.start)} · ${e.title}` : CATS[p.cat]}</span>
-          </button>); })}
+      <Chapter title="Everything else" answer={quiet.length ? `${busy.length} more under way or close, ${quiet.length} in a quiet phase.` : 'All your other passions.'} link="Search" go={() => nav('/center')}>
+        <div className="hb-four hb-doors">{busy.map(f => (
+          <button key={f.id} className="pc" style={tintVars(f.id) as CSSProperties} onClick={() => open(f.id)}>
+            <Art id={f.id} /><small>{f.phase.name}</small><strong>{PASSION[f.id].name}</strong><span>{f.live && <i className="live-dot" />} {f.next ? line(f.next) : f.phase.say}</span>
+          </button>))}
+        </div>
+        <div className="hb-quiet">{quiet.map(f => (
+          <button key={f.id} style={tintVars(f.id) as CSSProperties} onClick={() => open(f.id)}>
+            <strong>{PASSION[f.id].name}</strong><span>{f.phase.name}</span><small>{f.next ? line(f.next) : f.phase.then[0] ? `${f.phase.then[0].name} from ${f.phase.then[0].when}` : ''}</small>
+          </button>))}
         </div>
       </Chapter>
 

@@ -1,6 +1,7 @@
 // The elections at a glance (Home) and their history: every presidential election since 1788,
 // Congress since 1857, the midterms since 1862, and the 2024 map.
 // Data: public/data/elections.json, elections-history.json (Wikipedia, weekly), us-county-2024.json.
+import { Phased } from '../components/Phased';
 import { useEffect, useState, type ReactNode } from 'react';
 import { GOLD, HomeTop, NewsCard, Rank, Src, cut, headTo, ink3, line } from '../components/cards';
 import { useGrow, useWidth } from '../components/charts';
@@ -179,14 +180,14 @@ export function ElectionsHome({ e, live, now, go }: { e: ElectionData; live?: Li
   };
   const partyOf = (name: string): Side | null => { const has = (p: Side) => [...(r?.odds?.[p] ?? []), ...(r?.[p]?.avg ?? [])].some(x => surname(x.name) === surname(name) && x.name[0] === name[0]); return has('D') ? 'D' : has('R') ? 'R' : null; };
   return (
-    <>
+    <Phased id="elez">
       <HomeTop title="US Elections" facts={[
         ['President', <>Donald Trump <span style={{ color: INK.R }}>(R)</span></>],
         ...(next ? [['Next vote', `${next.title.split(',')[0]}, ${dayShort(at(next.date))} ${next.date.slice(0, 4)}`] as [string, ReactNode]] : []),
         ...(ap ? [['Trump approval', `${ap.a.value}% approve, ${ap.b.value}% disapprove`] as [string, ReactNode]] : []),
         ...(congress ? [['Congress', `${congress.n}th, from 3 January ${congress.from}`] as [string, ReactNode]] : []),
       ]} honours={sen && gov ? [[`${sen.D}–${sen.R}`, 'Senate, D–R'], [`${f!.house.D + f!.house.I}–${f!.house.R}`, 'House, D–R'], [`${gov.D}–${gov.R}`, 'governors, D–R']] : []} />
-      {next && <section className="ocard s-next" data-first>
+      {next && <section key="next" className="ocard s-next" data-first>
         <div className="lab">Next election day</div>
         <h3>{next.title}</h3>
         <div className="when">{dayShort(at(next.date))} {next.date.slice(0, 4)}</div>
@@ -208,7 +209,7 @@ export function ElectionsHome({ e, live, now, go }: { e: ElectionData; live?: Li
       {ap && <section className="ocard" data-full><Head to="now" label="Road to 2028">Trump job approval since January 2025</Head><PollChart avg={ap} colors={['var(--o-s3)', 'var(--o-s2)']} /></section>}
       {h && <section className="ocard" data-full><Head to="history" label="History">Every presidential election since 1856, by popular vote</Head><MarginBars list={h.presidents.filter(p => p.year >= 1856)} /></section>}
       {h && <section className="ocard" data-full><Head to="history" label="History">Who has controlled Congress since 1857</Head><div className="tm-pair"><ChamberHistory list={h.congresses} k="senate" title="Senate" /><ChamberHistory list={h.congresses} k="house" title="House" /></div><ChamberLegend /></section>}
-    </>
+    </Phased>
   );
 }
 

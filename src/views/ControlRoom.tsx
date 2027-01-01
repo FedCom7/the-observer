@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useMatch, useNavigate } from 'react-router-dom';
 import { PassionTerminal } from './PassionTerminal';
 import { LiveWall } from './LiveWall';
@@ -6,6 +6,8 @@ import { Center } from './Center';
 import { GamePage } from './GamePage';
 import { HubHome } from './HubHome';
 import { useHub } from '../core/look';
+import { useFocus } from '../core/focus';
+import { useFocusLine } from '../components/focusLine';
 import { LiveTile, LiveWidget } from '../components/LiveWidget';
 import { Score, Tag, Tbc, inOrder, useSpoiler } from '../components/common';
 import { Theatre } from '../components/Theatre';
@@ -147,6 +149,7 @@ export function ControlRoom() {
       <div className="room" id="room" ref={room}>
         <TopBar liveCount={live.length} next72={next72} />
         <Rail live={live} open={open} />
+        <FocusStrip open={open} />
         <Wire open={open} />
         <section className="panel map">
           <Theatre open={open} />
@@ -155,6 +158,7 @@ export function ControlRoom() {
         <LiveBoard open={open} />
         <Elections open={open} />
         <StandingsStrip open={open} />
+        <OtherPassions open={open} />
         <Ticker />
         <MobileNav live={live} open={open} />
       </div>
@@ -306,7 +310,7 @@ const perPassion = (list: ObsEvent[], max: number, taken: Map<PassionId, number>
  * then what comes next, then older results; one card per passion beyond the live ones, so no
  * league fills the panel. Everything else is on the live wall.
  */
-function pickBoard(events: ObsEvent[], now: number, slots = 6): ObsEvent[] {
+function pickBoard(events: ObsEvent[], now: number, score: Map<PassionId, number>, slots = 6): ObsEvent[] {
   const notable = (e: ObsEvent) => isMineGame(e) || (e.weight ?? 1) >= 2;
   const taken = new Map<PassionId, number>();
   const live = perPassion(events.filter(e => e.state === 'in'), 2, taken);
@@ -316,13 +320,16 @@ function pickBoard(events: ObsEvent[], now: number, slots = 6): ObsEvent[] {
   const fresh = once(finals.filter(e => now - e.start < 8 * HOUR));
   const next = once(events.filter(e => e.state === 'pre' && e.start > now && e.start - now < 72 * HOUR && !e.tbc && notable(e)));
   const older = once(finals.filter(e => now - e.start < 2 * DAY));
-  return [...live, ...fresh, ...next, ...older].slice(0, slots);
+  const by = (list: ObsEvent[]) => [...list].sort((a, b) => (score.get(b.passion) ?? 0) - (score.get(a.passion) ?? 0));
+  const first = [...by(live), ...by(fresh)].slice(0, slots), coming = by(next).slice(0, slots - first.length).sort((a, b) => a.start - b.start);
+  return [...first, ...coming, ...older].slice(0, slots);
 }
 
 function LiveBoard({ open }: { open: (p: PassionId) => void }) {
   const { events, now } = useData();
   const nav = useNavigate();
-  const cards = pickBoard(events, now);
+  const score = new Map(useFocus().map(f => [f.id, f.score]));
+  const cards = pickBoard(events, now, score);
   const n = (s: ObsEvent['state']) => cards.filter(e => e.state === s).length;
   return (
     <section className="panel live">
@@ -425,21 +432,56 @@ function StandingTable({ s, open, limit = 6 }: { s?: Standing; open: (p: Passion
   );
 }
 
+const TOP = 6;
+/** The passions of the moment, across the top of the room. */
+function FocusStrip({ open }: { open: (p: PassionId) => void }) {
+  const focus = useFocus(), line = useFocusLine();
+  return (
+    <section className="focus" aria-label="In focus now">
+      {focus.slice(0, TOP).map(f => (
+        <button key={f.id} className="panel" data-p={f.id} title={f.phase.say} onClick={() => open(f.id)} style={{ borderTopColor: passionColor(f.id) }}>
+          <span><b>{PASSION[f.id].name}</b><small>{f.phase.name}</small></span>
+          <em>{f.live && <i className="live-dot" />}{f.next ? line(f.next) : f.phase.say}</em>
+        </button>
+      ))}
+    </section>
+  );
+}
+
+/** All the others, the busiest first: the phase they are in and their next date. */
+function OtherPassions({ open }: { open: (p: PassionId) => void }) {
+  const focus = useFocus(), line = useFocusLine();
+  return (
+    <section className="panel others">
+      <div className="ph">Everything else<span className="meta">the busiest first</span></div>
+      <div className="others-in">
+        {focus.slice(TOP).map(f => (
+          <button key={f.id} className={f.phase.kind === 'off' ? 'quiet' : ''} onClick={() => open(f.id)}>
+            <i style={{ background: passionColor(f.id) }} /><b>{PASSION[f.id].name}</b><small>{f.phase.name}</small>
+            <em>{f.next ? line(f.next) : f.phase.then[0] ? `${f.phase.then[0].name} from ${f.phase.then[0].when}` : ''}</em>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function StandingsStrip({ open }: { open: (p: PassionId) => void }) {
   const { standings, orbit } = useData();
-  return (
-    <section className="stand">
-      <StandingTable s={standings.seriea} open={open} />
-      <StandingTable s={standings.f1d} open={open} />
-      <StandingTable s={standings.afceast} open={open} />
-      <StandingTable s={standings.ap} open={open} />
-      <StandingTable s={standings.mlb} open={open} />
-      <StandingTable s={standings.nba} open={open} />
+  // The tables of the passions that matter now come first
+  const rank = new Map(useFocus().map((f, i) => [f.id, i]));
+  const inOrbit = (
       <section className="panel" data-p="space" tabIndex={0} onClick={() => open('space')}>
         <div className="ph"><i style={{ width: 8, height: 8, borderRadius: 2, background: catColor('spa') }} />In orbit now<span className="meta">open ›</span></div>
         <div className="orbit-big">{orbit?.total ?? '–'}</div>
         <div className="orbit-list">{orbit?.byAgency.map(([a, n]) => <span key={a}>{a} · {n}</span>) ?? 'Loading…'}</div>
       </section>
+  );
+  return (
+    <section className="stand">
+      {([['milan', 'seriea'], ['f1', 'f1d'], ['pats', 'afceast'], ['cfb', 'ap'], ['mlb', 'mlb'], ['nba', 'nba'], ['space', null]] as const)
+        .map(x => x).sort((a, b) => (rank.get(a[0]) ?? 99) - (rank.get(b[0]) ?? 99))
+        .map(([id, key]) => (key ? <StandingTable key={id} s={standings[key]} open={open} /> : <Fragment key={id}>{inOrbit}</Fragment>))}
     </section>
   );
 }

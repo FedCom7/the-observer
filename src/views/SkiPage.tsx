@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, type ReactNode } from 'react';
 import { HomeTop, NewsCard, Rank, Src, flow, headTo, tally } from '../components/cards';
 import { useWidth } from '../components/charts';
 import { Theatre } from '../components/Theatre';
@@ -102,7 +103,7 @@ export function SkiPage() {
             </div>
           </section>
           {season && <SeasonScreen d={season} cal={ski} now={now} />}
-        </> : <>
+        </> : <Phased id="sci">
           <HomeTop title="Alpine skiing World Cup" facts={[
             [st.final ? 'Women, champion' : 'Women, leader', <Score key="w">{st.women[0] ? fisName(st.women[0].name) : '–'}</Score>],
             [st.final ? 'Men, champion' : 'Men, leader', <Score key="m">{st.men[0] ? fisName(st.men[0].name) : '–'}</Score>],
@@ -111,7 +112,7 @@ export function SkiPage() {
             [`${run.filter(r => r.category === 'WC').length}/${races.filter(r => r.category === 'WC').length}`, `World Cup races run in ${label}`],
             ...([['women', "women's"], ['men', "men's"]] as const).flatMap(([g, w]) => (globes(g)[0] ? [[globes(g)[0][1], `big globes, ${globes(g)[0][0]}, the ${w} record`] as [number, string]] : [])),
           ] : []} />
-          {nextCard}
+          <Fragment key="next">{nextCard}</Fragment>
           {standing('women', <Head to="now" label="World Cup">Women's World Cup</Head>, 6)}
           {standing('men', <Head to="now" label="World Cup">Men's World Cup</Head>, 6)}
           {latest.length > 0 && (
@@ -144,7 +145,7 @@ export function SkiPage() {
           ))}
           <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="World Cup">Headlines</Head>} />
           {worlds.length > 0 && worldsCard(<Head to="worlds" label="Crans-Montana 2027">{`${ski.worlds!.place} World Championships`}</Head>)}
-        </>}
+        </Phased>}
     </>
   );
 }

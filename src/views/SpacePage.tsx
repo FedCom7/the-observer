@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import { Phased } from '../components/Phased';
 import { HomeTop, Rank, Src, headTo } from '../components/cards';
 import { Tbc } from '../components/common';
 import { Hero } from '../components/sheet';
@@ -79,14 +81,14 @@ export function SpacePage() {
               </div>
             </div>
           </section>
-        </> : <>
+        </> : <Phased id="space">
           <HomeTop title="Human Spaceflight" facts={[
             ['First human in space', 'Yuri Gagarin, 12 April 1961'],
             ['ISS crewed since', '2 November 2000'],
             ['Next crewed launch', nextCrewed ? `${nextCrewed.mission}, ${nextCrewed.tbc ? netLabel(nextCrewed) : dayShort(Date.parse(nextCrewed.net))}` : '–'],
             ['Next to the Moon', artemisNext ? `${artemisNext.mission}, ${netLabel(artemisNext)}` : '–'],
           ]} honours={[[people.length || '–', 'people in space now'], ...(h ? [[h.crewed.length, 'crewed launches since 1961'] as [number, string]] : []), [Math.floor((now - CREWED_SINCE) / DAY).toLocaleString('en-US'), 'days the ISS has never been empty'], ...(sx ? [[sx.stats.total, 'SpaceX launches'] as [number, string]] : [])]} />
-          {nextLaunch}
+          <Fragment key="next">{nextLaunch}</Fragment>
           {inOrbit(<Head to="now" label="In orbit">In orbit now</Head>)}
           <section className="ocard">
             <Head to="artemis" label="Artemis">Artemis, back to the Moon</Head>
@@ -139,7 +141,7 @@ export function SpacePage() {
           <section className="ocard"><Head to="now" label="In orbit">Headlines</Head><NewsList items={news} shown={4} /></section>
           {h && <CrewedByYear h={h} full head={<Head to="history" label="History">Sixty-five years of crewed launches</Head>} />}
           <Milestones head={<Head to="history" label="History">Milestones</Head>} />
-        </>}
+        </Phased>}
     </>
   );
 }

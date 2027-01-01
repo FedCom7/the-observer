@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useState, type ReactNode } from 'react';
 import { ClassicsPast, FeederPast, VendeePast, WrcPast } from '../components/Archives';
 import { flow, headTo, HomeTop, ink3, line, NewsCard, Rank, Src, tally } from '../components/cards';
 import { MultiLine, useGrow, useWidth } from '../components/charts';
@@ -98,9 +99,9 @@ export function MorePage() {
           {[more.f2, more.f3].map(f => f && <NextFeeder key={f.series} f={f} now={now} />)}
           {g && <MotoGpWeekend g={g} now={now} />}
           {map}
-        </> : <>
+        </> : <Phased id="more">
           <HomeTop title="More Sports" facts={[['Motorcycles', 'MotoGP, Moto2, Moto3'], ['Towards Formula 1', 'Formula 2, Formula 3'], ['Rallies', 'WRC'], ['Ovals', 'Indianapolis 500, Daytona 500'], ['Ocean', 'Vendée Globe']]} />
-          {nextCard}
+          <Fragment key="next">{nextCard}</Fragment>
           {g && <Riders g={g} shown={8} head={<Head to="motogp" label="MotoGP">MotoGP riders, {g.season}</Head>} />}
           {mseason && <Makes s={mseason} head={<Head to="motogp" label="MotoGP">MotoGP manufacturers, {mseason.year}</Head>} />}
           {[more.f2, more.f3].map(f => f && <FeederPoints key={f.series} f={f} shown={5} head={<Head to="feeder" label="F2 & F3">Formula {f.series.slice(1)}, {f.season}</Head>} />)}
@@ -110,7 +111,7 @@ export function MorePage() {
           {bigDays(<Head to="now" label="Coming up">The big days</Head>)}
           {coming(4, <Head to="now" label="Coming up">Coming up</Head>)}
           <NewsCard news={myNews} now={now} shown={4} head={<Head to="now" label="Coming up">Headlines</Head>} />
-        </>}
+        </Phased>}
     </>
   );
 }

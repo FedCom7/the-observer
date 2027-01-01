@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { Phased } from '../components/Phased';
+import { Fragment, useState, type ReactNode } from 'react';
 import { OlympicsPast } from '../components/Archives';
 import { HomeTop, NewsCard, Rank, Src, flow, headTo, ink3, line } from '../components/cards';
 import { Score } from '../components/common';
@@ -55,13 +56,13 @@ export function OlympicsPage() {
     const best = [...it.summer.map(g => ({ ...g, s: 'Summer' })), ...it.winter.map(g => ({ ...g, s: 'Winter' }))].sort(byGold);
     const sports = [...it.summerSports, ...it.winterSports].sort(byGold);
     return (
-      <>
+      <Phased id="oly">
         <HomeTop title="Olympic Games" facts={[
           ...editions.map(e => [`Next ${e.next.season} Games`, gamesName(e.next)] as [string, ReactNode]),
           ...(quotas ? [[`Italy for ${gamesName(olympics.summer.next)}`, `${quotas.total} athletes qualified`] as [string, ReactNode]] : []),
           ...(latest ? [['Last Games', gamesName(latest)] as [string, ReactNode]] : []),
         ]} honours={sum ? [[sum.gold, 'golds of Italy'], [tot(sum), 'medals of Italy'], [ord(me + 1), 'in the all-time table']] : []} />
-        {editions.map((e, i) => <GamesCard key={e.next.season} e={e} now={now} first={!i} />)}
+        <Fragment key="next">{editions.map((e, i) => <GamesCard key={e.next.season} e={e} now={now} first={!i} />)}</Fragment>
         {lastItaly(<Head to="italy" label="Italy">Italy at the last Games</Head>)}
         {latest?.medals && <section className="ocard"><Head to="now" label="Next Games">{`Medal table, ${gamesName(latest)}`}</Head><Score as="div"><MedalRows shown={8} me="ITA" rows={latest.medals.rows.slice(0, 14).map(r => ({ k: r.code, label: `${r.rank}. ${NOC[r.code] ?? r.code}`, ...r }))} /></Score></section>}
         {golds.length > 0 && <section className="ocard"><Head to="now" label="Next Games">{`Italy's golds, ${gamesName(latest)}`}</Head>{golds.map((m, i) => <div key={m.event + m.name} data-more={i >= 6 || undefined} style={{ ...line, gridTemplateColumns: 'minmax(0, 1fr)' }}><Score as="span"><b>{m.name}</b><br /><small style={ink3}>{m.sport} · {m.event}</small></Score></div>)}</section>}
@@ -75,7 +76,7 @@ export function OlympicsPage() {
           <div className="tm-pair"><div><div className="lab">Summer</div><ItalyBars games={it.summer} season="summer" /></div><div><div className="lab">Winter</div><ItalyBars games={it.winter} season="winter" /></div></div>
           <MedalLegend />
         </section>
-      </>
+      </Phased>
     );
   };
 
