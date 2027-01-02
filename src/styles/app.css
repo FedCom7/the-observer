@@ -57,8 +57,22 @@ button { font: inherit; color: inherit; }
 .tag { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-2); text-transform: uppercase; }
 .tag i { width: 6px; height: 6px; border-radius: 1px; }
 
+/* Floating glass, for the top bar, the phone bar and the phone's section tabs: the page shows through, a bright rim catches the light */
+.top, .mbar, .term-body > nav.ocard { --gl: 255, 255, 255; --rim: .5; --lens: rgba(255, 255, 255, .13); --tint: color-mix(in srgb, var(--panel) 66%, transparent);
+  --glass-bg: linear-gradient(180deg, rgba(var(--gl), .12), rgba(var(--gl), .02) 46%, rgba(var(--gl), .07)), var(--tint);
+  --glass-sh: inset 0 0 14px rgba(var(--gl), .07), 0 1px 2px rgba(0, 0, 0, .25), 0 12px 34px rgba(0, 0, 0, .42); }
+:root:is([data-style="daylight"], [data-style="gazette"]) :is(.top, .mbar, .term-body > nav.ocard) { --rim: 1; --lens: rgba(0, 0, 0, .07); --glass-sh: inset 0 0 14px rgba(255, 255, 255, .5), 0 0 0 .5px rgba(0, 0, 0, .12), 0 10px 30px rgba(0, 0, 0, .18); }
+.top, .mbar { background: var(--glass-bg); box-shadow: var(--glass-sh); -webkit-backdrop-filter: blur(16px) saturate(190%); backdrop-filter: blur(16px) saturate(190%); }
+.top::before, .mbar::before, .mbar-lens::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, rgba(var(--gl), var(--rim)), rgba(var(--gl), .08) 32%, rgba(var(--gl), .05) 66%, rgba(var(--gl), calc(var(--rim) * .7)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
 /* Top bar */
-.top { grid-area: top; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 10px 4px 6px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--edge); }
+:root { --top-y: max(8px, calc(env(safe-area-inset-top, 0px) + 2px)); }
+.top { grid-area: top; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: calc(var(--top-y) - var(--page-m, 8px)); padding: 9px 20px; position: sticky; top: var(--top-y); z-index: 10; border-radius: 26px; }
+.top small { color: var(--ink-2) !important; }
+/* What scrolls past the bar fades out at the edge of the screen, under the phone's clock too */
+.room::before { content: ""; position: fixed; z-index: 8; inset: 0 0 auto; height: calc(var(--top-y) + 26px); background: linear-gradient(var(--bg) 35%, transparent); pointer-events: none; }
 .brand { display: flex; align-items: baseline; gap: 10px; }
 .brand svg { width: 31px; height: 27px; flex: none; align-self: center; }
 .brand b { font-size: 15px; letter-spacing: .14em; font-weight: 700; }
@@ -335,7 +349,7 @@ body.sheet-open { overflow: hidden; }
   .clocks .clock:nth-child(n+4) { display: none; }
   /* Brand on its own row; the three clocks (full size) and LIVE / 72H / tempo share the next one.
      The tempo bars stretch to take whatever width the row has left */
-  body { margin: 0; }
+  body { margin: 0; --page-m: 0px; }
   .brand { flex: 1 0 100%; }
   .top { gap: 8px 12px; }
   .clocks { flex: none; flex-wrap: nowrap; gap: 10px; }
@@ -1060,7 +1074,7 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
   .room-term { grid-template-rows: none; grid-auto-rows: auto; grid-template-areas: "top" "term"; align-content: start; }
 
   /* Header: brand with the spoiler switch, then the clocks with the live count */
-  .top { gap: 6px 10px; padding-bottom: 8px; margin: 0 -4px; }
+  .top { gap: 6px 10px; padding: 9px 12px 9px 16px; margin-inline: -2px; }
   .brand { flex: 1 1 0; align-items: center; }
   .brand span, .top > div.stat, .top .sim { display: none; }
   .top-tools { order: 1; flex: none; }
@@ -1105,7 +1119,9 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
   /* Wide tables swipe inside their panel instead of widening the page */
   .term-body .ocard:has(table) { overflow-x: auto; }
   .term-body .term-map { height: 290px; flex: none; }
-  .term-body > nav.ocard { position: sticky; top: var(--top-h, 90px); z-index: 9; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; flex: none; background: var(--bg); border-width: 0 0 1px; border-radius: 0; padding: 8px 0 !important; }
+  .term-body > nav.ocard { position: sticky; top: calc(var(--top-h, 98px) + 6px); z-index: 9; margin-inline: -2px; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; flex: none; border: 0 !important; border-radius: 26px !important; padding: 6px !important;
+    background: var(--glass-bg) !important; box-shadow: inset 0 0 0 1px rgba(var(--gl), calc(var(--rim) * .4)), var(--glass-sh) !important; -webkit-backdrop-filter: blur(16px) saturate(190%); backdrop-filter: blur(16px) saturate(190%); }
+  .term-body > nav.ocard .btn { border-radius: 999px; }
   .term-body > nav.ocard > * { flex: none; white-space: nowrap; }
   .term-body > nav.ocard .btn, .lw .btn { min-height: 38px; }
   .term-body [role="group"] .btn { min-height: 32px; }
@@ -1118,21 +1134,13 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
 
   /* Thumb bar */
   /* Floating glass: the page shows through, a bright rim catches the light, a lens marks the tab */
-  .mbar { --gl: 255, 255, 255; --tint: color-mix(in srgb, var(--panel) 58%, transparent); --rim: .5; --lens: rgba(255, 255, 255, .13);
-    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 30; left: max(14px, env(safe-area-inset-left, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); bottom: var(--mbar-b); max-width: 440px; height: 62px; margin-inline: auto; padding: 5px; border-radius: 31px;
-    background: linear-gradient(180deg, rgba(var(--gl), .12), rgba(var(--gl), .02) 46%, rgba(var(--gl), .07)), var(--tint);
-    -webkit-backdrop-filter: blur(16px) saturate(190%); backdrop-filter: blur(16px) saturate(190%);
-    box-shadow: inset 0 0 14px rgba(var(--gl), .07), 0 1px 2px rgba(0, 0, 0, .25), 0 12px 34px rgba(0, 0, 0, .42); }
-  .mbar::before, .mbar-lens::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-    background: linear-gradient(155deg, rgba(var(--gl), var(--rim)), rgba(var(--gl), .08) 32%, rgba(var(--gl), .05) 66%, rgba(var(--gl), calc(var(--rim) * .7)));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .mbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 30; left: max(14px, env(safe-area-inset-left, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); bottom: var(--mbar-b); max-width: 440px; height: 62px; margin-inline: auto; padding: 5px; border-radius: 31px; --tint: color-mix(in srgb, var(--panel) 58%, transparent); }
   .mbar-lens { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 26px; background: var(--lens); box-shadow: inset 0 1px 6px rgba(var(--gl), .1), 0 2px 8px rgba(0, 0, 0, .12); transition: transform .45s cubic-bezier(.3, 1.35, .5, 1); }
   .mbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; min-width: 0; background: none; border: 0; border-radius: 26px; padding: 0; font-size: 10.5px; font-weight: 600; color: var(--ink); cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.35, .5, 1); -webkit-tap-highlight-color: transparent; }
   .mbar button:active { transform: scale(.92); }
   .mbar button[aria-current="page"] { color: var(--now); }
   .mbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
   .mbar em { position: absolute; top: 4px; left: calc(50% + 7px); min-width: 16px; padding: 0 4px; border-radius: 8px; font: 600 10px/16px var(--f-mono); font-style: normal; text-align: center; color: #fff; background: var(--signal); }
-  :root:is([data-style="daylight"], [data-style="gazette"]) .mbar { --rim: 1; --lens: rgba(0, 0, 0, .07); box-shadow: inset 0 0 14px rgba(255, 255, 255, .5), 0 0 0 .5px rgba(0, 0, 0, .12), 0 10px 30px rgba(0, 0, 0, .18); }
 
   .msheet-back { display: flex; align-items: flex-end; justify-content: center; position: fixed; inset: 0; z-index: 29; padding: calc(env(safe-area-inset-top, 0px) + 24px) 14px calc(var(--mbar-h) + 8px); background: rgba(0,0,0,.5); }
   .msheet { width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--panel); border: 1px solid var(--edge); border-radius: 28px; padding: 0 16px 16px; }
@@ -1436,7 +1444,6 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
 :root[data-style="gazette"] :is(.btn, .pchip, .ctr-opt, .game, .lw-badge) { border-radius: 0; }
 :root[data-style="gazette"] :is(.pchip, .btn) { background: transparent; }
 :root[data-style="gazette"] :is(.pchip, .btn)[aria-pressed="true"] { background: var(--panel-2); }
-:root[data-style="gazette"] .top { border-bottom: 3px double var(--ink); }
 :root[data-style="gazette"] .brand b { font: 600 25px/1 var(--f-news-ui); letter-spacing: -.01em; text-transform: capitalize; font-variant: small-caps; }
 :root[data-style="gazette"] { --f-news-ui: "Newsreader", Georgia, "Times New Roman", serif; }
 :root[data-style="gazette"] .ph { font: 600 14px/1.2 var(--f-news-ui); letter-spacing: 0; text-transform: none; color: var(--ink); }
@@ -1529,7 +1536,7 @@ td.aw-fc > div { display: flex; align-items: center; gap: 8px; }
 .rt-link { all: unset; cursor: pointer; color: var(--o-accent); }
 .rt-link:focus-visible { outline: 2px solid var(--o-accent); }
 .rt-close { all: unset; position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; text-align: center; font-size: 20px; cursor: pointer; }
-@media (max-width: 689px) { .rt-box { scroll-margin-top: 165px; } .rt-card { bottom: 84px; max-height: 32vh; font-size: 12.5px; } .rt-card img { width: 56px; height: 72px; } .rt-bar > div:first-child { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .rt-bar > div:first-child .btn { flex: none; } }
+@media (max-width: 689px) { .rt-box { scroll-margin-top: 185px; } .rt-card { bottom: 84px; max-height: 32vh; font-size: 12.5px; } .rt-card img { width: 56px; height: 72px; } .rt-bar > div:first-child { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .rt-bar > div:first-child .btn { flex: none; } }
 
 /* ===== Live widget (LiveWidget.tsx): a live game in its teams' colours, sized by its own width ===== */
 .wg-box { container-type: inline-size; min-width: 0; display: grid; }
@@ -1814,9 +1821,10 @@ tr[data-peek]:hover td, .pk-row[data-peek]:hover { background: color-mix(in srgb
   .pk { left: 14px; right: 14px; top: auto; bottom: calc(var(--mbar-h, 64px) + 8px); width: auto; max-width: none; max-height: 72vh; border-radius: 24px; padding: 18px; }
   .pk-foot :is(button, a) { padding: 8px 0; font-size: 15px; }
 }
-/* Glass bar: solid where the device asks for less transparency or cannot blur, still where it asks for less motion */
-@media (prefers-reduced-transparency: reduce) { .mbar { --tint: var(--panel) !important; } }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .mbar { --tint: var(--panel) !important; } }
+/* Glass bars: solid where the device asks for less transparency or cannot blur, still where it asks for less motion */
+@media (max-width: 359px) { .top { padding-inline: 14px 10px; } .top .brand { gap: 7px; } .top .brand b { font-size: 17px !important; } .top .clocks { gap: 10px; } .top .clocks .clock b { font-size: 12.5px !important; } .top .stat-btn { min-width: 30px; } .top .spacer { flex-basis: 0; min-width: 0; margin-inline: -5px; } }
+@media (prefers-reduced-transparency: reduce) { .top, .mbar, .term-body > nav.ocard { --tint: var(--panel) !important; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .top, .mbar, .term-body > nav.ocard { --tint: var(--panel) !important; } }
 @media (prefers-reduced-motion: reduce) { .mbar button, .mbar-lens { transition: none; } }
 .pk-row { margin-top: 6px; }
 

@@ -23,7 +23,6 @@
 :root[data-style="hub"] .lg-dark { display: inline-block !important; }
 
 /* Bar and navigation */
-:root[data-style="hub"] .top { background: rgba(6, 8, 15, .82); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); margin-inline: calc(-1 * max(12px, env(safe-area-inset-left, 0px))) calc(-1 * max(12px, env(safe-area-inset-right, 0px))); padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); }
 :root[data-style="hub"] .brand b { font: 900 19px/1 var(--f-disp); letter-spacing: -.03em; }
 :root[data-style="hub"] .brand span { display: none; }
 :root[data-style="hub"] :is(.clock, .stat) b { font: 800 15px/1.15 var(--f-disp); font-variant-numeric: tabular-nums; }
@@ -31,7 +30,7 @@
 :root[data-style="hub"] .rail { padding: 6px 12px 4px; scrollbar-width: none; }
 :root[data-style="hub"] :is(.btn, .pchip) { border-radius: 999px; background: rgba(20, 20, 20, .9); border-color: var(--edge); font-weight: 600; letter-spacing: 0 !important; text-transform: none; padding-inline: 13px; }
 :root[data-style="hub"] :is(.btn, .pchip)[aria-pressed="true"] { color: #fff !important; background: var(--hot) !important; border-color: transparent !important; }
-:root[data-style="hub"] .mbar { --tint: rgba(14, 15, 20, .55); }
+:root[data-style="hub"] :is(.top, .mbar, .term-body > nav.ocard) { --tint: rgba(14, 15, 20, .55); }
 
 /* Cards: a pane of glass lit from above */
 :root[data-style="hub"] :is(.panel, .term-body .ocard, .ctr-search, .tick) { background: var(--glass); border: 0; border-radius: 20px; box-shadow: var(--shine); }
@@ -154,7 +153,7 @@
 
 @media (max-width: 1100px) { .hb-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hb .stand > :nth-child(n) { grid-column: span 6; } .hb .stand > :last-child:nth-child(odd) { grid-column: 1 / -1; } .hb-map { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 820px) {
-  :root[data-style="hub"] .top { padding-inline: 16px; }
+  :root[data-style="hub"] .term-body > nav.ocard { padding: 6px !important; }
   .hb { padding-inline: 4px; }
   .hb-cap { padding-top: 34px; }
   .hb-four { gap: 8px 6px; }
@@ -172,7 +171,6 @@
   :root[data-style="hub"] .term-body .s-hero h1 { max-width: none; }
   :root[data-style="hub"] .s-hero .pa { opacity: .2; }
   :root[data-style="hub"] .term-body .ocard { padding: 16px 15px; }
-  :root[data-style="hub"] .term-body > nav.ocard { background: var(--bg); padding: 8px 0 !important; }
 }
 @media (prefers-reduced-motion: reduce) { .pa { transition: none; } }
 

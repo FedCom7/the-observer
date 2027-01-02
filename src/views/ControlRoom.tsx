@@ -178,7 +178,7 @@ function TopBar({ liveCount, next72, wall, center }: { liveCount: number; next72
   useLayoutEffect(() => {
     const el = top.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${el.offsetHeight}px`));
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${el.offsetHeight + (parseFloat(getComputedStyle(el).top) || 0)}px`));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
