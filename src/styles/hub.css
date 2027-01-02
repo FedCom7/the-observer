@@ -31,7 +31,7 @@
 :root[data-style="hub"] .rail { padding: 6px 12px 4px; scrollbar-width: none; }
 :root[data-style="hub"] :is(.btn, .pchip) { border-radius: 999px; background: rgba(20, 20, 20, .9); border-color: var(--edge); font-weight: 600; letter-spacing: 0 !important; text-transform: none; padding-inline: 13px; }
 :root[data-style="hub"] :is(.btn, .pchip)[aria-pressed="true"] { color: #fff !important; background: var(--hot) !important; border-color: transparent !important; }
-:root[data-style="hub"] .mbar { background: rgba(6, 8, 15, .88); }
+:root[data-style="hub"] .mbar { --tint: rgba(14, 15, 20, .55); }
 
 /* Cards: a pane of glass lit from above */
 :root[data-style="hub"] :is(.panel, .term-body .ocard, .ctr-search, .tick) { background: var(--glass); border: 0; border-radius: 20px; box-shadow: var(--shine); }

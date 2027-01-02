@@ -6,9 +6,12 @@ import { HOUR } from '../core/time';
 import type { CatId, ObsEvent, PassionId } from '../core/types';
 
 /**
- * Phones only: a bar at the thumb (Home, Live wall, Center, Passions) in place of the chip rail.
+ * Phones only: a floating glass bar at the thumb (Home, Live wall, Center, Passions) in place of the chip rail.
  * "Passions" opens a sheet with all of them by category, the 72 h count and the feeds status.
  */
+// Where the lens was: each page draws its own bar, so the new one starts there and slides on
+let lensAt: number | null = null;
+
 export function MobileNav({ live, open, active, wall, center }: { live: ObsEvent[]; open: (p: PassionId) => void; active?: PassionId; wall?: boolean; center?: boolean }) {
   const nav = useNavigate();
   const { events, status, now } = useData();
@@ -21,6 +24,14 @@ export function MobileNav({ live, open, active, wall, center }: { live: ObsEvent
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   }, [sheet]);
+
+  const tab = sheet || active ? 3 : wall ? 1 : center ? 2 : 0;
+  const [lens, setLens] = useState(lensAt ?? tab);
+  useEffect(() => {
+    lensAt = tab;
+    const id = requestAnimationFrame(() => setLens(tab));
+    return () => cancelAnimationFrame(id);
+  }, [tab]);
 
   const go = (to: string) => { setSheet(false); nav(to); window.scrollTo({ top: 0 }); };
   const liveP = new Set(live.map(e => e.passion));
@@ -50,6 +61,7 @@ export function MobileNav({ live, open, active, wall, center }: { live: ObsEvent
         </div>
       )}
       <nav className="mbar" aria-label="Main">
+        <i className="mbar-lens" style={{ transform: `translateX(${lens * 100}%)` }} aria-hidden="true" />
         <button aria-current={!wall && !center && !active && !sheet ? 'page' : undefined} onClick={() => go('/')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z" /></svg>Home
         </button>
