@@ -1,19 +1,19 @@
 {
  "cycle": 2026,
  "electionDay": "2026-11-03T11:00:00.000Z",
- "updated": "2027-01-01T23:14:44.744Z",
+ "updated": "2027-01-02T03:25:36.750Z",
  "status": {
   "2028-odds": "ok",
+  "calendar": "ok",
+  "civicapi-final": "failed: 503 https://civicapi.org/api/v2/race/search?startDate=2026-11-03&endDate=2026-11",
   "onpoint-model": "failed: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
-  "civicapi-final": "failed: 523 https://civicapi.org/api/v2/race/search?startDate=2026-11-03&endDate=2026-11",
+  "civicapi-ratings": "ok",
   "silver-bulletin": "ok",
   "2028-D": "ok",
   "2028-R": "ok",
   "2028-matchups": "ok",
   "2028-senate": "ok",
-  "2028-field": "ok",
-  "calendar": "ok",
-  "civicapi-ratings": "ok"
+  "2028-field": "ok"
  },
  "senate": {
   "current": {
@@ -11972,11 +11972,6 @@
      "b": 58
     },
     {
-     "d": "2026-09-03",
-     "a": 38.6,
-     "b": 57.7
-    },
-    {
      "d": "2026-09-04",
      "a": 38.8,
      "b": 57.5
@@ -13294,11 +13289,6 @@
      "b": 41.5
     },
     {
-     "d": "2026-09-03",
-     "a": 48.3,
-     "b": 41.9
-    },
-    {
      "d": "2026-09-04",
      "a": 48,
      "b": 41.5
@@ -13881,53 +13871,53 @@
  "race2028": {
   "D": {
    "days": 45,
-   "n": 12,
+   "n": 11,
    "updated": "2026-12-14",
    "avg": [
     {
      "name": "Kamala Harris",
-     "pct": 18.2,
-     "n": 12
-    },
-    {
-     "name": "Alexandria Ocasio-Cortez",
-     "pct": 11.8,
+     "pct": 18.6,
      "n": 11
     },
     {
      "name": "Gavin Newsom",
-     "pct": 10.9,
-     "n": 11
+     "pct": 11.3,
+     "n": 10
     },
     {
-     "name": "Jon Ossoff",
-     "pct": 10.4,
-     "n": 12
-    },
-    {
-     "name": "Mark Kelly",
-     "pct": 9.8,
-     "n": 11
+     "name": "Alexandria Ocasio-Cortez",
+     "pct": 11.1,
+     "n": 10
     },
     {
      "name": "Pete Buttigieg",
-     "pct": 9.5,
+     "pct": 10.2,
+     "n": 10
+    },
+    {
+     "name": "Jon Ossoff",
+     "pct": 10.2,
      "n": 11
+    },
+    {
+     "name": "Mark Kelly",
+     "pct": 8.8,
+     "n": 10
+    },
+    {
+     "name": "JB Pritzker",
+     "pct": 3.8,
+     "n": 10
     },
     {
      "name": "Josh Shapiro",
      "pct": 3.6,
-     "n": 12
-    },
-    {
-     "name": "JB Pritzker",
-     "pct": 3.5,
      "n": 11
     },
     {
      "name": "Cory Booker",
      "pct": 2.5,
-     "n": 10
+     "n": 9
     },
     {
      "name": "Andy Beshear",
@@ -13941,11 +13931,11 @@
      "n": 3,
      "v": {
       "Kamala Harris": 36.3,
-      "Alexandria Ocasio-Cortez": 5,
       "Gavin Newsom": 6.3,
+      "Alexandria Ocasio-Cortez": 5,
+      "Pete Buttigieg": 9.7,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 9.7
+      "Mark Kelly": null
      }
     },
     {
@@ -13953,11 +13943,11 @@
      "n": 2,
      "v": {
       "Kamala Harris": 34.5,
-      "Alexandria Ocasio-Cortez": 6,
       "Gavin Newsom": 6,
+      "Alexandria Ocasio-Cortez": 6,
+      "Pete Buttigieg": 10,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 10
+      "Mark Kelly": null
      }
     },
     {
@@ -13965,11 +13955,11 @@
      "n": 8,
      "v": {
       "Kamala Harris": 26.3,
-      "Alexandria Ocasio-Cortez": 11.7,
       "Gavin Newsom": 6.8,
+      "Alexandria Ocasio-Cortez": 11.7,
+      "Pete Buttigieg": 12.6,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 12.6
+      "Mark Kelly": null
      }
     },
     {
@@ -13977,11 +13967,11 @@
      "n": 3,
      "v": {
       "Kamala Harris": 25.9,
-      "Alexandria Ocasio-Cortez": 12.1,
       "Gavin Newsom": 5.4,
+      "Alexandria Ocasio-Cortez": 12.1,
+      "Pete Buttigieg": 17.2,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 17.2
+      "Mark Kelly": null
      }
     },
     {
@@ -13989,11 +13979,11 @@
      "n": 4,
      "v": {
       "Kamala Harris": 26.7,
-      "Alexandria Ocasio-Cortez": 8.8,
       "Gavin Newsom": 12.7,
+      "Alexandria Ocasio-Cortez": 8.8,
+      "Pete Buttigieg": 11.9,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 11.9
+      "Mark Kelly": null
      }
     },
     {
@@ -14001,11 +13991,11 @@
      "n": 3,
      "v": {
       "Kamala Harris": 21.8,
-      "Alexandria Ocasio-Cortez": 11.2,
       "Gavin Newsom": 11.6,
+      "Alexandria Ocasio-Cortez": 11.2,
+      "Pete Buttigieg": 15.2,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 15.2
+      "Mark Kelly": null
      }
     },
     {
@@ -14013,11 +14003,11 @@
      "n": 4,
      "v": {
       "Kamala Harris": 23.6,
-      "Alexandria Ocasio-Cortez": 6,
       "Gavin Newsom": 20,
+      "Alexandria Ocasio-Cortez": 6,
+      "Pete Buttigieg": 11,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 11
+      "Mark Kelly": null
      }
     },
     {
@@ -14025,11 +14015,11 @@
      "n": 6,
      "v": {
       "Kamala Harris": 21.1,
-      "Alexandria Ocasio-Cortez": 8.6,
       "Gavin Newsom": 23.2,
+      "Alexandria Ocasio-Cortez": 8.6,
+      "Pete Buttigieg": 8.5,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 8.5
+      "Mark Kelly": null
      }
     },
     {
@@ -14037,11 +14027,11 @@
      "n": 4,
      "v": {
       "Kamala Harris": 29.3,
-      "Alexandria Ocasio-Cortez": 5.8,
       "Gavin Newsom": 20.3,
+      "Alexandria Ocasio-Cortez": 5.8,
+      "Pete Buttigieg": 7.5,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 7.5
+      "Mark Kelly": null
      }
     },
     {
@@ -14049,11 +14039,11 @@
      "n": 5,
      "v": {
       "Kamala Harris": 19.1,
-      "Alexandria Ocasio-Cortez": 7.3,
       "Gavin Newsom": 23.4,
+      "Alexandria Ocasio-Cortez": 7.3,
+      "Pete Buttigieg": 10.5,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 10.5
+      "Mark Kelly": null
      }
     },
     {
@@ -14061,11 +14051,11 @@
      "n": 5,
      "v": {
       "Kamala Harris": 23.6,
-      "Alexandria Ocasio-Cortez": 7.5,
       "Gavin Newsom": 23.3,
+      "Alexandria Ocasio-Cortez": 7.5,
+      "Pete Buttigieg": 10.1,
       "Jon Ossoff": null,
-      "Mark Kelly": null,
-      "Pete Buttigieg": 10.1
+      "Mark Kelly": null
      }
     },
     {
@@ -14073,11 +14063,11 @@
      "n": 8,
      "v": {
       "Kamala Harris": 30.9,
-      "Alexandria Ocasio-Cortez": 8.2,
       "Gavin Newsom": 20.7,
+      "Alexandria Ocasio-Cortez": 8.2,
+      "Pete Buttigieg": 8.2,
       "Jon Ossoff": 1.5,
-      "Mark Kelly": 5.5,
-      "Pete Buttigieg": 8.2
+      "Mark Kelly": 5.5
      }
     },
     {
@@ -14085,11 +14075,11 @@
      "n": 8,
      "v": {
       "Kamala Harris": 23.9,
-      "Alexandria Ocasio-Cortez": 9.9,
       "Gavin Newsom": 21,
+      "Alexandria Ocasio-Cortez": 9.9,
+      "Pete Buttigieg": 10.4,
       "Jon Ossoff": 1,
-      "Mark Kelly": 5.8,
-      "Pete Buttigieg": 10.4
+      "Mark Kelly": 5.8
      }
     },
     {
@@ -14097,11 +14087,11 @@
      "n": 6,
      "v": {
       "Kamala Harris": 29,
-      "Alexandria Ocasio-Cortez": 9,
       "Gavin Newsom": 20.2,
+      "Alexandria Ocasio-Cortez": 9,
+      "Pete Buttigieg": 8.6,
       "Jon Ossoff": 1.5,
-      "Mark Kelly": 4,
-      "Pete Buttigieg": 8.6
+      "Mark Kelly": 4
      }
     },
     {
@@ -14109,11 +14099,11 @@
      "n": 5,
      "v": {
       "Kamala Harris": 29.4,
-      "Alexandria Ocasio-Cortez": 8.8,
       "Gavin Newsom": 17,
+      "Alexandria Ocasio-Cortez": 8.8,
+      "Pete Buttigieg": 10.8,
       "Jon Ossoff": null,
-      "Mark Kelly": 4.7,
-      "Pete Buttigieg": 10.8
+      "Mark Kelly": 4.7
      }
     },
     {
@@ -14121,11 +14111,11 @@
      "n": 9,
      "v": {
       "Kamala Harris": 24.6,
-      "Alexandria Ocasio-Cortez": 11,
       "Gavin Newsom": 17.3,
+      "Alexandria Ocasio-Cortez": 11,
+      "Pete Buttigieg": 13.3,
       "Jon Ossoff": 1,
-      "Mark Kelly": 5.6,
-      "Pete Buttigieg": 13.3
+      "Mark Kelly": 5.6
      }
     },
     {
@@ -14133,11 +14123,11 @@
      "n": 6,
      "v": {
       "Kamala Harris": 28.7,
-      "Alexandria Ocasio-Cortez": 8.5,
       "Gavin Newsom": 15.2,
+      "Alexandria Ocasio-Cortez": 8.5,
+      "Pete Buttigieg": 10,
       "Jon Ossoff": 2,
-      "Mark Kelly": 4.4,
-      "Pete Buttigieg": 10
+      "Mark Kelly": 4.4
      }
     },
     {
@@ -14145,11 +14135,11 @@
      "n": 8,
      "v": {
       "Kamala Harris": 28.1,
-      "Alexandria Ocasio-Cortez": 10.3,
       "Gavin Newsom": 16.8,
+      "Alexandria Ocasio-Cortez": 10.3,
+      "Pete Buttigieg": 10.3,
       "Jon Ossoff": 3.8,
-      "Mark Kelly": 5.1,
-      "Pete Buttigieg": 10.3
+      "Mark Kelly": 5.1
      }
     },
     {
@@ -14157,11 +14147,11 @@
      "n": 5,
      "v": {
       "Kamala Harris": 25,
-      "Alexandria Ocasio-Cortez": 10.3,
       "Gavin Newsom": 13.4,
+      "Alexandria Ocasio-Cortez": 10.3,
+      "Pete Buttigieg": 13.9,
       "Jon Ossoff": 11.1,
-      "Mark Kelly": 6.3,
-      "Pete Buttigieg": 13.9
+      "Mark Kelly": 6.3
      }
     },
     {
@@ -14169,11 +14159,11 @@
      "n": 8,
      "v": {
       "Kamala Harris": 27.6,
-      "Alexandria Ocasio-Cortez": 9.9,
       "Gavin Newsom": 15.4,
+      "Alexandria Ocasio-Cortez": 9.9,
+      "Pete Buttigieg": 11.4,
       "Jon Ossoff": 7.2,
-      "Mark Kelly": 7.6,
-      "Pete Buttigieg": 11.4
+      "Mark Kelly": 7.6
      }
     },
     {
@@ -14181,11 +14171,11 @@
      "n": 5,
      "v": {
       "Kamala Harris": 24.6,
-      "Alexandria Ocasio-Cortez": 9.6,
       "Gavin Newsom": 14.8,
+      "Alexandria Ocasio-Cortez": 9.6,
+      "Pete Buttigieg": 10,
       "Jon Ossoff": 6.3,
-      "Mark Kelly": 5.3,
-      "Pete Buttigieg": 10
+      "Mark Kelly": 5.3
      }
     },
     {
@@ -14193,11 +14183,11 @@
      "n": 22,
      "v": {
       "Kamala Harris": 14.6,
-      "Alexandria Ocasio-Cortez": 13.5,
       "Gavin Newsom": 12,
+      "Alexandria Ocasio-Cortez": 13.5,
+      "Pete Buttigieg": 9.4,
       "Jon Ossoff": 11.3,
-      "Mark Kelly": 13,
-      "Pete Buttigieg": 9.4
+      "Mark Kelly": 13
      }
     },
     {
@@ -14205,11 +14195,11 @@
      "n": 6,
      "v": {
       "Kamala Harris": 18.2,
-      "Alexandria Ocasio-Cortez": 9.1,
       "Gavin Newsom": 10.8,
+      "Alexandria Ocasio-Cortez": 9.1,
+      "Pete Buttigieg": 9,
       "Jon Ossoff": 8.8,
-      "Mark Kelly": 5.2,
-      "Pete Buttigieg": 9
+      "Mark Kelly": 5.2
      }
     }
    ],
@@ -15010,7 +15000,7 @@
      },
      {
       "name": "Michelle Lujan Grisham",
-      "role": "Governor of New Mexico"
+      "role": "Former Governor of New Mexico"
      },
      {
       "name": "Adam Kinzinger",
@@ -15064,7 +15054,7 @@
      },
      {
       "name": "Jocelyn Benson",
-      "role": "governor-elect of Michigan"
+      "role": "50th governor of Michigan"
      },
      {
       "name": "Hunter Biden",
@@ -15931,15 +15921,15 @@
    "president": [
     {
      "name": "Jon Ossoff",
-     "p": 0.197
+     "p": 0.196
     },
     {
      "name": "JD Vance",
-     "p": 0.11
+     "p": 0.106
     },
     {
      "name": "Marco Rubio",
-     "p": 0.085
+     "p": 0.087
     },
     {
      "name": "Gavin Newsom",
@@ -15955,7 +15945,7 @@
     },
     {
      "name": "Kamala Harris",
-     "p": 0.036
+     "p": 0.035
     },
     {
      "name": "Abdul El-Sayed",
@@ -15966,14 +15956,14 @@
      "p": 0.028
     },
     {
-     "name": "JB Pritzker",
+     "name": "Thomas Massie",
      "p": 0.024
     }
    ],
    "D": [
     {
      "name": "Jon Ossoff",
-     "p": 0.271
+     "p": 0.273
     },
     {
      "name": "Gavin Newsom",
@@ -15988,12 +15978,12 @@
      "p": 0.071
     },
     {
-     "name": "Abdul El-Sayed",
-     "p": 0.051
+     "name": "Josh Shapiro",
+     "p": 0.045
     },
     {
-     "name": "Josh Shapiro",
-     "p": 0.047
+     "name": "Abdul El-Sayed",
+     "p": 0.044
     },
     {
      "name": "Andy Beshear",
@@ -16001,33 +15991,33 @@
     },
     {
      "name": "J.B. Pritzker",
-     "p": 0.035
+     "p": 0.036
     },
     {
      "name": "Raphael Warnock",
-     "p": 0.035
+     "p": 0.033
     },
     {
      "name": "Mark Kelly",
-     "p": 0.026
+     "p": 0.025
     }
    ],
    "R": [
     {
      "name": "J.D. Vance",
-     "p": 0.351
+     "p": 0.331
     },
     {
      "name": "Marco Rubio",
-     "p": 0.237
+     "p": 0.241
     },
     {
      "name": "Ron DeSantis",
-     "p": 0.103
+     "p": 0.113
     },
     {
      "name": "John McEntee",
-     "p": 0.055
+     "p": 0.057
     },
     {
      "name": "Thomas Massie",
@@ -16046,7 +16036,7 @@
      "p": 0.017
     }
    ],
-   "at": "2027-01-01T23:12:27.719Z"
+   "at": "2027-01-02T03:24:57.961Z"
   }
  },
  "ratings": {
