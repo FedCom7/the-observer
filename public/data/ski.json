@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T03:25:23.150Z",
+ "updated": "2027-01-02T11:24:17.124Z",
  "season": 2027,
  "races": [
   {
@@ -1570,9 +1570,18 @@
    "discipline": "Giant Slalom",
    "gender": "women",
    "start": "2027-01-23T09:00:00.000Z",
-   "approxTime": true,
+   "approxTime": false,
    "tz": "Europe/Bratislava",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-23T09:00:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-23T12:30:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
@@ -1602,10 +1611,19 @@
    "country": "SVK",
    "discipline": "Slalom",
    "gender": "women",
-   "start": "2027-01-24T09:00:00.000Z",
-   "approxTime": true,
+   "start": "2027-01-24T08:30:00.000Z",
+   "approxTime": false,
    "tz": "Europe/Bratislava",
-   "runs": [],
+   "runs": [
+    {
+     "run": "1st",
+     "start": "2027-01-24T08:30:00.000Z"
+    },
+    {
+     "run": "2nd",
+     "start": "2027-01-24T11:15:00.000Z"
+    }
+   ],
    "cancelled": false
   },
   {
