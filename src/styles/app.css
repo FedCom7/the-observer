@@ -1822,7 +1822,7 @@ tr[data-peek]:hover td, .pk-row[data-peek]:hover { background: color-mix(in srgb
   .pk-foot :is(button, a) { padding: 8px 0; font-size: 15px; }
 }
 /* Glass bars: solid where the device asks for less transparency or cannot blur, still where it asks for less motion */
-@media (max-width: 359px) { .top { padding-inline: 14px 10px; } .top .brand { gap: 7px; } .top .brand b { font-size: 17px !important; } .top .clocks { gap: 10px; } .top .clocks .clock b { font-size: 12.5px !important; } .top .stat-btn { min-width: 30px; } .top .spacer { flex-basis: 0; min-width: 0; margin-inline: -5px; } }
+@media (max-width: 359px) { .top { padding-inline: 14px 10px; } .top .brand { gap: 7px; } :root[data-style="gazette"] .brand b { font-size: 19px; } .top .clocks { gap: 10px; } .top .clocks .clock b { font-size: 12.5px !important; } .top .stat-btn { min-width: 30px; } .top .spacer { flex-basis: 0; min-width: 0; margin-inline: -5px; } }
 @media (prefers-reduced-transparency: reduce) { .top, .mbar, .term-body > nav.ocard { --tint: var(--panel) !important; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .top, .mbar, .term-body > nav.ocard { --tint: var(--panel) !important; } }
 @media (prefers-reduced-motion: reduce) { .mbar button, .mbar-lens { transition: none; } }
